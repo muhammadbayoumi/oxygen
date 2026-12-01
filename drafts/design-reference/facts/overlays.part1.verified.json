@@ -1,0 +1,1082 @@
+{
+"slice": [
+0,
+93
+],
+"gathered_summary": "Group D2 covers Supabase's overlay, feedback and display components at pin 86c813ec. Sources read: packages/ui (shadcn atoms on Radix, cmdk, vaul and sonner), packages/ui-patterns, the Studio helpers that are in the checkout, and the design-system docs. Main findings for a desktop add-in:\n\n(1) There are four surface families. Modal dialogs use the app background (bg-dash-sidebar, which is --background) over a scrim of black at 40% with a 4px blur. Floating overlays (popover, menus, command, toasts) use bg-overlay with border-overlay. Tooltips use bg-alternative. Sheets and SidePanel use bg-popover.\n\n(2) The docs define a ladder of modals. Alert Dialog is for critical confirmations that fit in one paragraph: it cannot be dismissed by clicking outside, its footer is Cancel then the action, and an async action blocks dismissal until it settles. Confirmation Modal is for confirmations that need more context and has two equal-width buttons. Text Confirm Dialog makes the user type an exact string for highly destructive actions. Dialog is for bespoke, dismissible flows. Sheet is for long forms and opens from the right. A dirty form keeps every way of dismissing it, and each one routes through a discard AlertDialog ('Keep editing' / 'Discard changes').\n\n(3) The docs also define a ladder of feedback. Field errors appear next to the field. Submission failures appear inline near the actions. A blocked surface gets an Admonition or ErrorDisplay. Toasts are only for non-blocking feedback or for confirming an operation whose surface has gone; they last 4000 ms and have a close button.\n\n(4) There are two kinds of empty state. The presentational kind is a dashed box with an active-language title, and any repeated button uses the default style. The informational and zero-results kind looks like the populated view: a table shows one row with dimmed headers. A missing route gets a centred Admonition.\n\n(5) Table has one density: a 40px header and 16px cell padding, so a single-line row is about 52px. Actions go in the last column, with extra actions in an overflow menu.\n\nEvery rule in modality, empty-states, tables, navigation and layout is a separate fact. Pixel values use Tailwind v4 defaults because the tailwindcss package is not in the checkout. The pixel sizes of Button, focus return, toast position and width, and guidance on table density are honest gaps.",
+"verifier_summary": "Slice 1 (D2-001..D2-093) checked line by line against the checkout at 86c813ec: 85 confirmed, 8 corrected, 0 refuted, 14 missed, 4 silent topics overturned. Corrections: (1) D2-001's px basis is incomplete. The shared entry leaves spacing, radius, max-width, breakpoints and blur at Tailwind v4 defaults (confirmed), but Studio's own @theme (apps/studio/styles/globals.css:55-68) redefines text-sm/base/lg/xl as 13/15/16/18px and font-normal as 450, so D2-016, D2-031, D2-058 and D2-092 now carry both values. (2) D2-030: AlertDialog is centred at every width; its content sits inside the fixed inset-0 grid overlay, so the portal wrapper's items-end has no effect. (3) D2-066: Drawer's mt-24/mb-24 does not hold a 96px gap; max-h-[80vh] is the cap. (4) D2-084: shortcuts sit on only some demo items, the demo narrows the menu to w-56 and includes a sub-menu. (5) D2-092: TabsTrigger does have transition-colors. Missed facts: Studio line heights, weight 450 and its h1-h6 rule; hit-area arithmetic (the table doc's 'meet at the midpoint' is off by 8px at gap-x-2) and close-button targets; scrim ARGB values; Studio's Cancel-then-action footer convention; focus return on close; the documented trigger tabIndex (0 / -1); tooltip and hover-card delays; computed 28px menu rows and 30px tooltips; Studio's 14px menu icons with gap-x-2; NavMenu as the underline tab strip; Drawer as the small-screen form of overlays with a 768px switch; TextConfirm's form wiring; Studio's dialog size usage. The slice's own facts state no colour conversions; the scrim and background hexes I computed match ScrapeX/design/tokens.css. Kept silent after checking: overlay choice, table density, toast placement, dialog max height, Enter-to-confirm, nested modals, indeterminate Progress, missing docs pages, Button size px, Tailwind/tw-animate-css sources.",
+"facts": [
+{
+"id": "D2-001",
+"facet": "Metrics basis",
+"element": "Tailwind scale used for every px conversion",
+"claim": "Supabase's shared Tailwind v4 entry (packages/config/tailwind.config.css) imports stock 'tailwindcss' and tw-animate-css and, among sizing tokens, adds only --breakpoint-xs 480px, --width-listbox 320px, --radius-panel 6px, --spacing-content 21px and --spacing-card (it also sets --font-sans, --font-mono, --transform-origin-* and the --animate-* tokens); it does not redefine --spacing, --radius-*, --container-*, --blur-* or --text-*. Studio, however, imports that entry and compiles packages/ui and packages/ui-patterns under its own @theme, which redefines the type scale: --text-sm 0.8125rem (13px), --text-base 0.9375rem (15px), --text-lg 1rem (16px), --text-xl 1.125rem (18px), --text-2xl 1.375rem (22px), --text-3xl 1.75rem (28px), and --font-weight-normal 450; --text-xs is left alone. So spacing, radius, max-width, breakpoint and blur figures in this group are Tailwind v4 defaults everywhere (1 spacing unit = 0.25rem = 4px; rounded-xs 2px, rounded-sm and rounded 4px, rounded-md 6px, rounded-lg 8px, rounded-xl 12px; max-w-xs 320, sm 384, md 448, lg 512, xl 576, 2xl 672, 3xl 768, 4xl 896, 5xl 1024, 6xl 1152, 7xl 1280px; breakpoints sm 640, md 768, lg 1024, xl 1280px; backdrop-blur-xs 4px), but text sizes are 12/14/16/18/20px (xs/sm/base/lg/xl) with the shared theme alone and 12/13/15/16/18px in Studio.",
+"source": "packages/config/tailwind.config.css@86c813ec:1-7,27-33; packages/config/css/theme.css@86c813ec:359-377; packages/config/css/animations.css@86c813ec:12-60; packages/ui/build/css/source/global.css@86c813ec:1,102-107; apps/studio/styles/globals.css@86c813ec:1,5-8,55-68; ScrapeX/design/tokens.css:375-378",
+"value": "1 unit = 4px; Studio text-sm 13px, text-base 15px, text-lg 16px, text-xl 18px",
+"scope": "web-specific",
+"notes": "The tailwindcss and tw-animate-css packages are not in the sparse checkout, so the default numbers are Tailwind's published defaults, not read from a Supabase file. global.css's --spacing-xs..xl (4-64px) sit in :root, not @theme, so they do not change utilities.",
+"status": "corrected",
+"evidence": "apps/studio/styles/globals.css:55 '/* font sizing and weights optimized for Inter */', :56-61 '--text-sm: 0.8125rem; --text-base: 0.9375rem; --text-lg: 1rem; --text-xl: 1.125rem; --text-2xl: 1.375rem; --text-3xl: 1.75rem', :68 '--font-weight-normal: 450'. globals.css:1 imports config/tailwind.config.css and :7-8 '@source' packages/ui/src and packages/ui-patterns/src, so these components are compiled with Studio's scale. The shared entry's @theme blocks (theme.css:9-377, animations.css:12-60, unset-tw-colors.css:5-22) hold no --spacing/--radius/--container/--blur/--text size tokens, so those stay Tailwind defaults. ScrapeX/design/tokens.css:375-378 records the same 13/15/16/18/22/28 ramp ('their text-base is 15px')."
+},
+{
+"id": "D2-002",
+"facet": "Metrics basis",
+"element": "--card-padding-x / p-card",
+"claim": "Card-family paddings use px-(--card-padding-x) or p-card; --card-padding-x = var(--padding-x-sm) = 1rem and --spacing-card = var(--card-padding-x), so both are 16px. --card-padding-x-md (1.5rem, 24px) exists but no component in this group uses it.",
+"source": "packages/ui/build/css/source/global.css@86c813ec:129-132; packages/config/css/theme.css@86c813ec:374; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:23,49,60",
+"value": "16px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-003",
+"facet": "Metrics basis",
+"element": "hit-area-N utility",
+"claim": "hit-area-N enlarges the pointer target by N spacing units on every side through an absolutely positioned ::before, without changing layout: hit-area-6 = 24px (Dialog and Sheet close buttons), hit-area-2 = 8px (table action buttons; two adjacent hit-area-2 buttons need at least gap-x-2 so the areas meet but do not overlap).",
+"source": "packages/config/tailwind-plugins/hit-area.css@86c813ec:31-50; apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:118",
+"value": "hit-area-6 = 24px; hit-area-2 = 8px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-004",
+"facet": "Metrics basis",
+"element": "focus-ring / focus-inset",
+"claim": "Overlay close buttons, tab triggers and tab panels use the shared focus-ring utility: outline-hidden plus focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background (2px ring with a 2px offset, keyboard focus only). Dense rows use focus-inset instead: a 2px solid outline in var(--ring) with a -2px offset.",
+"source": "packages/config/css/utilities.css@86c813ec:196-208; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:117; packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:29,42",
+"value": "2px ring + 2px offset",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-005",
+"facet": "Overlay surface tokens",
+"element": "floating overlay surface",
+"claim": "Non-modal floating overlays share one surface: bg-overlay with border-overlay for PopoverContent, DropdownMenuContent/SubContent and Sonner toasts. Command uses bg-overlay. ContextMenuContent and HoverCardContent use bg-overlay with the default border colour. Item hover/focus inside them is bg-overlay-hover (DropdownMenu, Command) or bg-selection (ContextMenu).",
+"source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87,105; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:42; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:18,154; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:65,83; packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:24",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-006",
+"facet": "Overlay surface tokens",
+"element": "dialog background vs overlay background",
+"claim": "The color-usage rule: bg-overlay is the background for overlays, but Dialogs must use the same app background colour as the site. In code, Dialog and AlertDialog content use bg-dash-sidebar, which resolves to --background-dash-sidebar = var(--background).",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:58-61; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:73; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:127; packages/config/css/theme.css@86c813ec:318; packages/ui/build/css/source/compat.css@86c813ec:38",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-007",
+"facet": "Overlay surface tokens",
+"element": "utility to variable chain",
+"claim": "bg-overlay → --background-overlay-default → var(--secondary); bg-overlay-hover → var(--accent); border-overlay → --border-overlay = oklch(from var(--foreground) l calc(c*0.5) h / calc(4% + 34% * var(--contrast-border))); bg-popover → --popover (oklch elevation-2 step of --background); bg-alternative → var(--background); bg-surface-100 → var(--card); bg-surface-200 → var(--muted); bg-surface-300 → var(--secondary); bg-200 → var(--card); bg-selection and bg-control → var(--accent); bg-muted → var(--muted); text-foreground-light → var(--muted-foreground); text-foreground-lighter → var(--tertiary-foreground); text-foreground-muted → var(--foreground-muted); a border with no colour class → var(--border-default, currentColor) → var(--border).",
+"source": "packages/config/css/theme.css@86c813ec:14,22,41-43,300-318,326,341; packages/ui/build/css/source/compat.css@86c813ec:23-48; packages/ui/build/css/source/semantic.css@86c813ec:158; apps/studio/styles/globals.css@86c813ec:184-191",
+"scope": "platform-agnostic",
+"notes": "The compat.css entries are legacy aliases onto the semantic OKLCH tokens; hex values per theme belong to another group.",
+"status": "confirmed"
+},
+{
+"id": "D2-008",
+"facet": "Overlay surface tokens",
+"element": "modal scrims",
+"claim": "Scrims differ per component: Dialog and AlertDialog use bg-black/40 + backdrop-blur-xs (4px); Sheet uses bg-alternative/90 + backdrop-blur-xs; SidePanel uses bg-alternative at opacity-75 with no blur; Drawer uses bg-black/50 with no blur.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:55; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:112; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:53; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:149; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32",
+"value": "Dialog: black 40% + 4px blur",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-009",
+"facet": "Dialog",
+"element": "source and parts",
+"claim": "packages/ui/src/components/shadcn/ui/dialog.tsx is a styled wrapper over radix-ui Dialog with parts Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogSection, DialogSectionSeparator, DialogFooter and DialogClose. The docs describe it as a general-purpose modal for non-critical flows, forms and custom interactions.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:5,233-245; apps/design-system/content/docs/components/dialog.mdx@86c813ec:2-3",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-010",
+"facet": "Dialog",
+"element": "DialogContent size variants",
+"claim": "size = tiny | small | medium | large | xlarge | xxlarge | xxxlarge, default medium. tiny sm:max-w-xs (320px), small sm:max-w-sm (384px) and medium sm:max-w-lg (512px) apply from 640px. large md:max-w-xl (576px), xlarge md:max-w-3xl (768px), xxlarge md:max-w-6xl (1152px) and xxxlarge md:max-w-7xl (1280px) apply from 768px. Every size is w-full max-w-screen, so below its breakpoint the dialog spans the viewport.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:65-91",
+"value": "default medium = 512px",
+"scope": "platform-agnostic",
+"notes": "Between 640 and 767px, large through xxxlarge have no max-width (only sm:w-full).",
+"status": "confirmed"
+},
+{
+"id": "D2-011",
+"facet": "Dialog",
+"element": "DialogContent surface",
+"claim": "relative z-50 w-full max-w-screen, 1px border, shadow-md (shadow-xs in dark), sm:rounded-lg (8px radius from 640px, square corners below), background bg-dash-sidebar.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:67-73",
+"value": "8px radius, 1px border",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-012",
+"facet": "Dialog",
+"element": "DialogOverlay and scrolling",
+"claim": "The overlay is fixed inset-0 z-50, bg-black/40 with backdrop-blur-xs, laid out as grid place-items-center with overflow-y-auto and py-8 (32px). DialogContent renders inside the overlay, so a dialog taller than the viewport scrolls with the overlay. The dialog itself sets no max-height.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:48-62,106-127",
+"value": "32px vertical gutter",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-013",
+"facet": "Dialog",
+"element": "centered prop",
+"claim": "centered defaults to true. With centered={false} the overlay becomes a top-anchored flex column: pb-8 (32px), top padding sm:pt-12 (48px), md:pt-20 (80px), lg:pt-32 (128px), xl:pt-40 (160px), and px-5 (20px) at the sides. The docs say to pass centered={false} on DialogContent.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:57,99,103; apps/design-system/content/docs/components/dialog.mdx@86c813ec:72-74",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-014",
+"facet": "Dialog",
+"element": "anatomy and order",
+"claim": "Order inside DialogContent: DialogHeader (DialogTitle, then DialogDescription) → DialogSectionSeparator → one or more DialogSection → DialogFooter. The close X is appended after the children and positioned absolutely at the top right. The docs demo footer holds a single primary 'Save changes' button and no Cancel.",
+"source": "apps/design-system/registry/default/example/dialog-demo.tsx@86c813ec:22-40; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:113-124",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-015",
+"facet": "Dialog",
+"element": "padding variant of Header/Section/Footer",
+"claim": "DialogHeader, DialogSection and DialogFooter share padding = small (default) | medium. small = py-4 px-4 md:px-5 (16px vertical; 16px horizontal, 20px from 768px). medium = py-6 px-4 md:px-7 (24px vertical; 16px horizontal, 28px from 768px).",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:11-27,141,158,217",
+"value": "small 16px / 16→20px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-016",
+"facet": "Dialog",
+"element": "DialogHeader, DialogTitle, DialogDescription",
+"claim": "DialogHeader: flex flex-col gap-1.5 (6px), text centred below 640px and left-aligned from 640px. DialogTitle: text-base leading-none font-normal with max-w-[calc(100%-1rem)] to leave room for the close button. DialogDescription: text-sm text-foreground-lighter. With the shared theme (Tailwind v4 defaults) text-base is 16px, text-sm 14px and font-normal 400; in Studio, whose globals.css @theme overrides them, the title is 15px and the description 13px, and font-normal is 450 (see D2-M1-002 for Studio's h1-h6 rule).",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:140,174-175,187; apps/studio/styles/globals.css@86c813ec:56-57,68",
+"scope": "platform-agnostic",
+"value": "title 16px (Studio 15px), line-height 1; description 14px (Studio 13px)",
+"status": "corrected",
+"evidence": "dialog.tsx:140 'flex flex-col gap-1.5 text-center sm:text-left', :175 'text-base leading-none font-normal max-w-[calc(100%-1rem)]', :187 'text-sm text-foreground-lighter'. Studio globals.css:56 '--text-sm: 0.8125rem', :57 '--text-base: 0.9375rem', :68 '--font-weight-normal: 450'. The gathered 16px/14px hold only without Studio's override."
+},
+{
+"id": "D2-017",
+"facet": "Dialog",
+"element": "DialogFooter",
+"claim": "DialogFooter has border-t. Below 640px it is flex-col-reverse (buttons stacked, last child on top). From 640px it is sm:flex-row sm:justify-end sm:space-x-2: a right-aligned row with 8px between buttons.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:149-166",
+"value": "8px gap",
+"scope": "platform-agnostic",
+"notes": "With the documented Cancel-then-primary order, the primary sits rightmost in a row and on top when stacked.",
+"status": "confirmed"
+},
+{
+"id": "D2-018",
+"facet": "Dialog",
+"element": "DialogSection and DialogSectionSeparator",
+"claim": "DialogSection is the padding variant plus overflow-hidden. DialogSectionSeparator is w-full h-px bg-border: a 1px full-bleed rule in --color-border.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:210-229",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-019",
+"facet": "Dialog",
+"element": "close control",
+"claim": "Built-in close: absolute right-3.5 top-3.5 (14px from the corner), p-0.5 (2px), rounded-xs (2px), lucide X at 16px, opacity-20 rising to opacity-100 on hover (transition-opacity), focus-ring, hit-area-6, sr-only text 'Close'. In the open state it adds bg-accent and text-foreground-muted. hideClose removes it.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:97,114-124",
+"value": "16px icon, 14px inset, 20% idle opacity",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-020",
+"facet": "Dialog",
+"element": "DialogClose for custom close buttons",
+"claim": "DialogClose applies opacity-70 hover:opacity-100 focus-ring. The docs example wraps a Button variant='default' in DialogClose asChild, inside a DialogFooter with sm:justify-start.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:193-207; apps/design-system/registry/default/example/dialog-close-button.tsx@86c813ec:44-50",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-021",
+"facet": "Dialog",
+"element": "enter/exit classes",
+"claim": "Content on open: animate-in zoom-in-95 slide-in-from-left-[0%] slide-in-from-top-[0%]. Content on close: animate-out zoom-out-95 slide-out-to-left-[0%] slide-out-to-top-[0%]. Overlay: data-closed:animate-overlay-hide only; it has no enter class.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:56,68-71; packages/config/css/animations.css@86c813ec:22; packages/config/tailwind.config.css@86c813ec:7",
+"scope": "web-specific",
+"notes": "The animate-in, zoom and slide classes come from tw-animate-css. Timing belongs to another group.",
+"status": "confirmed"
+},
+{
+"id": "D2-022",
+"facet": "Dialog",
+"element": "dismissal",
+"claim": "Dialog is designed to be safely dismissible and does not force a decision: it closes on an outside click or Escape, which suits workflows where cancelling is expected and low-risk. The component passes no Escape or outside-click overrides.",
+"source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:13-15; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:93-112",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-023",
+"facet": "Dialog",
+"element": "trigger tabIndex",
+"claim": "DialogTrigger computes an explicit tabIndex from its tabIndex and disabled props via getExplicitTabIndex (the helper's source is not in the checkout). The accessibility doc lists Dialog, Sheet, Alert Dialog, Popover, Dropdown Menu, Accordion and Collapsible triggers as having this explicit tabIndex default built in.",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:31-40; apps/design-system/content/docs/accessibility.mdx@86c813ec:24,84",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-024",
+"facet": "Dialog",
+"element": "when to use",
+"claim": "Use Dialog for non-critical interactions where dismissal has no serious consequences: forms, pickers, multi-step flows, non-urgent information. Design for cancellation, keep the content scoped to a single task or flow, and compose freely. If the dialog's main purpose is confirming a risky action, use a confirmation pattern instead.",
+"source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:13,17,59-64",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-025",
+"facet": "Dialog",
+"element": "dirty form guard",
+"claim": "Keep form dialogs dismissible, but intercept close attempts when the form is dirty and show a discard-confirmation dialog. In Studio this is DiscardChangesConfirmationDialog via useConfirmOnClose.",
+"source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:61",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-026",
+"facet": "Dialog",
+"element": "routing to confirmation components",
+"claim": "For confirmations and warnings use an existing component: Alert Dialog for critical confirmations that need an explicit decision, Confirmation Modal when extra context is needed, Text Confirm Dialog for highly destructive actions that need typed intent.",
+"source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:19-25",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-027",
+"facet": "Dialog",
+"element": "opening a dialog from a menu",
+"claim": "To open a Dialog from a ContextMenu or DropdownMenu item, wrap the whole menu in the Dialog and put DialogTrigger asChild around the menu item (Radix issue 1836).",
+"source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:89-117",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-028",
+"facet": "AlertDialog",
+"element": "source and parts",
+"claim": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx wraps radix-ui AlertDialog and adds Supabase's async-action extension: a context that tracks loading actions. Parts: AlertDialog, Trigger, Content, Header, Title, Description, Body, Footer, Action, Cancel. The docs call it a modal for critical confirmations and acknowledgements that need an explicit decision.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:4,11-76,388-399; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:2-3",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-029",
+"facet": "AlertDialog",
+"element": "size variants",
+"claim": "The same seven sizes and classes as Dialog (tiny 320px through xxxlarge 1280px), but the default is small: sm:max-w-sm, 384px.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:122-145",
+"value": "default 384px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-030",
+"facet": "AlertDialog",
+"element": "placement and surface",
+"claim": "AlertDialogPortal wraps its children in a div with fixed inset-0 z-50 flex items-end justify-center sm:items-center, but AlertDialogContent renders inside AlertDialogOverlay, which is itself fixed inset-0 z-50 grid place-items-center overflow-y-auto py-8 with bg-black/40 and backdrop-blur-xs, exactly like Dialog's overlay. Because that overlay is position: fixed with every inset 0, the wrapper's flex alignment does not place it, so the alert dialog is centred by the overlay at every width (the items-end / sm:items-center classes have no visible effect). Content: border, shadow-md (shadow-xs in dark), sm:rounded-lg (square corners below 640px), bg-dash-sidebar.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:96-128,172-190",
+"scope": "platform-agnostic",
+"value": "centred at every width; 32px vertical gutter",
+"status": "corrected",
+"evidence": "alert-dialog.tsx:98 wrapper 'fixed inset-0 z-50 flex items-end justify-center sm:items-center'; :112-113 overlay 'bg-black/40 backdrop-blur-xs' + 'z-50 fixed inset-0 grid place-items-center overflow-y-auto data-closed:animate-overlay-hide py-8'; :172-189 AlertDialogPrimitive.Content is a child of AlertDialogOverlay. A fixed box with all insets 0 is sized and placed by the viewport, not by its flex parent, and its place-items-center centres the content; so 'sits at the bottom edge below 640px' is wrong."
+},
+{
+"id": "D2-031",
+"facet": "AlertDialog",
+"element": "header, title and description metrics",
+"claim": "AlertDialogHeader is flex flex-col text-left with no padding of its own. AlertDialogTitle is its own row: text-base text-foreground, border-b, px-5 (20px), py-3 (12px). AlertDialogDescription: text-sm text-foreground-light, px-5 (20px), pt-3.5 (14px), pb-4 (16px), commented as optical alignment. text-base and text-sm are 16px and 14px with the shared theme (Tailwind v4 defaults) and 15px and 13px in Studio, whose globals.css @theme overrides them.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:196-198,226-253; apps/studio/styles/globals.css@86c813ec:56-57",
+"value": "title 20/12px padding, 16px text (Studio 15px); description 20px sides, 14px top, 16px bottom, 14px text (Studio 13px)",
+"scope": "platform-agnostic",
+"notes": "The rule under the title is a difference from Dialog, whose header has no rule unless a DialogSectionSeparator is added.",
+"status": "corrected",
+"evidence": "alert-dialog.tsx:197 'flex flex-col text-left', :232 'text-base text-foreground border-b px-5 py-3', :245-247 'text-sm text-foreground-light px-5' + '// Optically align text vertically' + ' pt-3.5 pb-4'. Studio globals.css:56-57 set --text-sm 0.8125rem and --text-base 0.9375rem."
+},
+{
+"id": "D2-032",
+"facet": "AlertDialog",
+"element": "footer and body",
+"claim": "AlertDialogFooter: border-t, py-3 (12px), px-5 (20px); flex-col-reverse below 640px, and sm:flex-row sm:justify-end sm:space-x-2 (8px) from 640px. The footer drops its border-t when the AlertDialogBody before it contains a role=alert child. AlertDialogBody makes direct role=alert children full-bleed (mb-0, rounded-none, border-x-0); the code comment says full-width alerts own the separator above the footer.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:201-224",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-033",
+"facet": "AlertDialog",
+"element": "no close control",
+"claim": "AlertDialogContent renders no close X. hideClose appears in its props type but nothing renders a close button. The only ways out are Cancel, Action or Escape.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:147-193; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:98",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-034",
+"facet": "AlertDialog",
+"element": "action order and button styles",
+"claim": "The footer order is AlertDialogCancel first, AlertDialogAction second, so the action is rightmost in a row and on top when stacked. Cancel is Button variant default, size tiny, with mt-2 (8px) below 640px. Action defaults to variant primary and renders a Button whose default size is tiny (buttonVariants size tiny when asChild). Demos use variant='danger' for deletes and variant='warning' for overwriting actions.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:88-91; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:285,338,351-358,376-379; packages/ui/src/components/Button/Button.tsx@86c813ec:192-193; apps/design-system/registry/default/example/alert-dialog-destructive.tsx@86c813ec:30-33; apps/design-system/registry/default/example/alert-dialog-warning.tsx@86c813ec:29-30",
+"scope": "platform-agnostic",
+"notes": "The pixel height of size tiny comes from SIZE_VARIANTS in packages/ui/src/lib/constants, which is not in the sparse checkout.",
+"status": "confirmed"
+},
+{
+"id": "D2-035",
+"facet": "AlertDialog",
+"element": "async actions",
+"claim": "If AlertDialogAction's onClick returns a Promise, the default close is prevented and the action shows a loading state. While the Promise is pending, Cancel is disabled, Escape and focus-outside are prevented, and close requests are ignored. When it resolves the dialog closes (forced); when it rejects the dialog stays open so the error can be shown in place. A parent can also force loading through the loading prop, which disables both buttons.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:51-62,177-184,298-331,381; packages/ui/src/components/shadcn/ui/alert-dialog.test.tsx@86c813ec:67-134; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:102-105,120-123",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-036",
+"facet": "AlertDialog",
+"element": "dismissal",
+"claim": "Unlike Dialog, Alert Dialog cannot be dismissed by clicking outside. The user must confirm, cancel or press Escape, which prevents accidental dismissal of critical warnings or destructive actions.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:96-100",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-037",
+"facet": "AlertDialog",
+"element": "enter/exit classes",
+"claim": "Content uses data-open:animate-overlay-show and data-closed:animate-overlay-hide. The overlay uses data-closed:animate-overlay-hide.",
+"source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:113,125; packages/config/css/animations.css@86c813ec:21-22",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-038",
+"facet": "AlertDialog",
+"element": "when to use",
+"claim": "Use Alert Dialog for deleting data, irreversible changes, or acknowledging important warnings where dismissing without a decision would be unsafe. It is the preferred starting point for critical confirmations that fit in a short, focused message. Reserve it for destructive or irreversible actions and for warnings that need explicit acknowledgement.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:13-18,110",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-039",
+"facet": "AlertDialog",
+"element": "content limits",
+"claim": "AlertDialogDescription is a single paragraph: no lists, multiple paragraphs or complex layouts. If the decision needs detailed explanation, callouts, several paragraphs or form inputs, use Confirmation Modal or Dialog instead.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:109,114",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-040",
+"facet": "AlertDialog",
+"element": "cancel, discard and acknowledge uses",
+"claim": "Always include AlertDialogCancel so users can back out, in addition to Escape. A short discard confirmation after a dirty-form dismissal attempt (backdrop, Escape or Cancel) is a valid use; Studio has DiscardChangesConfirmationDialog for it. A close-only acknowledgement uses a single AlertDialogCancel labelled 'Close'.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:111-112; apps/design-system/registry/default/example/alert-dialog-close-only.tsx@86c813ec:27-29",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-041",
+"facet": "AlertDialog",
+"element": "inline error inside the dialog",
+"claim": "When an async action can fail, show inline feedback inside AlertDialogBody, for example an Admonition of type destructive, so spacing stays consistent. Catch the error to set the message, then rethrow it so the dialog resets its loading state and stays open.",
+"source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:113,127-130; apps/design-system/registry/default/example/alert-dialog-async-error.tsx@86c813ec:25-58",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-042",
+"facet": "AlertDialog",
+"element": "Studio DiscardChangesConfirmationDialog",
+"claim": "Studio's discard dialog is an AlertDialog of size tiny (320px) with these defaults: title 'Unsaved changes'; description 'You have unsaved changes. Are you sure you want to discard them?'; Cancel 'Keep editing'; Action variant danger 'Discard changes'.",
+"source": "apps/studio/components/ui-patterns/Dialogs/DiscardChangesConfirmationDialog.tsx@86c813ec:25-79",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-043",
+"facet": "ConfirmationModal",
+"element": "source and props",
+"claim": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx is built on Dialog. Props and defaults: visible; title; description; size (default small, 384px); variant default | destructive | warning (default default); confirmLabel ('Submit'); confirmLabelLoading; cancelLabel ('Cancel'); loading; disabled; alert {base, title, description}; onConfirm; onCancel. onAdditionalAction with additionalActionLabel replaces the first footer button while onCancel still handles dismissal.",
+"source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:21-69; packages/ui-patterns/src/Dialogs/ConfirmationModal.test.tsx@86c813ec:8; apps/design-system/content/docs/fragments/confirmation-modal.mdx@86c813ec:70-80",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-044",
+"facet": "ConfirmationModal",
+"element": "anatomy and metrics",
+"claim": "DialogContent p-0 with pb-5 (20px at the bottom) → DialogHeader with border-b and padding small (16px; 20px at the sides from 768px), holding the title and an optional description → optional full-bleed Admonition (type = variant; border-x-0 rounded-none -mt-px) → optional children in a DialogSection (small) followed by a DialogSectionSeparator → action row flex gap-2 (8px), px-5 (20px), pt-5 (20px). The Dialog close X stays.",
+"source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:109-163",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-045",
+"facet": "ConfirmationModal",
+"element": "actions",
+"claim": "Two equal-width (block) buttons of size medium. Left: Cancel or the additional action, variant default, disabled while loading. Right: Confirm, variant danger for destructive, warning for warning, primary otherwise; type submit; spinner while loading; label switches to confirmLabelLoading; text truncates.",
+"source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:138-162",
+"scope": "platform-agnostic",
+"notes": "AlertDialog's footer is compact, right-aligned and ruled with border-t; this footer has no rule and full-width buttons.",
+"status": "confirmed"
+},
+{
+"id": "D2-046",
+"facet": "ConfirmationModal",
+"element": "dismissal while loading",
+"claim": "While loading, an outside pointer-down and Escape are prevented and close requests are ignored. Otherwise any close calls onCancel. Clicking Confirm sets loading to true automatically unless the parent controls loading; loading resets when the modal reopens.",
+"source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:73-107,114-115; packages/ui-patterns/src/Dialogs/ConfirmationModal.test.tsx@86c813ec:29",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-047",
+"facet": "ConfirmationModal",
+"element": "when to use",
+"claim": "Use it for moderate complexity: confirmations that need extra body content (explanatory copy, several paragraphs, callouts, small form elements) but not typed intent. Do not use it as the default critical confirmation (prefer Alert Dialog). Do not use it for dirty-form dismissal: use DiscardChangesConfirmationDialog with useConfirmOnClose, wired directly. Do not use it for irreversible or high-risk actions. Include only the context the decision needs; if it grows into a full flow, use a custom Dialog. Labels must describe the outcome of each choice.",
+"source": "apps/design-system/content/docs/fragments/confirmation-modal.mdx@86c813ec:11-18,63-68",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-048",
+"facet": "TextConfirmDialog",
+"element": "source and props",
+"claim": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx (docs name: Text Confirm Dialog) is built on Dialog. Props and defaults: size (small); variant default | destructive | warning; title; confirmString (matched exactly, trimmed); confirmPlaceholder; confirmLabel ('Submit'); cancelLabel ('Cancel'); blockDeleteButton (true, which means no Cancel button); errorMessage ('Value entered does not match'); enableCopy (false); alert; text (legacy); loading.",
+"source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:34-88; apps/design-system/content/docs/fragments/text-confirm-dialog.mdx@86c813ec:54-59",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-049",
+"facet": "TextConfirmDialog",
+"element": "anatomy and metrics",
+"claim": "Header with border-b and padding small, title only → optional full-bleed Admonition → optional children section plus separator → legacy text section (p-5, text-sm text-foreground-light) → form with px-5 (20px), pt-3 (12px), flex-col gap-y-3 (12px). The form holds the label 'Type <confirmString> to confirm.' (the string in text-foreground; with enableCopy it becomes a small copy button that shows a check for 2 s), an Input with the placeholder, an optional FormDescription and a FormMessage, followed by the button row (flex gap-2).",
+"source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:125-218",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-050",
+"facet": "TextConfirmDialog",
+"element": "confirm button and validation",
+"claim": "Confirm is a block Button of size medium, variant danger, warning or primary to match variant, type submit. It stays disabled until the typed value equals confirmString (a zod literal on the trimmed input, re-validated on every change) and while loading. Cancel (block, medium, variant default) renders only when blockDeleteButton=false. The form resets whenever confirmString changes.",
+"source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:94-123,219-248; apps/design-system/registry/default/example/text-confirm-dialog-with-cancel-button.tsx@86c813ec:34-36",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-051",
+"facet": "TextConfirmDialog",
+"element": "dismissal",
+"claim": "Any open-change while visible (close X, Escape, outside click) calls onCancel. Unlike ConfirmationModal, there is no guard while loading.",
+"source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:135-144",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-052",
+"facet": "TextConfirmDialog",
+"element": "when to use",
+"claim": "Text Confirm Dialog is a deliberate speed bump for highly destructive, irreversible operations, such as deleting buckets, projects or other critical resources, where intent beyond a click is required. The confirm action stays disabled until the input matches. For non-destructive or less critical confirmations, use Alert Dialog or Confirmation Modal.",
+"source": "apps/design-system/content/docs/fragments/text-confirm-dialog.mdx@86c813ec:7-11; apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:46",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-053",
+"facet": "Sheet",
+"element": "source and parts",
+"claim": "packages/ui/src/components/shadcn/ui/sheet.tsx wraps radix-ui Dialog as a side panel. Parts: Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetSection, SheetFooter, SheetClose. The docs say it extends Dialog to show content that complements the main screen.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:5,242-252; apps/design-system/content/docs/components/sheet.mdx@86c813ec:2-3",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-054",
+"facet": "Sheet",
+"element": "side variants",
+"claim": "side = top | right | bottom | left, default right. Each side adds only the border on its inner edge: top border-b, bottom border-t, left border-r, right border-l. Top and bottom sheets are w-full inset-x-0; left and right sheets are h-full inset-y-0.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:67-76,154-157",
+"value": "default right",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-055",
+"facet": "Sheet",
+"element": "size variants",
+"claim": "size = content | default | sm | lg | xl | xxl | full, default 'default'. Left/right: content max-w-screen; default lg:w-1/3; sm lg:w-1/4; lg lg:w-1/2; xl lg:w-4/6; xxl w-5/6; full w-screen. Top/bottom: content max-h-screen; default h-1/3; sm h-1/4; lg h-1/2; xl h-5/6; full h-screen; xxl has no class. The docs also size sheets with classes, for example w-[400px] sm:w-[540px].",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:77-158; apps/design-system/content/docs/components/sheet.mdx@86c813ec:113-130",
+"scope": "platform-agnostic",
+"notes": "For left/right sheets, the default, sm, lg and xl widths only apply from 1024px; below that the variant sets no width.",
+"status": "confirmed"
+},
+{
+"id": "D2-056",
+"facet": "Sheet",
+"element": "surface",
+"claim": "SheetContent: fixed z-50 scale-100 gap-4 (16px) bg-popover opacity-100 shadow-lg. The demos override it to flex flex-col gap-0 with a scrollable middle (overflow-auto grow) between header and footer.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:62-65; apps/design-system/registry/default/example/sheet-demo.tsx@86c813ec:22-49",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-057",
+"facet": "Sheet",
+"element": "overlay",
+"claim": "SheetOverlay: fixed inset-0 z-50 bg-alternative/90 backdrop-blur-xs (4px), transition-all duration-100, fade-in when opening and animate-out fade-out when closing. hasOverlay (default true) can remove it.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:47-59,165,171-173",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-058",
+"facet": "Sheet",
+"element": "header, title, section and footer metrics",
+"claim": "SheetHeader: px-5 py-4 (20px/16px), border-b, bg-popover, text centred below 640px and left-aligned from 640px. SheetTitle: text-lg text-foreground (18px with the shared theme's Tailwind default; 16px in Studio, whose globals.css sets --text-lg to 1rem). SheetDescription: text-sm text-foreground-light (14px; 13px in Studio). SheetSection: px-5 py-4 (20px/16px). SheetFooter: px-5 py-3 (20px/12px), border-t, w-full, flex-col-reverse below 640px and sm:flex-row sm:justify-end from 640px, gap-2 (8px).",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:197-240; apps/studio/styles/globals.css@86c813ec:56,58",
+"scope": "platform-agnostic",
+"value": "title 18px (Studio 16px); header 20/16px; footer 20/12px",
+"status": "corrected",
+"evidence": "sheet.tsx:199 'px-5 py-4 text-center sm:text-left border-b bg-popover', :206 'px-5 py-4', :213-214 'px-5 py-3 border-t w-full' + 'flex flex-col-reverse sm:flex-row sm:justify-end gap-2', :226 'text-lg text-foreground', :236 'text-sm text-foreground-light'. Studio globals.css:56 '--text-sm: 0.8125rem', :58 '--text-lg: 1rem'."
+},
+{
+"id": "D2-059",
+"facet": "Sheet",
+"element": "close control",
+"claim": "showClose (default true) renders the close button: absolute right-4 top-4 (16px inset), rounded-xs, X 16px (h-4 w-4), opacity-70 rising to opacity-100 on hover, focus-ring, hit-area-6, bg-secondary in the open state, sr-only text 'Close'.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:164,171,181-191",
+"value": "16px icon, 16px inset, 70% idle opacity",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-060",
+"facet": "Sheet",
+"element": "enter/exit classes",
+"claim": "Open: data-[state=open]:animate-in slide-in-from-{side}. Close: data-[state=closed]:animate-out slide-out-to-{side}. Both states carry duration-300 classes.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:64,70-75",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-061",
+"facet": "Sheet",
+"element": "focus on open",
+"claim": "SheetContent leaves tabIndex undefined. When the sheet opens, focus goes to its first interactive child. The sheet element itself is not focusable unless a tabIndex is passed, and removing a focused child does not move focus to the sheet container.",
+"source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:177; packages/ui/src/components/shadcn/ui/sheet.test.tsx@86c813ec:20-57",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-062",
+"facet": "Sheet",
+"element": "modal and non-modal",
+"claim": "Sheet is modal by default and blocks the underlying page. With modal={false} it does not block the content behind it but still overlaps it. To make the underlying content resize instead, use the Sidebar component or a custom panel (Studio examples: AIAssistant, EditorPanel, AdvisorPanel, LayoutSidebarProvider).",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:74; apps/design-system/content/docs/components/sheet.mdx@86c813ec:97-111; apps/design-system/registry/default/example/sheet-nonmodal.tsx@86c813ec:15",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-063",
+"facet": "Sheet",
+"element": "usage guidance",
+"claim": "Use sheets for side panels: forms with several fields, settings panels, detailed editors. They work well on desktop; on mobile consider full-screen or bottom-sheet variants. Use SheetHeader and SheetTitle for context, SheetSection to group related fields and SheetFooter for actions. Keep the default right side unless there is a strong reason not to.",
+"source": "apps/design-system/content/docs/components/sheet.mdx@86c813ec:15-27,132-138",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-064",
+"facet": "Sheet",
+"element": "footer actions in the demos",
+"claim": "In the dirty-form demo the footer reads Cancel (variant default, routed through confirmOnClose) then Save changes (primary, disabled until the form is dirty). The basic demo has a single primary Save changes button inside SheetClose.",
+"source": "apps/design-system/registry/default/example/sheet-confirm-on-close-demo.tsx@86c813ec:212-219; apps/design-system/registry/default/example/sheet-demo.tsx@86c813ec:45-49",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-065",
+"facet": "Sheet",
+"element": "forms inside sheets",
+"claim": "Forms in side panels (Sheets) use FormItemLayout with layout='horizontal' on wider panels and layout='vertical' on panels of size sm or smaller.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:19-21,49-52",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-066",
+"facet": "Drawer",
+"element": "source, anatomy and metrics (brief)",
+"claim": "drawer.tsx wraps vaul. Overlay: bg-black/50 with fade-in-0 and fade-out-0. Content: bg-background. Top and bottom drawers: max-h-[80vh], rounded-b-lg or rounded-t-lg (8px), a border on the inner edge, and mb-24 or mt-24 (a 96px margin on the edge facing the screen centre). Because a top drawer is pinned with top-0 and a bottom drawer with bottom-0, the opposite inset stays auto, so that margin does not by itself hold the drawer 96px from the far edge; the cap that keeps at least 20vh clear is max-h-[80vh]. Left and right drawers: w-3/4 and sm:max-w-sm (384px). Bottom drawers show a centred grab handle (bg-muted, h-2 = 8px, w-[100px], rounded-full, mt-4). Header: flex-col gap-0.5 p-4 (16px), centred for top and bottom drawers, md:gap-1.5 md:text-left. Footer: mt-auto flex-col gap-2 p-4. Title: text-foreground font-semibold. Description: text-muted-foreground text-sm.",
+"source": "packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:4,24-111",
+"scope": "web-specific",
+"notes": "Drawer keeps shadcn's stock classes (font-semibold, text-muted-foreground, bg-background), unlike Dialog and Sheet.",
+"value": "height cap 80vh; side drawers 3/4 wide, max 384px from 640px",
+"status": "corrected",
+"evidence": "drawer.tsx:52 '...direction=top]:inset-x-0 ...top-0 ...mb-24 ...max-h-[80vh] ...rounded-b-lg ...border-b'; :53 '...direction=bottom]:inset-x-0 ...bottom-0 ...mt-24 ...max-h-[80vh] ...rounded-t-lg ...border-t'; :60 handle 'bg-muted mx-auto mt-4 hidden h-2 w-[100px] shrink-0 rounded-full'. With one vertical inset auto, CSS solves that inset, so a margin on the free edge neither moves nor shrinks the box; max-h-[80vh] is the effective cap. vaul's runtime inline styles are not in the checkout."
+},
+{
+"id": "D2-067",
+"facet": "Drawer",
+"element": "guidance",
+"claim": "For a responsive dialog, combine Dialog and Drawer: Dialog on desktop, Drawer on mobile. The usage example stacks Submit first, then Cancel (outline) inside DrawerClose. The docs give no other guidance.",
+"source": "apps/design-system/content/docs/components/drawer.mdx@86c813ec:79-84,91-93",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-068",
+"facet": "Popover",
+"element": "source and purpose",
+"claim": "popover.tsx wraps radix-ui Popover (Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverSeparator) and always renders in a portal. The docs only say it shows rich content in a portal, opened by a button.",
+"source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:3,10-66; apps/design-system/content/docs/components/popover.mdx@86c813ec:3",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-069",
+"facet": "Popover",
+"element": "PopoverContent metrics and colours",
+"claim": "z-50 w-72 (288px), rounded-md (6px), border border-overlay, bg-overlay, p-4 (16px), text-popover-foreground, shadow-md, outline-hidden. Defaults: align='center' and sideOffset=4 (a 4px gap to the trigger). sameWidthAsTrigger replaces the width with var(--radix-popover-trigger-width).",
+"source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:31-50; packages/ui/src/components/shadcn/ui/popover.module.css@86c813ec:1-3",
+"value": "288px wide, 16px padding, 6px radius, 4px offset",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-070",
+"facet": "Popover",
+"element": "enter classes and separator",
+"claim": "Enter: animate-in plus slide-in-from-top-2, right-2, left-2 or bottom-2 depending on data-side (it comes from the trigger side). There are no exit classes. PopoverSeparator is w-full h-px bg-border-overlay.",
+"source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49,59-64",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-071",
+"facet": "Popover",
+"element": "focus and dismissal",
+"claim": "PopoverTrigger uses the explicit tabIndex helper. PopoverContent passes no Escape, outside-click or focus overrides, so Radix defaults apply, and the docs say nothing about dismissal or focus.",
+"source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:12-27,37-56",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-072",
+"facet": "Popover",
+"element": "used as a base",
+"claim": "Combobox is Popover plus Command. Date Picker is Popover plus Button plus Calendar. A responsive combobox uses Popover on desktop and Drawer on mobile.",
+"source": "apps/design-system/content/docs/components/combobox.mdx@86c813ec:13,127; apps/design-system/content/docs/components/date-picker.mdx@86c813ec:13",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-073",
+"facet": "HoverCard",
+"element": "source, metrics, motion classes and purpose (brief)",
+"claim": "hover-card.tsx wraps radix-ui HoverCard. HoverCardContent: z-50 w-64 (256px), rounded-md, border in the default colour, bg-overlay, p-4 (16px), text-popover-foreground, shadow-md; align center, sideOffset 4. animate='zoom-in' (default) applies animate-in zoom-in-[99%]; animate='slide-in' applies animate-in fade-in-50 plus slide-in-from-*-1. The docs say it lets sighted users preview the content behind a link.",
+"source": "packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:12-34; apps/design-system/content/docs/components/hover-card.mdx@86c813ec:3",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-074",
+"facet": "Tooltip",
+"element": "source and purpose",
+"claim": "tooltip.tsx wraps radix-ui Tooltip (TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipPortal). The docs describe a popup with information about an element, shown when the element gets keyboard focus or mouse hover. The usage example wraps Tooltip in TooltipProvider.",
+"source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:8-45; apps/design-system/content/docs/components/tooltip.mdx@86c813ec:3,59-67",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-075",
+"facet": "Tooltip",
+"element": "TooltipContent metrics and colours",
+"claim": "z-50 overflow-hidden, rounded-md (6px), border, bg-alternative, px-3 py-1.5 (12px/6px), text-xs (12px), text-foreground, shadow-md; sideOffset 4.",
+"source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:26,34-37",
+"value": "12px/6px padding, 12px text, 6px radius",
+"scope": "platform-agnostic",
+"notes": "Tooltips use bg-alternative (the app background), not the bg-overlay of popovers and menus.",
+"status": "confirmed"
+},
+{
+"id": "D2-076",
+"facet": "Tooltip",
+"element": "enter classes and portal",
+"claim": "Enter: animate-in fade-in-50 plus slide-in-from-*-1 (4px) from the trigger side. There are no exit classes. The tooltip always renders in a portal because tooltips had been rendering behind other elements (shadcn issue 129).",
+"source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:27-39",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-077",
+"facet": "Tooltip",
+"element": "copy rules",
+"claim": "Tooltip and help text explain why, not what: describe the effect (for example, what enabling a toggle does) rather than naming the control. Keep it to one sentence at most.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:108-124",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-078",
+"facet": "Tooltip",
+"element": "InfoTooltip and practice",
+"claim": "InfoTooltip (packages/ui-patterns/src/info-tooltip.tsx) has an icon-only trigger: type=button, a 16px info glyph in fill-foreground-muted that turns fill-foreground-lighter while open, and an sr-only label that defaults to 'More information'. In practice tooltip width is capped with max-w-xs (320px) in MetricCardLabel. SidePanel wraps a disabled confirm button in a span so its tooltip (side='bottom') still shows.",
+"source": "packages/ui-patterns/src/info-tooltip.tsx@86c813ec:23-38; packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:158-165; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:104-119",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-079",
+"facet": "DropdownMenu",
+"element": "source and modal default",
+"claim": "dropdown-menu.tsx wraps radix-ui DropdownMenu and makes modal={false} the wrapper's default value. Radix's modal mode is off unless a caller passes modal.",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:4,10-15",
+"value": "modal=false",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-080",
+"facet": "DropdownMenu",
+"element": "DropdownMenuContent",
+"claim": "z-50, min-w-32 (128px), w-64 (256px default width), overflow-hidden, rounded-md (6px), border border-overlay, bg-overlay, p-1 (4px), text-foreground-light, shadow-md, sideOffset 4. DropdownMenuSubContent is the same but uses shadow-lg and has no w-64.",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:63-94",
+"value": "256px wide, 4px padding",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-081",
+"facet": "DropdownMenu",
+"element": "DropdownMenuItem",
+"claim": "relative flex items-center, rounded-xs (2px), px-2 py-1.5 (8px/6px), text-xs (12px), cursor-default, select-none. Focus: bg-overlay-hover and text-foreground (base text is the content's text-foreground-light). Disabled: pointer-events-none opacity-50. inset adds pl-8 (32px) to line up with checkbox and radio items.",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:96-112",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-082",
+"facet": "DropdownMenu",
+"element": "checkbox and radio items, label, separator, shortcut, sub-trigger",
+"claim": "CheckboxItem and RadioItem: py-1.5 pl-8 pr-2, with a 14px indicator box at left-2 (Check 16px; Circle 8px, filled). Label: px-2 py-1.5 text-xs text-foreground-lighter. Separator: -mx-1 my-1 h-px bg-border-overlay (full-bleed, 4px above and below). Shortcut: ml-auto text-xs tracking-widest opacity-60. SubTrigger: pl-2 pr-1 py-1.5 text-xs, bg-overlay-hover on focus or open, trailing ChevronRight 12px in text-foreground-lighter.",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:42-61,114-188",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-083",
+"facet": "DropdownMenu",
+"element": "enter/exit classes",
+"claim": "Open: animate-in fade-in-0 zoom-in-95. Closed: animate-out fade-out-0 zoom-out-95. Plus slide-in-from-top-2, right-2, left-2 or bottom-2 depending on side.",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-084",
+"facet": "DropdownMenu",
+"element": "anatomy in the demo",
+"claim": "The demo menu (DropdownMenuContent narrowed to w-56, 224px) runs: Label 'My Account' -> Separator -> a group of four items (Profile, Billing, Settings, Keyboard shortcuts), each a 16px icon with mr-2 (8px), the label and a right-aligned DropdownMenuShortcut -> Separator -> a group with Team, an 'Invite users' SubTrigger that opens a SubContent (Email, Message, a separator, More...) and New Team with a shortcut -> Separator -> GitHub, Support and a disabled API item, none with a shortcut -> Separator -> 'Log out' with the shortcut ⇧⌘Q last. Every item has a 16px icon; only some have a shortcut.",
+"source": "apps/design-system/registry/default/example/dropdown-menu-demo.tsx@86c813ec:39-117",
+"scope": "platform-agnostic",
+"value": "16px icon + 8px gap; demo content width 224px",
+"status": "corrected",
+"evidence": "dropdown-menu-demo.tsx:39 'DropdownMenuContent className=\"w-56\"'; shortcuts only at :46, :51, :56, :61, :96, :116; :70-92 the 'Invite users' sub-menu; :100-111 GitHub, Support and the disabled API item have no shortcut. The gathered 'each item ... and a right-aligned shortcut' is wrong for those items."
+},
+{
+"id": "D2-085",
+"facet": "DropdownMenu",
+"element": "docs and overflow-menu use",
+"claim": "The docs describe a menu of actions or functions opened by a button, with checkbox and radio-group examples. Other docs send secondary actions to an overflow DropdownMenu: table rows keep one primary button plus overflow, and Admonitions put related-but-distinct actions there. The table example uses an EllipsisVertical Button (w-7) with DropdownMenuContent side='bottom' align='end' w-40 (160px).",
+"source": "apps/design-system/content/docs/components/dropdown-menu.mdx@86c813ec:3,81-89; apps/design-system/content/docs/components/table.mdx@86c813ec:201; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:51; apps/design-system/registry/default/example/table-actions.tsx@86c813ec:60-79",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-086",
+"facet": "ContextMenu",
+"element": "source and differences from DropdownMenu (brief)",
+"claim": "context-menu.tsx wraps radix-ui ContextMenu. Content: z-50 min-w-32, rounded-md, border in the default colour (not border-overlay), bg-overlay, p-1, text-foreground-light, shadow-md, same fade, zoom and slide classes. Items: cursor-pointer rounded-xs px-2 py-1.5 text-xs with focus:bg-selection (DropdownMenu uses bg-overlay-hover). Label: text-foreground-light. Separator: bg-border. Shortcut: text-muted-foreground. The docs reuse DropdownMenu's description; the usage example's trigger reads 'Right click'.",
+"source": "packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:30,49,65,83,145,157,166; apps/design-system/content/docs/components/context-menu.mdx@86c813ec:3,66",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-087",
+"facet": "Command",
+"element": "cmdk atoms (brief)",
+"claim": "command.tsx wraps cmdk. Root: rounded-md bg-overlay text-foreground-light. CommandInput row: border-b px-4 (16px); search icon 16px at 50% opacity (showSearchIcon default true); input h-9 (36px), text-sm, placeholder in text-muted; optional 14px reset X (showResetIcon default false) visible only when there is a value. CommandList: max-h-full overflow-y-auto. CommandGroup: p-1, heading px-2 py-1.5 text-xs font-mono uppercase tracking-wider text-foreground-muted. CommandItem: rounded-xs px-2 py-1.5 text-xs, selected bg-overlay-hover, disabled opacity-50. CommandEmpty: py-6 (24px) text-center text-xs. CommandSeparator: -mx-1 h-px bg-border-overlay. CommandShortcut: ml-auto text-xs tracking-widest text-foreground-muted.",
+"source": "packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:3,11-171",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-088",
+"facet": "Command",
+"element": "CommandDialog",
+"claim": "CommandDialog is Dialog plus DialogContent (overflow-hidden p-0 shadow-lg) with roomier cmdk sizing: input h-12 (48px), items px-2 py-3 (12px vertical), item and input icons 20px. The docs say to use CommandDialog to show the command menu in a dialog, and note that Command can also serve as a combobox.",
+"source": "packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:28-38; apps/design-system/content/docs/components/command.mdx@86c813ec:99-103,136-138",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-089",
+"facet": "Command",
+"element": "CommandMenu pattern (ui-patterns)",
+"claim": "ui-patterns CommandMenu renders a Dialog with hideClose and forceMount. Its size comes from state, default 'large' (md:max-w-xl, 576px), with md:max-h-[500px]. On mobile it is a bottom sheet (rounded-t-lg, h-[85dvh], mt-[15vh]) that slides up from the bottom; from md it uses zoom-in-95 and zoom-out-95. A visually hidden DialogTitle 'Command menu' and description 'Type a command or search' label it.",
+"source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:254-291; packages/ui-patterns/src/CommandMenu/internal/state/viewState.ts@86c813ec:10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-090",
+"facet": "Command",
+"element": "CommandMenu Escape and focus",
+"claim": "Escape works in layers: first it clears the query, then it pops a sub-page, and only then it closes the menu. An outside interaction closes it. Auto-focus on open is suppressed on mobile.",
+"source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:261-266",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-091",
+"facet": "Command",
+"element": "CommandMenu trigger and docs",
+"claim": "CommandMenuTriggerInput: h-[30px], rounded-md, border-strong, text-foreground-lighter; hover adds bg-popover and border-control-hover; 16px search icon; placeholder 'Search...' in text-xs text-foreground-muted; a KeyboardShortcut for Meta+K shown from md. The docs describe a central command menu that acts as a control centre with searchable actions; the demo uses cmd-j so it does not clash with the site's own cmd-k.",
+"source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:172-218; apps/design-system/content/docs/components/commandmenu.mdx@86c813ec:3,7",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-092",
+"facet": "Tabs",
+"element": "TabsList, TabsTrigger, TabsContent",
+"claim": "TabsList: flex items-center border-b. TabsTrigger: inline-flex, cursor-pointer, whitespace-nowrap, py-1.5 (6px), text-sm (14px with the shared theme; 13px in Studio), a 2px bottom border (border-b-2) that is transparent when inactive, and transition-colors. Inactive text is text-foreground-lighter, hover text-foreground. Active: text-foreground, border-foreground, shadow-xs. Disabled: opacity-50. focus-ring. No horizontal padding or gap is set; the demo lays the list out as grid-cols-2. TabsContent: mt-4 (16px) and focus-ring. The only motion is the trigger's transition-colors (Tailwind's default transition timing, not in the checkout); there are no enter or exit animation classes.",
+"source": "packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:10-44; apps/design-system/registry/default/example/tabs-demo.tsx@86c813ec:20; apps/studio/styles/globals.css@86c813ec:56",
+"value": "2px underline indicator",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "tabs.tsx:29 lists 'transition-colors' among the trigger classes, so 'There are no motion classes' is wrong; Studio globals.css:56 sets --text-sm to 0.8125rem (13px)."
+},
+{
+"id": "D2-093",
+"facet": "Tabs",
+"element": "docs",
+"claim": "tabs.mdx gives only a description (layered tab panels shown one at a time) and usage; it has no guidance on when to use tabs. The navigation guidance separately says that activating a NavMenu item should change the URL.",
+"source": "apps/design-system/content/docs/components/tabs.mdx@86c813ec:3,53-68; apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:12",
+"scope": "platform-agnostic",
+"status": "confirmed"
+}
+],
+"missed": [
+{
+"id": "D2-M1-001",
+"facet": "Metrics basis",
+"element": "Studio type scale and line heights",
+"claim": "Studio redefines the font sizes in its own @theme after importing the shared entry: --text-sm 0.8125rem (13px), --text-base 0.9375rem (15px), --text-lg 1rem (16px), --text-xl 1.125rem (18px), --text-2xl 1.375rem (22px), --text-3xl 1.75rem (28px); --text-xs is not redefined (12px). It redefines none of the --text-*--line-height companions, so Tailwind v4's default ratios still apply: text-xs 1/0.75 (12px on 16px), text-sm 1.25/0.875 = 1.4286 (13px on 18.57px in Studio; 14px on 20px with the shared theme alone), text-base 1.5 (15px on 22.5px; 16px on 24px), text-lg 1.75/1.125 = 1.5556 (16px on 24.89px; 18px on 28px), text-xl 1.4 (18px on 25.2px; 20px on 28px). leading-none (DialogTitle) is a line height of 1.",
+"value": "Studio xs/sm/base/lg/xl = 12/13/15/16/18px on 16/18.57/22.5/24.89/25.2px lines",
+"source": "apps/studio/styles/globals.css@86c813ec:1,7-8,55-67; ScrapeX/design/tokens.css:375-378,422-427",
+"scope": "platform-agnostic",
+"notes": "The line-height ratios are Tailwind v4 defaults (the tailwindcss package is not in the checkout); ScrapeX/design/tokens.css:422-427 records the same ratios from tailwindcss theme.css@v4.2.4, the version ScrapeX reads from Supabase's lockfile. The design-system docs app's own CSS is not in the checkout, so the scale it renders with is unknown.",
+"status": "missed"
+},
+{
+"id": "D2-M1-002",
+"facet": "Metrics basis",
+"element": "Studio text weight 450 and the h1-h6 rule",
+"claim": "Studio sets --font-weight-normal: 450 in @theme and font-weight: 450 on html, body, #__next and .main, so unstyled text and every font-normal class (DialogTitle, Sonner titles, CommandGroup headings) render at 450, not 400. Studio also gives h1-h6 the heading face (font-heading, which fonts.css maps to Manrope) inside @layer base, and font-semibold in an unlayered rule; an unlayered rule outranks Tailwind's layered utilities such as font-normal, so any title that renders as an h1-h6 element is semibold Manrope in Studio. Whether Radix renders DialogTitle, AlertDialogTitle and SheetTitle as heading elements is decided by Radix, whose source is not in the checkout.",
+"value": "font-normal = 450 in Studio",
+"source": "apps/studio/styles/globals.css@86c813ec:11,68,194-205,211-229; apps/studio/styles/fonts.css@86c813ec:7-9; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:175; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:45; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:123",
+"scope": "platform-agnostic",
+"notes": "Cascade-layer precedence is CSS behaviour, not a Supabase file; the h1-h6 rule's effect on overlay titles is unverified for that reason.",
+"status": "missed"
+},
+{
+"id": "D2-M1-003",
+"facet": "Metrics basis",
+"element": "hit-area arithmetic and close-button targets",
+"claim": "hit-area-N sets each ::before inset to --spacing(N x -1), so hit-area-2 reaches 8px past every edge and hit-area-6 24px. Two adjacent hit-area-2 buttons gap-x-2 (8px) apart therefore have hit areas that overlap by 8px; the areas would just meet at a 16px gap (gap-x-4). The table doc's sentence that at gap-x-2 the areas 'meet at the midpoint but do not overlap' does not match this arithmetic, and the doc's own example uses gap-x-2. The Dialog close box is 20px (16px X plus p-0.5), so hit-area-6 gives it a 68px square target; the Sheet close box is 16px (no padding), a 64px target.",
+"value": "hit-area-2 +8px per side; hit-area-6 +24px per side; Dialog close target 68px, Sheet 64px",
+"source": "packages/config/tailwind-plugins/hit-area.css@86c813ec:31-49; apps/design-system/content/docs/components/table.mdx@86c813ec:197; apps/design-system/registry/default/example/table-actions.tsx@86c813ec:56-66; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:117-121; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:184-188",
+"scope": "platform-agnostic",
+"notes": "Computed by me with 1 spacing unit = 4px (Tailwind v4's default --spacing, which Supabase does not override).",
+"status": "missed"
+},
+{
+"id": "D2-M1-004",
+"facet": "Overlay surface tokens",
+"element": "scrim colours as ARGB",
+"claim": "Resolved scrims: Dialog and AlertDialog bg-black/40 = #000000 at 40% (ARGB 0x66000000) under a 4px backdrop blur; Drawer bg-black/50 = 0x80000000, no blur; Sheet bg-alternative/90 = --background at 90% under a 4px blur: light #fdfdfd -> 0xE6FDFDFD, dark #131413 -> 0xE6131413, classic-dark #151816 -> 0xE6151816; SidePanel bg-alternative at opacity-75 (its fade keyframes also end at 0.75), no blur: 0xBFFDFDFD light, 0xBF131413 dark, 0xBF151816 classic-dark. bg-black is Tailwind's default #000; Supabase's unset list does not touch black.",
+"value": "Dialog scrim 0x66000000 + 4px blur; Sheet 0xE6131413 (dark) / 0xE6FDFDFD (light)",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:55; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:112; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:53; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:149; packages/config/css/animations.css@86c813ec:25-27,128-144; packages/ui/build/css/source/semantic.css@86c813ec:145; packages/ui/build/css/source/compat.css@86c813ec:24; packages/ui/build/css/themes/light.css@86c813ec:4-6,13; packages/ui/build/css/themes/dark.css@86c813ec:4-6; packages/ui/build/css/themes/classic-dark.css@86c813ec:4-6; packages/config/unset-tw-colors.css@86c813ec:5-22; ScrapeX/design/tokens.css:110,333,545",
+"scope": "platform-agnostic",
+"notes": "Backgrounds computed by me from oklch(var(--surface) calc(var(--chroma) * 0.5) var(--surface-hue)): light oklch(0.995 0 34), dark oklch(0.19 0.0025 159), classic-dark oklch(0.205 0.007 159). They agree with ScrapeX/design/tokens.css (--bg #fdfdfd light at :110, #131413 dark at :545; --overlay rgb(0 0 0 / 0.40) at :333). Alpha bytes: 0.4 x 255 = 102 (0x66), 0.5 x 255 = 127.5 (0x80), 0.9 x 255 = 229.5 (0xE6), 0.75 x 255 = 191.25 (0xBF).",
+"status": "missed"
+},
+{
+"id": "D2-M1-005",
+"facet": "Dialog",
+"element": "footer button order in Studio practice",
+"claim": "Studio dialog footers put Cancel first (Button variant default, closing the dialog, disabled while the action is pending) and the action last (primary by default, or warning/danger, loading while pending), so the action is rightmost. When the submit button sits outside its form it targets the form by id (form={FORM_ID} type='submit'), as the forms guidance prescribes. An edit dialog's destructive secondary action (variant danger with a Trash icon, e.g. 'Remove connection') is wrapped in a flex-1 div so it sits at the far left, with Cancel and the primary on the right.",
+"value": "[danger, left] ... Cancel (default) -> action (primary/warning/danger)",
+"source": "apps/studio/components/interfaces/Account/Preferences/AddPasswordRow.tsx@86c813ec:140-146; apps/studio/components/interfaces/Advisors/DisableRuleModal.tsx@86c813ec:80-86; apps/studio/components/interfaces/Auth/Users/BanUserModal.tsx@86c813ec:149-155; apps/studio/components/interfaces/Auth/ThirdPartyAuthForm/CreateAuth0Dialog.tsx@86c813ec:160-175; apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:64",
+"scope": "platform-agnostic",
+"notes": "Sampled from the 93 Studio files that render DialogFooter; a few use variant outline for Cancel instead (apps/studio/components/interfaces/Database/Backups/RestoreToNewProject/ConfirmRestoreDialog.tsx@86c813ec:72).",
+"status": "missed"
+},
+{
+"id": "D2-M1-006",
+"facet": "Dialog",
+"element": "focus return on close (all overlays)",
+"claim": "The shared wrappers (Dialog, AlertDialog, Sheet, Popover, DropdownMenu, ContextMenu) add no onCloseAutoFocus handling and the docs say nothing about focus on close, so the destination is Radix's default. Studio code names that default as the trigger ('The recommendation replaces the trigger as the close destination. Radix calls this after the close animation has completed.') and overrides it with onCloseAutoFocus only where focus must go elsewhere: event.preventDefault() and then moving on to the next step (AddReadReplicaDialog); event.preventDefault() to leave focus where it is (FilterBar popovers, which also prevent onOpenAutoFocus); or event.stopPropagation() so an inline rename input or the row keeps focus after a context menu closes (tree-view example; Studio file-explorer, SQL-editor and data-grid context menus). SidePanel only passes the prop through.",
+"value": "default close destination: the trigger (Radix default)",
+"source": "apps/studio/components/interfaces/Settings/Infrastructure/ReadReplicas/AddReadReplicaDialog.tsx@86c813ec:36-45; packages/ui-patterns/src/FilterBar/FilterCondition.tsx@86c813ec:304-305,353-354,398-399; packages/ui-patterns/src/FilterBar/FilterGroup.tsx@86c813ec:246-247; apps/design-system/registry/default/example/tree-view-edit.tsx@86c813ec:116-120; apps/studio/components/interfaces/Storage/StorageExplorer/FileExplorerRowContextMenu.tsx@86c813ec:67; apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorTreeViewItem.tsx@86c813ec:290; apps/studio/components/ui/DataGridResults/index.tsx@86c813ec:92; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:136-153",
+"scope": "platform-agnostic",
+"notes": "Radix's behaviour itself is not in the checkout; the Studio comment is the only statement of the default.",
+"status": "missed"
+},
+{
+"id": "D2-M1-007",
+"facet": "Dialog",
+"element": "trigger tabIndex default (documented)",
+"claim": "The explicit tabIndex default that Button gets from getExplicitTabIndex is documented: enabled -> tabIndex 0, disabled -> tabIndex -1 (out of the tab order), and an explicit tabIndex prop still wins. The accessibility page says the same default is baked into the Dialog, Sheet, Alert Dialog, Popover and Dropdown Menu triggers (and Checkbox, Switch, Select Trigger, Toggle, Accordion and Collapsible triggers, Sidebar menu and action buttons). ContextMenuTrigger, HoverCardTrigger and TooltipTrigger are passed through without it.",
+"value": "enabled 0, disabled -1",
+"source": "apps/design-system/content/docs/components/button.mdx@86c813ec:143-150; apps/design-system/content/docs/accessibility.mdx@86c813ec:24,84; packages/ui/src/components/Button/Button.tsx@86c813ec:212-214; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:11; packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:16-21",
+"scope": "platform-agnostic",
+"notes": "The helper's source (packages/ui/src/lib/utils/getExplicitTabIndex) is not in the checkout; this is its documented behaviour, which answers the gathered open question as far as the docs go.",
+"status": "missed"
+},
+{
+"id": "D2-M1-008",
+"facet": "Tooltip",
+"element": "tooltip and hover-card delays in practice",
+"claim": "tooltip.tsx and hover-card.tsx set no delays and the docs give none, but the code sets them at the call site. The shadcn Sidebar wraps its tooltips in TooltipProvider delayDuration={0}, and InnerSideMenu's tooltip uses delayDuration={0}. Studio's ShortcutTooltip on navigation and menu items uses delayDuration={1000} (the main sidebar uses 0 while collapsed and 1000 while expanded); chart tooltips use TooltipProvider delayDuration={800}. HoverCards set openDelay at 18 Studio call sites, from 0 to 300 ms and most often 200 ms (6 sites), and closeDelay at 13 of them, most often 100 ms (8 sites).",
+"value": "HoverCard open 200 ms / close 100 ms (most common); menu shortcut tooltips 1000 ms; sidebar tooltips 0 ms",
+"source": "packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:124; packages/ui-patterns/src/InnerSideMenu/index.tsx@86c813ec:226; apps/studio/components/ui/ProductMenu/ProductMenuItem.tsx@86c813ec:79,94; apps/studio/components/interfaces/Storage/StorageMenuV2.tsx@86c813ec:90,110; apps/studio/components/grid/components/grid/SelectColumn.tsx@86c813ec:133; apps/studio/components/interfaces/Sidebar.tsx@86c813ec:183,226; apps/studio/components/ui/Charts/ComposedChart.utils.tsx@86c813ec:416; apps/studio/components/ui/ErrorCodeTooltip/ErrorCodeTooltip.tsx@86c813ec:56; apps/studio/components/interfaces/ProjectHome/ServiceStatus.tsx@86c813ec:316; apps/studio/components/interfaces/ProjectHome/HighAvailabilityBadge.tsx@86c813ec:14; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:12-14; packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:8-17",
+"scope": "platform-agnostic",
+"notes": "Tally by me from grep -rn 'openDelay|closeDelay|delayDuration' over the checkout (37 hits; tests and pass-through props left out of the counts). The wrappers' own fallbacks are Radix defaults, which are not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M1-009",
+"facet": "DropdownMenu",
+"element": "menu, command and tooltip row metrics (computed)",
+"claim": "With text-xs at 12px on a 16px line (Studio leaves --text-xs at Tailwind's default), a DropdownMenu, ContextMenu or Command item is py-1.5 + 16px = 28px tall, and a 16px icon does not raise it; a DropdownMenuLabel row is also 28px; a separator takes 9px (my-1 + 1px); the content's p-1 plus its 1px border puts items 5px inside the outer edge, and items keep 8px (px-2) inner side padding. CommandDialog rows are py-3 + max(16px line, 20px icon) = 44px (40px without an icon) and its input row is 48px (h-12). A single-line Tooltip is py-1.5 + 16px + 2 x 1px border = 30px tall with 12px side padding. DropdownMenuItem turns text-foreground on focus but its checkbox and radio items do not; ContextMenu's sub-trigger chevron is 16px against DropdownMenu's 12px.",
+"value": "menu row 28px; separator 9px; tooltip 30px; CommandDialog row 44px",
+"source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:58,87,105,121,144,167,179; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:37,65,83; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:32,154; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; apps/studio/styles/globals.css@86c813ec:55-67",
+"scope": "platform-agnostic",
+"notes": "Derived by me; the 16px line of text-xs is Tailwind v4's default ratio calc(1 / 0.75), which is not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M1-010",
+"facet": "DropdownMenu",
+"element": "menu icon size and gap in Studio practice",
+"claim": "Studio's menus mostly use 14px icons with an item-level gap-x-2 (8px), not the docs demo's 16px icon with mr-2. Of the DropdownMenuItems whose first six lines carry a sized icon, 81 use size={14}, 25 size={12}, 8 size={13} and 8 size={16}; at least 53 items set gap-2 or gap-x-2 on the item, against 5 icons with mr-2. ContextMenuItems follow suit (14 at 14px, 3 at 12px). The design system's own table overflow menu does the same (Pencil and Trash2 at 14px, gap-x-2).",
+"value": "14px icon + 8px gap",
+"source": "apps/design-system/registry/default/example/table-actions.tsx@86c813ec:70-77; apps/design-system/registry/default/example/dropdown-menu-demo.tsx@86c813ec:44; apps/studio@86c813ec (tally over 287 DropdownMenuItem and 44 ContextMenuItem openings in *.tsx)",
+"scope": "platform-agnostic",
+"notes": "Tally by me: a regex over apps/studio/**/*.tsx with a six-line window after each <DropdownMenuItem / <ContextMenuItem; the gap count only sees classes on the opening line, so it is a lower bound.",
+"status": "missed"
+},
+{
+"id": "D2-M1-011",
+"facet": "Tabs",
+"element": "NavMenu, the underline tab strip for page navigation",
+"claim": "Supabase's page-level tab strip is NavMenu, not Tabs: a nav with border-b holding a flex row with gap-5 (20px); each NavMenuItem is inline-flex whitespace-nowrap text-sm with a border-b-2 that is transparent until active (then border-foreground), text-foreground-lighter when inactive and text-foreground on hover or when active, children padded py-1.5 (6px), transition-colors and focus-ring. The docs: NavMenu is used exclusively as sub-navigation within PageLayout; activating an item should change the URL; counter badges may show how many items sit behind a tab; either every tab has an icon or none does; page tabs or section links go in PageNav directly under the breadcrumb row (legacy pages may keep PageHeaderNavigationTabs). The NavMenu page itself suggests renaming it TabMenu or UnderlineNav. The Tabs component (layered panels) still has no usage guidance.",
+"value": "items 20px apart; 2px underline; 6px vertical padding",
+"source": "packages/ui/src/components/NavMenu/index.tsx@86c813ec:15-16,35-37; apps/design-system/content/docs/components/nav-menu.mdx@86c813ec:7-11,22,43,52; apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:12; apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:15-17; apps/design-system/content/docs/fragments/page-nav.mdx@86c813ec:35-39",
+"scope": "platform-agnostic",
+"notes": "TabsTrigger uses the same underline recipe but sets no gap or horizontal padding (D2-092).",
+"status": "missed"
+},
+{
+"id": "D2-M1-012",
+"facet": "Drawer",
+"element": "Drawer as the small-screen form of floating overlays; 768px switch",
+"claim": "Beyond Dialog -> Drawer, the docs use Drawer as the small-screen form of other floating overlays: a responsive Combobox uses Popover on desktop and Drawer on mobile, and a responsive Breadcrumb shows a DropdownMenu on desktop and a Drawer on mobile. All three responsive examples switch at the same width, useMediaQuery('(min-width: 768px)'): 768px and wider counts as desktop. Sheet's guidance likewise says sheets suit desktop and that mobile should consider full-screen or bottom-sheet variants.",
+"value": "desktop from 768px",
+"source": "apps/design-system/content/docs/components/drawer.mdx@86c813ec:91-93; apps/design-system/content/docs/components/combobox.mdx@86c813ec:127; apps/design-system/content/docs/components/breadcrumb.mdx@86c813ec:186-188; apps/design-system/registry/default/example/drawer-dialog.tsx@86c813ec:29; apps/design-system/registry/default/example/combobox-responsive.tsx@86c813ec:53; apps/design-system/registry/default/example/breadcrumb-responsive.tsx@86c813ec:58; apps/design-system/content/docs/components/sheet.mdx@86c813ec:20-22",
+"scope": "platform-agnostic",
+"notes": "Xadd-in's task pane defaults to 420px (Xadd-in/mbiXaddin/UI/TaskPane/TaskPaneManager.cs:53), well under this threshold; the docs say nothing about embedded panes.",
+"status": "missed"
+},
+{
+"id": "D2-M1-013",
+"facet": "TextConfirmDialog",
+"element": "form wiring and field spacing",
+"claim": "The confirmation field and the confirm button sit in one <form autoComplete='off' onSubmit={form.handleSubmit(onSubmit)}>, and onSubmit calls onConfirm; the confirm Button is type='submit', while Cancel keeps Button's default type='button'. Submitting therefore runs the zod check first and calls onConfirm only on a match; a mismatch shows errorMessage ('Value entered does not match') in FormMessage. Inside the form (px-5 pt-3, flex-col gap-y-3 = 12px) the label, input, optional description and message form a FormItem flex-col gap-y-2 (8px). With enableCopy the string becomes a default Button h-[23px] px-1.5 py-0 text-sm with border-muted.",
+"value": "form rows 12px apart; field parts 8px apart",
+"source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:115-119,172-218,219-248; packages/ui/src/components/Button/Button.tsx@86c813ec:200",
+"scope": "platform-agnostic",
+"notes": "This is the only confirmation pattern in the slice that wraps its confirm in a form; ConfirmationModal's confirm is type='submit' but it renders no form of its own (packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:138-162). Enter-to-submit is browser behaviour, and the docs say nothing about Enter.",
+"status": "missed"
+},
+{
+"id": "D2-M1-014",
+"facet": "Dialog",
+"element": "dialog and sheet sizes used in Studio",
+"claim": "In Studio, Dialog is mostly medium: of 111 DialogContent uses, 70 are medium (48 by default, 22 explicit), 19 small, 11 large, 8 xlarge and 1 xxlarge (2 are computed). AlertDialogContent (41 uses) is mostly small: 29 (21 by default, 8 explicit), 9 medium, 1 large, 1 xlarge (1 computed). SheetContent (48 uses) is default (26, lg:w-1/3) or lg (20, lg:w-1/2), with 1 content (1 computed).",
+"value": "Dialog medium 512px; AlertDialog small 384px; Sheet default or lg",
+"source": "apps/studio@86c813ec (tally over *.tsx); packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:77-89; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:131-143; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:154-157",
+"scope": "platform-agnostic",
+"notes": "Tally by me with a brace-aware scan of each opening tag's size prop in apps/studio/**/*.tsx; ConfirmationModal and TextConfirmModal (ui-patterns, both default small) are not counted.",
+"status": "missed"
+}
+],
+"refuted": [],
+"silent": [
+"When to choose Popover vs HoverCard vs Tooltip vs DropdownMenu: the docs give one-line descriptions only.",
+"Table density: no density variants and no guidance; the only densities are implicit (TableCell p-4, a 28px datatable token, Data Grid example sizes).",
+"Toast position, on-screen width, maximum number visible and stacking defaults: not set by SonnerToaster; no Toaster mount in the checkout.",
+"Maximum dialog height and how long content should scroll: no guidance (the code scrolls the overlay).",
+"Default-button or Enter-to-confirm behaviour in dialogs: not documented.",
+"Nesting or stacking several modals (beyond the discard dialog rendered next to a Sheet): no rule.",
+"An indeterminate Progress state: not designed.",
+"Docs pages for SidePanel, ShimmeringLoader, Loading, LoadingLine, LogoLoader and StatusIcon: absent.",
+"Pixel heights and paddings of Button sizes tiny and medium used in dialog and sheet footers: SIZE_VARIANTS (packages/ui/src/lib/constants) is not in the sparse checkout.",
+"Tailwind default theme values and tw-animate-css class definitions: the packages are not in the checkout, so px conversions rely on Tailwind v4 defaults."
+],
+"silent_overturned": [
+"Drawer guidance beyond 'Dialog on desktop, Drawer on mobile'.",
+"Focus return to the trigger after closing Dialog, AlertDialog, Sheet, Popover or the menus: not in the code (no onCloseAutoFocus handling; SidePanel only passes the prop through) and not in the docs. Behaviour is Radix's default, which is not in the checkout.",
+"Hover and open delays for Tooltip and HoverCard: not set in the wrappers and not documented.",
+"Tabs usage guidance (tabs vs NavMenu or PageNav): none beyond 'NavMenu items change the URL'."
+],
+"open_questions": [
+"Does Studio mount SonnerToaster with a position or the 420px width mentioned in the sonner.tsx comment? The mount is not in the checkout.",
+"What colour is intended for StatusIcon's hideBackground success check? text-success-600 has no matching token.",
+"Badge weight: the class string has both font-normal and font-medium. The result depends on cn/tailwind-merge, whose source is not in the checkout; font-medium is expected.",
+"Is SidePanel being phased out in favour of Sheet? SidePanel is undocumented, and the docs name Sheet as the side-panel component.",
+"ShimmeringLoader's dark gradient depends on a .dark ancestor class, while Tailwind's dark variant uses [data-theme*='dark']. Is .dark actually set in Studio?",
+"Exact behaviour of getExplicitTabIndex (the tabIndex for disabled triggers): the helper source is not in the checkout.",
+"Sheet left/right sizes default, sm, lg and xl set no width below 1024px. Is shrink-to-content intended on narrow viewports? This matters for narrow desktop task panes."
+],
+"counts": {
+"slice": 93,
+"confirmed": 85,
+"corrected": 8,
+"refuted": 0,
+"missed": 14
+}
+}

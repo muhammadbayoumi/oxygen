@@ -1,0 +1,716 @@
+{
+  "title": "Independent critical review of OXYGEN-BLUEPRINT.md",
+  "status": "complete",
+  "reviewed_file": "C:/Users/Muham/AppData/Local/Temp/claude/5bf4bdb34b0aa4e1/1ca798e5-90c5-42cc-b154-6eb805ed4bd2/scratchpad/oxygen/OXYGEN-BLUEPRINT.md",
+  "checks": {
+    "1_factual_claims_sampled": "68 claims checked against the repositories (ScrapeX 5922369c, Xadd-in b3a4b11, mbi-skills 66ea77c, Supabase checkout at 86c813ec), the saved downloads and 8 official pages fetched on 2026-11-30. 62 confirmed (C58 in substance only, see F12). Wrong or partly wrong: C08 and C14 (quotes not verbatim, F03/F04), C20 ('8 buttons', F01), C27 (wrong tokens.css lines, F05), C32 (claimed consistency with ScrapeX's floors, F06), C62 (#1040 quote out of context, F07). One licence statement has no source (F11, must_fix), and one licence version rests on a snippet that lacks it (F12). Every tool licence and version in 4.3 and every spec status in 4.1 checked out.",
+    "2_owner_goals": "Mostly met by design: one reference (registers, precedence, decisions), safe propagation (pin, committed files, offline and online checks, release on green), native-first (switch classes per platform, C# 7.3 compile), DRY (one writer, contrast proved once), tests (floored guards, guard-breaker, probe packs, vectors). Gaps: the existing reference material has no home (F17); two Supabase readers and pins in the interim (F15); the bootstrap's validator duplicates the schema (F18); the 'cannot merge' lock is overstated on a private repository (F13); v0.1 offers users no choice, and the path to the first real switch is vague (F19); the loop has no Supabase study checkout for product sessions (F20).",
+    "3_R74_R85_as_decision": "Yes, in substance: 3.8 lays out R-73, R-74, R-85, #1040 and R-59 decision 5 with the owner's words and current status. Decision 1 offers A, B and C with costs. ScrapeX stays untouched, and decisions/ records each ruling as 'not yet ruled for Oxygen'. Three defects tilt it: the reading of R-74 as 'not to choice itself' (F02), a #1040 quote used out of its question (F07), and a contrast history that leaves out the owner's own mandates (F08).",
+    "4_first_version_scope": "Xadd-in first and ScrapeX untouched: yes (8.2, 8.4; ScrapeX's readers are ported, not moved). Limited to what exists today: mostly. The 47 roles, light/dark and the C# output come from the reference. But v0.1 ships the whole CLI except propagate, plus hybrid and no-decision probes beyond judge G9 (F14). It cites fact ids from an unversioned folder (F17), and it settles the C# shape before Q6 (F26).",
+    "5_quiet_decisions": "Found: stale-departure rule against ScrapeX's #710 precedent (F06); the contrast-override precedence while D8 is open (F09); D3 option A assumed in T1 and step 8 (F10); Oxygen's licence 'needs none' (F11); Python in Xadd-in's CI not offered as a choice (F23); the IE literal-CSS route (F27).",
+    "6_contradictions": "Within the blueprint: 'cannot merge' and 'the lock' against 6.3's 'process, not a lock' (F13); computed MAJOR against Decision 9's 0.y.z, and 8.4's order against T3 and Decision 9 (F16); section 8's scope sentence against 8.1 (F14); 2.3's online registry check against 5.5's credentials (F21); title bars in 3.5 against R3 (F01). With the judge: the blueprint follows G1 to G14 and both fixes. It extends G9 with hybrid and no-decision probes (F14) and replaces A3's netstandard2.0 compile with net48 via reference assemblies (sourced, an improvement). G11 itself conflicts with ScrapeX's evidence, and Decision 3 presents it as consistent (F06)."
+  },
+  "claims_sampled": [
+    {
+      "id": "C01",
+      "claim": "ScrapeX/LICENSE:1 reads 'MIT License'",
+      "blueprint_line": 26,
+      "verdict": "CONFIRMED",
+      "checked": "ScrapeX/LICENSE:1"
+    },
+    {
+      "id": "C02",
+      "claim": "Xadd-in has no CLAUDE.md and no LICENSE at its root",
+      "blueprint_line": 26,
+      "verdict": "CONFIRMED",
+      "checked": "directory listing of C:/Users/Muham/Desktop/mbi/Xadd-in"
+    },
+    {
+      "id": "C03",
+      "claim": "mbi-skills main holds PRs #2, #8, #10, #12, #14, head 66ea77c; no ~/.claude/skills junction",
+      "blueprint_line": 21,
+      "verdict": "CONFIRMED",
+      "checked": "git -C mbi-skills log --oneline; listing of C:/Users/Muham/.claude"
+    },
+    {
+      "id": "C04",
+      "claim": "mbi-skills/skills/design-the-experience/profile-template.md:6-8 'a negation under an ignored directory has no effect, and git never tracks the file'",
+      "blueprint_line": 28,
+      "verdict": "CONFIRMED",
+      "checked": "profile-template.md:6-8"
+    },
+    {
+      "id": "C05",
+      "claim": "ScrapeX/tools/sync_design_assets.py:345-391 is the --check; ScrapeX/tests/test_design_system.py:30-52 is the 2026-08-11 incident 'with no diff, no failing test'",
+      "blueprint_line": 66,
+      "verdict": "CONFIRMED",
+      "checked": "both ranges read"
+    },
+    {
+      "id": "C06",
+      "claim": "memory/skills-session-role.md:19 'The owner merges'",
+      "blueprint_line": 67,
+      "verdict": "CONFIRMED",
+      "checked": "memory file line 19"
+    },
+    {
+      "id": "C07",
+      "claim": "memory/xaddin-design-system-supabase.md:13 is the gap rule; :20 search Supabase at the pin; :17 each part verified when a screen first uses it",
+      "blueprint_line": 68,
+      "verdict": "CONFIRMED",
+      "checked": "memory file lines 13, 17, 20"
+    },
+    {
+      "id": "C08",
+      "claim": "R-74's measurement: three of four choices fell back to 'the old 9px radius, 14px body, Segoe UI' (RULINGS.md:2965-2981)",
+      "blueprint_line": 69,
+      "verdict": "PARTLY: fact right, quote drops '400/700 weights,' (F04)",
+      "checked": "ScrapeX/docs/archive/RULINGS.md:2975"
+    },
+    {
+      "id": "C09",
+      "claim": "ScrapeX/docs/DESIGN-SYSTEM.md:41-43 R-59 decision 4; :39-40 palette colour-only guard; :35-38 one colour choice; :10-18 #1040 rule 1; :47-51 'a count is that same restatement in miniature'",
+      "blueprint_line": 70,
+      "verdict": "CONFIRMED",
+      "checked": "DESIGN-SYSTEM.md:8-52"
+    },
+    {
+      "id": "C10",
+      "claim": "Xadd-in/tests/Core.Tests/VersionConsistencyTests.cs:21-23 quote",
+      "blueprint_line": 71,
+      "verdict": "CONFIRMED",
+      "checked": "file lines 21-23"
+    },
+    {
+      "id": "C11",
+      "claim": "ScrapeX/CLAUDE.md:165-166 CRLF rule; :26-28 DRY merge rule; :72-75 bump not number; :104 process test; :136-139 records; :159-163 GH_TOKEN",
+      "blueprint_line": 72,
+      "verdict": "CONFIRMED",
+      "checked": "CLAUDE.md ranges read"
+    },
+    {
+      "id": "C12",
+      "claim": "* text=auto at Xadd-in/.gitattributes:4 and ScrapeX/.gitattributes:3",
+      "blueprint_line": 72,
+      "verdict": "CONFIRMED",
+      "checked": "both files"
+    },
+    {
+      "id": "C13",
+      "claim": "ScrapeX/.python-version is 3.14",
+      "blueprint_line": 86,
+      "verdict": "CONFIRMED",
+      "checked": "file content '3.14'"
+    },
+    {
+      "id": "C14",
+      "claim": "ScrapeX/tools/read_supabase_tokens.py:3-10: 'a hand-typed table of 43 entries against 607 literals' made a guard 'not a smaller check but a WRONG one'",
+      "blueprint_line": 157,
+      "verdict": "PARTLY: numbers and second quote right, first quote not verbatim (F03)",
+      "checked": "read_supabase_tokens.py:3-6"
+    },
+    {
+      "id": "C15",
+      "claim": "47 colour roles: 29 derived + 18 stepped from XADDIN-DESIGN-REFERENCE.md:1600-1611, compat pair left out (:1608)",
+      "blueprint_line": 246,
+      "verdict": "CONFIRMED (counted)",
+      "checked": "XADDIN-DESIGN-REFERENCE.md:1598-1611; facts-standards 3.3 lists 34 derived roles, 34 - 29 = the five named"
+    },
+    {
+      "id": "C16",
+      "claim": "supabase semantic.css@86c813ec:190 is --muted-foreground; :145 is --background",
+      "blueprint_line": 271,
+      "verdict": "CONFIRMED",
+      "checked": "C:/Users/Muham/.cache/scrapex/supabase-86c813ec03e3 at HEAD 86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94"
+    },
+    {
+      "id": "C17",
+      "claim": "ScrapeX/tools/checkout_supabase_pin.py:73-75, :91-96 (full SHA; blobless sparse depth 1), :9-12, :52-55 ('so a checkout can never be committed by accident'), :80-88",
+      "blueprint_line": 281,
+      "verdict": "CONFIRMED",
+      "checked": "file ranges read"
+    },
+    {
+      "id": "C18",
+      "claim": "ScrapeX/design/appearance.js:151-152 (mode device or manual), :34-41 (#740 id supabase, label ScrapeX), :53-61 and :143-146 (aliases), :22 (two schemes), :148-165 (normalise drops deviceColors)",
+      "blueprint_line": 325,
+      "verdict": "CONFIRMED",
+      "checked": "appearance.js ranges read"
+    },
+    {
+      "id": "C19",
+      "claim": "ScrapeX/scrapex/webui/app.py:266, :277-278 still require deviceColors",
+      "blueprint_line": 399,
+      "verdict": "CONFIRMED",
+      "checked": "app.py:256-285"
+    },
+    {
+      "id": "C20",
+      "claim": "FlatStyle.System buttons (8 in Xadd-in)",
+      "blueprint_line": 409,
+      "verdict": "WRONG: 8 assignments, 4 on buttons and 4 on ComboBoxes (F01)",
+      "checked": "grep in Xadd-in/mbiXaddin and the control constructors"
+    },
+    {
+      "id": "C21",
+      "claim": "Xadd-in DialogTheme.cs:35-43 Scale, :45-64 static readonly colours (#FFFFFF plate, #323232 text), :118 warning (240,164,0), :140-150 RoundRect; LogViewerPanel.cs:85; EtlStyles.cs:24 (no CSS variables) and :28 (#FFB900); FluentDialog.cs:102-107 fade",
+      "blueprint_line": 410,
+      "verdict": "CONFIRMED",
+      "checked": "each range read"
+    },
+    {
+      "id": "C22",
+      "claim": "Xadd-in/mbiXaddin/Core/Paths.cs:28-34 roaming root",
+      "blueprint_line": 402,
+      "verdict": "CONFIRMED",
+      "checked": "Paths.cs:26-35"
+    },
+    {
+      "id": "C23",
+      "claim": "mbiXaddin.csproj: 166 <Compile Include> items, :318 DialogTheme.cs, :29 v4.8, no LangVersion, :476-484 three EmbeddedResource items",
+      "blueprint_line": 727,
+      "verdict": "CONFIRMED (committed and working tree agree on these lines)",
+      "checked": "git show HEAD:mbiXaddin/mbiXaddin.csproj and the working tree"
+    },
+    {
+      "id": "C24",
+      "claim": "Xadd-in/tests/UI.Tests/UI.Tests.csproj:4 net8.0, :8 LangVersion latest, :42-58 file-linked pure sources",
+      "blueprint_line": 723,
+      "verdict": "CONFIRMED",
+      "checked": "UI.Tests.csproj"
+    },
+    {
+      "id": "C25",
+      "claim": "Xadd-in/.github/workflows/ci.yml:11-14 does not build the add-in; :35 windows-2022; release.yml:63 self-hosted",
+      "blueprint_line": 736,
+      "verdict": "CONFIRMED",
+      "checked": "ci.yml, release.yml"
+    },
+    {
+      "id": "C26",
+      "claim": "Xadd-in/.gitignore:367-368 ignores .claude/",
+      "blueprint_line": 770,
+      "verdict": "CONFIRMED",
+      "checked": ".gitignore:365-369"
+    },
+    {
+      "id": "C27",
+      "claim": "ScrapeX/design/tokens.css:558, :580 hold #3d3f3e and #2f7a57",
+      "blueprint_line": 1230,
+      "verdict": "WRONG LINES: values are at :566 and :588 (F05)",
+      "checked": "grep in tokens.css"
+    },
+    {
+      "id": "C28",
+      "claim": "ScrapeX/design/tokens.css:524-536 Google sign-in values; :115-125 --line-strong; :218-227 focus 1.466:1; :638-642 second dark block; :102-109 provenance",
+      "blueprint_line": 222,
+      "verdict": "CONFIRMED",
+      "checked": "tokens.css ranges read"
+    },
+    {
+      "id": "C29",
+      "claim": "ScrapeX/design/supabase.NOTICE.txt:71-84 two licences, :38-39 files list held equal, :149-152 'RESOLVED, NOT COPIED', :288-292 brand boundary",
+      "blueprint_line": 1131,
+      "verdict": "CONFIRMED",
+      "checked": "NOTICE ranges read"
+    },
+    {
+      "id": "C30",
+      "claim": "RULINGS.md R-73 quotes :2837-2838, :2859-2860; superseded :2867-2875; R-74 :2934-2963; R-85 :3757-3770, :3802-3810 (168 executions over 8 states -> 21 over 2), :3868; R-59 decision 5 :2438-2439; R-79 :3313-3317; C4 :16-21",
+      "blueprint_line": 563,
+      "verdict": "CONFIRMED",
+      "checked": "RULINGS.md ranges read"
+    },
+    {
+      "id": "C31",
+      "claim": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:20 'The basis moves only by a deliberate re-pin, never by following master'; :260 Barred line; :207-230 gap table; :232-258 mandates",
+      "blueprint_line": 449,
+      "verdict": "CONFIRMED",
+      "checked": "DESIGN-SYSTEM-SOURCES.md ranges read"
+    },
+    {
+      "id": "C32",
+      "claim": "Decision 3 A is 'consistent with ScrapeX, which keeps its focus floor of 1.466 at the measured value (test_panel_dom.py:1504-1530)'",
+      "blueprint_line": 1321,
+      "verdict": "PARTLY: the floor is right; the cited lines say an upward move passes, against the blueprint's 'worse or better' rule (F06)",
+      "checked": "test_panel_dom.py:1502-1531"
+    },
+    {
+      "id": "C33",
+      "claim": "test_panel_dom.py:1247-1257 contrast formula; :1322-1329 worst backdrop; :1358-1395 'AUTOMATICALLY adds 17 assertions'",
+      "blueprint_line": 241,
+      "verdict": "CONFIRMED",
+      "checked": "ranges read"
+    },
+    {
+      "id": "C34",
+      "claim": "ScrapeX workflows: ci.yml:92 setup-python, :107-109 node 20, :123 pytest==9.1.1; tag-the-release.yml:8-12, :14-19, :130-133, :136-160; publish-docs.yml:208-217; version-intent.yml:3-8, :48-54",
+      "blueprint_line": 642,
+      "verdict": "CONFIRMED",
+      "checked": "workflow ranges read"
+    },
+    {
+      "id": "C35",
+      "claim": "Xadd-in/.github/workflows/publish-data-assets.yml:40-42 concurrency group",
+      "blueprint_line": 854,
+      "verdict": "CONFIRMED",
+      "checked": "file lines 38-43"
+    },
+    {
+      "id": "C36",
+      "claim": "mbi-skills README.md:30-33 (live on merge), :89-91 (citation true only in its repository); tests/test_skills.py:25-27 floor, test names at :45, :63, :77, :107, :148, :180; tools/break_guards.py:82; design-the-experience/SKILL.md:61-62; profile-template.md:30-34, :36-41; skill-feedback/SKILL.md:69; skill-steward/SKILL.md:104-105",
+      "blueprint_line": 464,
+      "verdict": "CONFIRMED",
+      "checked": "each range read"
+    },
+    {
+      "id": "C37",
+      "claim": "Owner memory: oxygen-design-hub.md:11, :13, :15, :20; all-skills-in-mbi-skills.md:11, :20, :22, :24; junction-off-until-issue-3.md:15, :17-22; git-identity-this-machine.md:15; sandboxed-shell-writes.md:11-18; automate-the-obvious.md:13; skills-session-role.md:16; design-system-native-first.md:11-15",
+      "blueprint_line": 48,
+      "verdict": "CONFIRMED",
+      "checked": "memory files read"
+    },
+    {
+      "id": "C38",
+      "claim": "XADDIN-DESIGN-REFERENCE.md: D1 :2058, D1 sizing :2064, hover grey :2070, D2 :2072-2084 and :2078, D3 :2086-2098, D7 :2148, :2154, :2156, :2158 (1.00:1), :2160 (15.99:1), D8 :2162-2174, :2168, D9 :2178, literal guard :1635-1646, decorative pair :1788, D37 :2590, register :2758; 40 T rows and 32 N rows",
+      "blueprint_line": 1154,
+      "verdict": "CONFIRMED",
+      "checked": "reference ranges read; T and N rows counted"
+    },
+    {
+      "id": "C39",
+      "claim": "DTCG Format and Color 2025.10: 'Final Community Group Report'; 'not a W3C Standard nor ... on the W3C Standards Track'; 'considered stable'; FSA",
+      "blueprint_line": 609,
+      "verdict": "CONFIRMED",
+      "checked": "web/color-dt.html (saved copy); facts-standards 1.1"
+    },
+    {
+      "id": "C40",
+      "claim": "DTCG resolver schema: version 'const' '2025.10'; the official schemas use JSON Schema draft-07",
+      "blueprint_line": 610,
+      "verdict": "CONFIRMED",
+      "checked": "web/schema-resolver.json, web/schema-format.json"
+    },
+    {
+      "id": "C41",
+      "claim": "DTCG repository LICENSE.md: reports under 'the W3C Software and Document License'; 'Contributions to Test Suites and Other Software are made under the W3C 3-clause BSD License'; schemas/ not named",
+      "blueprint_line": 611,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/dtcg-LICENSE.md"
+    },
+    {
+      "id": "C42",
+      "claim": "C# 7.3 default for '.NET Framework | all'; 'Don't set the LangVersion element to latest'",
+      "blueprint_line": 613,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/langversioning.html, langversion.html"
+    },
+    {
+      "id": "C43",
+      "claim": "CSS custom properties: 'W3C Candidate Recommendation Snapshot, 16 June 2022'",
+      "blueprint_line": 614,
+      "verdict": "CONFIRMED",
+      "checked": "https://www.w3.org/TR/css-variables-1/ (fetched 2026-11-30)"
+    },
+    {
+      "id": "C44",
+      "claim": "WCAG 2.2: 'W3C Recommendation 12 December 2024'; ratio '(L1 + 0.05) / (L2 + 0.05)'",
+      "blueprint_line": 489,
+      "verdict": "CONFIRMED",
+      "checked": "https://www.w3.org/TR/WCAG22/ (fetched 2026-11-30)"
+    },
+    {
+      "id": "C45",
+      "claim": "CSS Color 4: 'W3C Candidate Recommendation Draft, 23 November 2026'; '§ 19 Sample code for Color Conversions'; 'permissive document license rules' = W3C Software and Document License; 'recalculated for 64bit precision'; 'constant-lightness, constant-hue chroma reduction in the OkLCh color space'",
+      "blueprint_line": 700,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/css-color-4.html (the licence link's title is 'W3C Software and Document License')"
+    },
+    {
+      "id": "C46",
+      "claim": "OKLab: 'The code is available in public domain ... It is also available under an MIT licensee'",
+      "blueprint_line": 699,
+      "verdict": "CONFIRMED (the source's own typo 'licensee')",
+      "checked": "dl-automated/oklab-post.html"
+    },
+    {
+      "id": "C47",
+      "claim": "CPython: 'Python software and documentation are licensed under the Python Software Foundation License Version 2'",
+      "blueprint_line": 641,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/python-license.html"
+    },
+    {
+      "id": "C48",
+      "claim": "pytest 9.1.1 pinned as ScrapeX pins it; 'The MIT License (MIT)'",
+      "blueprint_line": 642,
+      "verdict": "CONFIRMED",
+      "checked": "ScrapeX/.github/workflows/ci.yml:123; dl-automated/pytest-LICENSE.txt"
+    },
+    {
+      "id": "C49",
+      "claim": "jsonschema 4.26.0, license_expression MIT, COPYING 'Copyright (c) 2013 Julian Berman. Permission is hereby granted, free of charge'",
+      "blueprint_line": 643,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/jsonschema-pypi.json (version 4.26.0, uploaded 2026-01-07, requires_python >=3.10); jsonschema-COPYING.txt"
+    },
+    {
+      "id": "C50",
+      "claim": ".NET SDK licence 'The MIT License (MIT)'",
+      "blueprint_line": 644,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/dotnet-sdk-LICENSE.txt"
+    },
+    {
+      "id": "C51",
+      "claim": "Microsoft.NETFramework.ReferenceAssemblies 1.0.3; 'In scenarios where the matching developer pack can't be installed on the computer, you can build against reference assemblies distributed via a NuGet package instead'; 'SDK-style projects include this reference by default'; licence link to Microsoft/dotnet LICENSE, 'The MIT License (MIT)', 'Copyright (c) 2019 Microsoft'",
+      "blueprint_line": 645,
+      "verdict": "CONFIRMED",
+      "checked": "learn.microsoft.com reference-assemblies page (ms.date 2024-04-26), nuget.org licence page, raw LICENSE (all fetched 2026-11-30)"
+    },
+    {
+      "id": "C52",
+      "claim": "GitHub CLI 2.105.0 preinstalled on Windows 2022 and Ubuntu 24.04; 'MIT License Copyright (c) 2019 GitHub Inc.'",
+      "blueprint_line": 646,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/win2022-readme.md (image 20261123.376.1), ubuntu2404-readme.md (image 20261122.23.1), gh-LICENSE.txt"
+    },
+    {
+      "id": "C53",
+      "claim": "Python 3.12.10 on Windows 2022, Python 3.12.3 on Ubuntu 24.04",
+      "blueprint_line": 641,
+      "verdict": "CONFIRMED",
+      "checked": "the two runner readmes"
+    },
+    {
+      "id": "C54",
+      "claim": "actions/checkout, setup-python, setup-dotnet and create-github-app-token are 'The MIT License (MIT)'",
+      "blueprint_line": 647,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/*-LICENSE.txt"
+    },
+    {
+      "id": "C55",
+      "claim": "Terrazzo 2.11.0, MIT, 'MIT License Copyright (c) 2021 Drew Powers'",
+      "blueprint_line": 657,
+      "verdict": "CONFIRMED",
+      "checked": "web/npm-_terrazzo_cli.json (2.11.0, 2026-11-27, MIT); facts-standards 2.0"
+    },
+    {
+      "id": "C56",
+      "claim": "Style Dictionary 5.8.0, Apache-2.0, Node.js 22 or later; resolver not in core (#1590)",
+      "blueprint_line": 658,
+      "verdict": "CONFIRMED",
+      "checked": "web/npm-style-dictionary.json (5.8.0, Apache-2.0, engines node >=22.0.0); facts-standards 2.1"
+    },
+    {
+      "id": "C57",
+      "claim": "Tokens Studio plugin MIT with paid 'Themes management'; TokenScript MPL-2.0 'This is an early public release'; Penpot MPL-2.0",
+      "blueprint_line": 659,
+      "verdict": "CONFIRMED against facts-standards 2.3-2.4 (not re-fetched)",
+      "checked": "facts-standards.md:175-187"
+    },
+    {
+      "id": "C58",
+      "claim": "Json.NET Schema 'GNU Affero General Public License' or commercial (4.3); 'AGPL-3.0 or commercial' (7.7)",
+      "blueprint_line": 1142,
+      "verdict": "CONFIRMED in substance; the version 3 is not in the cited fact-file snippet (F12)",
+      "checked": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json.Schema/master/LICENSE.md (fetched): 'GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License'"
+    },
+    {
+      "id": "C59",
+      "claim": "Renovate AGPL-3.0 (E25); SemVer MINOR on deprecation (E19); Keep a Changelog 'Keep an Unreleased section at the top' (E20); installation token expires after 1 hour (E30); GitHub Pro for protected branches on private repositories (E46); immutable releases unverified for private (E48); ObsoleteAttribute CS0618 (E53)",
+      "blueprint_line": 615,
+      "verdict": "CONFIRMED against facts-distribution (not re-fetched)",
+      "checked": "facts-distribution.md:715-760"
+    },
+    {
+      "id": "C60",
+      "claim": "GitHub secrets: 'With the exception of GITHUB_TOKEN, secrets are not passed to the runner when a workflow is triggered from a forked repository'",
+      "blueprint_line": 877,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/use-secrets.html"
+    },
+    {
+      "id": "C61",
+      "claim": "#740 comment 5798380742 'name it ScrapeX'; #1040 'A Supabase value below the WCAG 2.2 AA floor: Supabase, for now'",
+      "blueprint_line": 1139,
+      "verdict": "CONFIRMED",
+      "checked": "work/issue-740.json, work/issue-1040.json"
+    },
+    {
+      "id": "C62",
+      "claim": "#1040 comment 5810579879: he 'pointed that way' on superseding R-59 decision 5",
+      "blueprint_line": 1281,
+      "verdict": "PARTLY: the words are his; they answer whether #1040 reaches ScrapeX's pages on mbiXsite (F07)",
+      "checked": "work/issue-1040.json"
+    },
+    {
+      "id": "C63",
+      "claim": "Supabase accessibility.mdx@86c813ec:28 one shared focus ring, :77-78 'Do not animate the focus indicator'; utilities.css@86c813ec:176-182 only the shimmer",
+      "blueprint_line": 506,
+      "verdict": "CONFIRMED",
+      "checked": "the pinned checkout"
+    },
+    {
+      "id": "C64",
+      "claim": "Supabase's light focus ring 1.47:1 (dark 3.55:1); input over field 1.44 light, 1.38 dark",
+      "blueprint_line": 500,
+      "verdict": "CONFIRMED",
+      "checked": "facts-runtime.md:286; XADDIN-DESIGN-REFERENCE.md:1789 (N2); ScrapeX/tests/test_panel_dom.py:1514"
+    },
+    {
+      "id": "C65",
+      "claim": "DTCG Format §5.2.3: '$extensions' where tools may add 'proprietary, user-, team- or vendor-specific data'; 'The reverse domain name notation is recommended for this purpose'; hex 'MUST be formatted in 6 digit CSS hex color notation'",
+      "blueprint_line": 356,
+      "verdict": "CONFIRMED",
+      "checked": "web/format-dt.txt, web/color-dt.html"
+    },
+    {
+      "id": "C66",
+      "claim": "SemVer 2.0.0; MINOR 'MUST be incremented if any public API functionality is marked as deprecated'",
+      "blueprint_line": 615,
+      "verdict": "CONFIRMED",
+      "checked": "https://semver.org/ (fetched 2026-11-30): heading 'Semantic Versioning 2.0.0'"
+    },
+    {
+      "id": "C67",
+      "claim": "gh release create --verify-tag --notes-file",
+      "blueprint_line": 646,
+      "verdict": "CONFIRMED",
+      "checked": "dl-automated/gh-release-create.html ('Use --verify-tag to abort the release if the tag doesn't already exist'; '-F, --notes-file <file>')"
+    },
+    {
+      "id": "C68",
+      "claim": "Xadd-in's hosted CI compiles no add-in code, so a net48 compile of generated C# must happen in Oxygen",
+      "blueprint_line": 735,
+      "verdict": "CONFIRMED, with a detail the blueprint omits: Xadd-in's hosted CI already builds one net48 test project (tests/SyncDb.Tests, LangVersion latest), so net48 builds on the hosted image are proven there, though not at C# 7.3",
+      "checked": "Xadd-in/tests/SyncDb.Tests/SyncDb.Tests.csproj:4, :8; Xadd-in/.github/workflows/ci.yml:34, :54-55"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 3.5, table 'What a switch may change', Colour row (line 409); section 10.1 R3 (line 1427)",
+      "issue": "The blueprint says 'FlatStyle.System buttons (8 in Xadd-in)'. Only 4 of the 8 FlatStyle.System assignments are on buttons; the other 4 are on DropDownList ComboBoxes. Two of the assignments sit in factory methods (MakeButton, MakeFilterCombo), so there are more than 8 runtime controls. The source (facts-runtime 1.3, judge S6) counted 8 ASSIGNMENTS, not 8 buttons. This changes what the owner is told will stay light: four OS-styled ComboBoxes join the native parts, while R3 and Q5 still call ComboBox behaviour only 'unverified under a dark BackColor'. A smaller inconsistency sits in the same row: it says title bars 'stay Windows'', while R3 offers 'the DWM dark title bar where Windows 11 allows it'.",
+      "evidence": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:83-90 (`_cmbTable = new ComboBox { ... DropDownStyle = ComboBoxStyle.DropDownList ... FlatStyle = FlatStyle.System`); LogViewerPanel.cs:635-641 (`_cmbFile = new ComboBox`), :845-853 (`private static ComboBox MakeFilterCombo` ... `FlatStyle = FlatStyle.System`); UserGuideView.cs:50-56 (`_cmbPage = new ComboBox`). Buttons: LogViewerPanel.cs:664-672 (`private static Button MakeButton`), :1075-1081 (`_btnCopy = new Button`), :1086-1092 (`_btnCopySimilar`); UpdateRequiredView.cs:203-206 (`_btnInstall = new Button`). facts-runtime.md:81: 'There are 8 `FlatStyle = FlatStyle.System` assignments in all'; facts-runtime.md:83 (the dark title bar is requested per window through DWMWA_USE_IMMERSIVE_DARK_MODE, Windows 11 build 22000+).",
+      "fix": "Write '8 FlatStyle.System assignments: 4 on buttons (LogViewerPanel.cs:672 in the MakeButton factory, :1081, :1092; UpdateRequiredView.cs:206) and 4 on DropDownList ComboBoxes (DataExplorerPanel.cs:90; LogViewerPanel.cs:641, :853 in MakeFilterCombo; UserGuideView.cs:56)'. In R3 and Q5, name these four ComboBoxes as the ones the screenshot check must cover. Keep Microsoft's 'BackColor will be ignored' sentence limited to the buttons it is about. Make the Colour row say 'title bars stay Windows' unless the DWM dark flag is requested (Windows 11 build 22000+)'."
+    },
+    {
+      "id": "F02",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 3.8, 'Why R-74 was right, and what it measured' (lines 567-570)",
+      "issue": "'R-74 was a reaction to choices that silently broke the system, not to choice itself' reads the owner's intent beyond the record, in the direction of the recommended option A. R-74 did react to the measured fallback, but its part 1 also ruled positively that the design system is not a user option. The history is put to the owner slightly tilted, which check 3 of this review asks about.",
+      "evidence": "ScrapeX/docs/archive/RULINGS.md:2954-2955: 'The Supabase design system is THE design system. Not an option, not a palette, not one entry among three.'; :2945 the owner: «يعنى design system هو supabase»; :2979-2981 'That is precisely what part 3 forbids, and it is why this ruling exists.'",
+      "fix": "Replace the sentence with both halves: 'R-74 reacted to a measured failure (three of four choices lost the system), and it also ruled that the design system is \"Not an option, not a palette, not one entry among three\" (RULINGS.md:2954-2955). Option A keeps the first lesson and reverses the second; only he can say which half he still holds.'"
+    },
+    {
+      "id": "F03",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 2.3 table, systems/<id>/upstream/ row (line 157)",
+      "issue": "Text in quotation marks is not the source's wording: 'a hand-typed table of 43 entries against 607 literals'. The second quote in the same row ('not a smaller check but a WRONG one') is verbatim.",
+      "evidence": "ScrapeX/tools/read_supabase_tokens.py:3-6: 'The first version of the marker guard typed Supabase's stepped colour scales into the test file by hand -- 43 entries, against the 607 colour literals the files below actually declare. The consequence was not a smaller check but a WRONG one'.",
+      "fix": "Quote verbatim ('typed ... into the test file by hand -- 43 entries, against the 607 colour literals') or drop the quotation marks and keep it as a paraphrase."
+    },
+    {
+      "id": "F04",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md P4 (line 69), section 3.8 item 1 (line 587), Decision 1 'Before' (lines 1289-1290)",
+      "issue": "The quote 'the old 9px radius, 14px body, Segoe UI' drops '400/700 weights,' without an ellipsis, so it is not the source's wording.",
+      "evidence": "ScrapeX/docs/archive/RULINGS.md:2975: '**none** — fell back to the old 9px radius, 14px body, 400/700 weights, Segoe UI'.",
+      "fix": "Quote 'the old 9px radius, 14px body, 400/700 weights, Segoe UI', or mark the cut with an ellipsis."
+    },
+    {
+      "id": "F05",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 8.4, step 1 (lines 1229-1231)",
+      "issue": "Wrong repository line citations. The blueprint cites ScrapeX/design/tokens.css:558 and :580 for the shipped composites #3d3f3e and #2f7a57. At the stated commit (ScrapeX 5922369c) line 558 is the start of a comment and line 580 is `--accent-ink: #3ecf8e`. The citation was carried over from proposal-automated N6 without the re-check the blueprint claims for its citations.",
+      "evidence": "ScrapeX/design/tokens.css:566 `--line-strong: #3d3f3e;` and :588 `--focus: #2f7a57;` (also :648 and :661 in the device block); :558 '/* THEIRS, over --card -- and this comment named a token that does not exist.'; :580 '--accent-ink: #3ecf8e;'. proposal-automated.md:30 cites ':558 and :580'. ScrapeX HEAD is 5922369cacedb284941f0eb829022a13d07cc334.",
+      "fix": "Cite ScrapeX/design/tokens.css:566 and :588 (and :648, :661 for the device block), and re-run the line check on every citation copied from a proposal."
+    },
+    {
+      "id": "F06",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 3.7 'Contrast' second bullet (lines 493-497); section 7.1 'a pair below the floor' row (line 1043); section 7.2 departures row (line 1068); Decision 3 option A (line 1321)",
+      "issue": "The rule that a departure 'fails as stale whenever its measured value moves, worse or better' (judge G11, from proposal-flexible) contradicts ScrapeX's own ruled precedent, yet Decision 3 option A calls itself 'consistent with ScrapeX, which keeps its focus floor of 1.466 at the measured value', citing the very lines that say an upward move PASSES. This is a design choice the evidence does not settle, decided quietly and presented as consistent with precedent. In practice a re-pin that improves a ruled pair would turn Oxygen's CI red until he re-rules it, while ScrapeX treats raising a ruled floor as 'his call, not a failure'.",
+      "evidence": "ScrapeX/tests/test_panel_dom.py:1508-1511: 'Each keeps its own measured ratio as its floor, so the value cannot drift further below the floor it asks for. A move upward passes: the floors stay floors (#710), and raising a ruled value is his call, not a failure.' judge.md:260 (G11) 'A departure is re-ruled whenever its measured value moves, worse or better'. proposal-flexible.md:924 cites ScrapeX/tests/test_panel_dom.py:1464-1550 for 'worse OR better', which those lines do not say.",
+      "fix": "Put the rule to the owner inside Decision 3 as two options with effort, risk, impact and maintenance: (a) ScrapeX's #710 rule, a departure's measured value is a floor, an upward move passes and is listed in the pull request for him to raise; (b) G11, any move fails until re-ruled. State the before/after of a re-pin under each, and drop the claim that option A is 'consistent with ScrapeX' unless (a) is chosen."
+    },
+    {
+      "id": "F07",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md Decision 1, 'What A or B needs him to rule', third bullet (lines 1280-1282)",
+      "issue": "The owner's words «حاليا لا تتبع النظام ولكن سنعممه» are offered as him having 'pointed that way' on superseding R-59 decision 5 (ScrapeX's design layer becoming a global contract). In the cited comment they answer a narrower question: whether #1040 reaches ScrapeX's own pages on mbiXsite. Quoting the answer without its question overstates his direction on the very history the owner asked to have put to him without tilt (carried over from facts-precedents V6 without re-reading the comment).",
+      "evidence": "https://github.com/muhammadbayoumi/ScrapeX/issues/1040#issuecomment-5810579879 (saved in work/issue-1040.json), table row: '| Does #1040 reach ScrapeX's pages on mbiXsite? | «حاليا لا تتبع النظام ولكن سنعممه»: **not now, but it will be extended later.** Until then the Tabler notice travels with any copy of the mark there. |'",
+      "fix": "Quote the question with the answer: 'Asked whether #1040 reaches ScrapeX's pages on mbiXsite, he answered «حاليا لا تتبع النظام ولكن سنعممه» (not now, later)'. Call it a related signal, not a ruling on R-59 decision 5, and leave R-59 decision 5 as an open question for him."
+    },
+    {
+      "id": "F08",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md Decision 3 (lines 1313-1331)",
+      "issue": "The history behind the contrast decision is incomplete, and the recommendation leans on that gap. Option A is presented as 'his ScrapeX ruling ... applied to Oxygen' and 'consistent with ScrapeX', but ScrapeX's record is mixed: besides accepting the 1.466:1 ring (R-85) and #1040's 'Supabase, for now', the owner twice granted a mandate that raised a sub-AA text pair by recomposing Supabase's own values (#1542 warning words; #1055 Classic dark placeholders, 4.253:1 to 7.643:1, chosen from pictures on 2026-10-31). Neither precedent is mentioned, and no option offers that route (keep Supabase's values, change the pairing, record a mandate), which is the design-the-experience skill's 'composition first'.",
+      "evidence": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:244 (mandate 'Warning words readable at 12 px | gap: warning-600 on white is ≈3.05:1 | ... Supabase's values only, composed differently | #1542'); https://github.com/muhammadbayoumi/ScrapeX/issues/1055#issuecomment-6540973897: 'In Classic dark, placeholders are drawn in `--muted` (`#acb1ae`, 7.643:1 on `--surface`), against Supabase's `--text-subtle` at 4.253:1. Every value stays Supabase's and one pairing departs, so the PR that builds it adds a mandate row, as #1542 did for warning text.'; facts-precedents.md:520 (V9) names the #1055 form.",
+      "fix": "Add both precedents to Decision 3's history, and add an option D: 'composition first per failing pair (Supabase's values kept, the pairing changed, a mandate row), departures only where no composition exists', with effort, risk, impact, maintenance and a before/after. Replace 'consistent with ScrapeX' with what ScrapeX actually did for text and for non-text pairs."
+    },
+    {
+      "id": "F09",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 3.1 'Overlay' row (line 224); section 3.5 precedence item 1 (lines 381-382); section 3.7 'In each product' (line 547); section 5.3 product tests (line 823); section 8.1 contract/signals.json (line 1164)",
+      "issue": "Xadd-in's D8 (behaviour under a Windows contrast theme) is undecided, and the blueprint treats it as undecided in two places (contrast-map.json 'only if the owner decides D8', Q7; step 8's test 'if D8'). Yet the v0.1 cross-product contract contract/signals.json puts 'the platform's contrast override ... no pack applies' first, the layers table states 'a contrast theme replaces every colour role with the platform's' citing D8 option A, and every product must test 'the contrast override wins over every choice'. If the owner picks D8 B or C, Xadd-in breaks Oxygen's v0.1 contract on day one. The evidence leaves this open; the blueprint settles it in the contract without asking.",
+      "evidence": "XADDIN-DESIGN-REFERENCE.md:2162-2170 (D8 has three options and no 'Decided' line, unlike D7 at :2148 and D9 at :2178); OXYGEN-BLUEPRINT.md:1167 ('only if the owner decides D8'), :1457 (Q7), :1215 ('(if D8)'); ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:214 lists `forced-colors` as a gap still studied (#724), so the web side is not ruled either.",
+      "fix": "Either make D8 an explicit owner decision that blocks v0.1 (add it to section 9 with options and a before/after), or write signals.json's first rule as 'the platform's contrast override, where the product's declaration opts in' and make the product test conditional on that declaration."
+    },
+    {
+      "id": "F10",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 2.4 T1 (line 169); section 8.2 last-but-two bullet (lines 1197-1198); section 8.3 step 8 test (line 1215)",
+      "issue": "The blueprint says the reference's D3 (how strict the literal guard is) 'is the owner's', but its trigger T1 and step 8's test ('the literal guard's counts only fall') assume D3 option A (frozen per-file counts that only fall). Under D3 option C (colours only) there are no Scale(n) or font counts to fall, so T1 has no signal.",
+      "evidence": "XADDIN-DESIGN-REFERENCE.md:2086-2094 (D3 options A frozen counts, B zero tolerance, C colours only; no 'Decided' line).",
+      "fix": "Say 'assuming D3 option A' at T1 and in step 8, or define T1 by the event alone ('Xadd-in's first pull request that moves a size, radius, type size or motion to a role')."
+    },
+    {
+      "id": "F11",
+      "severity": "must_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 7.7, last bullet 'Oxygen's own licence' (lines 1147-1149)",
+      "issue": "A licence statement with no source and no 'unverified' mark: 'While Oxygen is private and the owner's own, it needs none.' It is also incomplete. The bullet says only 'generated values' reach public ScrapeX, but section 5.1 commits the bootstrap tools/oxygen/oxygen_pin.py (code written in Oxygen) into every product, ScrapeX included, and ScrapeX is public under 'MIT License'. Which licence that code and the generated files carry once they sit in a public MIT repository is a decision for the owner. The blueprint settles it with an unsourced sentence. The hard rule is 'Never guess a licence'.",
+      "evidence": "OXYGEN-BLUEPRINT.md:769 (`tools/oxygen/oxygen_pin.py` | the bootstrap, itself a generated output, in each product), :1241 ('ScrapeX is public'); ScrapeX/LICENSE:1 'MIT License'; facts-distribution.md:54 (L20: ScrapeX is public; Xadd-in and mbi-skills are private); Xadd-in has no LICENSE at its root (checked).",
+      "fix": "Mark the sentence 'unverified (general knowledge)' or source it, and put a short decision to the owner, with effort, risk, impact and maintenance: (a) Oxygen stays unlicensed, and the files it commits into ScrapeX are covered by ScrapeX's MIT licence by inclusion, said in the generated header; (b) Oxygen takes a licence of his choice now, named in each generated header; (c) the bootstrap is kept out of public products, and their CI fetches it at the pin. Each option needs a before/after for ScrapeX's public repository."
+    },
+    {
+      "id": "F12",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 7.7 'Never ship a licence a product cannot carry' (line 1142); section 4.3 Json.NET Schema row (line 662)",
+      "issue": "Section 7.7 says 'AGPL-3.0' and cites facts-runtime §1.1. That fact quotes only 'the GNU Affero General Public License', with no version. The version is correct, but the source the blueprint cites does not carry it.",
+      "evidence": "facts-runtime.md:52; https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json.Schema/master/LICENSE.md (fetched 2026-11-30): 'under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License'; 'In addition to this license, Json.NET Schema is offered under a commercial license.'",
+      "fix": "Quote that line with its URL in section 7.7 and in the 4.3 row."
+    },
+    {
+      "id": "F13",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 6.1 step 6 (line 927); skill sketch 'Using it before it is released' (line 976); section 5.6 row 'a product pinned to an unreleased Oxygen commit' (line 893)",
+      "issue": "The safety of 'use it before it is released' is overstated, and section 6.3 contradicts it. Step 6 says the red online check means the product 'cannot merge', and the skill sketch calls it 'the lock'. Blocking a merge on a red check needs branch protection with a required status check. On private repositories that comes with GitHub Pro, and the owner's plan was not checked. Xadd-in, the first consumer, is private. Section 6.3 itself says 'this review is a process, not a lock'.",
+      "evidence": "facts-distribution.md:753 (E46: GitHub Pro adds, in private repositories, 'Protected branches', 'Code owners' and 'Required pull request reviewers'; 'Which plan the owner has was not checked'); facts-distribution.md:54 (L20: Xadd-in is private); OXYGEN-BLUEPRINT.md:1017-1021, :1451 (Q1).",
+      "fix": "Write: 'red by design; it blocks the merge only where branch protection requires the check (GitHub Pro for a private repository, Q1); otherwise it is a visible stop sign the owner must not merge past.' Add the same note to R5 and Q1, and change 'the red online check is the lock' in the skill sketch to match."
+    },
+    {
+      "id": "F14",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 8 opening (lines 1153-1155) against section 8.1 tools row (line 1173) and section 3.7 'Probe packs' (lines 535-541)",
+      "issue": "The first version breaks its own scope sentence, 'The first version moves in only what exists today and what Xadd-in's first need consumes'. v0.1 ships 'the CLI of 4.4 (without propagate)'. That includes scaffold kinds for palette, hybrid, pattern, mandate and output (palettes and hybrids wait for T4, patterns for T9, mandates for T11), plus triage and per-product impact. The probe packs also go beyond judge G9's four (a second system, a palette, a broken system, a palette with a non-colour key): the blueprint adds a hybrid probe and a no-decision probe. So v0.1 must implement hybrid composition before any non-colour family exists (T1) and before any hybrid is allowed (T4). This contradicts section 8, 'engineered enough', and the judge's graft list.",
+      "evidence": "OXYGEN-BLUEPRINT.md:679 (scaffold kinds), :682 (triage), :1173 ('the CLI of 4.4 (without `propagate`)'), :537-538 (hybrid probe); judge.md:258 (G9 lists four probes, none a hybrid); judge.md:105 (A15: machinery 'no product needs yet').",
+      "fix": "Either stage the extras by trigger (scaffold kinds and the hybrid probe at T4/T9/T11, triage when the owner first asks), or rewrite section 8's sentence to say v0.1 also builds the N-system machinery proven by probes, and price that extra in Decision 2's effort column."
+    },
+    {
+      "id": "F15",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 3.3 (lines 299-301), section 3.6 'follow Supabase to a newer commit' (line 449), section 7.6 (lines 1118-1125), section 8.4 step 4 (lines 1235-1236), section 10.1 (no row)",
+      "issue": "DRY and drift in the interim, not named anywhere. From v0.1 until ScrapeX joins, Supabase is read in two places: Oxygen's ported readers pinned in systems/supabase/system.json, and ScrapeX's own readers pinned in design/supabase.NOTICE.txt. Two copies of one piece of knowledge, and a re-pin in Oxygen would put Xadd-in and ScrapeX on different Supabase commits with nothing to notice. That breaks 'one reference for all projects' in silence. The linkage plan already named the reverse coupling.",
+      "evidence": "OXYGEN-BLUEPRINT.md:1235-1236 ('retire into Oxygen's derive step, so Supabase is read in one place', only at ScrapeX's step 4); ScrapeX/tools/read_supabase_tokens.py:129-134 (ScrapeX's pin comes from its own NOTICE); C:/Users/Muham/Desktop/mbi/out/design-reference-drafts/MBI-SKILLS-LINKAGE.md:433-434 ('a ScrapeX re-pin would silently re-pin Xadd-in').",
+      "fix": "Add a risk row and a rule. Until ScrapeX joins, an Oxygen re-pin of Supabase opens a ScrapeX issue (or waits for ScrapeX's session), and an Oxygen test records the pin ScrapeX's NOTICE holds at a pinned ScrapeX commit, so a divergence is visible. Name the end state as 8.4 step 4."
+    },
+    {
+      "id": "F16",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 7.4 'Computed, not guessed' and 'The number is written by the tool' (lines 1089-1097) against Decision 9 (lines 1409-1417), section 2.4 T3 (line 171) and section 8.4 steps 3 and 6 (lines 1233-1239)",
+      "issue": "Two rules collide, and the tool behaviour that would reconcile them is never stated. Section 7.4 makes a removed or renamed name a computed MAJOR, fails CI on a lower declared kind, and has 'intent' set the version to main's version 'bumped by the kind'. From 0.y.z that gives 1.0.0. Decision 9 A says 1.0.0 comes only when a second product pins, and that in 0.y.z the single product 'absorbs early changes'. Section 3.6 already schedules role and look removals as MAJOR. The order is also off: T3 and Decision 9's after-scenario put 1.0.0 at ScrapeX's pin, but section 8.4 has ScrapeX's theme blocks become generated output (it pins) at step 3, and cuts 1.0.0 at step 6.",
+      "evidence": "OXYGEN-BLUEPRINT.md:678 ('sets `ledger/version.json` to `main`'s version bumped by the kind'), :1090-1093, :1106-1107, :1413 ('one product ... absorbs early changes'), :1416-1417 ('when ScrapeX pins, the release is 1.0.0'), :1233, :1239; facts-distribution.md:385-387 (stay on 0.y.z until a second consumer, 'the owner's decision').",
+      "fix": "State the 0.y.z rule the tool applies. For example: while the major is 0, a computed MAJOR raises y and a computed MINOR raises z. Or accept that the first breaking change cuts 1.0.0 and change Decision 9. Then align section 8.4 so the release ScrapeX first pins is the one Decision 9 names."
+    },
+    {
+      "id": "F17",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md header (line 13), section 3.7 goldens row (line 475), section 2.5 (line 193), section 7.2 (lines 1071-1075); no section places the reference",
+      "issue": "The largest body of reference material produced so far has no destination. That material is XADDIN-DESIGN-REFERENCE.md (2,974 lines), its sources file, the linkage plan, and the fact store with its tools. It stays in C:/Users/Muham/Desktop/mbi/out/design-reference-drafts, which is in no repository, on a machine that loses power without warning. Yet v0.1's goldens are 'copied ... with their fact ids, since the drafts folder is in no repository', so a versioned test cites ids from an unversioned folder on one machine. Section 2.5 bars paths from one machine from Oxygen, and the owner asks that every piece of code have a reference. The blueprint never says which parts are portable and belong in Oxygen (WinForms platform facts, the gap register at :2758) and which are Xadd-in's own (its decisions).",
+      "evidence": "OXYGEN-BLUEPRINT.md:13, :475; ls of C:/Users/Muham/Desktop/mbi/out/design-reference-drafts (XADDIN-DESIGN-REFERENCE.md, XADDIN-DESIGN-SYSTEM-SOURCES.md, MBI-SKILLS-LINKAGE.md, facts/, tools/, parts/); memory/xaddin-design-system-supabase.md:17 ('The drafts ... are kept in C:\\Users\\Muham\\Desktop\\mbi\\out\\design-reference-drafts').",
+      "fix": "Add a decision or a v0.1 step that places the drafts under version control. Options: the portable parts into Oxygen's platforms/winforms/ and sources/, with Xadd-in's D-decisions into Xadd-in's docs/design-system/; or everything into Xadd-in first. Give effort, risk and a before/after. Make each golden self-describing (formula line, inputs, method B-001), so it does not rest on an unversioned id."
+    },
+    {
+      "id": "F18",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 5.3 offline check (line 821), section 4.3 (jsonschema 'Oxygen CI only', CPython 'the standard library only on every path a product runs'), section 2.2 schemas/oxygen/ (line 138)",
+      "issue": "One piece of knowledge, two implementations, and nothing holds them equal. The bootstrap checks a product's declaration with 'the rules the bootstrap carries for its release (schema, switch classes)', using the standard library only. Oxygen's CI validates the same declaration against schemas/oxygen/ with jsonschema. That conflicts with P1 'One writer per piece of knowledge' and the owner's DRY rule.",
+      "evidence": "OXYGEN-BLUEPRINT.md:66 (P1), :138, :641-643, :821.",
+      "fix": "Generate the bootstrap's declaration rules from schemas/oxygen/ in the build, or run both validators over one shared set of valid and invalid declaration fixtures in Oxygen's CI, with a test that fails when they disagree."
+    },
+    {
+      "id": "F19",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 1 (lines 43-45), section 2.4 T4 (line 172), Decision 1 and Decision 7 (lines 1252, 1258)",
+      "issue": "The blueprint does not say plainly how far v0.1 meets the owner's headline requirement. With its own recommendations (Decision 1 A: nothing in v0.1; Decision 7 A: Follow Office only), v0.1 ships no user-visible choice in any product, so «اعمل option فى كل برنامج ...» is met in machinery and probe tests only. T4, the trigger for a second look, is 'a product asks for a second look, and the owner has ruled Decision 1', but the owner's requirement already is that request. So what starts the first real switch, and what it costs, is left vague.",
+      "evidence": "OXYGEN-BLUEPRINT.md:172, :1199 ('No visible switch'), :1252, :1258, :1460 (Q10 deferred to T4); judge.md:153 (the requirement carries the heaviest weight, 20%).",
+      "fix": "Add one sentence to sections 1 and 8: 'v0.1 offers users no choice; it proves the machinery.' Replace T4 with the concrete path and its cost: Decision 1, then Q10 (which system, licence read at a pin), then the reader, map, gap rows and departures (M), then T2 (stored choice), then Xadd-in's picker. Add a before/after of the first real switch."
+    },
+    {
+      "id": "F20",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 6.1 step 3 (line 924), section 6.2 'One sentence for design-the-experience' (lines 987-991), section 4.4 CLI and bootstrap (lines 671-695)",
+      "issue": "Gap in the growth loop. Step 3 has a product session design from 'Supabase at its pin first', and the proposed sentence for design-the-experience says 'the design system at its pin is read from Oxygen'. But Oxygen stores only the reader's token declarations (systems/supabase/upstream/). Neither the CLI (read-upstream rewrites upstream/) nor the bootstrap (fetch reads Oxygen) checks out Supabase's components, docs and Studio sources that a design study reads. Xadd-in has no checkout tool, and ScrapeX's tool reads the pin from ScrapeX's own NOTICE. The linkage plan put exactly this choice to the owner, and the blueprint drops it.",
+      "evidence": "ScrapeX/tools/checkout_supabase_pin.py:9-12, :52-55 (pin and cache bound to ScrapeX); memory/xaddin-design-system-supabase.md:20 ('ScrapeX's tools/checkout_supabase_pin.py builds the sparse checkout'); MBI-SKILLS-LINKAGE.md:425-435 (options (a) and (b) for Xadd-in's checkout); OXYGEN-BLUEPRINT.md:673, :688-695.",
+      "fix": "Add an Oxygen command to v0.1, for example 'upstream-checkout <system> [paths]', ported from ScrapeX's tool with its origin and reading the pin from system.json. Name it in the oxygen profile template. Or keep ScrapeX's tool and pass the pin explicitly, with the coupling risk the linkage plan names. Reword the design-the-experience sentence to match."
+    },
+    {
+      "id": "F21",
+      "severity": "should_fix",
+      "location": "OXYGEN-BLUEPRINT.md section 2.3, consumers/registry.json row (line 163), against section 5.5 credentials (lines 868-873) and section 8.3 step 2 (line 1209)",
+      "issue": "A credential is missing from the plan. Oxygen's CI is to check that 'each entry's declaration exists and validates (online, with the reader credential)'. The only v0.1 credential is a PAT with Contents: read on Oxygen, stored in each product. Reading private Xadd-in's oxygen.json from Oxygen's CI needs a credential with read on Xadd-in, stored in Oxygen. No section plans one before the T3 writer App.",
+      "evidence": "OXYGEN-BLUEPRINT.md:163, :868-873 ('a fine-grained personal access token with Contents: read on Oxygen only, stored as a secret in each product'), :1209 ('store it as a secret in Xadd-in'); facts-distribution.md:740 (E33: fine-grained tokens can be limited to specific repositories).",
+      "fix": "Either name this second read credential in sections 5.5 and 8.3 step 2 (the owner creates it, Contents: read on the consumers, stored in Oxygen), or move the registry's online check to T3, when the writer App can read the products, and keep only the offline schema check in v0.1."
+    },
+    {
+      "id": "F22",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md Decision 6 (lines 1368-1380), section 10.2 Q1 (line 1451)",
+      "issue": "The running cost of CI on a private repository is missing from the option that decides visibility. Oxygen's CI runs Windows and Ubuntu, with two Python versions and two compiles, and every product adds an online-check job (Xadd-in's on windows-2022). Public repositories run standard runners free.",
+      "evidence": "https://docs.github.com/en/billing/concepts/product-billing/github-actions (fetched 2026-11-30): included compute '$12 USD per month for GitHub Free and $18 USD for GitHub Pro'; 'The included compute usage is expressed as a monetary amount'; Windows 2-core $0.010 per minute against Linux $0.006; 'The use of standard GitHub-hosted runners is free: ... In public repositories'.",
+      "fix": "Add the Actions cost to Decision 6's maintenance column and to Q1, and measure minutes per Oxygen pull request after pull request 1."
+    },
+    {
+      "id": "F23",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 5.3, last paragraph (lines 828-830); Decision 4 (lines 1333-1348)",
+      "issue": "Bringing Python into a C# repository's CI, plus a committed Python file, is 'accepted deliberately' with a reason, but it is never offered as a choice. Xadd-in holds no Python file today, and its tests are xUnit.",
+      "evidence": "judge.md:91 (A1: Xadd-in holds no Python file); Xadd-in/.github/workflows/ci.yml:56-77 (the test step runs `dotnet test` over every project); OXYGEN-BLUEPRINT.md:828-830.",
+      "fix": "In Decision 4, name the alternative (the offline hash check as an xUnit test in the product, the online regeneration in Python), and price its DRY cost against the blueprint's own argument."
+    },
+    {
+      "id": "F24",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 3.8 (lines 572-573); section 8.1 decisions/ row (line 1169); section 7.2 decisions row (line 1069)",
+      "issue": "The founding direction's Arabic words carry no citation. Section 7.2 requires each decision file to record 'where (issue or comment URL)'. The direction was given in a session, so v0.1's first decision file has no URL to cite. ScrapeX's provenance rule separates a relay from a first-hand record.",
+      "evidence": "OXYGEN-BLUEPRINT.md:572-573, :1069, :1169; judge.md:153 quotes the words as 'in his own words in this run'; ScrapeX/docs/archive/RULINGS.md:3785-3788 ('A session was told he said this' and 'the session he said it to wrote it down' are different claims).",
+      "fix": "Cite the source of the words (judge §3, this run), and plan where they get a URL before decisions/ quotes them: an Oxygen issue the owner opens or confirms in pull request 1."
+    },
+    {
+      "id": "F25",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 2.2 note on the DTCG schemas (lines 148-150), P6 (line 71)",
+      "issue": "P6 keeps the network out of product builds only. Oxygen's own CI fetches the DTCG schemas from designtokens.org on every run, so an outage, or a corrected file at the same URL (the SHA-256 check then fails), turns Oxygen red with no Oxygen change. The blueprint does not name this dependency.",
+      "evidence": "OXYGEN-BLUEPRINT.md:148-150, :611; facts-standards.md:99 (the schemas were downloaded from https://www.designtokens.org/schemas/2025.10/ on 2026-11-30).",
+      "fix": "Name the dependency in P6 or R-risks. Cache the schemas by their SHA-256 in CI, and treat a changed upstream file as a sources/register.json update the owner reviews."
+    },
+    {
+      "id": "F26",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 4.6 'Translucent roles' (lines 739-740), section 10.2 Q6 (line 1456), section 8.3 steps 6-8 (lines 1213-1215)",
+      "issue": "The order of work does not fit the open question. v0.1 fixes the C# output as ARGB only (step 6), and Q6 (whether Oxygen also emits opaque composites) is to be 'decided in Xadd-in's adoption with the owner'. But the adoption runs on a released v0.1 (step 8). Several roles that replace native fills are translucent, for example --field for DialogTheme.FieldFill, and a native BackColor takes no transparency. So if Q6 lands on composites, the adoption needs a v0.2 first, or Xadd-in composites in its own code: a second implementation of compositing, against 'value correctness and contrast are proved once, in Oxygen'.",
+      "evidence": "XADDIN-DESIGN-REFERENCE.md:1604 ('`--field` · `--control-raised` | Field · ControlRaised (ARGB) | DialogTheme.FieldFill'); facts-runtime.md:76 ('`BackColor` takes no transparency unless `ControlStyles.SupportsTransparentBackColor` is set'); OXYGEN-BLUEPRINT.md:543-544, :1456.",
+      "fix": "Settle Q6 before pull request 4 (it is the owner's call, with the blueprint's own recommendation: composites for the declared pairs), or state that the adoption composites nothing natively until v0.2."
+    },
+    {
+      "id": "F27",
+      "severity": "optional",
+      "location": "OXYGEN-BLUEPRINT.md section 4.6 'The IE inspector' (lines 741-742)",
+      "issue": "The blueprint settles, without mentioning the alternative, that the IE inspector's literal-hex CSS stays product code. facts-standards recommended a 'literal CSS' output from Oxygen next to the modern CSS. Both are defensible, but the choice is not shown with its reason against the fact file.",
+      "evidence": "facts-standards.md:288 ('Xadd-in needs a variable-free CSS output ... The pipeline needs a \"literal CSS\" output (hex values) next to the modern CSS'); Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:24.",
+      "fix": "Add one line naming the alternative (a literal-CSS emitter in Oxygen) and why product code wins for one IE host, with the trigger that re-opens it (a second product with a variable-free HTML host)."
+    }
+  ],
+  "summary": "The blueprint is sound in its spine and well sourced: 62 of 68 sampled claims hold, every tool licence, version and spec status in 4.1 and 4.3 checks out, and R-74/R-85 are put to the owner as Decision 1 with their history. Findings: 1 must_fix, 16 should_fix, 10 optional. The must_fix is the unsourced statement that Oxygen 'needs' no licence, while its bootstrap enters public, MIT-licensed ScrapeX. The weightiest should_fix items: a departure rule that contradicts ScrapeX's ruled precedent while claiming consistency (F06); a 'lock' that is no lock on a private repository without GitHub Pro (F13); a versioning rule that would cut 1.0.0 at the first breaking change, against Decision 9 (F16); the design reference itself left with no versioned home (F17); and the D8 contrast override written into the v0.1 contract while D8 is open (F09).",
+  "severity_counts": {
+    "should_fix": 16,
+    "optional": 10,
+    "must_fix": 1
+  },
+  "completed": "2026-11-30"
+}

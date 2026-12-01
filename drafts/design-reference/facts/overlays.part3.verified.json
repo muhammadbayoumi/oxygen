@@ -1,0 +1,1063 @@
+{
+"slice": [
+186,
+277
+],
+"gathered_summary": "Group D2 covers Supabase's overlay, feedback and display components at pin 86c813ec. Sources read: packages/ui (shadcn atoms on Radix, cmdk, vaul and sonner), packages/ui-patterns, the Studio helpers that are in the checkout, and the design-system docs. Main findings for a desktop add-in:\n\n(1) There are four surface families. Modal dialogs use the app background (bg-dash-sidebar, which is --background) over a scrim of black at 40% with a 4px blur. Floating overlays (popover, menus, command, toasts) use bg-overlay with border-overlay. Tooltips use bg-alternative. Sheets and SidePanel use bg-popover.\n\n(2) The docs define a ladder of modals. Alert Dialog is for critical confirmations that fit in one paragraph: it cannot be dismissed by clicking outside, its footer is Cancel then the action, and an async action blocks dismissal until it settles. Confirmation Modal is for confirmations that need more context and has two equal-width buttons. Text Confirm Dialog makes the user type an exact string for highly destructive actions. Dialog is for bespoke, dismissible flows. Sheet is for long forms and opens from the right. A dirty form keeps every way of dismissing it, and each one routes through a discard AlertDialog ('Keep editing' / 'Discard changes').\n\n(3) The docs also define a ladder of feedback. Field errors appear next to the field. Submission failures appear inline near the actions. A blocked surface gets an Admonition or ErrorDisplay. Toasts are only for non-blocking feedback or for confirming an operation whose surface has gone; they last 4000 ms and have a close button.\n\n(4) There are two kinds of empty state. The presentational kind is a dashed box with an active-language title, and any repeated button uses the default style. The informational and zero-results kind looks like the populated view: a table shows one row with dimmed headers. A missing route gets a centred Admonition.\n\n(5) Table has one density: a 40px header and 16px cell padding, so a single-line row is about 52px. Actions go in the last column, with extra actions in an overflow menu.\n\nEvery rule in modality, empty-states, tables, navigation and layout is a separate fact. Pixel values use Tailwind v4 defaults because the tailwindcss package is not in the checkout. The pixel sizes of Button, focus return, toast position and width, and guidance on table density are honest gaps.",
+"verifier_summary": "Slice 3 (D2-187 to D2-277, 91 facts: copy cross-references and the modality, empty-state, table, navigation and layout rules) was checked line by line against the pin. Nothing is refuted: every claim is in the cited docs or code, and the one code-derived value set in the slice (PageContainer 768 / 1200 / 1600px / none, px-6 rising to xl:px-10) is exact. Nine facts are corrected. D2-187 turned 'state consequences clearly' into 'say whether it can be undone', but the guide marks 'This action is permanent. Continue?' as bad. D2-196, D2-251 and D2-254 hardened 'should', 'prefer' and 'avoid' into 'must', 'use' and 'do not'. D2-218 turned a description of the demo's API shape into an instruction. D2-223 narrowed 'active language' to a create-verb title. D2-243 dropped 'not yet'. D2-260 and D2-261 carried px values that their cited docs lines do not hold, so they now also cite PageContainer. Seventeen missed facts add what a WinForms build needs and the gatherer left out: (1) the px metrics of the page chrome: PageHeader, PageSection, PageBreadcrumbs with the Breadcrumb atoms, and PageNav with NavMenu, whose dir is hard-coded to ltr; (2) PageContainer's fourth size (large) and its breakpoints; (3) the generic discard dialog (384px, 'Discard changes?') against Studio's (320px, with an 'Are you sure' description that the copy guide calls bad); (4) the empty-table header 'dimming', which does nothing at the pin, because foreground-lighter and foreground-muted both resolve to --tertiary-foreground (#696969 light / #989a99 dark, computed here and matching ScrapeX/design/tokens.css); (5) NoSearchResults, and the informational, Data Grid and missing-route empty-state examples; (6) the Data Table and Data Grid demos, where Table hover and selected rows share --muted; (7) the list, full-width logs and settings-parent layout examples; (8) the copy guide's green success banner, which is not Sonner's neutral success toast. Px values rest on Tailwind v4 defaults (spacing, breakpoints, container sizes, radius), which are not in the checkout and which packages/config does not override. Studio overrides the text sizes (text-sm 13px, text-base 15px, text-xl 18px, text-2xl 22px), so both values are given. Every hex was computed from semantic.css with the theme inputs and agrees with ScrapeX/design/tokens.css. D2-M3-004 narrows the silent topic on Tabs guidance (NavMenu does have a usage rule), but the topic is not overturned, because nothing compares Tabs with NavMenu.",
+"facts": [
+{
+"id": "D2-187",
+"facet": "Copy (cross-reference)",
+"element": "confirmation dialogs",
+"claim": "Confirmation copy names the action, usually as a question, and states its specific consequence, instead of a bare 'Are you sure?' or a generic 'This action is permanent. Continue?'. The good examples are 'Delete this project? This action cannot be undone and will permanently delete all data.' and 'Revoke this API key? Applications using this key will stop working immediately.' It uses active voice, with the action as the subject: 'Deleting this project will remove all data', not 'All data will be removed if this project is deleted'.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:193-209",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "copywriting.mdx:195-202 heads the rule 'State consequences clearly'. It lists 'This action is permanent. Continue?' as bad even though that line says the action cannot be undone. Only one of the two good examples mentions reversibility; the other states the impact ('Applications using this key will stop working immediately'). So the rule is the named action plus its specific consequence, not 'whether it can be undone'. Active voice: lines 204-209."
+},
+{
+"id": "D2-188",
+"facet": "Copy (cross-reference)",
+"element": "loading labels",
+"claim": "Loading text describes what is happening and repeats the action's verb ('Deleting project...' for Delete project, 'Saving changes...' for Save changes), never 'Please wait...', 'Processing...' or 'Loading...'. ConfirmationModal's confirmLabelLoading prop serves this pattern.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:174-191; packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:28,161",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-189",
+"facet": "Copy (cross-reference)",
+"element": "empty, error and success copy",
+"claim": "Empty states say what is missing, then how to add it, and include the action. Errors say what went wrong, then how to fix it; they are specific and avoid blame or apology. Success messages confirm what happened (for example 'API key revoked') rather than a bare 'Success!'.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:64-98,156-172",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-190",
+"facet": "Modality (rules)",
+"element": "definition",
+"claim": "Modal elements interrupt the user's current task to ask for input, a decision or focused attention. They sit at the top of the visual stack and, by default, make everything beneath them inactive.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-191",
+"facet": "Modality (rules)",
+"element": "frequency",
+"claim": "Because modal elements are highly interruptive, use them sparingly.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:8",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-192",
+"facet": "Modality (rules)",
+"element": "typical uses",
+"claim": "Typical uses are: requiring confirmation from the user; requiring an ephemeral form submission before an action can complete; alerting or slowing the user down before a destructive action.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:10-12",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-193",
+"facet": "Modality (rules)",
+"element": "two forms",
+"claim": "Modality takes two main forms: Dialogs and Sheets.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:14-17",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-194",
+"facet": "Modality (rules)",
+"element": "dialog vs sheet",
+"claim": "General rule: use dialogs for short, focused tasks and sheets for longer forms or more detailed views.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:19",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-195",
+"facet": "Modality (rules)",
+"element": "what a dialog is",
+"claim": "Dialogs are centred overlays used for short, focused tasks.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:23",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-196",
+"facet": "Modality (rules)",
+"element": "Reiterative",
+"claim": "The dialog header and the confirmation button text should match the action and flow on from the entry point that opened the dialog.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:25",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "modality.mdx:25 reads 'Dialog header and confirmation button text and should match the action and flow on from the entry point.' The source says 'should', not 'must'."
+},
+{
+"id": "D2-197",
+"facet": "Modality (rules)",
+"element": "Simple",
+"claim": "No layered elements such as subtitles or admonitions unless necessary; put all the focus on the actions that get the user out of the dialog.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:26",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-198",
+"facet": "Modality (rules)",
+"element": "Accessible",
+"claim": "Always provide clear labels and descriptions through semantic HTML and the correct ARIA attributes, and make sure keyboard navigation works.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:27",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-199",
+"facet": "Modality (rules)",
+"element": "Alert Dialog choice",
+"claim": "Alert Dialog is the preferred starting point for critical confirmations that can be explained in one short paragraph. It confirms or acknowledges a critical action with a clear decision.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:33,40",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-200",
+"facet": "Modality (rules)",
+"element": "Text Confirm Dialog choice",
+"claim": "Text Confirm Dialog requires a typed response before the action enables: the user types an exact confirmation string, a deliberate speed bump for highly destructive actions. The confirm action stays disabled until the input matches.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:34,46",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-201",
+"facet": "Modality (rules)",
+"element": "Confirmation Modal choice",
+"claim": "Confirmation Modal is a convenience wrapper with a more flexible body, for confirmations that need more than one paragraph: extra context, callouts or simple form elements.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:35,52",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-202",
+"facet": "Modality (rules)",
+"element": "Dialog choice",
+"claim": "Dialog is the general-purpose modal for bespoke flows such as forms, pickers and non-critical interactions where dismissal is acceptable.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:36,58",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-203",
+"facet": "Modality (rules)",
+"element": "what a sheet is",
+"claim": "Sheets are dialogs presented as side panels. Use them for content larger than a few fields, or when a centred dialog would feel cramped.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:64",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-204",
+"facet": "Modality (rules)",
+"element": "sheet uses",
+"claim": "Use sheets for multi-field forms, editors, settings panels and detailed views.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:66",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-205",
+"facet": "Modality (rules)",
+"element": "sheet side",
+"claim": "Prefer the default: sheets slide in from the right unless there is a strong reason to use another side.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:67",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-206",
+"facet": "Modality (rules)",
+"element": "sheet structure",
+"claim": "Group sheet content into header, sections and footer so the user can scan and act quickly.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:68",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-207",
+"facet": "Modality (rules)",
+"element": "sheet modality",
+"claim": "Sheet is modal by default and blocks interaction with the underlying page.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:74",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-208",
+"facet": "Modality (rules)",
+"element": "dirty form: keep dismissal affordances",
+"claim": "When a dialog or sheet contains a form, keep every normal way of dismissing it enabled: backdrop click, the Escape key, the close icon and the footer Cancel button.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:80-82",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-209",
+"facet": "Modality (rules)",
+"element": "dirty form: decision flow",
+"claim": "When the user tries to close: if the form is clean, close immediately; if it is dirty, show a discard-confirmation dialog, in which 'Keep editing' returns to the form and 'Discard changes' closes the dialog and resets the form.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:84-90",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-210",
+"facet": "Modality (rules)",
+"element": "dirty form: intercept",
+"claim": "Intercept close attempts from onOpenChange.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:94",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-211",
+"facet": "Modality (rules)",
+"element": "dirty form: Cancel routing",
+"claim": "Route the footer Cancel button through the same close guard.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:95",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-212",
+"facet": "Modality (rules)",
+"element": "dirty form: separate dialog",
+"claim": "When the form is dirty, render a separate discard-confirmation dialog.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:96",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-213",
+"facet": "Modality (rules)",
+"element": "dirty form: button naming",
+"claim": "Keep Cancel non-destructive. Label one-click destructive exits 'Discard' or 'Discard changes'.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:97",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-214",
+"facet": "Modality (rules)",
+"element": "dirty form: scope of the guard",
+"claim": "Guard only controlled close attempts; do not try to block route changes or arbitrary unmounts.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:98",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-215",
+"facet": "Modality (rules)",
+"element": "dirty form: route-driven dismissal",
+"claim": "If dismissal is driven by a route change or tied to page unload, use a navigation guard that reuses the same discard-confirmation UI, instead of extending the dialog or sheet close guard.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:99",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-216",
+"facet": "Modality (rules)",
+"element": "Studio implementation",
+"claim": "In Studio code, prefer DiscardChangesConfirmationDialog with useConfirmOnClose({ checkIsDirty, onClose }): pass handleOpenChange to the Sheet or Dialog's onOpenChange, confirmOnClose to the Cancel button (variant default), and modalProps to the discard dialog rendered inside the Sheet.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:101-125",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-217",
+"facet": "Modality (rules)",
+"element": "form state reading",
+"claim": "Always destructure react-hook-form's formState values (for example isDirty); otherwise they will not update.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:107-110",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-218",
+"facet": "Modality (rules)",
+"element": "generic implementation",
+"claim": "Outside Studio, where the Studio-only helpers are unavailable, recreate the same behaviour with AlertDialog. The sheet-confirm-on-close demo shows the same flow and the same API shape (confirmOnClose, handleOpenChange, modalProps).",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:127-132",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "modality.mdx:129-130: 'If Studio-only helpers are unavailable, recreate the same behavior with AlertDialog.' and 'The demo below shows the same flow and API shape (confirmOnClose, handleOpenChange, modalProps).' The doc describes the demo's API shape; it does not tell readers to keep it."
+},
+{
+"id": "D2-219",
+"facet": "Empty states (rules)",
+"element": "definition",
+"claim": "Empty states convey that there is nothing to list, perform or display on the current page, and ideally give the user a clear action to take.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-220",
+"facet": "Empty states (rules)",
+"element": "two no-data cases",
+"claim": "When there is no data, the empty state is one of two kinds: the initial state (no data to begin with) or zero results (no data after a search or filter).",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:12-15",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-221",
+"facet": "Empty states (rules)",
+"element": "initial state presentation",
+"claim": "How the initial state is presented depends on the list's context and the kind of data it holds. Pay attention to the path to the empty state and to any layout shift along the way.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:17-19",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-222",
+"facet": "Empty states (rules)",
+"element": "presentational initial state",
+"claim": "When the user may be meeting a feature for the first time and would benefit from light education or onboarding, use Empty State Presentational and emphasise an action they can take.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:21-23",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-223",
+"facet": "Empty states (rules)",
+"element": "active language",
+"claim": "Use active language in presentational empty states, for example 'Create a vector bucket' instead of 'No vector buckets found'; in the presentational demo that phrase is the title. The 'No … found' wording is more appropriate in table-based presentations.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:27; apps/design-system/registry/default/example/empty-state-presentational-icon.tsx@86c813ec:10",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "empty-states.mdx:27 states the rule as 'use active language' and gives one example. It does not say 'title' or limit the wording to a create verb. The example phrase is the title in empty-state-presentational-icon.tsx:10."
+},
+{
+"id": "D2-224",
+"facet": "Empty states (rules)",
+"element": "informational initial state",
+"claim": "For data-heavy lists, or lists that gain nothing from extra information, show the initial state in the same presentation the list has when it holds data, as in the zero-results case.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:29-33",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-225",
+"facet": "Empty states (rules)",
+"element": "after a loading state",
+"claim": "An empty state will usually appear after a loading state; plan for layout shift and button placement during and after that transition.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:35",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-226",
+"facet": "Empty states (rules)",
+"element": "zero results match the data state",
+"claim": "A data-heavy presentation with zero results should broadly match its look when it has data, so the transition between the two states is seamless.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:37-39",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-227",
+"facet": "Empty states (rules)",
+"element": "table with zero results",
+"claim": "A Table with zero results shows a single row. Dulling the TableHead text colour and removing the TableCell hover state further signal that there is no usable data.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:41-45",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-228",
+"facet": "Empty states (rules)",
+"element": "Studio pre-built zero-result components",
+"claim": "Studio has two pre-built components for these cases: No Filter Results and No Search Results. NoSearchResults shows 'No results found', a line saying the search for the given string returned nothing, and an optional 'Reset filter' default button. It is boxed (bg-surface-100, px-4 md:px-6 py-4, rounded-md, border) unless it sits inside a table cell.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:47-50; apps/studio/components/ui/NoSearchResults.tsx@86c813ec:12-40",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-229",
+"facet": "Empty states (rules)",
+"element": "Data Grid and Data Table zero results",
+"claim": "Data Grid and Data Table patterns usually fill the container's full height and width. With zero results they show a more prominent empty state with a clear title, a description and a supporting illustration; the example centres an icon, title and description over the grid.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:52-58; apps/design-system/registry/default/example/data-grid-empty-state.tsx@86c813ec:37-48",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-230",
+"facet": "Empty states (rules)",
+"element": "missing route",
+"claim": "When the user lands on a dynamic route that does not exist (such as a missing bucket or table), show a centred Admonition. The example uses type default, max-w-md, the title 'Unable to find bucket' and a 'Head back' button in the default style.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:60-64; apps/design-system/registry/default/example/empty-state-missing-route.tsx@86c813ec:9-26",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-231",
+"facet": "Empty states (rules)",
+"element": "component for presentational states",
+"claim": "For presentational empty states (initial states with value propositions and actions), use Empty State Presentational from ui-patterns; it gives a consistent structure for icon, title, description and action buttons.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:66-68",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-232",
+"facet": "Empty states (rules)",
+"element": "other scenarios",
+"claim": "For other empty-state scenarios, such as zero results and missing routes, custom components may still be appropriate, because each placement's context and needs differ.",
+"source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:70",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-233",
+"facet": "Tables (rules)",
+"element": "purpose",
+"claim": "Tables present structured data in rows and columns in a scannable way, so users can compare values, spot patterns and act on specific items.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-234",
+"facet": "Tables (rules)",
+"element": "choice factors",
+"claim": "Choose the table pattern by the complexity of the data, the interactivity required, the amount of data and the context within the page layout.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:8",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-235",
+"facet": "Tables (rules)",
+"element": "three patterns",
+"claim": "There are three patterns. Table is low-level and presentational. Data Table builds on Table and TanStack Table for rich browsing (sorting, filtering, pagination). Data Grid is a separate grid for highly interactive, spreadsheet-like surfaces and very large datasets.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:12-16",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-236",
+"facet": "Tables (rules)",
+"element": "when to use Table",
+"claim": "Use Table when you need a simple, static display and no filtering or complex behaviour.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:18-21",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-237",
+"facet": "Tables (rules)",
+"element": "when to use Data Table",
+"claim": "Use Data Table when you need sorting, pagination, filtering, search or row actions, with TanStack-powered behaviour and table semantics.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:23-26",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-238",
+"facet": "Tables (rules)",
+"element": "when to use Data Grid",
+"claim": "Use Data Grid when you need virtualization now, column resizing, or spreadsheet-like editing.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:28-32",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-239",
+"facet": "Tables (rules)",
+"element": "pattern components",
+"claim": "Data Table and Data Grid are pattern components, composed from primitives and built per use case; neither is available as a standalone component.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:34",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-240",
+"facet": "Tables (rules)",
+"element": "Table scope",
+"claim": "Table is a presentational wrapper around the HTML <table>, for a fixed, known number of rows of mostly read-only data where sorting, filtering and search are not needed or can be basic.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:36-44",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-241",
+"facet": "Tables (rules)",
+"element": "Data Table scope",
+"claim": "Data Table adds TanStack column definitions and row models to Table. Use it for large datasets that need pagination, for complex sort, filter or search, and when row selection is required.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:46-54",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-242",
+"facet": "Tables (rules)",
+"element": "Data Table limits",
+"claim": "Data Table does not yet support virtualization, resizable columns or advanced editors; these are planned as part of the consolidation with Data Grid.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:56",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-243",
+"facet": "Tables (rules)",
+"element": "Data Table composition",
+"claim": "Data Table's composition depends heavily on the use case, so there is not yet a shared Design System component for it. Follow shadcn's Data Table documentation, whose patterns map closely to the approaches Supabase follows internally.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:58-62",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "tables.mdx:60: 'We do not yet have a shared Design System component for this reason.' The gathered claim dropped 'yet'; lines 56 and 72-83 describe the planned consolidation."
+},
+{
+"id": "D2-244",
+"facet": "Tables (rules)",
+"element": "Data Grid scope",
+"claim": "Data Grid is based on React Data Grid and was adopted for Studio's Table Editor, Query Performance and other high-interaction surfaces. Use it only when you need virtualization, column resizing or complex cell editing; otherwise Data Table is simpler and more flexible.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:64-70",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-245",
+"facet": "Tables (rules)",
+"element": "future direction",
+"claim": "Data Table and Data Grid overlap significantly. The likely direction is a single TanStack-based Data Table with virtualization, resizable columns, plug-in cell editors, shared filtering and sorting utilities, shared UI patterns (horizontal and vertical filter bars, date pickers, side panels) and accessible, semantic table markup.",
+"source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:72-83",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-246",
+"facet": "Navigation (rules)",
+"element": "context",
+"claim": "Supabase's navigation is necessarily complex, because it covers several products and levels of hierarchy; the page introduces the general patterns, best practices and components.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-247",
+"facet": "Navigation (rules)",
+"element": "Nav Menu",
+"claim": "Nav Menu is a horizontal list of related views within a consistent PageLayout context, which gives clearer page-level organisation. Activating a NavMenu item should change the URL.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:10-12",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-248",
+"facet": "Navigation (rules)",
+"element": "Skip To Content",
+"claim": "Skip To Content is a keyboard-accessible skip link for apps with a persistent header and sidebar. It stays hidden until focused with Tab, then slides into view so users can jump past the navigation to the main landmark.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:14-16",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-249",
+"facet": "Navigation (rules)",
+"element": "page title order",
+"claim": "Browser page titles run most specific first: Entity | Section | Surface | Project | Org | Supabase, for example 'users | Table Editor | My Project | My Org | Supabase'.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:18-27",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-250",
+"facet": "Navigation (rules)",
+"element": "Studio title formatter",
+"claim": "In Studio, use the shared title formatter in apps/studio/lib/page-title.ts.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:31",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-251",
+"facet": "Navigation (rules)",
+"element": "Studio layouts and title prop",
+"claim": "Prefer ProjectLayout for project-scoped pages, and prefer a layout's explicit title prop when a wrapper layout exposes one.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:32-33",
+"scope": "web-specific",
+"status": "corrected",
+"evidence": "navigation.mdx:33 reads 'Prefer a layout's explicit title prop when a wrapper layout exposes one'. That is a preference, not 'use'."
+},
+{
+"id": "D2-252",
+"facet": "Navigation (rules)",
+"element": "Studio title segments",
+"claim": "Use browserTitle.section when rendering ProjectLayout directly, and browserTitle.entity for the most specific resource (table, function, query) when one is available.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:34-35",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-253",
+"facet": "Navigation (rules)",
+"element": "surface segment source",
+"claim": "Treat product as the single source of truth for the project-level surface segment of the title.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:36",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D2-254",
+"facet": "Navigation (rules)",
+"element": "no ad hoc titles",
+"claim": "Avoid assembling document.title ad hoc in individual pages or layouts.",
+"source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:37",
+"scope": "web-specific",
+"status": "corrected",
+"evidence": "navigation.mdx:37 reads 'Avoid assembling document.title ad hoc in individual pages/layouts'. The word is 'avoid', not 'do not'."
+},
+{
+"id": "D2-255",
+"facet": "Layout (rules)",
+"element": "page building blocks",
+"claim": "Build every Studio page from PageContainer, optional page chrome (PageBreadcrumbs, PageNav), PageHeader when a title block is needed, and PageSection. These components handle width, spacing and content structure so pages feel consistent.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-256",
+"facet": "Layout (rules)",
+"element": "Rule 1: breadcrumbs first",
+"claim": "Every page starts with a bordered breadcrumb row (PageBreadcrumbs) at the top, placed as a sibling above PageHeader or the page content, not inside PageHeader.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:12-14",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-257",
+"facet": "Layout (rules)",
+"element": "Rule 2: sub navigation below breadcrumbs",
+"claim": "When a page has tabs or section links, place PageNav directly under the breadcrumb row, aligned top left, also as a sibling and not inside PageHeader.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:15-17,72",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-258",
+"facet": "Layout (rules)",
+"element": "Rule 3: compact parent pages",
+"claim": "A parent page with sub navigation stays compact and omits PageHeader (no title or description); the breadcrumbs name the parent, and each child route renders its own PageHeader with meta.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:18-22",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-259",
+"facet": "Layout (rules)",
+"element": "Rule 4: width by content",
+"claim": "Pick the width by the content, not by the page type. In code, PageContainer sizes are small max-w-[768px], default max-w-[1200px], large max-w-[1600px] and full max-w-none, all mx-auto with px-6, rising to xl:px-10 (24px, then 40px).",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:23; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:9-19",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-260",
+"facet": "Layout (rules)",
+"element": "width small",
+"claim": "Use the small width for settings, forms and focused configuration, including child pages under a settings parent.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:27; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:12; apps/design-system/content/docs/fragments/page-container.mdx@86c813ec:28",
+"value": "768px max (PageContainer small = max-w-[768px])",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "layout.mdx:27 holds the usage rule but no number. The 768px is PageContainer's small size (index.tsx:12, max-w-[768px]; page-container.mdx:28). The claim and value are right; the citation lacked the value's source."
+},
+{
+"id": "D2-261",
+"facet": "Layout (rules)",
+"element": "width default",
+"claim": "Use the default width for lists, tables and detail pages that stay readable without the full viewport width.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:28; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:13; apps/design-system/content/docs/fragments/page-container.mdx@86c813ec:29",
+"value": "1200px max (PageContainer default = max-w-[1200px])",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "layout.mdx:28 holds the usage rule but no number. The 1200px is PageContainer's default size (index.tsx:13, max-w-[1200px]; page-container.mdx:29). The claim and value are right; the citation lacked the value's source."
+},
+{
+"id": "D2-262",
+"facet": "Layout (rules)",
+"element": "width full",
+"claim": "Use the full width for dense horizontal content: logs, code, editors, charts, or tables that need the viewport.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:29",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-263",
+"facet": "Layout (rules)",
+"element": "mixed widths",
+"claim": "A route can mix widths across its child pages, for example a full-width parent with a small settings tab and a full-width logs tab.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:31",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-264",
+"facet": "Layout (rules)",
+"element": "Rule 5: optional header meta",
+"claim": "Add PageHeader with PageHeaderMeta (icon, title, description, aside) only when that context helps the user. Skip it when the work area is self-explanatory, for example logs with filters and a table.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:33-36",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-265",
+"facet": "Layout (rules)",
+"element": "Rule 6: actions where the user looks",
+"claim": "Put actions where the user is already looking; the placement table that follows decides where.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:37-39",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-266",
+"facet": "Layout (rules)",
+"element": "actions: parent with sub navigation",
+"claim": "On a parent page with sub navigation, actions go in PageBreadcrumbsActions on the breadcrumb row.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:43",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-267",
+"facet": "Layout (rules)",
+"element": "actions: child page with meta and no filter row",
+"claim": "On a child page with PageHeaderMeta and no filter row, actions go in PageHeaderAside.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:44",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-268",
+"facet": "Layout (rules)",
+"element": "actions: table or list with a filter row",
+"claim": "For a table or list with a filter or search row, actions go on the right side of that row, not in the header aside.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:45",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-269",
+"facet": "Layout (rules)",
+"element": "actions: simple list",
+"claim": "For a simple list with no filter row, actions go in PageHeaderAside or PageSectionAside.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:46",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-270",
+"facet": "Layout (rules)",
+"element": "actions: compact chrome",
+"claim": "With compact chrome and no meta (for example logs), actions go on the breadcrumb row or in in-page controls such as a filter bar or toolbar.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:47",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-271",
+"facet": "Layout (rules)",
+"element": "Rule 7: section titles",
+"claim": "When a page has no PageHeader title and its content is split into several PageSections, label each section with PageSectionTitle and PageSectionDescription.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:49-52",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-272",
+"facet": "Layout (rules)",
+"element": "Settings pattern",
+"claim": "Settings pages are single-column configuration. Use size='small' or size='default' for both header and container, and group fields with PageSection. Sub navigation sits below the breadcrumbs.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:58-72",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-273",
+"facet": "Layout (rules)",
+"element": "List pattern",
+"claim": "List pages show collections of objects (tables, triggers, functions). Default to size='default', and use full when the columns need the width. With filters, actions align with the filter row; without filters, actions go in PageHeaderAside.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:84-106",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-274",
+"facet": "Layout (rules)",
+"element": "Detail pattern",
+"claim": "Detail pages split dense content into sections. Use size='default', and PageSection with orientation='horizontal' where a summary sits beside the content.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:108-110",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-275",
+"facet": "Layout (rules)",
+"element": "Full-width pattern",
+"claim": "Logs, code, editors and other dense views use size='full'. Keep the top compact: breadcrumbs, optional breadcrumb-row actions, then sub navigation if needed. Omit PageHeader when there is no title block. Page-level actions live on the breadcrumb row or in the content (filter bar, toolbar).",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:122-124",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-276",
+"facet": "Layout (rules)",
+"element": "parent with mixed child widths",
+"claim": "Some parents are full width because one child needs it. The parent's chrome stays compact (breadcrumbs, actions, sub navigation), and each child picks its own container width: overview charts full, settings small, logs and code full without extra outer padding.",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:136-138",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D2-277",
+"facet": "Layout (rules)",
+"element": "layout component set",
+"claim": "The layout components are: Page Breadcrumbs (a full-width breadcrumb row), Page Nav (a full-width sub-navigation row), Page Container (max width and padding: small, default, full and others), Page Header (an optional title block with meta, icon and aside) and Page Section (titled content blocks with section-level actions).",
+"source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:150-156",
+"scope": "platform-agnostic",
+"status": "confirmed"
+}
+],
+"missed": [
+{
+"id": "D2-M3-001",
+"facet": "Layout (rules)",
+"element": "PageHeader metrics",
+"claim": "PageHeader is a full-width flex column with gap-4 (16px) and top padding only: pt-12 (48px) for sizes default, small and large, and pt-6 (24px) for full. The default size is 'default', and there is no bottom padding. PageHeaderMeta sits in its own PageContainer of the same size, so it shares the content's max width and its 24/40px gutters. It is a column that becomes a row (justify-between, items-center, gap-4 = 16px) once that container is at least @xl (36rem = 576px) wide. PageHeaderIcon is text-foreground-light and does not shrink. PageHeaderSummary is flex-col with gap-1 (4px) and takes the free width. PageHeaderAside is flex, items-center, gap-2 (8px), shrink-0. PageHeaderTitle is an h1 with heading-title (text-2xl, tracking-tight). PageHeaderDescription is heading-subSection (text-base) in text-foreground-light. The docs example puts a 56px Card (h-14 w-14) holding a 20px icon in PageHeaderIcon, and a primary tiny Button ('Create template') in PageHeaderAside. PageHeaderAside is for page-level actions when no filter row sits above a table. PageHeaderBreadcrumb and PageHeaderNavigationTabs are legacy; new work uses PageBreadcrumbs and PageNav.",
+"value": "top padding 48px (full: 24px); gaps 16 / 4 / 8px; meta becomes a row at 576px; title text-2xl = 24px Tailwind default, 22px in Studio (--text-2xl 1.375rem), weight 600 in Studio (unlayered h1-h6 font-semibold); description text-base = 16px default, 15px in Studio, colour foreground-light = #464646 light / #bcbdbc dark",
+"source": "packages/ui-patterns/src/PageHeader/index.tsx@86c813ec:13-25,105-112,127-137,150-156,168-178,192-210,224-233; packages/config/typography.css@86c813ec:2-4,10-12; apps/studio/styles/globals.css@86c813ec:56-60,222-229; apps/design-system/content/docs/fragments/page-header.mdx@86c813ec:28,37-50,65",
+"scope": "platform-agnostic",
+"notes": "Spacing, the @xl container size, the text sizes and tracking-tight are Tailwind v4 defaults. They are not in the checkout, and packages/config/css/theme.css@86c813ec:359-377 overrides none of them; Studio overrides only the text sizes and --font-weight-normal. Hex values computed from semantic.css@86c813ec:186-193 with light.css@86c813ec:5-18 and dark.css@86c813ec:4-11; they match ScrapeX/design/tokens.css:137,563.",
+"status": "missed"
+},
+{
+"id": "D2-M3-002",
+"facet": "Layout (rules)",
+"element": "PageSection metrics",
+"claim": "PageSection puts pt-12 (48px) above every section, pb-12 (48px) below the last one, and gap-6 (24px) between its meta block and its content. orientation='vertical' (the default) stacks them as a flex column. orientation='horizontal' is a grid that becomes two columns at 1fr:2fr with gap-12 (48px) once its container is at least @3xl (48rem = 768px) wide. PageSectionMeta wraps itself in its own size container. It is a column that becomes a row (justify-between, items-center, gap-4 = 16px) at @xl (576px). In that row the summary (flex-col, gap-1 = 4px) takes the free width and centres vertically, and PageSectionAside (flex, items-center, gap-2 = 8px, shrink-0) aligns to the bottom of the description (@xl:self-end). PageSectionTitle is an h2 with heading-section (text-xl). PageSectionDescription is text-sm in text-foreground-light, with text-box-trim: trim-end so that its last line sits level with the aside. Header titles describe the page; section titles describe one distinct block of content on it. The aside example holds a default button ('Secondary') and then a primary button ('Primary Action'), both of size small.",
+"value": "48px above each section, 48px after the last, 24px meta-to-content; horizontal 1fr:2fr from 768px with a 48px gap; title text-xl = 20px default, 18px in Studio (weight 600); description text-sm = 14px default, 13px in Studio, #464646 light / #bcbdbc dark",
+"source": "packages/ui-patterns/src/PageSection/index.tsx@86c813ec:9-19,64-74,87-93,106-123,137-150,165-184; packages/config/typography.css@86c813ec:6-8; apps/studio/styles/globals.css@86c813ec:56,59,222-229; apps/design-system/content/docs/fragments/page-section.mdx@86c813ec:31; apps/design-system/registry/default/example/page-section-with-aside.tsx@86c813ec:23-30",
+"scope": "platform-agnostic",
+"notes": "Spacing, --container-xl (36rem), --container-3xl (48rem) and the text sizes are Tailwind v4 defaults. They are not in the checkout and packages/config does not override them; Studio overrides the text sizes. PageHeader has no bottom padding, so the 48px top padding of each section is both the distance from the header to the first section title and the distance between sections.",
+"status": "missed"
+},
+{
+"id": "D2-M3-003",
+"facet": "Layout (rules)",
+"element": "PageBreadcrumbs row and Breadcrumb atoms",
+"claim": "PageBreadcrumbs is a full-width row (PageContainer size='full') with 16px side padding at every width: px-4 xl:px-4 is passed after the container's px-6 xl:px-10. The row is at least var(--header-height) tall (3rem = 48px in Studio), with py-2 (8px), flex, items-center, justify-between, gap-4 (16px) and a 1px bottom border. The Breadcrumb nav inside gets min-w-0, flex, items-center and gap-4, and forces text-sm on every li. PageBreadcrumbsActions is pushed to the right (ml-auto) and is flex, items-center, gap-2 (8px), shrink-0; the docs put a primary tiny 'Create' button there, and the logs example a default tiny 'Docs' button. The Breadcrumb atoms are as follows. BreadcrumbList wraps, with gap-0.5 (2px) rising to sm:gap-1.5 (6px from 640px). BreadcrumbItem is text-foreground-lighter, with gap-1.5 (6px) and leading-5 (20px). BreadcrumbLink is underlined below lg (1024px) and plain from lg, and turns text-foreground on hover with transition-colors. BreadcrumbPage, the current page, is text-foreground with aria-current='page'. BreadcrumbSeparator is a ChevronRight at size-3.5 (14px) in text-foreground-muted.",
+"value": "row min-height 48px; side padding 16px; 8px top and bottom; gaps 16px (row) / 8px (actions) / 6px (items); separator 14px; items and separator #696969 light / #989a99 dark; current page and hover #030303 / #edefee",
+"source": "packages/ui-patterns/src/PageBreadcrumbs/index.tsx@86c813ec:8,20-27,53-73; packages/ui/src/components/shadcn/ui/breadcrumb.tsx@86c813ec:15-85; apps/studio/styles/globals.css@86c813ec:159; apps/design-system/content/docs/fragments/page-breadcrumbs.mdx@86c813ec:24-34; apps/design-system/registry/default/example/page-layout-full-width.tsx@86c813ec:20-27",
+"scope": "platform-agnostic",
+"notes": "cn (tailwind-merge, whose source is not in the checkout) settles the padding conflict in favour of px-4. --header-height is defined only in Studio's globals.css. Spacing and the sm and lg breakpoints are Tailwind v4 defaults. The foreground and tertiary-foreground hex values were computed from semantic.css@86c813ec:145-150,177-184; they match ScrapeX/design/tokens.css:136,138,562,564.",
+"status": "missed"
+},
+{
+"id": "D2-M3-004",
+"facet": "Navigation (rules)",
+"element": "PageNav and NavMenu metrics and rules",
+"claim": "PageNav is a full-width row (PageContainer size='full', 16px side padding at every width) at least var(--header-height) tall (48px in Studio), items-center, with a 1px bottom border. It makes the NavMenu inside exactly that height, removes the NavMenu's own bottom border, and stretches the list and its items to full height. NavMenu renders a nav with dir='ltr' and border-b around a ul with role='menu', laid out flex with gap-5 (20px). Each NavMenuItem is an li that is inline-flex, centred, whitespace-nowrap and text-sm. It has a 2px bottom border (border-b-2) that is transparent when inactive and border-foreground when active. Its text is text-foreground-lighter and turns text-foreground on hover and when active. It also has transition-colors and focus-ring, drops to opacity-50 when disabled, and gives its child link py-1.5 (6px). aria-selected and data-state mark the active item. Usage: NavMenu is used exclusively as sub-navigation within PageLayout, and activating an item should change the URL. An item may carry a counter Badge (variant default) giving the number of things in that view. Icons are allowed (14px in the example, with gap-2 = 8px to the label), but either every tab has an icon or none does. The docs warn that the name is close to Navigation Menu and suggest renaming it TabMenu or UnderlineNav.",
+"value": "row 48px; items 20px apart; 2px underline; text-sm = 14px default, 13px in Studio; inactive text #696969 / #989a99; hover text, active text and underline #030303 / #edefee; dir fixed to ltr",
+"source": "packages/ui-patterns/src/PageNav/index.tsx@86c813ec:8,16-35; packages/ui/src/components/NavMenu/index.tsx@86c813ec:15-40; apps/design-system/content/docs/components/nav-menu.mdx@86c813ec:7-11,22,43,52; apps/design-system/registry/default/example/nav-menu-icons.tsx@86c813ec:9-13; apps/design-system/registry/default/example/nav-menu-badges.tsx@86c813ec:8-11; apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:12; apps/studio/styles/globals.css@86c813ec:56,159",
+"scope": "platform-agnostic",
+"notes": "NavMenu hard-codes dir='ltr', so the source has no mirrored (right-to-left) form of it. This narrows the gathered silent topic on Tabs guidance, because NavMenu does have a usage rule; but nothing at the pin compares NavMenu with the Tabs component. gap-5, py-1.5 and text-sm resolve through Tailwind v4 defaults, which are not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M3-005",
+"facet": "Layout (rules)",
+"element": "PageContainer sizes, breakpoints and container",
+"claim": "PageContainer has four sizes: small (max-width 768px), default (1200px, also the default value), large (1600px) and full (no maximum). Its docs say to use small or default for most pages, and full for dense experiences such as logs, code, editors, charts or tables that need the viewport width. No doc says when to use large, and the layout page's width table lists only small, default and full. The container is mx-auto and w-full, and it is a CSS size container (@container): PageHeader's @xl queries and PageSection's @3xl queries resolve against it (PageSectionMeta adds its own container). Its side padding px-6 (24px) becomes xl:px-10 (40px) from the xl breakpoint (1280px).",
+"value": "small 768px / default 1200px / large 1600px / full none; side padding 24px, 40px from 1280px",
+"source": "apps/design-system/content/docs/fragments/page-container.mdx@86c813ec:26-33; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:9-21; apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:25-29; packages/config/css/theme.css@86c813ec:370",
+"scope": "platform-agnostic",
+"notes": "1280px is Tailwind v4's default xl breakpoint, which is not in the checkout. packages/config adds only --breakpoint-xs 480px (theme.css:370) and overrides none of the default breakpoints.",
+"status": "missed"
+},
+{
+"id": "D2-M3-006",
+"facet": "Modality (rules)",
+"element": "discard dialog: generic demo vs Studio default",
+"claim": "The generic dirty-form demo builds its discard dialog from AlertDialog at the default size (small, 384px from 640px). Its title is 'Discard changes?', its description 'Any unsaved changes to this endpoint will be lost.', and its footer holds AlertDialogCancel 'Keep editing' and then AlertDialogAction variant danger 'Discard changes'. The hook works as follows. confirmOnClose closes at once when the form is clean, and otherwise opens the discard dialog. The sheet's handleOpenChange(false), fired by Escape, the backdrop or the close X, calls confirmOnClose, and so does the footer Cancel. 'Discard changes' hides the dialog and runs onClose, which resets the draft to the saved values and closes the sheet. 'Keep editing', Escape or any other close of the discard dialog only hides it. A ref stops the dialog's own closing after a confirm from counting as 'Keep editing'. The demo renders the discard dialog as a sibling after the Sheet, while the Studio snippet renders it inside the Sheet. Studio's shared dialog differs in three ways: size tiny (320px), the title 'Unsaved changes', and the description 'You have unsaved changes. Are you sure you want to discard them?'. That 'Are you sure' wording is what the copywriting guide lists as bad; the demo's description states the consequence instead.",
+"value": "demo: 384px, 'Discard changes?' / 'Any unsaved changes to this endpoint will be lost.' / 'Keep editing' / 'Discard changes' (danger); Studio: 320px, 'Unsaved changes'",
+"source": "apps/design-system/registry/default/example/sheet-confirm-on-close-demo.tsx@86c813ec:39-137,151-157,175-222; apps/studio/components/ui-patterns/Dialogs/DiscardChangesConfirmationDialog.tsx@86c813ec:29-33,63-77; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:122-145; apps/design-system/content/docs/copywriting.mdx@86c813ec:199-202; apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:117-124",
+"scope": "platform-agnostic",
+"notes": "AlertDialog sizes: small = sm:max-w-sm and tiny = sm:max-w-xs, which are Tailwind v4's --container-sm (24rem) and --container-xs (20rem); those defaults are not in the checkout. In WinForms terms this is a FormClosing guard: while the form is dirty, cancel the close and show the discard dialog.",
+"status": "missed"
+},
+{
+"id": "D2-M3-007",
+"facet": "Empty states (rules)",
+"element": "dimmed TableHead colour at the pin",
+"claim": "The documented dimming of TableHead text in an empty table changes nothing visible at the pin. TableHead's own colour is text-foreground-lighter, and the empty-state examples override it with text-foreground-muted, but both utilities resolve to one token. --color-foreground-lighter is var(--tertiary-foreground), and --color-foreground-muted is var(--foreground-muted), which compat.css aliases to var(--tertiary-foreground). Evaluated with each theme's inputs, that token is oklch(0.52065 0 34) = #696969 in light and oklch(0.684 0.00275 159) = #989a99 in dark. So an empty table's header looks the same as a populated one; what marks the empty state is the single full-span message row and the suppressed row hover.",
+"value": "header text #696969 (light) / #989a99 (dark) in both states",
+"source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:72; apps/design-system/registry/default/example/empty-state-zero-items-table.tsx@86c813ec:9-11; apps/design-system/registry/default/example/empty-state-initial-state-informational.tsx@86c813ec:14-16; packages/config/css/theme.css@86c813ec:42-43; packages/ui/build/css/source/compat.css@86c813ec:17-18; packages/ui/build/css/source/semantic.css@86c813ec:47-50,75,146,177-184; packages/ui/build/css/themes/light.css@86c813ec:5-18; packages/ui/build/css/themes/dark.css@86c813ec:4-11; apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:43",
+"scope": "platform-agnostic",
+"notes": "Light: contrast 0.53 gives contrast-up 0.06; mix = 0.5 + 0.5 x 0.06 = 0.53; L = 0.995 + (0.1 - 0.995) x 0.53 = 0.52065; chroma 0. Dark: mix 0.65; L = 0.19 + 0.76 x 0.65 = 0.684; chroma 0.005 x 0.55 = 0.00275; hue 159. ScrapeX/design/tokens.css:138 and :564 (--text-subtle, their --tertiary-foreground) give the same #696969 / #989a99. Contrast on --card (computed): 5.49:1 light, 6.18:1 dark.",
+"status": "missed"
+},
+{
+"id": "D2-M3-008",
+"facet": "Empty states (rules)",
+"element": "NoSearchResults metrics and colours",
+"claim": "NoSearchResults is flex, items-center, justify-between: a text column on the left and, when onResetFilter is given, a 'Reset filter' Button (variant default, at Button's default size) on the right. The text column is text-sm, flex-col, gap-y-0.5 (2px). It shows the label in text-foreground (default 'No results found') over the description in text-foreground-lighter (default 'Your search for “…” did not return any results', with curly quotes); the label and description props replace the defaults. Outside a table cell the component is boxed: bg-surface-100, py-4 (16px), px-4 (16px) rising to md:px-6 (24px from 768px), rounded-md (6px) and a 1px border-default. With withinTableCell it has none of these.",
+"value": "padding 16px (24px at the sides from 768px); radius 6px; 2px between the lines; text 14px default, 13px in Studio; box #ffffff light / #181a19 dark (--card); border is the --border overlay (#ebebeb / #282a29 over --card); label #030303 / #edefee; description #696969 / #989a99",
+"source": "apps/studio/components/ui/NoSearchResults.tsx@86c813ec:3-39; packages/config/css/theme.css@86c813ec:11,42,310,340; packages/ui/build/css/source/compat.css@86c813ec:17,29,42; packages/ui/build/css/source/semantic.css@86c813ec:156,252-254; apps/studio/styles/globals.css@86c813ec:56",
+"scope": "platform-agnostic",
+"notes": "Spacing, md (768px), rounded-md (0.375rem) and text-sm are Tailwind v4 defaults; they are not in the checkout and packages/config does not override them. --card: light oklch(1.019 0 34) clips to #ffffff, dark oklch(0.215 0.0025 159) = #181a19. --border alpha: 0.081272 light, 0.075125 dark. All of these match ScrapeX/design/tokens.css:111,114,546,549.",
+"status": "missed"
+},
+{
+"id": "D2-M3-009",
+"facet": "Empty states (rules)",
+"element": "informational initial state example",
+"claim": "The informational initial-state example keeps the create action outside the empty table. A primary tiny Button 'New table' (14px Plus icon) is right-aligned above the Card (w-fit, self-end), with gap-y-4 (16px) between them. The Card holds the ordinary Table. Its headers ('Table name', 'Date created' and an empty actions header) are set to text-foreground-muted. It has one row, with its hover suppressed by [&>td]:hover:bg-inherit, whose single cell spans all three columns: 'No tables yet' in text-sm text-foreground over 'Create a table to get started' in text-sm text-foreground-lighter.",
+"value": "button above the card, right-aligned, 16px gap",
+"source": "apps/design-system/registry/default/example/empty-state-initial-state-informational.tsx@86c813ec:6-28",
+"scope": "platform-agnostic",
+"notes": "The copy guide's matching example reads 'No tables yet. Create your first table to get started.' (copywriting.mdx@86c813ec:164).",
+"status": "missed"
+},
+{
+"id": "D2-M3-010",
+"facet": "Empty states (rules)",
+"element": "Data Grid zero-results example metrics",
+"claim": "The Data Grid zero-results example is a container (h-full, w-full, flex-col, relative, min-h-[400px], rounded-md, 1px border, overflow-hidden) around the grid. The grid is grow, bg-dash-canvas, rowHeight 44 and headerRowHeight 36, with the columns 'Display name' (min 200px), 'Email' (min 250px) and 'Phone' (min 150px), all resizable. The no-rows fallback is absolutely positioned at top-20, 80px below the grid's top edge, so it is not vertically centred. It is full width with px-6 (24px): a centred flex column with gap-y-2 (8px) holding a lucide Users icon (strokeWidth 1, text-foreground-lighter) and then centred text, 'No users in your project' in text-foreground over 'There are currently no users who signed up to your project' in text-foreground-light.",
+"value": "min height 400px; rows 44px, header 36px; message 80px from the top; 8px gap; description colour foreground-light (#464646 / #bcbdbc), not foreground-lighter",
+"source": "apps/design-system/registry/default/example/data-grid-empty-state.tsx@86c813ec:13-48",
+"scope": "platform-agnostic",
+"notes": "The icon has no size prop, so it takes lucide's default size, which is not in the checkout. The table empty rows use foreground-lighter for the second line; this grid uses foreground-light.",
+"status": "missed"
+},
+{
+"id": "D2-M3-011",
+"facet": "Empty states (rules)",
+"element": "missing route example metrics",
+"claim": "In the missing-route example the Admonition is centred on both axes (flex, items-center, justify-center, w-full, h-full) and capped at max-w-md (28rem = 448px). Its description reads 'The bucket “user_avatars” doesn’t seem to exist.', or 'This bucket doesn’t seem to exist.' when there is no id. The 'Head back' Button (variant default, rendered as a link) sits inside the Admonition, with mt-2 (8px) above it.",
+"value": "max width 448px; button 8px below the description",
+"source": "apps/design-system/registry/default/example/empty-state-missing-route.tsx@86c813ec:9-26",
+"scope": "platform-agnostic",
+"notes": "448px is Tailwind v4's default --container-md, which is not in the checkout and is not overridden by packages/config.",
+"status": "missed"
+},
+{
+"id": "D2-M3-012",
+"facet": "Tables (rules)",
+"element": "Data Table demo anatomy",
+"claim": "The Data Table demo is a vertical stack with gap-4 (16px) of three parts. (1) Toolbar row: an Input of size tiny ('Filter by email', max-w-xs = 320px) on the left. On the right (ml-auto), a 'Columns' Button (variant default, size tiny, trailing ChevronDown) opens a DropdownMenu (align end, max-w-48 = 192px) with one DropdownMenuCheckboxItem per hideable column. (2) A Card holding the Table. (3) Footer row: 'N of M row(s) selected' in text-xs text-foreground-muted on the left (flex-1), and Previous / Next Buttons (variant default, size tiny, space-x-2 = 8px) on the right, each disabled when there is no page in that direction. The columns are: a leading selection checkbox, whose header box is checked, indeterminate or clear for the page (aria-labels 'Select all' and 'Select row'; neither sortable nor hideable); sortable headers built with TanStackTableHeadSort, with aria-sort ascending, descending or none; the numeric Amount column, right-aligned (header justify-end, cells text-right, formatted as USD); secondary text (email) in text-foreground-lighter; and a last actions column of width w-1, with an sr-only 'Actions' header and an icon-only Button (variant default, px-1.5, MoreVertical) that opens a DropdownMenu aligned end (max-w-48). Selected rows get data-state='selected', which TableRow paints bg-muted. That is the same --muted token as its hover colour bg-surface-200, so a selected row and a hovered row look the same. With no rows, the body shows one full-span row: 'No results found' over 'Your search did not return any results'.",
+"value": "16px between toolbar, table and footer; filter max 320px; menus max 192px; footer text 12px; selected = hover = --muted over --card (#f8f8f8 light / #1f2120 dark)",
+"source": "apps/design-system/registry/default/example/data-table-demo.tsx@86c813ec:77-156,190-322; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:56; packages/config/css/theme.css@86c813ec:22,311; packages/ui/build/css/source/compat.css@86c813ec:30,35",
+"scope": "platform-agnostic",
+"notes": "max-w-xs (--container-xs 20rem), max-w-48 (48 spacing units) and text-xs (0.75rem, which Studio does not override) are Tailwind v4 defaults, not in the checkout. The --muted composite was computed in sRGB from semantic.css@86c813ec:86-91,185 (alpha 0.026816 light, 0.032895 dark); the alphas match ScrapeX/design/tokens.css:112,547.",
+"status": "missed"
+},
+{
+"id": "D2-M3-013",
+"facet": "Tables (rules)",
+"element": "Data Grid demo metrics and colours",
+"claim": "The Data Grid demo (react-data-grid) sits in a container (h-full, w-full, flex-col, relative, min-h-[400px], rounded-md, 1px border, overflow-hidden). The grid is grow, bg-dash-canvas, rowHeight 44 and headerRowHeight 36. The first column is a 50px, non-resizable checkbox column: the checkbox is centred, and a click toggles the row and passes Shift for range selection. Then come 'Display name' (min 200px), 'Email' (min 250px) and 'Phone' (min 150px), all resizable. Header cells have border-default right and bottom borders, with no right border on the last. Rows are bg-surface-75, and bg-surface-200 when selected. Cells have border-secondary right borders except on the last cell, bottom borders except on the last row, and no outline or shadow. The first data column's content is indented by ml-8 (32px).",
+"value": "rows 44px, header 36px; checkbox column 50px; minimum widths 200 / 250 / 150px; unselected row --card (#ffffff / #181a19); selected --muted overlay (#f7f7f7 / #1a1b1b over --background, #f8f8f8 / #1f2120 over --card); every border is --border (#ebebeb / #282a29 over --card)",
+"source": "apps/design-system/registry/default/example/data-grid-demo.tsx@86c813ec:24-73,138-163; packages/ui/build/css/source/compat.css@86c813ec:28,30,39,42-44; packages/ui/build/css/source/semantic.css@86c813ec:86-91,156,185,252-254",
+"scope": "platform-agnostic",
+"notes": "Composites were computed in sRGB with the light and dark theme inputs; the --muted and --border alphas match ScrapeX/design/tokens.css:112,114,547,549. Which surface lies under a selected row depends on react-data-grid's DOM, which is not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M3-014",
+"facet": "Layout (rules)",
+"element": "list page example",
+"claim": "The list example puts the actions in the filter row. It has breadcrumbs, then a PageHeader (size default) with only a title ('Database Functions') and a description and no aside, then a PageContainer (default) with one PageSection. That section's content is a stack with space-y-4 (16px): the filter row, then a Card holding the Table. The filter row is a column below lg; from lg (1024px) it is a wrapping row with items-center, justify-between and gap-2 (8px). On the left is an InputGroup search field (size tiny, w-full, lg:w-52 = 208px, a Search icon addon, placeholder 'Search for a function'); on the right is the primary Button 'Create a new function'. The Table is table-fixed. Its last column (w-1/6, empty header) holds a DropdownMenu, aligned end, opened by a text Button of size small labelled 'Actions'; the menu holds 'Edit', 'Duplicate', a separator, and then 'Delete' in text-destructive.",
+"value": "16px between filter row and table; search field 208px from 1024px; 8px gaps",
+"source": "apps/design-system/registry/default/example/page-layout-list.tsx@86c813ec:63-153",
+"scope": "platform-agnostic",
+"notes": "lg (64rem) and w-52 (52 spacing units) are Tailwind v4 defaults, not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M3-015",
+"facet": "Layout (rules)",
+"element": "full-width logs example",
+"claim": "The full-width example has no PageHeader. It has a breadcrumb row whose only action is a default tiny 'Docs' button, then PageContainer size='full' with its gutters removed (px-0 xl:px-0). The content starts with a toolbar h-12 (48px) with border-b, bg-surface-100, pl-0 and pr-4 (16px). A pill FilterBar fills the left side (min-w-0, flex-1, pr-4), and default tiny 'Live' and 'Refresh' buttons sit on the right with gap-2 (8px). Under the toolbar is an edge-to-edge Table whose header row is bg-surface-100, with fixed widths: Time 120px, Status 80px, Duration 100px and Region 80px, with Request taking the rest. All cells are font-mono text-xs. Time and Region are text-foreground-lighter; Status is text-destructive for 500 and text-brand otherwise.",
+"value": "toolbar 48px; columns 120 / auto / 80 / 100 / 80px; 12px monospace cells",
+"source": "apps/design-system/registry/default/example/page-layout-full-width.tsx@86c813ec:20-44; apps/design-system/registry/default/example/page-layout-logs-content.tsx@86c813ec:107-158",
+"scope": "platform-agnostic",
+"notes": "This is how the examples carry out 'logs and code in full without extra outer padding' (layout.mdx@86c813ec:138). The surrounding content is bg-surface-75, the same --card token as bg-surface-100 (compat.css@86c813ec:28-29).",
+"status": "missed"
+},
+{
+"id": "D2-M3-016",
+"facet": "Layout (rules)",
+"element": "settings parent with sub navigation example",
+"claim": "The settings-parent example (Authentication > Emails) starts with PageBreadcrumbs, then PageNav holding a NavMenu whose items are buttons (aria-pressed) that switch the child page in place. The child page has a PageHeader size='small' with a title and description, and a PageContainer size='small' (768px) with pb-16 (64px at the bottom). Inside the first PageSection, a warning Admonition (layout horizontal, mb-4 = 16px, with a default tiny 'Set up SMTP' button as its action) comes before a section meta that has a title only. The navigable settings rows share one Card. Each CardContent has p-0 but keeps its 1px bottom divider (none on the last), and holds a full-width button row: flex, items-center, justify-between, px-6 py-4 (24px / 16px), text-left, with hover:bg-surface-200 and transition-colors. The row's left column stacks the title (text-sm text-foreground) over its purpose (text-sm text-foreground-lighter), and the row ends in a 16px ChevronRight in text-foreground-muted.",
+"value": "child width 768px; 64px bottom padding; rows 24px / 16px; 16px chevron; row hover --muted over --card (#f8f8f8 / #1f2120)",
+"source": "apps/design-system/registry/default/example/page-layout-auth-emails.tsx@86c813ec:123-228; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:45-52; packages/ui/build/css/source/compat.css@86c813ec:30",
+"scope": "platform-agnostic",
+"notes": "In this demo the NavMenu items change state, not the URL, unlike the rule at navigation.mdx@86c813ec:12. The spacing values are Tailwind v4 defaults, which are not in the checkout.",
+"status": "missed"
+},
+{
+"id": "D2-M3-017",
+"facet": "Copy (cross-reference)",
+"element": "success-message illustration vs Sonner toast",
+"claim": "The copy guide's success-message illustration is a green banner, not the Sonner success toast. It is flex, items-center, gap-2 (8px), with border-brand-500, bg-brand-300, text-brand-600, rounded-md (6px), px-4 py-2 (16px / 8px) and shadow-md, a 16px CheckCircle (strokeWidth 1.5), and the message in text-sm ('Table created successfully'). Sonner's success toasts keep the neutral overlay surface, because the success override in sonner.tsx is commented out. The illustration therefore shows the copy, not a component's styling.",
+"value": "illustration only: brand-300 fill, brand-500 border, brand-600 text",
+"source": "apps/design-system/registry/default/example/copy-success-messages.tsx@86c813ec:10-19; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:42,50-54",
+"scope": "platform-agnostic",
+"notes": "Spacing and rounded-md are Tailwind v4 defaults, not in the checkout.",
+"status": "missed"
+}
+],
+"refuted": [],
+"silent": [
+"Focus return to the trigger after closing Dialog, AlertDialog, Sheet, Popover or the menus: not in the code (no onCloseAutoFocus handling; SidePanel only passes the prop through) and not in the docs. Behaviour is Radix's default, which is not in the checkout.",
+"When to choose Popover vs HoverCard vs Tooltip vs DropdownMenu: the docs give one-line descriptions only.",
+"Hover and open delays for Tooltip and HoverCard: not set in the wrappers and not documented.",
+"Table density: no density variants and no guidance; the only densities are implicit (TableCell p-4, a 28px datatable token, Data Grid example sizes).",
+"Toast position, on-screen width, maximum number visible and stacking defaults: not set by SonnerToaster; no Toaster mount in the checkout.",
+"Maximum dialog height and how long content should scroll: no guidance (the code scrolls the overlay).",
+"Default-button or Enter-to-confirm behaviour in dialogs: not documented.",
+"Nesting or stacking several modals (beyond the discard dialog rendered next to a Sheet): no rule.",
+"Tabs usage guidance (tabs vs NavMenu or PageNav): none beyond 'NavMenu items change the URL'.",
+"Drawer guidance beyond 'Dialog on desktop, Drawer on mobile'.",
+"An indeterminate Progress state: not designed.",
+"Docs pages for SidePanel, ShimmeringLoader, Loading, LoadingLine, LogoLoader and StatusIcon: absent.",
+"Pixel heights and paddings of Button sizes tiny and medium used in dialog and sheet footers: SIZE_VARIANTS (packages/ui/src/lib/constants) is not in the sparse checkout.",
+"Tailwind default theme values and tw-animate-css class definitions: the packages are not in the checkout, so px conversions rely on Tailwind v4 defaults."
+],
+"silent_overturned": [],
+"open_questions": [
+"Does Studio mount SonnerToaster with a position or the 420px width mentioned in the sonner.tsx comment? The mount is not in the checkout.",
+"What colour is intended for StatusIcon's hideBackground success check? text-success-600 has no matching token.",
+"Badge weight: the class string has both font-normal and font-medium. The result depends on cn/tailwind-merge, whose source is not in the checkout; font-medium is expected.",
+"Is SidePanel being phased out in favour of Sheet? SidePanel is undocumented, and the docs name Sheet as the side-panel component.",
+"ShimmeringLoader's dark gradient depends on a .dark ancestor class, while Tailwind's dark variant uses [data-theme*='dark']. Is .dark actually set in Studio?",
+"Exact behaviour of getExplicitTabIndex (the tabIndex for disabled triggers): the helper source is not in the checkout.",
+"Sheet left/right sizes default, sm, lg and xl set no width below 1024px. Is shrink-to-content intended on narrow viewports? This matters for narrow desktop task panes."
+],
+"counts": {
+"slice": 91,
+"confirmed": 82,
+"corrected": 9,
+"refuted": 0,
+"missed": 17
+}
+}

@@ -1,0 +1,1590 @@
+{
+ "summary": "Ruling #1040 made Supabase's design system the single authority for ScrapeX. It covers everything Supabase specifies: colours, component shapes and sizes, patterns, motion, focus geometry, icons and copy. The basis is one commit, 86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94. That commit is written once, in design/supabase.NOTICE.txt, and every tool and test reads it from there. The implementation layer (React, Radix, Tailwind, a build step) is excluded, so Supabase's values and class strings are copied by hand into plain CSS. docs/DESIGN-SYSTEM-SOURCES.md sets the order of authority: docs, then the registry, then packages/ui and ui-patterns, then Studio, then the repository's instructions and skills, then the source named for a gap, then Supabase's articles, then archived sources. It also says: a past ScrapeX decision never outranks Supabase; another source can govern a point Supabase covers only through a narrow mandate, shown side by side to the owner; and Carbon, Material 3, Polaris, Atlassian, GOV.UK and Office are barred. The file holds 16 gap rows, whose sources are mostly W3C, ARIA, CSS and Chrome specs. It also holds 15 mandates. A few have substance that would hold on any platform: warning text uses the foreground colour while the icon keeps warning-600, and a save error stays in the sheet's footer instead of a toast. Most are tied to the 320–480 px Chrome panel or to ScrapeX's schedules feature. Supabase computes its colours at runtime in OKLCH (a colour formula); design/tokens.css turns them into fixed light and dark values, each marked PUBLISHED or derived. I recomputed every semantic colour from the pinned theme inputs and HSL values and got exact matches, except two dark values (--focus, --line-strong) that differ by one 8-bit step from rounding. The file also carries Supabase's 26/34 px control heights, a 2–16 px radius scale, Tailwind 4.2.4 shadows, a 450 normal weight, a type scale whose names sit one step below Supabase's names, and Supabase's two animation curves. It lacks Supabase's --field, --control-raised and --input colours. The pin is enforced in three layers. Three readers fetch Supabase's files with the gh CLI and store them as test fixtures at the pin. A sparse-checkout tool gives design studies a local copy to search. About twenty tests check against the fixtures and the pin: provenance markers, status colours, sizes, shadows, motion, copy rules, fonts (Google Fonts file hashes, an OFL licence beside every copy, upright only) and every Supabase link in the design docs. None of them checks what a cited line actually says. What can carry over to Xadd-in: the governance, the values as data, the font files, the licence notice (Apache-2.0 plus MIT, a statement of changes, its own name and logo) and the stages of the design-the-experience skill. What cannot: the CSS delivery, the media-query accessibility settings, the hit-area mechanism, Chromium's font-fallback order, the sync to the extension and web UI, the HTML guards, and every decision sized for the panel's width. The design skill exists only inside ScrapeX. Several Supabase files ScrapeX cites are not in the sparse checkout, so I could not re-check those citations.",
+ "facts": [
+  {
+   "id": "A-001",
+   "facet": "sources-ranking",
+   "element": "governing rule (#1040)",
+   "claim": "Supabase's design system governs everything it specifies at commit 86c813ec (the one design/supabase.NOTICE.txt pins): the value and component layers — colours, component shapes and sizes, patterns, motion, focus geometry, icons and copy. It does not govern the implementation layer (React, Radix, Tailwind, a build step): a Supabase value or class string is transcribed into CSS. Anything that differs is corrected even where an earlier ruling allowed it.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:20; ScrapeX/docs/DESIGN-SYSTEM.md:10-18",
+   "value": "86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94",
+   "scope": "platform-agnostic",
+   "notes": "#1040 corrected the archived rulings R-74 and R-85 (DESIGN-SYSTEM.md:5-8). Sources verified 2026-09-06, pinned 2026-09-24 (DESIGN-SYSTEM-SOURCES.md:18). The value/implementation split is what makes the system portable to WinForms."
+  },
+  {
+   "id": "A-002",
+   "facet": "sources-ranking",
+   "element": "Primary Sources of Truth table",
+   "claim": "Sources 'ordered by authority': (1) the live supabase.com/design-system site — illustrative only, built from master, cite the pinned source beside it; (2) apps/design-system at the pin; (3) apps/design-system/content/docs, for rules traceable to an exact source; (4) apps/design-system/registry (examples, variants, states, fragments, chart blocks); (5) packages/ui atoms (Radix + shadcn/ui, Tailwind, semantic tokens); (6) packages/ui-patterns composites; (7) packages/icons; (8) apps/studio as the production reference for composition and for loading, error, empty, responsive and permission states.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:20-33",
+   "scope": "platform-agnostic",
+   "notes": "The conflict order (A-010) is the operative precedence; the live site appears nowhere in it."
+  },
+  {
+   "id": "A-003",
+   "facet": "sources-ranking",
+   "element": "Official design foundations",
+   "claim": "Every review covers seven foundation pages at the pin: accessibility.mdx, color-usage.mdx, tailwind-classes.mdx, theming.mdx, typography.mdx, icons.mdx, copywriting.mdx.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:35-45",
+   "scope": "platform-agnostic",
+   "notes": "theming.mdx@86c813ec:10-16 lists Light, Dark (Classic dark), Deep dark and System."
+  },
+  {
+   "id": "A-004",
+   "facet": "sources-ranking",
+   "element": "Component architecture (three layers)",
+   "claim": "Supabase is read as UI Patterns (charts, connect interstitials, empty states, forms, layout, markdown, modality, navigation, tables) for page composition; Fragment Components (composites; check the full fragment catalogue before recreating one); Atom Components (shadcn/ui-based, packages/ui). Per atom compare: anatomy and DOM semantics; variants and sizes; default, hover, focus-visible, active, selected, disabled, loading, invalid and destructive states; keyboard and focus; accessible names; spacing, radius, borders, colours, icons, type; responsive and touch; light and dark.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:47-86",
+   "scope": "platform-agnostic",
+   "notes": "'DOM semantics' and 'touch' are web phrasings; the rest maps onto WinForms controls."
+  },
+  {
+   "id": "A-005",
+   "facet": "sources-ranking",
+   "element": "Token sources",
+   "claim": "Tokens come from the CSS at the pin — packages/ui/build/css/source/semantic.css, the css/source directory and packages/ui/src/components — never archived token repositories. Review the semantic roles (background, foreground, card, muted, border, field, control, warning, destructive, brand) and check that hard-coded visual values are not scattered across components.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:88-98",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-006",
+   "facet": "sources-ranking",
+   "element": "Tailwind's values, stated once",
+   "claim": "Where a Supabase atom names a Tailwind utility Supabase's CSS does not override (shadow-*, leading-*, the spacing multiple, the radius ramp, ease-out, animate-pulse), the value is what that atom renders at the pin, from tailwindcss 4.2.4 as resolved for packages/ui. Where Supabase declares a value (--spacing-*, --spacing-content, --radius-panel, the mono size ramp, --animate-*), Supabase's declaration governs. Tailwind is never cited for a value in its own right.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:96",
+   "value": "tailwindcss 4.2.4",
+   "scope": "platform-agnostic",
+   "notes": "pnpm-lock.yaml@86c813ec:2618-2620 is outside the sparse checkout (not re-verified). Opened: --spacing-scale 2px, --spacing-xs 4px, -sm 8px, -md 16px, -lg 32px, -xl 64px (packages/ui/build/css/source/global.css@86c813ec:102-107); --radius-panel 6px, --spacing-content 21px (packages/config/css/theme.css@86c813ec:372-373). None of the 23 CSS files the checkout holds under those directories declares --shadow-* or --leading-*."
+  },
+  {
+   "id": "A-007",
+   "facet": "sources-ranking",
+   "element": "Supplementary and background sources",
+   "claim": "Supabase Library is supplementary for integrated blocks, not a replacement. shadcn/ui, Radix, WAI-ARIA APG, WCAG 2.2, Tailwind and Lucide docs are background for a reviewer, not rules, and never override the design system at the pin. The 'How design works at Supabase' article is context (iterative, small library, reuse on demonstrated need, restrained animation) and yields to the docs and code.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:138-168",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-008",
+   "facet": "sources-ranking",
+   "element": "Figma and archived sources",
+   "claim": "No official public Supabase Figma library exists to treat as truth; community kits, screenshots and reverse-engineered themes are not authoritative. supabase/ui, supabase/design-tokens and supabase-ui-web are archived or deprecated, for historical investigation only.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:170-188",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-009",
+   "facet": "sources-ranking",
+   "element": "design-the-experience base order",
+   "claim": "The skill reads the base in four ranks — documentation, registry, packages/ui and packages/ui-patterns, Studio's production code — and tells the study to search apps/studio/components for the same problem before inventing an answer.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:22-27, :77-80",
+   "scope": "platform-agnostic",
+   "notes": "Only ranks 1-4 of the eight-step conflict order."
+  },
+  {
+   "id": "A-010",
+   "facet": "conflict-order",
+   "element": "Source-conflict resolution order",
+   "claim": "1 the docs at the pin (the live site follows master and is never the citation); 2 the registry at the pin; 3 packages/ui and packages/ui-patterns at the pin; 4 apps/studio's production composition at the pin; 5 Supabase's repository instructions and official skills at the pin; 6 only where Supabase is silent, the source the gap table names — and a mandate's source outranks 1-5 for its one request only; 7 official Supabase articles for philosophy and history; 8 archived sources for history.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:190-201",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-011",
+   "facet": "conflict-order",
+   "element": "Prior repository decisions",
+   "claim": "A prior decision in the repository — an archive ruling, an issue, a code comment — never ranks above a Supabase specification; where one allowed a difference, the difference is corrected (#1040).",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:203; ScrapeX/docs/DESIGN-SYSTEM.md:14-15",
+   "scope": "platform-agnostic",
+   "notes": "If Xadd-in adopts the same rule, its existing UI decisions would not outrank Supabase either."
+  },
+  {
+   "id": "A-012",
+   "facet": "conflict-order",
+   "element": "Docs vs implementation inside Supabase",
+   "claim": "If Supabase's documentation and implementation conflict, record it explicitly with links, file paths, commit dates and observed behaviour; never silently pick the easier source.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:205",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-013",
+   "facet": "conflict-order",
+   "element": "What counts as a conflict",
+   "claim": "A conflict exists only where Supabase specifies something different. Where Supabase is silent nothing is deleted; the gap is studied, not adopted, until the study lands on its issue and the owner reviews it.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:209; ScrapeX/docs/DESIGN-SYSTEM.md:19-23",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-014",
+   "facet": "conflict-order",
+   "element": "Supabase values that fail WCAG",
+   "claim": "No second source is chosen for anything Supabase covers; a Supabase value that fails a WCAG criterion still ships for now, and a different source enters only by a mandate as narrow as one request. The skill adds: first look for a composition that keeps Supabase's values and passes, only then offer a departure.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:24-27; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:209; ScrapeX/.claude/skills/design-the-experience/SKILL.md:98-103",
+   "scope": "platform-agnostic",
+   "notes": "Shipped consequences, kept by ruling: --line-strong 1.542:1 and light --focus 1.466:1 (ScrapeX/design/tokens.css:115-124, :218-226)."
+  },
+  {
+   "id": "A-015",
+   "facet": "conflict-order",
+   "element": "Re-pinning",
+   "claim": "The basis is re-pinned only deliberately, at the start of a phase, through #1018's gate, never by following master; every mandate and every departure that rested on the old rule is re-opened and shown again when the pin moves.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:28-29; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:237; ScrapeX/.claude/skills/design-the-experience/SKILL.md:50-51",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-016",
+   "facet": "conflict-order",
+   "element": "Barred design systems",
+   "claim": "Carbon, Material 3, Polaris, Atlassian, GOV.UK and Office cannot govern anything Supabase covers; Carbon's single gap row is for vocabulary only.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:257",
+   "value": "Carbon, Material 3, Polaris, Atlassian, GOV.UK, Office",
+   "scope": "platform-agnostic",
+   "notes": "Office is barred. Whether that holds for an Excel add-in whose Ribbon, task panes and dialogs are hosted by Office is an owner decision. Barred systems may still be studied for gaps (DESIGN-SYSTEM-SOURCES.md:209)."
+  },
+  {
+   "id": "A-017",
+   "facet": "conflict-order",
+   "element": "Supabase's U.S. English rule",
+   "claim": "Supabase's repository rule to write U.S. English does not change ScrapeX copy: Supabase is inconsistent (its design-system docs write British 'organisation' and 'colour'), so under rule 2 nothing is changed.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:117; ScrapeX/docs/DESIGN-SYSTEM.md:122-123",
+   "scope": "platform-agnostic",
+   "notes": "Verified: apps/design-system/content/docs/components/success-check.mdx@86c813ec:9 and ui-patterns/connect-interstitials.mdx@86c813ec:8,23 ('organisation'); accessibility.mdx@86c813ec:77 and components/button.mdx@86c813ec:148 ('colour'). The rule's own file (.claude/CLAUDE.md at the pin) is outside the sparse checkout."
+  },
+  {
+   "id": "A-018",
+   "facet": "gap-source",
+   "element": "Gap policy",
+   "claim": "Where Supabase is silent, the gap is studied against the named official sources and none is adopted until the study lands and he reviews it — except two already settled: Noto Sans Arabic (#1040 adopted, #1048 ships) and Google's branding guidelines for the sign-in button (held by its test). An unnamed gap is studied against W3C standards, the platform's own APIs, and published design systems (including those barred from Supabase-covered areas); the adopting change adds the gap row (#1074).",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:207-209",
+   "scope": "platform-agnostic",
+   "notes": "'The platform's own APIs' is the clause that would admit Windows/WinForms/UI Automation/Office APIs as gap sources for Xadd-in; every concrete source in ScrapeX's table is HTML, CSS, ARIA, Chrome or ECMA-402."
+  },
+  {
+   "id": "A-019",
+   "facet": "gap-source",
+   "element": "Arabic data in English chrome: bidi contract and Arabic face",
+   "claim": "Sources: HTML dir and <bdi>; Unicode UAX #9; CSS Writing Modes 3; CSS Logical Properties 1; ECMA-402 with CLDR collation. The face, Noto Sans Arabic (OFL-1.1), is already adopted. Studied in #1073; the face, #1048.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:213",
+   "scope": "platform-agnostic",
+   "notes": "The gap holds for any product showing Arabic data in English chrome. UAX #9 and CLDR transfer; the HTML/CSS/ECMA-402 sources need Windows equivalents. Supabase's docs at the pin carry no bidi or RTL guidance (no match under apps/design-system/content/docs). The bidi contract is exempt from exactness by ruling (ScrapeX/design/supabase.NOTICE.txt:257-262)."
+  },
+  {
+   "id": "A-020",
+   "facet": "gap-source",
+   "element": "forced-colors",
+   "claim": "Supabase is silent; source to study: CSS Color Adjustment Module 1; issue #724.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:214",
+   "scope": "platform-agnostic",
+   "notes": "The need (Windows high contrast) holds on the desktop; the CSS module does not apply to WinForms. No 'forced-colors' match in the sparse checkout."
+  },
+  {
+   "id": "A-021",
+   "facet": "gap-source",
+   "element": "prefers-contrast",
+   "claim": "Sources: Media Queries 5; WCAG 2.2 SC 1.4.6 and 1.4.11; issues #724, #406.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:215",
+   "scope": "platform-agnostic",
+   "notes": "WCAG criteria transfer; Media Queries 5 is web-only. ScrapeX's block: ScrapeX/design/tokens.css:705-710."
+  },
+  {
+   "id": "A-022",
+   "facet": "gap-source",
+   "element": "Reduced motion outside Supabase's own guards",
+   "claim": "Supabase guards some animations itself (packages/config/css/utilities.css@86c813ec:176-182 guards .shimmer); the rest is studied against WCAG 2.2 SC 2.3.3 and Media Queries 5; issue #701.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:216",
+   "scope": "platform-agnostic",
+   "notes": "utilities.css lines verified. SC 2.3.3 transfers; the media query does not."
+  },
+  {
+   "id": "A-023",
+   "facet": "gap-source",
+   "element": "Status messages, and progress past a declared total",
+   "claim": "Sources: WCAG 2.2 SC 4.1.3; WAI-ARIA 1.2 status, alert and progressbar; issues #1066, #1036.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:217",
+   "scope": "platform-agnostic",
+   "notes": "WCAG transfers; ARIA roles are web, and the sources name no desktop counterpart."
+  },
+  {
+   "id": "A-024",
+   "facet": "gap-source",
+   "element": "Keyboard models Supabase leaves to Radix",
+   "claim": "Menu button, listbox, tabs, and a dialog's first focus when reaching its first button would scroll its start out of view. Sources: WAI-ARIA APG Menu Button, Listbox, Tabs and Dialog (Modal) with its note on initial focus; Radix itself is the implementation layer. Issues #1058, #1701 (row 7).",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:218",
+   "scope": "platform-agnostic",
+   "notes": "Keyboard models are needed in WinForms too; APG is a web source, so Xadd-in would name its platform's conventions."
+  },
+  {
+   "id": "A-025",
+   "facet": "gap-source",
+   "element": "Touch-target size outside action cells",
+   "claim": "Source: WCAG 2.2 SC 2.5.8; issue #1051.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:219",
+   "scope": "platform-agnostic",
+   "notes": "Supabase specifies hit-area-2 only for compact controls in table action cells (apps/design-system/content/docs/components/table.mdx@86c813ec:197, verified)."
+  },
+  {
+   "id": "A-026",
+   "facet": "gap-source",
+   "element": "Landmarks on surfaces without header and sidebar chrome",
+   "claim": "Sources: WCAG 2.2 SC 2.4.1 and 1.3.1; issue #749.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:220",
+   "scope": "web-specific",
+   "notes": "Landmarks are an HTML/ARIA construct; no WinForms counterpart is named."
+  },
+  {
+   "id": "A-027",
+   "facet": "gap-source",
+   "element": "Order among overlays on one layer",
+   "claim": "Sources: CSS 2.2 Appendix E; the HTML dialog top layer; issue #410.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:221",
+   "scope": "web-specific",
+   "notes": "Stacking contexts and the top layer are browser mechanisms."
+  },
+  {
+   "id": "A-028",
+   "facet": "gap-source",
+   "element": "The Google sign-in button",
+   "claim": "Source: Google Identity branding guidelines, held by tests/test_the_google_button_follows_googles_rules.py.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:222",
+   "scope": "scrapex-specific",
+   "notes": "Only where a Google sign-in button exists; colours at ScrapeX/design/tokens.css:516-527, :534-538."
+  },
+  {
+   "id": "A-029",
+   "facet": "gap-source",
+   "element": "The panel below 480px",
+   "claim": "Sources: WCAG 2.2 SC 1.4.10; the Chrome sidePanel API; issue #1070.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:223",
+   "scope": "web-specific",
+   "notes": "480px is Supabase's --breakpoint-xs (packages/config/css/theme.css@86c813ec:370, verified). An Office task pane is narrow too, but would need its own source."
+  },
+  {
+   "id": "A-030",
+   "facet": "gap-source",
+   "element": "Grid row count, reorder, pinning, sticky header",
+   "claim": "Sources: WAI-ARIA 1.2 aria-rowcount; APG Grid; issue #1075.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:224",
+   "scope": "web-specific",
+   "notes": "ARIA grid semantics; Xadd-in's worksheet output is Excel's own grid."
+  },
+  {
+   "id": "A-031",
+   "facet": "gap-source",
+   "element": "Job-state words the copywriting page is silent on",
+   "claim": "Source: the Carbon status indicator, for vocabulary only; issue #1074.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:225",
+   "scope": "platform-agnostic",
+   "notes": "Vocabulary is platform-neutral; the job states are ScrapeX's. Carbon is otherwise barred."
+  },
+  {
+   "id": "A-032",
+   "facet": "gap-source",
+   "element": "A time read in a zone other than his display zone",
+   "claim": "A schedule's next slot in the schedule's own zone and 24-hour clock. Sources: ECMA-402 Intl.DateTimeFormat timeZone; the IANA time zone database. Drawn by ScrapeXTime.wallClock, the one formatter. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:226",
+   "scope": "scrapex-specific",
+   "notes": "ECMA-402 is the JavaScript API; the IANA database is platform-neutral."
+  },
+  {
+   "id": "A-033",
+   "facet": "gap-source",
+   "element": "Where focus goes when the row holding it leaves a list",
+   "claim": "Sources: WCAG 2.2 SC 2.4.3; WAI-ARIA APG (focus moves to a logical place); issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:227",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-034",
+   "facet": "gap-source",
+   "element": "A modal sheet in a panel with a rail",
+   "claim": "It stops at the rail, its veil covers the rail, and everything behind it is inert. Sources: WAI-ARIA APG Dialog (Modal); the HTML inert attribute; issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:228",
+   "scope": "web-specific",
+   "notes": "HTML inert and the rail layout are panel specifics; the modal principle transfers."
+  },
+  {
+   "id": "A-035",
+   "facet": "mandate",
+   "element": "Mandate rule",
+   "claim": "A non-Supabase source governs something Supabase covers only by a mandate, granted for one specific change and as narrow as it, for one of three reasons: gap (Supabase does not cover it well enough), his preference (he is not comfortable with a Supabase detail), or study-backed proposal (a session proposes a different answer from a study it can show). Granted only after seeing Supabase's version and the alternative side by side, as an image or HTML page with the deciding measurements; re-opened when the pin moves; one row each: request · reason · source · scope · issue.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:230-237",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-036",
+   "facet": "mandate",
+   "element": "A job's or schedule's domain and keys wrap after each dot",
+   "claim": "Reason: his preference — the shared identity ellipsized them, and at 320 px etendering.tenderboard.gov.om lost .om with nothing to reveal it; he chose from the 320/400/480 px picture on 2026-10-25. Source: WCAG 2.2 SC 1.4.10. Scope: source identity on Jobs, the Schedules row and sheet, Activity's ended job. Issues #1542 (choice D), #1631, #1074.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:241",
+   "scope": "scrapex-specific",
+   "notes": "Triggered by the 320 px panel; the principle (never truncate an identifier with nothing to reveal it) transfers."
+  },
+  {
+   "id": "A-037",
+   "facet": "mandate",
+   "element": "Warning words readable at 12 px",
+   "claim": "Reason: gap — warning-600 on white is ≈3.05:1. Source: WCAG 2.2 SC 1.4.3 (text, 4.5:1) and SC 1.4.11 (icons, 3:1). Scope: a warning status keeps warning-600 on its icon and its words take the foreground colour — Supabase's values only, composed differently. Issue #1542.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:242",
+   "value": "--warning-600 #dc7b18",
+   "scope": "platform-agnostic",
+   "notes": "I measured 3.048:1 on #ffffff and 2.997:1 on --bg #fdfdfd. Directly reusable in WinForms."
+  },
+  {
+   "id": "A-038",
+   "facet": "mandate",
+   "element": "Schedules is a page of the rail, below Jobs",
+   "claim": "Reason: his preference — Studio nests Cron Jobs inside an integration; he moved schedules out of Settings. Source: his ruling on #1631 (option C). Scope: the rail button and the page.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:243",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-039",
+   "facet": "mandate",
+   "element": "A schedule's facts stacked under its row",
+   "claim": "Schedule, Next run, Last success under the row; no Command column, no run-status badge. Reason: gap — Studio's columns need 1,170 px, the panel is 320–480 px. Source: WCAG 2.2 SC 1.4.10. Scope: the Schedules row. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:244",
+   "scope": "web-specific",
+   "notes": "Reason is the extension panel's width; the feature is ScrapeX's."
+  },
+  {
+   "id": "A-040",
+   "facet": "mandate",
+   "element": "'Last success'",
+   "claim": "'Last success' is the source's last successful run, manual or scheduled. Reason: study-backed proposal — schedule.last_run_at is written only by a firing; last_success on /api/sources by any successful run. Source: the engine's own field. Scope: the Schedules row. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:245",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-041",
+   "facet": "mandate",
+   "element": "The row's press opens Jobs narrowed to the source",
+   "claim": "Reason: study-backed proposal — Studio opens a page per job; the panel's runs and logs already live on Jobs. Source: none. Scope: the Schedules row's identity. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:246",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-042",
+   "facet": "mandate",
+   "element": "Remove schedule asks once and saves manual",
+   "claim": "Reason: study-backed proposal — the route has no delete, the time and zone stay stored, nothing is lost; Studio's Delete job asks for the name. Source: none. Scope: Remove schedule…. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:247",
+   "scope": "scrapex-specific",
+   "notes": "Departs from Studio's type-the-name confirmation because nothing is destroyed."
+  },
+  {
+   "id": "A-043",
+   "facet": "mandate",
+   "element": "A press in flight",
+   "claim": "A press in flight closes the question; the row reads 'Saving…' and stays focusable, aria-busy and aria-disabled. Reason: study-backed proposal — Studio keeps its dialog open with Disable loading; the panel's question is shared, and a control in flight is never disabled (#1542). Source: WAI-ARIA 1.2 aria-busy. Scope: the Schedules row's switch and Remove. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:248",
+   "scope": "platform-agnostic",
+   "notes": "Principle transfers: disabling a focused control drops focus (ScrapeX/design/components.css:465-468). The ARIA attributes are web."
+  },
+  {
+   "id": "A-044",
+   "facet": "mandate",
+   "element": "The count above the list, with 'Read at'",
+   "claim": "Reason: study-backed proposal — the page is live, as Jobs is, so it has no Refresh; Studio's footer reads 'Total: N jobs'. Source: the Jobs page's count line. Scope: the Schedules count. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:249",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-045",
+   "facet": "mandate",
+   "element": "Create picks its source from those with no schedule yet",
+   "claim": "Each named by its domain, the picked one's identity under the select. Reason: study-backed proposal — a schedule belongs to a source and the panel knows which have none; Studio's sheet takes a free Name. Source: none. Scope: the Create sheet. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:250",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-046",
+   "facet": "mandate",
+   "element": "Daily or Weekly, weekday, time and IANA zone instead of cron",
+   "claim": "Reason: gap — schedule stores manual, daily or weekly (db/engine/schema.sql); Studio's sheet writes a cron expression. Source: ECMA-402 Intl.DateTimeFormat timeZone; the IANA time zone database. Scope: the Create and Edit sheet. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:251",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-047",
+   "facet": "mandate",
+   "element": "A sheet says why a save failed, in its footer",
+   "claim": "A sheet says why a save failed, or got no answer, in its footer above its buttons. Reason: gap — Studio says it in a toast, which leaves after 4 s and which a 320 px-high panel hides. Source: WCAG 2.2 SC 4.1.3. Scope: the sheet's footer. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:252",
+   "scope": "platform-agnostic",
+   "notes": "A persistent in-dialog error over a transient toast transfers; the 320 px height is ScrapeX's trigger."
+  },
+  {
+   "id": "A-048",
+   "facet": "mandate",
+   "element": "The sheet names its site in full, English and Arabic",
+   "claim": "Reason: study-backed proposal — the shared identity ellipsizes names; the sheet that edits one shows every word. Source: WCAG 2.2 SC 1.4.10. Scope: the sheet's identity. Issue #1631.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:253",
+   "scope": "platform-agnostic",
+   "notes": "Principle: an editing dialog shows the full bilingual name."
+  },
+  {
+   "id": "A-049",
+   "facet": "mandate",
+   "element": "Add source and Edit source have no 'Schedule' select",
+   "claim": "Add source says where a schedule is made and records manual. Reason: his preference — one feature in one place; the select wrote cadence, which nothing that schedules reads (#1415). Source: his ruling on #1631 (option (c)), the decision #1575 owns. Scope: Add source, Edit source.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:254",
+   "scope": "scrapex-specific",
+   "notes": "'One feature in one place' is also a review rule (ScrapeX/.claude/skills/design-the-experience/SKILL.md:174-175)."
+  },
+  {
+   "id": "A-050",
+   "facet": "mandate",
+   "element": "No hint under Start while the engine's refusal stands",
+   "claim": "Reason: study-backed proposal — Supabase draws a field's description beside its error (FormLayout.tsx@86c813ec:317-350, 425-426, 452-453), where the description states a constraint that stays true; this hint predicts what a press will do and the engine's answer superseded it; he chose from 09 vs 09a on 2026-10-19. Source: none. Scope: the Run page's hint under Start (#run-blocked). Issue #1701 (row 15).",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:255",
+   "scope": "scrapex-specific",
+   "notes": "The file is packages/ui-patterns/src/form/Layout/FormLayout.tsx in the checkout; I did not re-read the cited lines."
+  },
+  {
+   "id": "A-051",
+   "facet": "token",
+   "element": "--bg",
+   "claim": "Page background. From Supabase --background = oklch(var(--surface) calc(var(--chroma) * 0.5) var(--surface-hue)), with light surface 0.995 / chroma 0 / surface-hue 34 and dark surface 0.19 / chroma 0.005 / hue 159.",
+   "source": "ScrapeX/design/tokens.css:110, :545, :635; packages/ui/build/css/source/semantic.css@86c813ec:145; packages/ui/build/css/themes/light.css@86c813ec:5-6, :13; packages/ui/build/css/themes/dark.css@86c813ec:4-6",
+   "value": "light #fdfdfd / dark #131413",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived exactly from the pinned files."
+  },
+  {
+   "id": "A-052",
+   "facet": "token",
+   "element": "--surface",
+   "claim": "Card surface; controls sit on it (--control-bg). From Supabase --card = oklch(from var(--background) calc(l + var(--elevation-step) * var(--elevation-1)) c h); elevation-step 0.024 light (clamps to white) and 0.025 dark.",
+   "source": "ScrapeX/design/tokens.css:111, :546, :636; packages/ui/build/css/source/semantic.css@86c813ec:156, :70; packages/ui/build/css/themes/light.css@86c813ec:14; packages/ui/build/css/themes/dark.css@86c813ec:7",
+   "value": "light #ffffff / dark #181a19",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived exactly."
+  },
+  {
+   "id": "A-053",
+   "facet": "token",
+   "element": "--surface-subtle",
+   "claim": "Subtle fill, kept as an alpha overlay rather than flattened (#634). From Supabase --muted = oklch(from var(--foreground) l c h / var(--muted-alpha)), muted-alpha = elevation-step / |tone-span| × elevation-1.",
+   "source": "ScrapeX/design/tokens.css:106-109, :112, :547, :637; packages/ui/build/css/source/semantic.css@86c813ec:185, :75, :89",
+   "value": "light rgb(3 3 3 / 0.0268) / dark rgb(237 239 238 / 0.0329)",
+   "scope": "platform-agnostic",
+   "notes": "Alphas re-derived. Naming trap: ScrapeX --surface-subtle is Supabase --muted; ScrapeX --muted is a text colour."
+  },
+  {
+   "id": "A-054",
+   "facet": "token",
+   "element": "--surface-raised",
+   "claim": "Raised surface (menus, popovers, sheets). From Supabase --popover (elevation-2 = 1.5).",
+   "source": "ScrapeX/design/tokens.css:113, :548, :638; packages/ui/build/css/source/semantic.css@86c813ec:158, :71",
+   "value": "light #ffffff / dark #1b1d1c",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived exactly."
+  },
+  {
+   "id": "A-055",
+   "facet": "token",
+   "element": "--line",
+   "claim": "Default border, an alpha overlay. From Supabase --border = oklch(from var(--foreground) l calc(c * 0.54) h / calc(2% + 20% * var(--contrast-border))), contrast 0.53 light / 0.5 dark. Under prefers-contrast: more it becomes var(--line-strong).",
+   "source": "ScrapeX/design/tokens.css:114, :549, :639, :705-710; packages/ui/build/css/source/semantic.css@86c813ec:252-254, :54-57; packages/ui/build/css/themes/light.css@86c813ec:15; packages/ui/build/css/themes/dark.css@86c813ec:8",
+   "value": "light rgb(3 3 3 / 0.0813) / dark rgb(238 239 238 / 0.0751)",
+   "scope": "platform-agnostic",
+   "notes": "Alphas re-derived."
+  },
+  {
+   "id": "A-056",
+   "facet": "token",
+   "element": "--line-strong",
+   "claim": "Strong border. From Supabase --border-stronger = oklch(from var(--foreground) l calc(c * 0.5) h / calc(5% + 45% * var(--contrast-border))), an alpha overlay flattened over --card. Measured 1.542:1 on --surface against the repository's own 3:1 border floor; kept by R-85 ('match exactly'); it was #8f8f8f (gray-light-900) at 3.234:1 until 2026-08-31.",
+   "source": "ScrapeX/design/tokens.css:115-125, :550-558, :640; packages/ui/build/css/source/compat.css@86c813ec:51-53",
+   "value": "light #d0d0d0 / dark #3d3f3e",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived: light #d0d0d0 over card (#cecece over background); dark #3e3f3e over card (#393a39 over background). ScrapeX ships #3d3f3e and records the one-unit gap as rounding. Ratio confirmed. Exact only over --surface."
+  },
+  {
+   "id": "A-057",
+   "facet": "token",
+   "element": "--line-control-hover",
+   "claim": "A focused field's border (#748): Supabase's Input paints focus:border-control-hover, a neutral, not the brand. From --border-control-hover = oklch(from var(--foreground) l calc(c * 0.5) h / calc(12% + 58% * var(--contrast-border))), alpha 0.298 light / 0.280 dark, flattened over --card (over --background: #b3b3b3 / #505151). 2.073:1 / 2.338:1 on --surface.",
+   "source": "ScrapeX/design/tokens.css:126-135, :559-561, :641; packages/ui/build/css/source/semantic.css@86c813ec:263-265; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:15",
+   "value": "light #b4b4b4 / dark #545555",
+   "scope": "platform-agnostic",
+   "notes": "Values and ratios re-derived."
+  },
+  {
+   "id": "A-058",
+   "facet": "token",
+   "element": "--text",
+   "claim": "Body text. From Supabase --foreground = oklch(calc(var(--surface) + var(--tone-span) * var(--contrast-text)) var(--foreground-chroma) var(--surface-hue)); foreground-lightness 0.1 light / 0.95 dark.",
+   "source": "ScrapeX/design/tokens.css:136, :562, :642; packages/ui/build/css/source/semantic.css@86c813ec:147-150; packages/ui/build/css/themes/light.css@86c813ec:16; packages/ui/build/css/themes/dark.css@86c813ec:9",
+   "value": "light #030303 / dark #edefee",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; 20.28:1 / 15.99:1 on --bg (computed)."
+  },
+  {
+   "id": "A-059",
+   "facet": "token",
+   "element": "--muted",
+   "claim": "Secondary text. From Supabase --muted-foreground (level 0.65 light / 0.8 dark, eased by contrast). Under prefers-contrast: more it becomes var(--text).",
+   "source": "ScrapeX/design/tokens.css:137, :563, :643, :705-710; packages/ui/build/css/source/semantic.css@86c813ec:186-193; packages/ui/build/css/themes/light.css@86c813ec:17; packages/ui/build/css/themes/dark.css@86c813ec:10",
+   "value": "light #464646 / dark #bcbdbc",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; 9.44:1 / 9.28:1 on --surface. Naming trap: Supabase --muted is a surface overlay."
+  },
+  {
+   "id": "A-060",
+   "facet": "token",
+   "element": "--text-subtle",
+   "claim": "Tertiary text (placeholders). From Supabase --tertiary-foreground (level 0.5 light / 0.65 dark).",
+   "source": "ScrapeX/design/tokens.css:138, :564, :644; packages/ui/build/css/source/semantic.css@86c813ec:177-184; packages/ui/build/css/themes/light.css@86c813ec:18; packages/ui/build/css/themes/dark.css@86c813ec:11",
+   "value": "light #696969 / dark #989a99",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; 5.49:1 / 6.18:1 on --surface."
+  },
+  {
+   "id": "A-061",
+   "facet": "token",
+   "element": "--chip",
+   "claim": "Neutral overlay used for chips and as the hover fill. From Supabase --accent = oklch(from var(--foreground) l c h / var(--accent-alpha)) (elevation-2). Supabase fills a hovered ghost/outline/text button with bg-accent and a focused menu item with bg-overlay-hover = var(--accent), so --control-hover and --control-active alias --chip (#1053, OP-103).",
+   "source": "ScrapeX/design/tokens.css:139, :565, :645, :243-258; packages/ui/build/css/source/semantic.css@86c813ec:194, :90; packages/ui/build/css/source/compat.css@86c813ec:34",
+   "value": "light rgb(3 3 3 / 0.0402) / dark rgb(237 239 238 / 0.0493)",
+   "scope": "platform-agnostic",
+   "notes": "Alphas re-derived. Naming trap: Supabase --accent is this neutral; ScrapeX --accent is the brand green."
+  },
+  {
+   "id": "A-062",
+   "facet": "token",
+   "element": "--accent",
+   "claim": "Brand colour (primary button fill, switch track, accent-color). PUBLISHED: Supabase brand-default 152.9deg 60% 52.9% (light) and 153.1deg 60.2% 52.7% (dark).",
+   "source": "ScrapeX/design/tokens.css:145, :567, :647; packages/ui/build/css/themes/light.css@86c813ec:42; packages/ui/build/css/themes/dark.css@86c813ec:26",
+   "value": "light #3fcf8e / dark #3ecf8e",
+   "scope": "platform-agnostic",
+   "notes": "Converted by me. This is Supabase's per-theme `brand` scale, not Supabase --primary = oklch(0.76 0.15 159) = #45cd8e, which feeds --ring and --border-brand (semantic.css@86c813ec:160-167). 1.995:1 on white, so text on it must be dark."
+  },
+  {
+   "id": "A-063",
+   "facet": "token",
+   "element": "--accent-hover / --accent-active",
+   "claim": "Primary button hover and press. Light: --accent-hover #65d8a4 (brand-default at 80% flattened, derived), --accent-active #8ee8bd (brand-400 at 80% flattened, derived). Dark: --accent-hover var(--brand-600) = #85e0ba, --accent-active #16b674 — Supabase's LIGHT brand-500, because their dark brand-500 #006239 'reads as a hole'; named as a product exception in the notice.",
+   "source": "ScrapeX/design/tokens.css:146-147, :568-571, :648-649; ScrapeX/design/supabase.NOTICE.txt:187-188",
+   "value": "light #65d8a4 / #8ee8bd; dark #85e0ba / #16b674",
+   "scope": "platform-agnostic",
+   "notes": "The light '/80 flat' values cite no Supabase expression; not re-derived."
+  },
+  {
+   "id": "A-064",
+   "facet": "token",
+   "element": "--accent-ink",
+   "claim": "Link and accent text. Light var(--brand-600) = #097c4f; dark #3ecf8e (brand-default dark, PUBLISHED).",
+   "source": "ScrapeX/design/tokens.css:148, :572, :650",
+   "value": "light #097c4f / dark #3ecf8e",
+   "scope": "platform-agnostic",
+   "notes": "5.24:1 / 8.76:1 on --surface (computed)."
+  },
+  {
+   "id": "A-065",
+   "facet": "token",
+   "element": "--accent-contrast",
+   "claim": "Text on the brand fill (--button-text, --on-primary, --switch-thumb). Supabase --primary-foreground = oklch(min(var(--surface), var(--foreground-lightness)) calc(var(--chroma) * 0.45) var(--primary-hue)) evaluates to oklch(0.1 0 159) and oklch(0.19 0.00225 159). Recorded as a departure for nine days; it is Supabase's own resolved value.",
+   "source": "ScrapeX/design/tokens.css:149-159, :573, :651; packages/ui/build/css/source/semantic.css@86c813ec:168-170; ScrapeX/design/supabase.NOTICE.txt:164-180",
+   "value": "light #030303 / dark #131413",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; 10.34:1 / 9.25:1 on --accent."
+  },
+  {
+   "id": "A-066",
+   "facet": "token",
+   "element": "--accent-weak",
+   "claim": "Brand tint: light var(--brand-200), dark var(--brand-300).",
+   "source": "ScrapeX/design/tokens.css:160, :574, :652",
+   "value": "light #d3f8e4 / dark #002918",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-067",
+   "facet": "token",
+   "element": "--amber",
+   "claim": "Warning colour. Supabase --warning = oklch(var(--warning-lightness) var(--expressive-chroma) var(--warning-hue)), lightness 0.68 light / 0.8 dark, chroma 0.14, hue 75. Restored by R-85 from #965900, a naive per-channel clip 9.5° off their hue.",
+   "source": "ScrapeX/design/tokens.css:161-171, :582, :655; packages/ui/build/css/source/semantic.css@86c813ec:223, :109-113, :139-140; packages/ui/build/css/themes/light.css@86c813ec:24",
+   "value": "light #ca8a10 / dark #f2af48",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived exactly."
+  },
+  {
+   "id": "A-068",
+   "facet": "token",
+   "element": "--amber-ink",
+   "claim": "Ink on the warning fill, the same in both schemes: Supabase --warning-foreground = oklch(from var(--warning) clamp(0.12, calc((0.62 - l) * 100), 0.99) calc(c * 0.08) h). 6.923:1 on light --amber. Added by R-85 with Supabase's pairing.",
+   "source": "ScrapeX/design/tokens.css:172-175, :583, :656; packages/ui/build/css/source/semantic.css@86c813ec:235-237",
+   "value": "#080503",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; ratio confirmed."
+  },
+  {
+   "id": "A-069",
+   "facet": "token",
+   "element": "--amber-weak, --warning-button, --warning-button-hover",
+   "claim": "--amber-weak = var(--warning-300) in both schemes. Warning Button fill/hover: light var(--amber-weak) / var(--warning-400); dark var(--warning-400) / color-mix(in srgb, var(--amber) 50%, transparent). From Supabase's warning variant: bg-warning-300 dark:bg-warning-400 hover:bg-warning-400 dark:hover:bg-warning/50, border-border-warning hover:border-warning.",
+   "source": "ScrapeX/design/tokens.css:176-180, :584-586, :657-659; packages/ui/src/components/Button/Button.tsx@86c813ec:88-95",
+   "value": "--amber-weak light #fff4d5 / dark #341c00",
+   "scope": "platform-agnostic",
+   "notes": "Variant lines verified (ScrapeX cites :85-100)."
+  },
+  {
+   "id": "A-070",
+   "facet": "token",
+   "element": "--warning-600",
+   "claim": "A warning glyph colour, not a text colour (#1542). PUBLISHED (30.3deg 80.3% 47.8% light; 38.9deg 100% 42.9% dark). 3.05:1 on --surface — enough for an icon (SC 1.4.11), not 12 px words (SC 1.4.3); 2.997:1 on --bg, so drawn only on --surface or --surface-raised.",
+   "source": "ScrapeX/design/tokens.css:181-187, :587, :660; packages/ui/build/css/themes/light.css@86c813ec:49; packages/ui/build/css/themes/dark.css@86c813ec:33",
+   "value": "light #dc7b18 / dark #db8e00",
+   "scope": "platform-agnostic",
+   "notes": "Converted and measured: 3.048:1, 2.997:1; dark 6.56:1 on dark --surface."
+  },
+  {
+   "id": "A-071",
+   "facet": "token",
+   "element": "--brand-200…--brand-600",
+   "claim": "Supabase's brand steps, PUBLISHED, declared because Supabase's components read them (Button, badge, alert, Admonition, StatusIcon, IconBackground, sonner); a role equal to a step names it (#633). Light 200 #d3f8e4, 300 #a9f1ca, 400 #72e3ad, 500 #16b674, 600 #097c4f; dark 200 #000a07, 300 #002918, 400 #00311d, 500 #006239, 600 #85e0ba.",
+   "source": "ScrapeX/design/tokens.css:188-198, :588-592, :661-665; packages/ui/build/css/themes/light.css@86c813ec:43-47; packages/ui/build/css/themes/dark.css@86c813ec:27-31",
+   "scope": "platform-agnostic",
+   "notes": "All ten converted from the HSL literals; match."
+  },
+  {
+   "id": "A-072",
+   "facet": "token",
+   "element": "--warning-200…--warning-500",
+   "claim": "PUBLISHED. Light 200 #fefbf5, 300 #fff4d5, 400 #ffe3a2, 500 #f3ba63; dark 200 #291900, 300 #341c00, 400 #4a2900, 500 #693f05 (600 is --warning-600).",
+   "source": "ScrapeX/design/tokens.css:204-207, :598-601, :671-674; packages/ui/build/css/themes/light.css@86c813ec:50-53; packages/ui/build/css/themes/dark.css@86c813ec:34-37",
+   "scope": "platform-agnostic",
+   "notes": "Converted; match."
+  },
+  {
+   "id": "A-073",
+   "facet": "token",
+   "element": "--destructive-200…--destructive-600",
+   "claim": "PUBLISHED. Light 200 #fffcfc, 300 #fff0ee, 400 #fdd8d3, 500 #f3b0a2, 600 #ca3214; dark 200 #1d1412, 300 #3b1813, 400 #541c15, 500 #7f2315, 600 #f16a50.",
+   "source": "ScrapeX/design/tokens.css:199-203, :593-597, :666-670; packages/ui/build/css/themes/light.css@86c813ec:55-59; packages/ui/build/css/themes/dark.css@86c813ec:39-43",
+   "scope": "platform-agnostic",
+   "notes": "Converted; match."
+  },
+  {
+   "id": "A-074",
+   "facet": "token",
+   "element": "--info",
+   "claim": "Info colour. Supabase --info = oklch(var(--info-lightness) var(--expressive-chroma) var(--info-hue)), lightness 0.54 light / 0.7 dark, hue 288.",
+   "source": "ScrapeX/design/tokens.css:208, :602, :675; packages/ui/build/css/source/semantic.css@86c813ec:241, :119-123, :142; packages/ui/build/css/themes/light.css@86c813ec:26",
+   "value": "light #6c5eba / dark #9b8ff0",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; held by test_the_info_base_is_their_oklch."
+  },
+  {
+   "id": "A-075",
+   "facet": "token",
+   "element": "--border-destructive, --border-warning, --border-info",
+   "claim": "Status borders: color-mix(in srgb, var(--red | --amber | --info) 30%, transparent), resolving per scheme. Supabase: oklch(from var(--destructive | --warning | --info) l c h / 30%).",
+   "source": "ScrapeX/design/tokens.css:209-212; packages/ui/build/css/source/semantic.css@86c813ec:247-249",
+   "value": "30% of the status colour",
+   "scope": "platform-agnostic",
+   "notes": "color-mix is CSS; a WinForms port precomputes the 30% colour or paints with alpha."
+  },
+  {
+   "id": "A-076",
+   "facet": "token",
+   "element": "--border-brand",
+   "claim": "Declared once in :root, not re-declared in dark. Supabase --border-brand = oklch(from var(--primary) l c h / 30%); --primary is mode-invariant, so one value serves both schemes.",
+   "source": "ScrapeX/design/tokens.css:213; packages/ui/build/css/source/semantic.css@86c813ec:250, :160-167",
+   "value": "#45cd8e4d",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived: --primary #45cd8e, alpha 0x4d."
+  },
+  {
+   "id": "A-077",
+   "facet": "token",
+   "element": "--red",
+   "claim": "Destructive colour. Supabase --destructive = oklch(var(--destructive-lightness) var(--expressive-chroma) var(--destructive-hue)), lightness 0.52 light / 0.75 dark, hue 25.",
+   "source": "ScrapeX/design/tokens.css:214, :603, :676; packages/ui/build/css/source/semantic.css@86c813ec:224-226, :114-118, :141; packages/ui/build/css/themes/light.css@86c813ec:25",
+   "value": "light #ab413e / dark #fa8880",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived exactly."
+  },
+  {
+   "id": "A-078",
+   "facet": "token",
+   "element": "--red-hover",
+   "claim": "Danger button hover — ScrapeX's own; Supabase publishes neither value.",
+   "source": "ScrapeX/design/tokens.css:215, :604, :677; ScrapeX/design/supabase.NOTICE.txt:185-186",
+   "value": "light #8e332f / dark #fda49d",
+   "scope": "platform-agnostic",
+   "notes": "One of the named exceptions to 'resolved, not copied'."
+  },
+  {
+   "id": "A-079",
+   "facet": "token",
+   "element": "--red-weak",
+   "claim": "var(--destructive-300) in both schemes.",
+   "source": "ScrapeX/design/tokens.css:216, :605, :678",
+   "value": "light #fff0ee / dark #3b1813",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-080",
+   "facet": "token",
+   "element": "--danger-contrast",
+   "claim": "Text on the destructive fill. Supabase --destructive-foreground (the same clamp as --warning-foreground: light ink on dark fills, dark ink on light).",
+   "source": "ScrapeX/design/tokens.css:217, :606, :679; packages/ui/build/css/source/semantic.css@86c813ec:238-240",
+   "value": "light #fff9f8 / dark #090504",
+   "scope": "platform-agnostic",
+   "notes": "Re-derived; 5.67:1 / 8.60:1 on --red."
+  },
+  {
+   "id": "A-081",
+   "facet": "token",
+   "element": "--focus",
+   "claim": "Focus ring colour. Supabase --ring = oklch(from var(--primary) l c h / 55%), flattened over --bg. Light measures 1.466:1 against the 3:1 the repository asks of a focus indicator; he was shown the number and ruled anyway (R-85); it was #097c4f at 5.151:1. Dark measures 3.555:1.",
+   "source": "ScrapeX/design/tokens.css:218-227, :575-580, :653; packages/ui/build/css/source/semantic.css@86c813ec:266",
+   "value": "light #98e3c0 / dark #2f7a57",
+   "scope": "platform-agnostic",
+   "notes": "Light exact; dark gives #2e7a57 with float compositing and #2f7a57 if the primary is rounded to 8 bits first. Ratios confirmed. Supabase uses one shared ring colour; variants never change it (apps/design-system/content/docs/accessibility.mdx@86c813ec:77)."
+  },
+  {
+   "id": "A-082",
+   "facet": "token",
+   "element": "--selection and --diagram-*",
+   "claim": "ScrapeX's own color-mix() of resolved values at proportions Supabase does not publish: --selection = 20% accent over transparent; --diagram-source = --accent; --diagram-general 64% accent + --muted; --diagram-pricing 58% accent + --amber; --diagram-unified 60% accent + --red; --diagram-operations 62% accent + --text-subtle; --diagram-other 48% accent + --line-strong.",
+   "source": "ScrapeX/design/tokens.css:228-234; ScrapeX/design/supabase.NOTICE.txt:188-190",
+   "scope": "scrapex-specific",
+   "notes": "Diagram colours serve ScrapeX's data model; Supabase is not their source."
+  },
+  {
+   "id": "A-083",
+   "facet": "token",
+   "element": "Button and control roles",
+   "claim": "--button-bg var(--accent); --button-hover var(--accent-hover); --button-active var(--accent-active); --button-text var(--accent-contrast); --button-hover-text var(--button-text); --control-bg var(--surface) in both schemes (OP-94); --control-hover var(--chip) (#1053); --control-active var(--chip) (an alias so THEME_PROPERTIES does not grow).",
+   "source": "ScrapeX/design/tokens.css:236-258, :608-615, :681-683",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-084",
+   "facet": "token",
+   "element": "--overlay",
+   "claim": "Modal scrim, the same in both schemes and not re-declared in dark: Supabase's dialog overlay bg-black/40.",
+   "source": "ScrapeX/design/tokens.css:331-333, :616-617; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:55",
+   "value": "rgb(0 0 0 / 0.40)",
+   "scope": "platform-agnostic",
+   "notes": "Verified ('bg-black/40 backdrop-blur-xs')."
+  },
+  {
+   "id": "A-085",
+   "facet": "token",
+   "element": "--switch-thumb-checked",
+   "claim": "Supabase's Switch thumb is bg-white when checked, in both schemes.",
+   "source": "ScrapeX/design/tokens.css:512-514; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:26",
+   "value": "#ffffff",
+   "scope": "platform-agnostic",
+   "notes": "ScrapeX cites switch.tsx@86c813ec:27; the class is on line 26 in the checkout."
+  },
+  {
+   "id": "A-086",
+   "facet": "token",
+   "element": "Material 3 semantic aliases",
+   "claim": "An alias layer with Material 3 names and no values of its own: --surface-container-low → --surface-subtle; --surface-container → --surface; --surface-container-high → --surface-raised; --on-surface → --text; --on-surface-variant → --muted; --outline → --line-strong; --outline-variant → --line; --primary → --accent; --on-primary → --accent-contrast; --primary-container → --accent-weak; --on-primary-container → --accent-ink; --switch-track → --primary; --switch-track-hover → --accent-hover; --switch-track-off → --surface-container; --switch-thumb → --on-primary; --switch-thumb-off → --on-surface-variant.",
+   "source": "ScrapeX/design/tokens.css:495-511",
+   "scope": "platform-agnostic",
+   "notes": "Do not port: Material 3 is barred (DESIGN-SYSTEM-SOURCES.md:257), and this --primary is brand-default, not Supabase's --primary."
+  },
+  {
+   "id": "A-087",
+   "facet": "token",
+   "element": "Sign in with Google colours",
+   "claim": "Third-party values outside the palette: light background #FFFFFF, 1px stroke #747775, text #1F1F1F; dark #131314, #8E918F, #E3E3E3 (Google Identity branding guidelines).",
+   "source": "ScrapeX/design/tokens.css:516-527, :534-538, :624-628",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-088",
+   "facet": "token",
+   "element": "Dark-scheme delivery",
+   "claim": "Dark values are written twice, identically: :root[data-theme='dark'] (an explicit choice) and @media (prefers-color-scheme: dark) :root:not([data-theme='light']) (following the OS); tests/test_vendor.py asserts the two agree. light-dark() was removed so the dark brand colours sit beside the dark surfaces.",
+   "source": "ScrapeX/design/tokens.css:141-144, :531-618, :620-685, :630-634",
+   "scope": "web-specific",
+   "notes": "A WinForms port needs its own theme switch; no source read covers an Office or Windows theme."
+  },
+  {
+   "id": "A-089",
+   "facet": "token",
+   "element": "prefers-contrast: more",
+   "claim": "--line takes var(--line-strong) and --muted takes var(--text). ScrapeX's own accommodation; Supabase is silent (gap rows #724, #406).",
+   "source": "ScrapeX/design/tokens.css:705-710; ScrapeX/design/supabase.NOTICE.txt:235-241",
+   "scope": "web-specific",
+   "notes": "The need holds on Windows (contrast themes); the media query does not."
+  },
+  {
+   "id": "A-090",
+   "facet": "token",
+   "element": "Device colour path (deleted)",
+   "claim": "There is no OS-accent colour mode (R-85 deleted 74 lines). Lessons kept for a rebuild: @supports adds no specificity, so a device block must sit below both dark blocks or it loses on source order; the OS's AccentColorText measured 4.21:1 on its AccentColor where black was 4.99:1, so an ink must be derived, not trusted.",
+   "source": "ScrapeX/design/tokens.css:690-704",
+   "scope": "web-specific",
+   "notes": "The contrast lesson applies if Xadd-in ever follows the Windows accent colour."
+  },
+  {
+   "id": "A-091",
+   "facet": "token",
+   "element": "Absent control-surface roles (--field, --control-raised, --input)",
+   "claim": "design/tokens.css declares none of them. Supabase's Input paints bg-field (--field = oklch(0 0 0 / var(--field-alpha)); field-alpha 0.015 at root, 0.12 in dark) with border-control (= var(--input)); ScrapeX's inputs paint var(--control-bg) (= --surface) with a var(--line) border.",
+   "source": "ScrapeX/design/components.css:614-622; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14; packages/ui/build/css/source/semantic.css@86c813ec:218-220, :255-257; packages/ui/build/css/themes/dark.css@86c813ec:13; packages/ui/build/css/source/compat.css@86c813ec:48",
+   "scope": "platform-agnostic",
+   "notes": "The pre-pin review listed --field and --control-raised as load-bearing absences (ScrapeX/docs/reviews/2026-08-29-the-design-system-against-supabase.md:179-181). DESIGN-SYSTEM.md:31-33 says open issues track such differences; not checked on GitHub."
+  },
+  {
+   "id": "A-092",
+   "facet": "token",
+   "element": "Resolved, not copied",
+   "claim": "Supabase computes its semantic colours at runtime in OKLCH from about ten scalars per theme; ScrapeX resolves them to static values because it ships CSS without a build step — Supabase's arithmetic, ScrapeX's constants. Each value is marked PUBLISHED (a Supabase literal; HSL-to-hex is notation) or derived (ScrapeX's evaluation). No colour is a deliberate departure except the named exceptions: Google's button colours, --red-hover, dark --accent-active, --selection and --diagram-*.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:41-52, :149-194; ScrapeX/design/tokens.css:102-109",
+   "scope": "platform-agnostic",
+   "notes": "The most reusable decision for WinForms, where Color has no OKLCH. I re-derived every semantic colour from the pinned scalars."
+  },
+  {
+   "id": "A-093",
+   "facet": "token",
+   "element": "Derivation method and converter",
+   "claim": "tokens.css says 'See design/appearance.js's header for the method', but appearance.js has no OKLCH content (0 case-insensitive matches), and no OKLCH evaluator exists in ScrapeX's tools or tests: derived values are literals checked against expected hex values (e.g. test_the_info_base_is_their_oklch). The only converter is the HSL/hex reader in read_supabase_tokens.py, which rounds half away from zero to match Chromium.",
+   "source": "ScrapeX/design/tokens.css:102-105; ScrapeX/design/appearance.js; ScrapeX/tests/test_the_status_ramps_are_supabases.py:52-56; ScrapeX/tools/read_supabase_tokens.py:153-216",
+   "scope": "platform-agnostic",
+   "notes": "A stale pointer. A second product re-deriving at a new pin needs its own OKLCH evaluator."
+  },
+  {
+   "id": "A-094",
+   "facet": "token",
+   "element": "Focus ring geometry and recipe",
+   "claim": "2px ring at a 2px offset (ring-2 ring-offset-2): --focus-ring-width 2px, --focus-ring-offset 2px, --focus-ring-color var(--focus) at full strength, --focus-ring-gap 0 0 0 var(--focus-ring-offset) var(--bg). One recipe (#721) from Supabase's focus-ring and focus-inset utilities: the outline draws the ring and a box-shadow paints the gap; focus-inset is the outline at minus its width for flush controls.",
+   "source": "ScrapeX/design/tokens.css:472-490; ScrapeX/design/components.css:730-740, :977-983; packages/config/css/utilities.css@86c813ec:183-208",
+   "value": "2px ring, 2px offset",
+   "scope": "platform-agnostic",
+   "notes": "Verified focus-ring (ring-2 ring-ring ring-offset-2 ring-offset-background) and focus-inset (outline 2px, offset -2px, var(--ring)). accessibility.mdx@86c813ec:72-78: :focus-visible only, never remove the outline without a replacement, one shared colour, do not animate the indicator. The geometry transfers; outline + box-shadow is CSS."
+  },
+  {
+   "id": "A-095",
+   "facet": "token",
+   "element": "CSS delivery of the tokens",
+   "claim": "Tokens are CSS custom properties read through var(): components.css makes 478 var() reads of 112 distinct tokens and has no hex or rgb() literal outside comments. It relies on color-mix() (7; 11 more in tokens.css), :is() (2), :has() (3), logical properties (16), min()/max()/clamp() (7) and backdrop-filter (1).",
+   "source": "ScrapeX/design/components.css; ScrapeX/design/tokens.css (my count, comments stripped)",
+   "scope": "web-specific",
+   "notes": "Xadd-in's legacy inspector page declares X-UA-Compatible IE=edge (Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:440), i.e. Trident. To my knowledge Trident has no custom properties or color-mix(), so neither sheet would load there as-is (inference, not tested). For WinForms the values must be compiled into code."
+  },
+  {
+   "id": "A-096",
+   "facet": "spacing-radius-elevation",
+   "element": "--sp-0…--sp-8",
+   "claim": "Spacing on a 4 px base: 0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3 rem — Tailwind's 0.25rem multiples 0,1,2,3,4,6,8,10,12. Missing steps are written as multiples: Supabase's px-2.5 (10px) as calc(var(--sp-1) * 2.5); px-5 (1.25rem) as --sheet-pad-x: calc(var(--sp-1) * 5); a 14px icon as calc(var(--sp-1) * 3.5).",
+   "source": "ScrapeX/design/tokens.css:287-296; ScrapeX/design/components.css:422, :556-559, :1871-1875",
+   "value": "0/4/8/12/16/24/32/40/48 px",
+   "scope": "platform-agnostic",
+   "notes": "Supabase's own tokens: --spacing-scale 2px, -xs 4px, -sm 8px, -md 16px, -lg 32px, -xl 64px (packages/ui/build/css/source/global.css@86c813ec:102-107); --spacing-content 21px (packages/config/css/theme.css@86c813ec:373)."
+  },
+  {
+   "id": "A-097",
+   "facet": "spacing-radius-elevation",
+   "element": "--radius-*",
+   "claim": "--radius-xs 0.125rem (2px), --radius-sm 0.25rem (4px), --radius 0.375rem (6px — Supabase rounded-md, the universal control radius), --radius-md = --radius, --radius-lg 0.5rem (8px, the container ceiling), --radius-xl 0.75rem (12px), --radius-sheet 1rem (16px), --radius-pill 999px. Not the 10px often quoted as Supabase's radius — that is apps/ui-library's.",
+   "source": "ScrapeX/design/tokens.css:298-312",
+   "value": "2/4/6/8/12/16 px; pill 999px",
+   "scope": "platform-agnostic",
+   "notes": "Verified Button rounded-md (packages/ui/src/components/Button/Button.tsx@86c813ec:22) and --radius-panel 6px (packages/config/css/theme.css@86c813ec:372). The '431 files' count was not re-run."
+  },
+  {
+   "id": "A-098",
+   "facet": "spacing-radius-elevation",
+   "element": "--shadow-xs/sm/md/lg",
+   "claim": "Supabase authors no shadow tokens; its atoms write Tailwind's shadow-* classes, so the four are Tailwind 4.2.4's strings, the same in both schemes: xs '0 1px 2px 0 rgb(0 0 0 / 0.05)'; sm '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)'; md '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)'; lg '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)'; --shadow = --shadow-xs. Menus, popovers and selects cast md; a Sheet lg; a Dialog md, dropping to xs in dark at the atom.",
+   "source": "ScrapeX/design/tokens.css:313-330; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:67; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:63",
+   "scope": "platform-agnostic",
+   "notes": "Atom classes verified. The strings are Tailwind's own (not in the Supabase checkout), so not re-verified. CSS box-shadow needs custom drawing in WinForms."
+  },
+  {
+   "id": "A-099",
+   "facet": "spacing-radius-elevation",
+   "element": "Sheet veil and layout",
+   "claim": "The sheet's veil is color-mix(in srgb, var(--bg) 90%, transparent) with backdrop-filter: blur(4px), from Supabase's bg-alternative/90 backdrop-blur-xs (--background-alternative-default = var(--background)). The sheet uses --surface-raised, a start border in --line and --shadow-lg, and slides in over --dur-slow with --ease.",
+   "source": "ScrapeX/design/components.css:1857-1895; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:53, :63, :75; packages/ui/build/css/source/compat.css@86c813ec:24",
+   "scope": "platform-agnostic",
+   "notes": "Verified. The 4px blur is Tailwind's --blur-xs per ScrapeX (not re-verified)."
+  },
+  {
+   "id": "A-100",
+   "facet": "spacing-radius-elevation",
+   "element": "z-index layers",
+   "claim": "--z-sticky 10, --z-overlay 20, --z-modal 30; the sheet veil sits at calc(var(--z-modal) + 5) and a question over the sheet at +10.",
+   "source": "ScrapeX/design/tokens.css:491-493; ScrapeX/design/components.css:1879-1880",
+   "value": "10 / 20 / 30",
+   "scope": "web-specific",
+   "notes": "The pre-pin review counted 38 bare numeric z-index values against 6 tokenised, and the rail sharing 30 with --z-modal (review:129-135); historical."
+  },
+  {
+   "id": "A-101",
+   "facet": "spacing-radius-elevation",
+   "element": "Control heights",
+   "claim": "--control-height-tiny 26px (Supabase's Button default) and --control-height-small 34px (Input and Select default); Supabase's SIZE heights are 26/34/38/42/50, and nothing maps to a larger size yet. Button: text-xs, px-2.5, py-1 on a 1rem line, 4 + 16 + 4 + border = 26px (a floor, because ScrapeX labels may wrap where Supabase truncates). Icon-only Button 36x26 (10 + 14 + 10 + border). Input/Select: px-3 py-2 leading-4, 8 + 16 + 8 + border = 34px.",
+   "source": "ScrapeX/design/tokens.css:259-266; ScrapeX/design/components.css:403-431, :550-561, :607-622; ScrapeX/docs/DESIGN-SYSTEM.md:138",
+   "value": "26px / 34px",
+   "scope": "platform-agnostic",
+   "notes": "Verified: Button default size 'tiny' (Button.tsx@86c813ec:192), tiny icon 14px (:127), Input 'small' (input.tsx@86c813ec:31), Select SIZE_VARIANTS_DEFAULT (select.tsx@86c813ec:37-38). The SIZE table (packages/ui/src/lib/constants.ts@86c813ec:47-65, :111) is outside the checkout. No source says how CSS px map to WinForms pixels under DPI scaling."
+  },
+  {
+   "id": "A-102",
+   "facet": "spacing-radius-elevation",
+   "element": "Touch floor and hit area",
+   "claim": "--touch-target 3rem (48px, kept where something sizes for touch deliberately); --touch-floor 2.75rem (44px). On (hover: none), (pointer: coarse), every button reaches 44px through Supabase's hit-area mechanism — a ::before at negative insets that leaves the box alone — and inputs and selects take the floor on their box. --touch-stack-gap = floor − tiny = 18px (his ruling on #1457). Supabase specifies hit-area-2 (8px a side) for compact controls in table action cells, with at least gap-x-2 between them.",
+   "source": "ScrapeX/design/tokens.css:267-285; ScrapeX/design/components.css:1134-1210; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-49; apps/design-system/content/docs/components/table.mdx@86c813ec:197",
+   "value": "44px floor; 18px stack gap",
+   "scope": "web-specific",
+   "notes": "Both Supabase files verified. The mechanism is CSS; WCAG 2.5.8 target size is the part that transfers."
+  },
+  {
+   "id": "A-103",
+   "facet": "typography",
+   "element": "--font, --font-heading, --font-mono",
+   "claim": "--font: Inter, Noto Sans Arabic, Helvetica Neue, Helvetica, ui-sans-serif, system-ui, sans-serif. --font-heading: Manrope, var(--font). --font-mono: Source Code Pro, Noto Sans Arabic, ui-monospace, Menlo, monospace. Supabase's design-site stacks in their order, with next/font handles (var(--font-inter), var(--font-source-code-pro)) dropped because @font-face names the face itself, and Noto Sans Arabic inserted directly after the first shipped Latin face.",
+   "source": "ScrapeX/design/tokens.css:335-374; ScrapeX/tests/test_the_faces_ship_with_their_licences.py:71-78",
+   "scope": "platform-agnostic",
+   "notes": "The upstream stacks (apps/design-system/styles/globals.css@86c813ec:13-16) are outside the sparse checkout; ScrapeX's test quotes them verbatim."
+  },
+  {
+   "id": "A-104",
+   "facet": "typography",
+   "element": "Supabase's other font stacks at the pin",
+   "claim": "Supabase also carries stacks ScrapeX does not follow. Studio's TanStack build: --font-sans Inter, system-ui, Helvetica Neue, Helvetica, Arial, sans-serif; --font-heading Manrope, system-ui, …; --font-source-code-pro Source Code Pro, Office Code Pro, Menlo, monospace. packages/config: --font-sans var(--font-sans, Circular, custom-font, Helvetica Neue, Helvetica, Arial, sans-serif) — a self-referential fallback naming the proprietary Circular — and --font-mono var(--font-source-code-pro, Source Code Pro, Office Code Pro, Menlo, monospace).",
+   "source": "apps/studio/styles/fonts.css@86c813ec:80-84; packages/config/css/theme.css@86c813ec:360-369; ScrapeX/design/tokens.css:336-340",
+   "scope": "platform-agnostic",
+   "notes": "Opened by me. ScrapeX takes the design-system app's stacks (the docs outrank Studio). Studio's stack puts system-ui second, ahead of any Arabic face."
+  },
+  {
+   "id": "A-105",
+   "facet": "typography",
+   "element": "--fs-* type scale",
+   "claim": "--fs-2xs 0.6875rem (11px), --fs-xs 0.75rem (12), --fs-sm 0.8125rem (13), --fs 0.9375rem (15, body), --fs-md 1rem (16), --fs-lg 1.125rem (18), --fs-xl 1.375rem (22), --fs-2xl 1.75rem (28). The values are Supabase's except --fs-2xs; the names are not. --fs-xs = text-xs, --fs-sm = text-sm, --fs = text-base, and from --fs-md up each rung is Supabase's one name higher (--fs-md = text-lg … --fs-2xl = text-3xl). Porting a Supabase class onto the same-sounding token silently resizes text; do not renumber (19 stylesheets depend on it).",
+   "source": "ScrapeX/design/tokens.css:375-396; ScrapeX/design/supabase.NOTICE.txt:195-204",
+   "value": "11/12/13/15/16/18/22/28 px",
+   "scope": "platform-agnostic",
+   "notes": "Verified in apps/studio/styles/globals.css@86c813ec:55-61 (text-sm 0.8125rem, base 0.9375rem, lg 1rem, xl 1.125rem, 2xl 1.375rem, 3xl 1.75rem, 'optimized for Inter'). The design-site copy ScrapeX cites (apps/design-system/styles/globals.css@86c813ec:23-34) is outside the checkout. A new product can adopt Supabase's names and avoid the trap."
+  },
+  {
+   "id": "A-106",
+   "facet": "typography",
+   "element": "--fw-* weights",
+   "claim": "--fw-regular 450 (Supabase's --font-weight-normal); --fw-regular-mono 400 (their mono-context normal); --fw-medium 500; --fw-bold 600; --fw-heavy 600 (dropped from 700: Supabase's component library has no bold, strong is 500, and Manrope 600 on headings is the ceiling). body sets font-synthesis-weight: none.",
+   "source": "ScrapeX/design/tokens.css:397-418; ScrapeX/design/components.css:27-38",
+   "value": "450 / 400 / 500 / 600 / 600",
+   "scope": "platform-agnostic",
+   "notes": "Verified --font-weight-normal: 450 at apps/studio/styles/globals.css@86c813ec:68. The mono 400 reset (apps/design-system/styles/globals.css@86c813ec:89) is outside the checkout. A 450 weight needs a variable face."
+  },
+  {
+   "id": "A-107",
+   "facet": "typography",
+   "element": "--lh-* line heights",
+   "claim": "--lh-tight 1.25, --lh 1.5, --lh-relaxed 1.625 (ScrapeX's own; the notice lists line-height tokens among things Supabase lacks), plus Tailwind's heading line-heights --lh-xs calc(1/0.75), --lh-sm calc(1.25/0.875), --lh-xl calc(1.75/1.25), --lh-2xl calc(2/1.5) (#751).",
+   "source": "ScrapeX/design/tokens.css:419-427; ScrapeX/design/supabase.NOTICE.txt:235-236",
+   "scope": "platform-agnostic",
+   "notes": "The Tailwind citations are not verifiable in the Supabase checkout."
+  },
+  {
+   "id": "A-108",
+   "facet": "typography",
+   "element": "Headings h1–h6",
+   "claim": "Every h1–h6 outside a mono context draws --font-heading at --fw-bold (600). h1 --fs-xl on --lh-2xl with letter-spacing -0.025em; h2 --fs-lg / --lh-xl; h3 --fs / --lh; h4–h5 --fs-sm / --lh-sm; h6 --fs-xs / --lh-xs. A mono heading inherits its parent's weight.",
+   "source": "ScrapeX/design/components.css:1038-1060",
+   "scope": "platform-agnostic",
+   "notes": "Sizes match packages/config/typography.css@86c813ec:2-20, :53-74 (h1 text-2xl tracking-tight; h2 text-xl; h3 text-base; h4/h5 text-sm font-medium; h6 text-xs font-medium). The 600 weight rests on apps/design-system/styles/globals.css@86c813ec:120-133, outside the checkout; typography.css alone gives h4–h6 font-medium (500)."
+  },
+  {
+   "id": "A-109",
+   "facet": "typography",
+   "element": "Mono context",
+   "claim": "Supabase's mono context (code, .code-content, pre, kbd, samp, .font-mono) sets the normal weight to 400. ScrapeX mirrors it with code, pre, kbd, samp, .tech, .code { --fw-regular: var(--fw-regular-mono) } and sets no weight itself: a bare mono run inherits 450, and only a run that asks for the normal weight draws 400. Supabase's mono size-ramp reset is not adopted.",
+   "source": "ScrapeX/design/components.css:1020-1036; ScrapeX/design/supabase.NOTICE.txt:205-216; ScrapeX/design/tokens.css:385-388",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-110",
+   "facet": "motion",
+   "element": "Durations",
+   "claim": "--dur-fast 0.1s, --dur 0.15s, --dur-200 200ms (the Button's duration-200, Supabase's most-used control transition), --dur-slow 0.25s; each matches a duration Supabase uses. Supabase's most-used animation duration, 300ms, has no step: the Sheet uses --dur-slow 'for Supabase's duration-300'.",
+   "source": "ScrapeX/design/tokens.css:449-460; ScrapeX/design/supabase.NOTICE.txt:227-229; ScrapeX/design/components.css:1894-1895",
+   "value": "100 / 150 / 200 / 250 ms",
+   "scope": "platform-agnostic",
+   "notes": "Verified Button duration-200 (Button.tsx@86c813ec:21) and packages/config/css/animations.css@86c813ec: 100ms (:17, :19), 300ms (:21-22, :29-33), 200ms (:36, :40), 250ms (:38, :42). The utility-ramp counts were not re-run."
+  },
+  {
+   "id": "A-111",
+   "facet": "motion",
+   "element": "--ease, --ease-travel",
+   "claim": "--ease cubic-bezier(0.16, 1, 0.3, 1) appears in four Supabase --animate-* declarations (dropdown and overlay show/hide). --ease-travel cubic-bezier(0.87, 0, 0.13, 1) appears in eight (slide up/down, panel slide in/out). The curves are Supabase's. Making them addressable and pairing them by meaning (things that appear, things that travel) is ScrapeX's.",
+   "source": "ScrapeX/design/tokens.css:429-462; ScrapeX/design/supabase.NOTICE.txt:218-233; packages/config/css/animations.css@86c813ec:17-42",
+   "value": "cubic-bezier(0.16, 1, 0.3, 1) / cubic-bezier(0.87, 0, 0.13, 1)",
+   "scope": "platform-agnostic",
+   "notes": "Counted 4 and 8. The notice once said neither curve was Supabase's because the search missed packages/config (tokens.css:435-441)."
+  },
+  {
+   "id": "A-112",
+   "facet": "motion",
+   "element": "--ease-out, --ease-in-out",
+   "claim": "--ease-out cubic-bezier(0, 0, 0.2, 1) is the Button's ease-out. --ease-in-out cubic-bezier(0.4, 0, 0.2, 1) is the curve Tailwind's transition-* utilities draw when they name none, so a transition here that would say 'ease' uses it instead. Both keep Tailwind's names.",
+   "source": "ScrapeX/design/tokens.css:463-470",
+   "scope": "platform-agnostic",
+   "notes": "Verified Button ease-out (Button.tsx@86c813ec:20); the curve values are Tailwind's (not in the checkout)."
+  },
+  {
+   "id": "A-113",
+   "facet": "motion",
+   "element": "Reduced motion",
+   "claim": "A global prefers-reduced-motion block cuts animation and transition durations to 0.01ms, runs one iteration and sets scroll-behavior auto. Reduced motion counts as Supabase's (they guard .shimmer and, per ScrapeX, honour the setting in fourteen places); what Supabase leaves unguarded is a gap (#701).",
+   "source": "ScrapeX/design/components.css:1212-1221; ScrapeX/docs/DESIGN-SYSTEM.md:90-91; ScrapeX/design/supabase.NOTICE.txt:252-255",
+   "scope": "web-specific",
+   "notes": "utilities.css@86c813ec:176-182 verified. The sparse checkout holds 6 literal prefers-reduced-motion lines plus 16 Tailwind motion-reduce/motion-safe lines; the repository-wide 'fourteen' could not be re-counted. The need transfers; the media query does not."
+  },
+  {
+   "id": "A-114",
+   "facet": "motion",
+   "element": "Button motion and the focus indicator",
+   "claim": "The Button transitions background-color, border-color, color, box-shadow, transform and opacity over --dur-fast, and moves down 1px (translateY) when pressed. Inputs transition border-color, background-color and box-shadow. The focus gap on the same elements is a box-shadow (--focus-ring-gap).",
+   "source": "ScrapeX/design/components.css:433-450, :626-629, :737-740",
+   "scope": "platform-agnostic",
+   "notes": "Supabase says not to animate the focus indicator and to prefer transition-colors (apps/design-system/content/docs/accessibility.mdx@86c813ec:78); its Button uses transition-colors (Button.tsx@86c813ec:23). Whether ScrapeX's gap visibly animates was not checked."
+  },
+  {
+   "id": "A-115",
+   "facet": "motion",
+   "element": "Motion only from tokens",
+   "claim": "Every duration and easing curve in a stylesheet must be a motion token or an exception the guard names with its reason (#718). Exceptions are allowed only under reduced motion, and a rule on a Supabase atom must draw that atom's motion.",
+   "source": "ScrapeX/tests/test_every_duration_and_curve_is_a_token.py (docstring; test_every_duration_and_curve_in_a_stylesheet_is_a_token, test_each_rule_on_a_supabase_atom_draws_that_atoms_motion)",
+   "scope": "platform-agnostic",
+   "notes": "The rule transfers; the guard reads CSS."
+  },
+  {
+   "id": "A-116",
+   "facet": "naming-organization",
+   "element": "Code Organization, Naming, Reuse, and DRY — sources",
+   "claim": "These Supabase sources rank fifth, below the documentation: .claude/CLAUDE.md (structure, conventions, U.S. English, which skill governs which task), apps/studio/CLAUDE.md (naming, responsibility boundaries, reuse-first, co-location), the skills studio-ui-patterns, studio-testing and copywriting, and .coderabbit.yaml. What they say about a pattern, component or copy is Supabase speaking; what they say about React, testing or review tooling is only context.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:113-123",
+   "scope": "platform-agnostic",
+   "notes": "At the pin these are .claude/CLAUDE.md and apps/studio/CLAUDE.md; master renamed them AGENTS.md (:115). None is in the sparse checkout, so I did not open them."
+  },
+  {
+   "id": "A-117",
+   "facet": "naming-organization",
+   "element": "Code Organization, Naming, Reuse, and DRY — checklist",
+   "claim": "The review asks whether: each file, component, hook and function has one responsibility; names state their domain purpose and follow consistent conventions; subcomponents sit with their parent; existing components, hooks, patterns and utilities are reused before new ones are made; real duplication is removed without forcing unrelated features into one shared abstraction; shared abstractions cut real maintenance cost and keep clear ownership; public APIs and props stay predictable and composable; dead code, obsolete files, redundant exports and needless indirection are removed safely; business logic is separated from rendering when that helps clarity and testing; refactoring avoids splitting code too finely and catch-all modules (utils, helpers, common, misc).",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:125-136",
+   "scope": "platform-agnostic",
+   "notes": "Language-neutral; maps onto C# classes, forms and user controls."
+  },
+  {
+   "id": "A-118",
+   "facet": "naming-organization",
+   "element": "ScrapeX's DRY rule",
+   "claim": "DRY means one source of truth per piece of knowledge, not fewer repeated lines. Merge two things only if they hold the same knowledge and would change for the same reason. Look hardest at rules, validation, permissions, mappings, state transitions, config values, API paths and status names; repeated CSS and similar-looking components usually are not duplication. Name both locations with file:line before calling something duplication. Prefer duplication to the wrong abstraction: no helper with one caller, no generic wrapper. Put a shared thing where the repository already puts shared things.",
+   "source": "ScrapeX/CLAUDE.md:26-33",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-119",
+   "facet": "naming-organization",
+   "element": "Token names vs Supabase names",
+   "claim": "ScrapeX keeps short role names of its own and records the Supabase name at each value: --bg = --background, --surface = --card, --surface-subtle = --muted, --surface-raised = --popover, --line = --border, --line-strong = --border-stronger, --line-control-hover = --border-control-hover, --text = --foreground, --muted = --muted-foreground, --text-subtle = --tertiary-foreground, --chip = --accent, --accent = brand-default, --accent-contrast = --primary-foreground, --amber = --warning, --amber-ink = --warning-foreground, --red = --destructive, --danger-contrast = --destructive-foreground, --focus = --ring. Status steps and borders keep Supabase's own names.",
+   "source": "ScrapeX/design/tokens.css:110-217, :545-606; ScrapeX/design/supabase.NOTICE.txt:61",
+   "scope": "platform-agnostic",
+   "notes": "Two traps: --muted is text in ScrapeX but a surface in Supabase; --accent is the brand colour in ScrapeX but a neutral overlay in Supabase. A new product can avoid both by using Supabase's role names."
+  },
+  {
+   "id": "A-120",
+   "facet": "naming-organization",
+   "element": "Names taken from Supabase sizes and Tailwind",
+   "claim": "Control heights are named for their Supabase size (--control-height-tiny, --control-height-small), and a guard checks this. --ease-out and --ease-in-out keep Tailwind's names. --ease and --ease-travel are ScrapeX's names for Supabase's two inline curves. --dur-200 is named by its value.",
+   "source": "ScrapeX/design/tokens.css:259-266, :457-470; ScrapeX/tests/test_the_control_heights_are_supabases_sizes.py (test_each_control_height_is_named_for_the_supabase_size_it_is)",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-121",
+   "facet": "naming-organization",
+   "element": "Legacy and borrowed names still present",
+   "claim": "The shared files still contain Material 3 alias names (--surface-container*, --on-surface*, --outline*, --primary, --on-primary, --primary-container) and comments naming 'M3 Expressive connected single-select button group', 'Compact WhatsApp-style switch, wrapped in a 48px Android touch target' and an 'Android-style side panel'. This is despite Material 3 being barred and the WhatsApp palette being deleted by R-85.",
+   "source": "ScrapeX/design/tokens.css:495-511; ScrapeX/design/components.css:1242-1245, :1288, :1481",
+   "scope": "platform-agnostic",
+   "notes": "Names and comments only, no values. Do not port them."
+  },
+  {
+   "id": "A-122",
+   "facet": "naming-organization",
+   "element": "Primitive class vocabulary",
+   "claim": "Buttons: default primary, .ghost, .danger, .link, .icon-button, .compact, .sect, plus .dashed and .warning, after Supabase's Button type='dashed' and its warning variant. Inputs: text, select, textarea, checkbox and radio, with invalid and disabled states. Containers: .card, .banner, .empty, .stack, .cluster, .grid. Status and data: .chip, .badge, .dot, .srow, .content, .num. Accessibility: .visually-hidden, :focus-visible, coarse-pointer sizing, reduced-motion and forced-colour fallbacks.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:147-158; ScrapeX/design/components.css:488-525",
+   "scope": "platform-agnostic",
+   "notes": "The vocabulary maps to WinForms control variants; the class mechanism is web."
+  },
+  {
+   "id": "A-123",
+   "facet": "naming-organization",
+   "element": "Where a rule belongs",
+   "claim": "Rules used by both the panel and the web UI go in design/components.css; tokens in design/tokens.css; one panel screen in extension/app.css; one web page in scrapex/webui/static/pages/<page>.css. Shared behaviour (hover, active, focus-visible, invalid, disabled) belongs to the component; a page stylesheet normally holds layout only. design/ is the authoritative copy, and generated copies are never edited.",
+   "source": "ScrapeX/docs/UI-KIT.md:67-76; ScrapeX/docs/DESIGN-SYSTEM.md:77-82, :236-251",
+   "scope": "platform-agnostic",
+   "notes": "The split between shared tokens and components and per-screen layout transfers; the file names do not."
+  },
+  {
+   "id": "A-124",
+   "facet": "naming-organization",
+   "element": "class is for styling",
+   "claim": "Every class in markup must resolve to a rule in a stylesheet the page loads. JavaScript hooks and test selectors use data-* or id, never a class. The exceptions list ALLOWED_WITHOUT_A_RULE in tests/test_ui_kit.py is empty on purpose.",
+   "source": "ScrapeX/docs/UI-KIT.md:50-65",
+   "scope": "web-specific"
+  },
+  {
+   "id": "A-125",
+   "facet": "naming-organization",
+   "element": "Page names",
+   "claim": "A page name is singular, and it is a name, not a sentence: Engines became Engine, and 'Add or edit sources' became Library. Settings is the one declared exception. The rail button and its page heading use the same word, enforced in tests/test_panel_dom.py.",
+   "source": "ScrapeX/docs/UI-KIT.md:139-165",
+   "scope": "platform-agnostic",
+   "notes": "Pairs with Supabase's title case for page names (copywriting.mdx@86c813ec:128-130)."
+  },
+  {
+   "id": "A-126",
+   "facet": "naming-organization",
+   "element": "Copy rules (Supabase copywriting)",
+   "claim": "Supabase's copywriting page governs the words. Page names are title case: rail and Console items, their accessible names and tooltips, and each h1. Section labels and in-page headings are sentence case. A loading state names what is happening ('Saving changes…', never 'Please wait…', 'Processing…' or a bare 'Loading…'). No marketing words ('easily', 'simply', 'powerful'). Spelling stays as it is. A test checks these four rules mechanically. Rules that need judgement are left to the review: declarative page descriptions, headings that describe the page, empty states that name the next action, confirmations that state their consequence, active voice, specific verbs.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:110-130",
+   "scope": "platform-agnostic",
+   "notes": "Verified: apps/design-system/content/docs/copywriting.mdx@86c813ec:128-130, :140-146, :180-191, :215-219, :231-232, :241. Reusable for Xadd-in's strings; the test itself reads HTML and JS."
+  },
+  {
+   "id": "A-127",
+   "facet": "naming-organization",
+   "element": "Adding a component",
+   "claim": "1. Find the Supabase atom, fragment or pattern at the pin first, and take its values, icon size and stroke, and motion from it. 2. Then check the existing vocabulary and the gallery: combining existing parts beats inventing. Only if nothing fits, copy what step 1 found, or treat it as a gap. 3. If shared, write it in design/components.css and run the sync. 4. Delete the copies it replaces, whole rule by whole rule. 5. Use tokens, never literal values. 6. Give hooks a data-* attribute or an id.",
+   "source": "ScrapeX/docs/UI-KIT.md:167-187",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-128",
+   "facet": "naming-organization",
+   "element": "Icon ids, markup and icon set",
+   "claim": "Every icon id is its source's key plus the name that source publishes (the rule in design/glyph-map.json, #1056), so one id means one glyph on every surface. The markup class is sx-icon, and icon()/iconHref() build references in the panel's JS. An icon-only button needs an aria-label, and a symbol is added only when no suitable one exists. The intended icon set is Lucide 0.436.0 at Lucide's defaults (stroke 2, currentColor, no fill), except where an atom sets its own size or stroke. The Material sprite that ships today is a 'known conflict' until #1057 moves to Lucide.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:99-108, :199-234; ScrapeX/design/supabase.NOTICE.txt:264-281",
+   "scope": "platform-agnostic",
+   "notes": "Verified: Supabase's custom icons default to size 24 and strokeWidth 1.5 (icons.mdx@86c813ec:48); the Select chevron uses strokeWidth 1.5 (select.tsx@86c813ec:62); tiny Button icons are 14px (Button.tsx@86c813ec:127). The Lucide version (packages/ui/package.json@86c813ec:28) is outside the checkout."
+  },
+  {
+   "id": "A-129",
+   "facet": "naming-organization",
+   "element": "Three icon markup forms (browser constraints)",
+   "claim": "The web workspace uses a macro with a cache-buster. The Side Panel references symbols it carries inline, because since Chrome 150 a <use> pointing into another file holds the panel's load event and leaves it blank (#1110). Extension pages that open as tabs use a relative path. The catalogue embeds the sprite and the brand mark because a file: page cannot load them.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:199-219; ScrapeX/tools/sync_design_assets.py:150-187",
+   "scope": "web-specific"
+  },
+  {
+   "id": "A-130",
+   "facet": "naming-organization",
+   "element": "Generated-copy headers",
+   "claim": "Every generated copy starts with 'AUTHORED IN design/<name>' and 'GENERATED COPY', and a test checks this on at least 20 copies. It was added after a correct edit, written into extension/appearance.js on 2026-08-11, would have been silently erased by the next sync.",
+   "source": "ScrapeX/tests/test_design_system.py:27-81; ScrapeX/design/tokens.css:1-16",
+   "scope": "platform-agnostic",
+   "notes": "Applies to any generated-file scheme, e.g. C# generated from tokens."
+  },
+  {
+   "id": "A-131",
+   "facet": "naming-organization",
+   "element": "Font file names",
+   "claim": "Upstream bracketed names such as Inter[opsz,wght].ttf ship with the brackets and comma turned into hyphens (Inter-opsz-wght.ttf), because [ ] is a glob character class that the suite's scans and setuptools expand.",
+   "source": "ScrapeX/tests/test_the_faces_ship_with_their_licences.py:44-48",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-132",
+   "facet": "naming-organization",
+   "element": "Palette id vs label; stale counts",
+   "claim": "There is one colour choice. Its id stays 'supabase' because stored preferences carry it; its label reads ScrapeX (#740); the retired ids whatsapp, github, brand and blue all point to it. Separately, DESIGN-SYSTEM.md says design/ holds ten files, but it holds 19 files plus fonts/, and its '2,093-line' shared layer is now 2,676 lines (tokens 710 + components 1,966). Both documents warn that a written count goes stale.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:36-38, :48-50, :63-65, :253-255; ScrapeX/design/appearance.js:34-62; ScrapeX/docs/UI-KIT.md:77-79",
+   "scope": "scrapex-specific",
+   "notes": "Counts from my own file listing and wc -l. Lesson: point to the file that generates the list (sync_design_assets.py) instead of writing a count."
+  },
+  {
+   "id": "A-133",
+   "facet": "enforcement",
+   "element": "Where the pin lives",
+   "claim": "design/supabase.NOTICE.txt carries 'Commit 86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94 (2026-08-28)'. pinned_commit() in tools/read_supabase_tokens.py parses that line, and checkout_supabase_pin.py, read_supabase_values.py and read_supabase_linked_paths.py import it. The citation test reads the same line and asserts there is exactly one. The token fixture records the same commit and a test checks they agree, so moving one without the other fails.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:20; ScrapeX/tools/read_supabase_tokens.py:18-20, :129-134; ScrapeX/tools/checkout_supabase_pin.py:33; ScrapeX/tools/read_supabase_values.py:35; ScrapeX/tools/read_supabase_linked_paths.py:32; ScrapeX/tests/test_the_design_docs_cite_supabase_at_the_pin.py:41-45",
+   "value": "86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94",
+   "scope": "platform-agnostic",
+   "notes": "Reusable pattern: one file holds the pin and everything reads it. The path ROOT/design/supabase.NOTICE.txt is hard-coded."
+  },
+  {
+   "id": "A-134",
+   "facet": "enforcement",
+   "element": "tools/read_supabase_tokens.py",
+   "claim": "Fetches 14 Supabase files verbatim with 'gh api …/contents/<path>?ref=<sha>': four theme files, global/semantic/compat, packages/config/css/*, and apps/design-system/styles/globals.css. Each file has a scope: light, dark, root, or names-only (classic-dark themes, semantic.css, globals.css). It converts HSL (function and triple forms) and hex to hex, rounding half away from zero to match Chromium on two exact ties, keeps alpha, refuses channels outside 0–255, and treats var(), calc(), from and color-mix as expressions. It writes tests/fixtures/supabase-design-tokens.json: names, per-theme literals with the raw declaration, conversions, scopes, and files that declare nothing. --check exits 1 if the fixture is stale; --ref accepts only a 40-character SHA; --check runs only at the pin.",
+   "source": "ScrapeX/tools/read_supabase_tokens.py:1-32, :69-96, :112-126, :137-216, :257-286, :353-446",
+   "scope": "platform-agnostic",
+   "notes": "Needs the network and gh, so CI does not run it; CI re-derives every stored literal offline instead. The fixture is Supabase data that any product at the same pin can reuse."
+  },
+  {
+   "id": "A-135",
+   "facet": "enforcement",
+   "element": "tools/read_supabase_values.py",
+   "claim": "Reads pnpm-lock.yaml for the tailwindcss version packages/ui resolves, then Tailwind's theme.css and infer-data-type.ts at that version. From Supabase it reads globals.css (type and mono ramps), global.css (spacing), theme.css, animations.css, utilities.css (focus) and every .ts/.tsx under packages/ui/src/components. It resolves each sizing class (spacing, radius, font-size, line-height, font-weight, duration, z-index, including arbitrary [..] values) to a value, with a count and the first place it appears. Output: tests/fixtures/supabase-value-axes.json, with a declared half, an atoms half and the shadow strings.",
+   "source": "ScrapeX/tools/read_supabase_values.py:1-23, :37-44, :61-97, :129-222",
+   "scope": "platform-agnostic",
+   "notes": "Used by test_every_value_is_one_supabase_uses.py: each hard-coded literal must be a value Supabase declares or its atoms render, or sit in tests/fixtures/value-literals-frozen.json, a list that may only shrink (#699)."
+  },
+  {
+   "id": "A-136",
+   "facet": "enforcement",
+   "element": "tools/read_supabase_linked_paths.py",
+   "claim": "Scans the three design documents for links into supabase/supabase (github.com tree/blob and raw.githubusercontent.com), reads the pinned file tree once with 'gh api …/git/trees/<sha>?recursive=1', and records each linked path in tests/fixtures/supabase-linked-paths.json, either with its type and object id or as absent. It refuses a truncated tree or an empty reading.",
+   "source": "ScrapeX/tools/read_supabase_linked_paths.py:1-17, :35-45, :48-117",
+   "scope": "platform-agnostic",
+   "notes": "Written after links to master's AGENTS.md would have pointed at nothing at the pin."
+  },
+  {
+   "id": "A-137",
+   "facet": "enforcement",
+   "element": "tools/checkout_supabase_pin.py",
+   "claim": "Fetches only the pinned commit (blobless, sparse, depth 1) into ~/.cache/scrapex/supabase-<sha12> or $SCRAPEX_SUPABASE_CACHE, outside the repository. STUDY_PATHS: apps/design-system/content/docs, apps/design-system/registry, packages/ui/src/components, packages/ui/build/css, packages/ui-patterns/src, packages/config, apps/studio/components, apps/studio/styles; --path adds more. It refuses anything that is not a full SHA, a directory at another commit, or one left by a failed fetch. Re-runs reuse the directory and widen it. Tested as a process against a local repository.",
+   "source": "ScrapeX/tools/checkout_supabase_pin.py:1-19, :37-55, :67-97; ScrapeX/tests/test_checkout_supabase_pin.py",
+   "scope": "platform-agnostic",
+   "notes": "A second product can reuse it as is; the checkout I used was produced by it."
+  },
+  {
+   "id": "A-138",
+   "facet": "enforcement",
+   "element": "Gaps in the sparse checkout",
+   "claim": "STUDY_PATHS leaves out paths that ScrapeX's documents cite: apps/design-system/styles (font stacks, type scale, heading weight), apps/design-system/lib (fonts.ts), packages/ui/src/lib (the constants.ts SIZE heights), packages/ui/package.json (Lucide version, MIT licence), packages/icons (a primary source), apps/studio/fonts, pnpm-lock.yaml (Tailwind version) and .claude/ (the repository's instructions and skills).",
+   "source": "ScrapeX/tools/checkout_supabase_pin.py:40-49; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:32, :96, :117-122; ScrapeX/docs/DESIGN-SYSTEM.md:100, :138",
+   "scope": "platform-agnostic",
+   "notes": "Confirmed with 'git sparse-checkout list' in C:/Users/Muham/.cache/scrapex/supabase-86c813ec03e3 (HEAD 86c813ec…). A Xadd-in study should add them with --path."
+  },
+  {
+   "id": "A-139",
+   "facet": "enforcement",
+   "element": "tests/test_design_system.py",
+   "claim": "Checks that: generated assets are current; each generated copy says it is one (at least 20); the catalogue's embedded mark has no CRLF; no SVG shapes appear in templates outside the generated sprite; there are no inline style attributes; every whole HTML page loads tokens.css, components.css and appearance.js from its own surface; the Supabase notice is in all three places and contains 'Copyright 2024 Supabase', 'Apache License', 'MIT LICENSE', 'STATEMENT OF CHANGES' and the full SHA; the Material licence is present; Tabler's MIT notice sits beside every x-mark; obsolete PNGs are gone; a lost or missing catalogue or panel marker fails; every numeric var() fallback equals its token (at least 26 compared).",
+   "source": "ScrapeX/tests/test_design_system.py:21-443",
+   "scope": "web-specific",
+   "notes": "The notice and licence checks carry over as a pattern; the rest guards HTML and CSS delivery."
+  },
+  {
+   "id": "A-140",
+   "facet": "enforcement",
+   "element": "tests/test_the_design_docs_cite_supabase_at_the_pin.py",
+   "claim": "Checks the three design documents: every link into Supabase's repository uses tree/ or blob/ at the pin; every live-site link has its pinned source on the same line, matched by path; every path@ref:line, path@hex and backticked hex names the pin; every pinned path exists at the pin and has the linked kind; the fixture holds exactly the paths the documents link.",
+   "source": "ScrapeX/tests/test_the_design_docs_cite_supabase_at_the_pin.py:54-191",
+   "scope": "platform-agnostic",
+   "notes": "It does not check what a cited line says (DESIGN-SYSTEM.md:271-273). Example: switch.tsx@86c813ec:27 is one line past the class, which is at :26."
+  },
+  {
+   "id": "A-141",
+   "facet": "enforcement",
+   "element": "tests/test_the_design_system_cites_its_own_rulings.py",
+   "claim": "Every R- number in a design-surface file (tokens.css, appearance.js, gallery.html, supabase.NOTICE.txt and their copies) must be one of R-59, R-73, R-74, R-79 or R-85, each pinned to its frozen archive heading. Added after 53 comments cited R-84 instead of R-85 following a mid-branch renumbering.",
+   "source": "ScrapeX/tests/test_the_design_system_cites_its_own_rulings.py:1-29, :58-80, :102-190",
+   "scope": "scrapex-specific",
+   "notes": "The pattern (pin each cited id to the heading it names) carries over."
+  },
+  {
+   "id": "A-142",
+   "facet": "enforcement",
+   "element": "Provenance-marker guard",
+   "claim": "tests/test_the_provenance_markers_say_who_owns_each_value.py (37 tests) checks that: the fixture's commit equals the notice's; the notice lists exactly the files the reader reads; every marker names a token Supabase declares; a PUBLISHED marker equals its literal; a derived marker never claims Supabase's literal; every stored literal can be re-derived through the converter; no colour lacks a marker; names-only sources never reach a theme table; and both dark selectors are read.",
+   "source": "ScrapeX/tests/test_the_provenance_markers_say_who_owns_each_value.py (docstring and tests)",
+   "scope": "platform-agnostic",
+   "notes": "The markers are the Apache §4(b) record of changes, value by value. The first version typed 43 Supabase values by hand against the 607 that exist."
+  },
+  {
+   "id": "A-143",
+   "facet": "enforcement",
+   "element": "Notice-matches-values guard",
+   "claim": "tests/test_the_notice_describes_the_values_it_ships.py checks that the tokens the notice names as replaced are exactly the tokens the test pins as replaced (now none), that both easing curves are declared and credited to Supabase, and that no device colour path survives outside a comment. It does not check every value borrowed from Supabase.",
+   "source": "ScrapeX/tests/test_the_notice_describes_the_values_it_ships.py; ScrapeX/docs/DESIGN-SYSTEM.md:193-197",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-144",
+   "facet": "enforcement",
+   "element": "Value guards per axis",
+   "claim": "Each axis has its own guard against the pin: status steps and roles (test_the_status_ramps_are_supabases.py); shadow strings and which overlay casts which, as an exact table (test_the_shadows_are_what_supabases_atoms_render.py); control heights, each use named with its component (test_the_control_heights_are_supabases_sizes.py); hit area (test_the_hit_area_is_supabases.py); hover fill (test_the_hover_fill_is_supabases_accent.py); alpha overlays (test_the_neutral_overlays_are_supabases_alpha.py); literal values (test_every_value_is_one_supabase_uses.py); motion (test_every_duration_and_curve_is_a_token.py); copywriting, with an offenders list that may only shrink (test_the_interface_words_follow_supabases_copywriting.py); palette changes colour only (test_a_palette_may_change_nothing_but_colour.py); faces, stacks and licences (test_the_faces_ship_with_their_licences.py); faces loading in a browser (test_the_faces_load_on_both_surfaces.py).",
+   "source": "ScrapeX/tests/ (files named)",
+   "scope": "platform-agnostic",
+   "notes": "One guard per claim is a pattern that carries over; each implementation reads CSS, HTML or JS."
+  },
+  {
+   "id": "A-145",
+   "facet": "enforcement",
+   "element": "Gaps the guards admit",
+   "claim": "ScrapeX states these itself: test_design_system never opens an .svg, so a colour baked into the sprite passes; the citation guard does not check a bare backticked path or an R- number (#1076); the pin test does not check what a cited line says or an unbackticked hash; the notice guard does not check every borrowed value. The pre-pin review (2026-08-29) moved --fs, --font-body and --lh into a palette, and 91 static guards and 218 browser tests still passed.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM.md:193-197, :261-273; ScrapeX/docs/reviews/2026-08-29-the-design-system-against-supabase.md:31-40",
+   "scope": "platform-agnostic",
+   "notes": "The review predates later guards, so its numbers are historical."
+  },
+  {
+   "id": "A-146",
+   "facet": "enforcement",
+   "element": "tools/sync_design_assets.py",
+   "claim": "Its ASSETS map is the one source of the copy map: design/ files are copied byte for byte to extension/ and scrapex/webui/static/. They are tokens.css, components.css, appearance.js, split-button.js, timezone.js, the Material sprite and licence, glyph-map.json, supabase.NOTICE.txt, google-g.png, x-mark.svg and licence, the grid files and the four fonts with their OFL.txt. It also regenerates the inline sprite and mark in gallery.html and the sprite, glyph map and rail glyphs in extension/app.html. --check lists stale files and exits 1.",
+   "source": "ScrapeX/tools/sync_design_assets.py:22-147, :150-207, :292-338",
+   "scope": "web-specific",
+   "notes": "It exists because the extension and the Python package ship separately. The idea that carries over: licences travel with every copy."
+  },
+  {
+   "id": "A-147",
+   "facet": "fonts",
+   "element": "Shipped faces",
+   "claim": "Four variable TrueType faces in design/fonts/: inter/Inter-opsz-wght.ttf (876,576 bytes, weight 100–900), manrope/Manrope-wght.ttf (164,700, 200–800), sourcecodepro/SourceCodePro-wght.ttf (212,340, 200–900) and notosansarabic/NotoSansArabic-wdth-wght.ttf (844,676, 100–900). Each is google/fonts' own file at b5efa9c32e8f9b63005f5cdb1ad5527a77d2cd04, unmodified, not subset and not converted, with its OFL.txt beside it; upright style only, font-display swap.",
+   "source": "ScrapeX/design/tokens.css:44-98; ScrapeX/tests/test_the_faces_ship_with_their_licences.py:36-73; ScrapeX/design/supabase.NOTICE.txt:290-298",
+   "value": "Inter, Manrope, Source Code Pro, Noto Sans Arabic",
+   "scope": "platform-agnostic",
+   "notes": "I hashed the four files; each sha256 matches the test's pin (29160a80…, 3ae11c49…, b400fc58…, 63111b5b…). TTF files work on any platform; how WinForms loads them is Xadd-in's question."
+  },
+  {
+   "id": "A-148",
+   "facet": "fonts",
+   "element": "Why these faces",
+   "claim": "Inter (body), Manrope (headings) and Source Code Pro (mono) are the faces Supabase's stacks name; Supabase moved off the proprietary Circular. Noto Sans Arabic is ScrapeX's addition (adopted by #1040 where Supabase is silent, shipped by #1048), because the product is read and written in Arabic and none of the three covers it. Before #1048 the stacks named these faces but shipped none, so machines without Inter drew Segoe UI.",
+   "source": "ScrapeX/design/tokens.css:44-47, :335-341, :349-352; ScrapeX/design/supabase.NOTICE.txt:290-293; ScrapeX/tests/test_the_faces_ship_with_their_licences.py:1-20",
+   "scope": "platform-agnostic",
+   "notes": "Studio uses the same three families with the same weight ranges (apps/studio/styles/fonts.css@86c813ec:14-19, :22-78)."
+  },
+  {
+   "id": "A-149",
+   "facet": "fonts",
+   "element": "Noto's place in the stack",
+   "claim": "Noto Sans Arabic goes directly after the first shipped Latin face, so no face ScrapeX doesn't ship comes before it. A glyph is drawn by the first family that has it: system-ui is Segoe UI on Windows and DejaVu Sans on Linux, both with Arabic, and Chromium substitutes Arial for a missing Helvetica, and Arial has Arabic on Windows. This is his ruling (a′) on #1431, tested under a font configuration that imitates Windows.",
+   "source": "ScrapeX/design/tokens.css:349-369; ScrapeX/design/supabase.NOTICE.txt:54-60",
+   "scope": "web-specific",
+   "notes": "The reasoning is about Chromium's font fallback. The principle (the Arabic face goes before any platform face that has Arabic) carries to Windows, but no source covers how GDI or GDI+ fall back."
+  },
+  {
+   "id": "A-150",
+   "facet": "fonts",
+   "element": "Upright faces only",
+   "claim": "Only upright files ship, by his choice (#1431). Supabase's design-system loader loads upright faces only, Studio ships italic Inter and Source Code Pro, and the copywriting page says 'No italics for emphasis'. The browser slants the upright file for the few italic runs (.unverified, the web UI's <em>), and a test fails on any italic @font-face or file.",
+   "source": "ScrapeX/design/tokens.css:60-70; ScrapeX/design/supabase.NOTICE.txt:303-311",
+   "scope": "platform-agnostic",
+   "notes": "Verified: Studio's italics at apps/studio/styles/fonts.css@86c813ec:31-37, :72-78; the copywriting line at copywriting.mdx@86c813ec:241. apps/design-system/lib/fonts.ts is outside the checkout. Artificial slanting is browser behaviour."
+  },
+  {
+   "id": "A-151",
+   "facet": "fonts",
+   "element": "Delivery",
+   "claim": "The @font-face url()s are relative (fonts/<face>/<file>), and the sync tool puts a fonts/ folder beside every copy of tokens.css, so one line works on the extension and on the engine. Nothing is fetched from the web. '*.ttf binary' in .gitattributes stops git from rewriting the bytes.",
+   "source": "ScrapeX/design/tokens.css:49-53; ScrapeX/tools/sync_design_assets.py:129-146",
+   "scope": "web-specific"
+  },
+  {
+   "id": "A-152",
+   "facet": "licensing",
+   "element": "Supabase's licences",
+   "claim": "Supabase declares Apache-2.0 at its repository root under 'Copyright 2024 Supabase'. packages/ui and packages/config each declare 'license': 'MIT' in package.json but ship no licence text. apps/design-system declares nothing, so the root Apache-2.0 covers globals.css. There is no upstream NOTICE file. Because it is unclear which licence governs, ScrapeX's notice satisfies both, and calls that a cautious reading, not legal advice.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:71-84; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:280",
+   "scope": "platform-agnostic",
+   "notes": "Verified packages/config/package.json@86c813ec:5. The root LICENSE and packages/ui/package.json are outside the checkout."
+  },
+  {
+   "id": "A-153",
+   "facet": "licensing",
+   "element": "design/supabase.NOTICE.txt",
+   "claim": "Satisfies Apache-2.0 §4 (attribution, the licence, a statement of changes) and MIT (the notice in every copy). It names the project, URL, commit and the 14 files read (a test keeps this list equal to the reader's). It says what was taken: colour values, either copied exactly or recomputed, plus the type scale, weights, radius scale, focus geometry, font stacks and token names. It carries the Apache header, points to the full text in material-icons.LICENSE.txt, reproduces the MIT text and gives a six-item statement of changes. It is copied to both surfaces and checked by a test.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:1-139",
+   "scope": "platform-agnostic",
+   "notes": "Usable as a template; a second product writes its own statement of changes."
+  },
+  {
+   "id": "A-154",
+   "facet": "licensing",
+   "element": "Statement of changes (Apache §4(b))",
+   "claim": "1. Values are computed, not copied. 2. No colour was deliberately replaced; the list is now empty, with named exceptions: Google's button colours, --red-hover, the dark --accent-active, --selection and --diagram-*. 3. The type-scale values are Supabase's except --fs-2xs, and the names are shifted; the mono weight reset is adopted, the mono size scale is not. 4. The motion curves are Supabase's and only their names are ScrapeX's; two curves are Tailwind's; four durations are used, and 300ms is missing. 5. Things Supabase lacks: line-height tokens, prefers-contrast, forced-colors and the bidi contract. Shadows left this list on 2026-10-05; reduced motion is not counted as a divergence; bidi is exempt by ruling. 6. The icon set is Material, not Supabase's, until the move to Lucide.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:141-281",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-155",
+   "facet": "licensing",
+   "element": "What was taken, and how",
+   "claim": "No code was copied and no Supabase file is redistributed. Some values came from components rather than token files: radius and focus geometry from component classes, the overlay from the dialog, the four shadows from shadow-* classes, and font-display: swap from Supabase's font loaders.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:63-68",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-156",
+   "facet": "licensing",
+   "element": "Trademark boundary",
+   "claim": "Apache-2.0 gives no right to use Supabase's trade names, trademarks, service marks or product names beyond customary attribution, and Supabase's Brand Assets page says its marks must not be modified or used except to represent Supabase. So a project may adapt patterns or licensed code but must use its own name, logo, wordmark and identity. ScrapeX does not use Supabase's marks, wordmark or the proprietary Circular, and labels its one colour choice ScrapeX.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:278-284; ScrapeX/design/supabase.NOTICE.txt:284-288; ScrapeX/docs/DESIGN-SYSTEM.md:36",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-157",
+   "facet": "licensing",
+   "element": "Font licences",
+   "claim": "All four faces are under the SIL Open Font License 1.1, with their OFL.txt in every copy. Copyright holders: The Inter Project Authors (2020), The Manrope Project Authors (2018), Adobe Systems Incorporated (2010, 2012; Reserved Font Name 'Source') and The Noto Project Authors (2022). The Supabase notice does not cover them.",
+   "source": "ScrapeX/design/fonts/inter/OFL.txt:1-3; ScrapeX/design/fonts/manrope/OFL.txt:1-3; ScrapeX/design/fonts/sourcecodepro/OFL.txt:1-3; ScrapeX/design/fonts/notosansarabic/OFL.txt:1-3; ScrapeX/design/supabase.NOTICE.txt:290-301",
+   "scope": "platform-agnostic",
+   "notes": "OFL travels with the files, so the same files and licences can ship in a VSTO installer."
+  },
+  {
+   "id": "A-158",
+   "facet": "licensing",
+   "element": "Other third-party assets",
+   "claim": "The Material icons sprite ships with Google's Apache-2.0 licence beside each copy, and Tabler's x-mark with its MIT notice beside each copy (#1045). Google's 'G' PNG is copied byte for byte and never redrawn, as Google's branding guidelines require.",
+   "source": "ScrapeX/tools/sync_design_assets.py:54-57, :77-98; ScrapeX/tests/test_design_system.py:270-305; ScrapeX/docs/DESIGN-SYSTEM.md:167-175",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "A-159",
+   "facet": "process",
+   "element": "design-the-experience: scope and base",
+   "claim": "Before any code it asks what he will see, what he will do, and what each part rests on. It covers the interface, the work (where a task starts, how many steps, what each press does), the words, and the states (loading, empty, failed, engine down, long text, Arabic data). The base is Supabase at the pin. An element leaves it only as a gap, his preference or a study-backed proposal, with the reason written beside it. Every departure is shown side by side before it is built and becomes a gap or mandate row; when the pin moves, it is all reopened.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:6-51",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-160",
+   "facet": "process",
+   "element": "Stages 1–3: intake, reference map, closing gaps",
+   "claim": "Intake: read the page's study issue and links, list open PRs on its files, and record the current code with file:line. Reference map: check out Supabase at the pin and search it rather than recall it; write one row per element (element, reference, class). Classes: S, cited as path@86c813ec:line; G, silent with a recorded source; N, silent with none. Classes must be honest ('three of seven'). Closing gaps: every N and every departure is settled before the mock-up. A gap gets an official source (W3C, ECMA-402, Chrome extension APIs, or a published system for vocabulary); a preference or proposal gets the side-by-side picture. A Supabase value that fails WCAG is never quietly replaced.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:59-105",
+   "scope": "platform-agnostic",
+   "notes": "'Chrome extension APIs' is the web-only source; a Windows product would name its own platform APIs."
+  },
+  {
+   "id": "A-161",
+   "facet": "process",
+   "element": "Stage 4: the mock-up",
+   "claim": "Built in the real harness from real parts (tools/panel_harness.py, tools/tabpage_harness.py), using shared components and tokens, never a typed height, radius or colour. Widths 320, 400 and 480 px (320 is the WCAG reflow minimum; 480 is Supabase's smallest breakpoint), both themes, and real data including Arabic and the engine's own strings. It shows every state: normal; filtered, and filtered to nothing; menu open; dialog; loading; refreshing; a failed read; a failed or unanswered press; empty; engine down; the longest real text; transitional statuses; paging; a live update; a 320 px-high panel; optional blocks missing; scrolling after the entry animation; the same moment before and after the change; a page left open across a change. Elements carry numbered markers, listed on one reference sheet.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:107-150",
+   "scope": "web-specific",
+   "notes": "The state list carries over almost whole. The harnesses, widths and panel details are ScrapeX's and need re-deriving for task panes and WinForms dialogs."
+  },
+  {
+   "id": "A-162",
+   "facet": "process",
+   "element": "Stage 5: critical review",
+   "claim": "An independent reviewer gets only the mock-up, the sheet and the list, and attacks on ten axes: references; values; accessibility, measured (4.5:1 for text, 3:1 for icons and borders, keyboard path, menu and dialog models, how each overlay closes, live regions, touch targets); states; honesty of the data; the repository's rules; words (copywriting.mdx, counts at 0/1/many); narrow widths and Arabic; cost; collisions with other work. Findings are must fix, should fix or optional, and any must or should sends the proposal back to its stage.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:152-186",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-163",
+   "facet": "process",
+   "element": "Stages 6–9: confirmation, build, PR, teaching",
+   "claim": "He sees the images, the sheet, the departures and the review result; his answer is recorded on the study issue, and nothing is built before it. Build: size the work first (above the review skill's 1,000 lines, split it into PRs he approves); write tests first that fail on today's code (DOM at three widths, contrast of every state colour, each control's route); break the fix on purpose and watch the tests fail. The gap and mandate rows land in the same PR. The PR body carries the reference table, before/after at three widths, the departures and the review. Finally, ask what the skill missed and edit the skill in the same PR.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:188-228",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-164",
+   "facet": "process",
+   "element": "Where records live, and who answers interface questions",
+   "claim": "Each stage's record lives on the page's study issue (milestone 47 for panel pages). Nothing goes into a repository file except the sources table and the skill. How the interface should behave is never asked of him: a study answers it, Supabase first, and he reviews the answer. Every control is designed first through design-the-experience.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:55-57; ScrapeX/CLAUDE.md:44-46, :139-145",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-165",
+   "facet": "process",
+   "element": "Where the skill lives",
+   "claim": "design-the-experience exists only in ScrapeX (.claude/skills/design-the-experience/SKILL.md). mbi-skills on main has only i-have-adhd and review, and its two PR worktrees add skill-steward and skill-feedback; there is no design skill. The ScrapeX skill hard-codes ScrapeX facts: the 320/400/480 widths, the two harness tools, extension/components.css, milestone 47, Chrome extension APIs as a gap source, and the engine's payload.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:56, :93-94, :112-117, :171; mbi-skills/skills/i-have-adhd/SKILL.md; mbi-skills/skills/review/SKILL.md",
+   "scope": "platform-agnostic",
+   "notes": "To reuse it for Xadd-in, the process (platform-agnostic) has to be separated from a per-project profile."
+  },
+  {
+   "id": "A-166",
+   "facet": "process",
+   "element": "Evidence for a review finding",
+   "claim": "Each confirmed finding gives: area and component; severity and impact; current versus expected Supabase behaviour; links to Supabase's docs and implementation; the affected project path; a screenshot or recording; reproduction steps; the correction; acceptance criteria; regression tests. A milestone is never closed on looks alone; it must also pass behaviour, responsive, accessibility, theme, content, code-quality, naming, reuse and regression review.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:259-276",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "A-167",
+   "facet": "process",
+   "element": "The 2026-08-29 review (before the pin)",
+   "claim": "It measured six approved axes at ScrapeX commit ef86a19 against Supabase's master branch, then ran a second pass told to disprove each finding; 21 findings did not survive. It counted 12 of Supabase's 28 atoms present in any form, 4 properly, none fully matching, and 3 of 23 fragments; the table was the biggest gap.",
+   "source": "ScrapeX/docs/reviews/2026-08-29-the-design-system-against-supabase.md:1-27, :49-52, :185-187, :229-260",
+   "scope": "platform-agnostic",
+   "notes": "Historical: it predates the 2026-09-24 pin, and later rulings reversed several conclusions. A 48px Android touch minimum became 26/34 px plus a 44px hit area; 'neither curve is theirs' became both are; ScrapeX's own shadows became Tailwind's; the clipped --amber became Supabase's #ca8a10. What carries over is the method: measure, then try to disprove."
+  },
+  {
+   "id": "A-168",
+   "facet": "process",
+   "element": "Decisions sized for the extension panel (do not transfer)",
+   "claim": "These exist only because of the Chrome side panel's 320–480 px width or 320 px height: the three mock-up widths; the gap row 'The panel below 480px' (Chrome sidePanel API); the mandates on domain wrapping, stacked schedule facts (Studio needs 1,170 px), the save-error footer (a toast hides in a 320 px-high panel) and the full-name sheet; the sheet that stops at the rail.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:116-117; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:223, :228, :241, :244, :252-253",
+   "scope": "web-specific",
+   "notes": "An Office task pane is narrow too, but its widths need their own measurements and sources."
+  },
+  {
+   "id": "A-169",
+   "facet": "process",
+   "element": "Browser-only accessibility mechanisms (do not transfer)",
+   "claim": "ScrapeX writes its accessibility layer in browser mechanisms: a forced-colors block (CanvasText borders on buttons, cards, banners, chips, badges and inputs; the logo painted in CanvasText); prefers-contrast and prefers-reduced-motion queries; (hover: none), (pointer: coarse) touch rules; ARIA live regions and aria-busy/aria-disabled; .visually-hidden; native HTML elements first; and a bidi contract (.content/.name/dir='auto', unicode-bidi isolation, logical properties).",
+   "source": "ScrapeX/design/components.css:1185-1240; ScrapeX/design/tokens.css:705-710; ScrapeX/docs/DESIGN-SYSTEM.md:83-98; ScrapeX/design/supabase.NOTICE.txt:235-241",
+   "scope": "web-specific",
+   "notes": "The needs carry over (high contrast, reduced motion, status announcements, Arabic data); no ScrapeX source names a Windows or WinForms equivalent for any mechanism."
+  },
+  {
+   "id": "A-170",
+   "facet": "process",
+   "element": "Responsive breakpoints (do not transfer)",
+   "claim": "components.css changes Input text from 15px to 13px at 48rem (Tailwind md, like Supabase's text-base md:text-sm), puts the sheet footer on one row from 40rem (Tailwind sm), and has blocks at max-width 680px and 520px.",
+   "source": "ScrapeX/design/components.css:607-643, :1123, :1554, :1941-1942",
+   "scope": "web-specific",
+   "notes": "Supabase's only breakpoint token in the checkout is --breakpoint-xs 480px (packages/config/css/theme.css@86c813ec:370)."
+  },
+  {
+   "id": "A-171",
+   "facet": "process",
+   "element": "What a second product can reuse directly",
+   "claim": "Platform-neutral assets: the pin and the single file that records it; checkout_supabase_pin.py; the two Supabase readings (tests/fixtures/supabase-design-tokens.json and supabase-value-axes.json) and the tools that make them; every computed value in tokens.css as data (colours, alphas, sizes, radii, durations, curves, shadow strings); the recorded contrast ratios; the four TTF files with their OFL.txt; the notice's structure and licence texts; the source ranking, conflict order and gap/mandate model; the copywriting rules; the design-the-experience stages and review axes.",
+   "source": "ScrapeX/design/tokens.css; ScrapeX/tools/checkout_supabase_pin.py; ScrapeX/tools/read_supabase_tokens.py; ScrapeX/tools/read_supabase_values.py; ScrapeX/design/supabase.NOTICE.txt; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md; ScrapeX/.claude/skills/design-the-experience/SKILL.md",
+   "scope": "platform-agnostic",
+   "notes": "I recomputed the colours from the pinned files. The tools hard-code ScrapeX paths (design/supabase.NOTICE.txt, tests/fixtures/) and need re-pointing."
+  },
+  {
+   "id": "A-172",
+   "facet": "process",
+   "element": "What must be re-derived for WinForms",
+   "claim": "Tied to the web: tokens.css and components.css as files; theme switching (data-theme and prefers-color-scheme); alpha overlays, which ScrapeX moved from flattened values to true alphas because flattening is exact over one background only (#634), so WinForms needs alpha painting or per-background flattening, as for the flattened --line-strong and --line-control-hover; color-mix tokens; box-shadow elevation; the outline-plus-gap focus ring; the hit-area ::before; Chromium's font-fallback order; artificial italics; the sync map to extension/ and webui/static/; the HTML and CSS guards; the panel widths, harnesses and states; and every gap source written as an HTML, CSS, ARIA, Chrome or ECMA-402 spec.",
+   "source": "ScrapeX/design/tokens.css:106-109; ScrapeX/docs/reviews/2026-08-29-the-design-system-against-supabase.md:90-93; ScrapeX/tools/sync_design_assets.py:22-147; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:213-228",
+   "scope": "web-specific"
+  }
+ ],
+ "open_questions": [
+  "Office is on ScrapeX's barred list (DESIGN-SYSTEM-SOURCES.md:257). Does that bar carry over to Xadd-in, whose Ribbon, custom task panes and dialogs are hosted by Office? This is the owner's decision; ScrapeX's ruling was made for a browser product.",
+  "Which dark theme does Xadd-in ship? ScrapeX ships one dark that matches packages/ui/build/css/themes/dark.css, and reads classic-dark and faux-classic-dark for names only (tools/read_supabase_tokens.py:65-72). theming.mdx@86c813ec:10-16 lists Light, Dark (Classic dark), Deep dark and System, but the lines I read do not say which theme file each name is.",
+  "How should Xadd-in choose light or dark: follow the Office theme, follow Windows app mode, or offer its own setting? ScrapeX switches with data-theme plus prefers-color-scheme (tokens.css:531, :620-621). No source I read covers a desktop host.",
+  "Several Supabase citations ScrapeX relies on are outside the sparse checkout, so I could not re-check them. apps/design-system/styles/globals.css@86c813ec: stacks :13-16, scale :23-34, body weight :35/:62/:64, mono :70-75/:89, headings :120-133. packages/ui/src/lib/constants.ts@86c813ec:47-65 and :111. packages/ui/package.json@86c813ec:28. apps/design-system/lib/fonts.ts@86c813ec:10-23. apps/studio/fonts/index.ts. pnpm-lock.yaml@86c813ec:2576-2578 and :2618-2620. .claude/CLAUDE.md and apps/studio/CLAUDE.md. Tailwind's theme.css@v4.2.4. Before a Xadd-in study relies on them, widen the checkout with --path.",
+  "Heading weight: ScrapeX draws h4–h6 at 600, citing apps/design-system/styles/globals.css@86c813ec:120-133, which is outside the checkout. packages/config/typography.css@86c813ec:14-20 gives heading-default and heading-compact font-medium (500). I could not settle which one governs h4–h6.",
+  "ScrapeX's Button and inputs animate box-shadow, and the focus gap is drawn with box-shadow (components.css:433-437, :626-629, :740). Supabase says not to animate the focus indicator (accessibility.mdx@86c813ec:78). I did not check in a browser whether the gap visibly animates.",
+  "ScrapeX inputs paint --control-bg with a --line border, not Supabase's bg-field and border-control (= --input) (components.css:614-622; input.tsx@86c813ec:14; compat.css@86c813ec:48). I did not check GitHub for the open issue DESIGN-SYSTEM.md:31-33 says tracks differences like this. Should Xadd-in start from Supabase's --field and --input roles directly?",
+  "tokens.css:512-513 cites switch.tsx@86c813ec:27 for the checked thumb's bg-white, but in the checkout it is on line 26. The pin test cannot catch this kind of drift because it does not read the cited lines.",
+  "ScrapeX's claim that Supabase honours prefers-reduced-motion in 'fourteen places' is a whole-repository count. The sparse checkout holds 6 literal lines plus 16 Tailwind motion-reduce/motion-safe lines, so I could not reproduce the figure.",
+  "Should design-the-experience move into mbi-skills as a shared skill with a per-project profile (widths, harnesses, shared-component file, gap sources)? Today it exists only in ScrapeX and hard-codes ScrapeX facts.",
+  "Icons: ScrapeX is moving from a Material sprite to Lucide (#1057). Should Xadd-in start on Lucide, and how would WinForms draw Lucide's stroked SVGs? No source I read covers that.",
+  "Supabase's px values (26/34 px heights, 2 px focus ring, 6 px radius) are CSS pixels. No source I read says how they map to WinForms pixels under Windows DPI scaling.",
+  "ScrapeX ships Supabase's brand green as its own accent (--accent #3fcf8e), while the trademark section says Supabase's brand elements may only represent Supabase (DESIGN-SYSTEM-SOURCES.md:282-284). The sources do not say whether a colour value falls inside that boundary.",
+  "Xadd-in's legacy inspector page sets X-UA-Compatible IE=edge (Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:440). If that view should follow the design system, it needs a CSS form without custom properties or color-mix, or a newer browser engine. I have not checked Xadd-in further; that belongs to another group."
+ ],
+ "silent": [
+  "Windows desktop, WinForms, VSTO, Office custom task panes and the Ribbon: no ScrapeX design source addresses a desktop host.",
+  "DPI scaling, and how CSS px map to device pixels.",
+  "Following an Office or Windows theme (or the Windows accent colour) for light and dark; the device-colour path was deleted and was CSS-only.",
+  "Desktop accessibility APIs (UI Automation, MSAA), Windows High Contrast through system colours, and desktop keyboard conventions such as access keys and F6 pane cycling: the sources name only HTML, CSS, WAI-ARIA and APG.",
+  "Font rendering and fallback outside Chromium (GDI, GDI+, DirectWrite font linking).",
+  "Styling worksheet output: cell styles, number formats, conditional-format colours.",
+  "Print styles.",
+  "Chart and data-visualisation palettes: ScrapeX's --diagram-* colours are its own color-mix values, and none of the files I read adopt Supabase's chart guidance (ui-patterns/charts.mdx).",
+  "Supabase itself, at the pin, on bidirectional and RTL text (no match in apps/design-system/content/docs), on forced-colors and prefers-contrast (no match in the checkout), and on touch-target size outside table action cells.",
+  "Supabase on numeric contrast targets: apps/design-system/content/docs at the pin has no match for '4.5', '3:1', 'contrast ratio' or 'WCAG' (checked); the minimums ScrapeX uses (4.5:1 text, 3:1 icons, borders, focus) are its own WCAG gate.",
+  "Supabase's own Code Organization, Naming, Reuse and DRY instructions (.claude/CLAUDE.md, apps/studio/CLAUDE.md, the studio skills) are named in ScrapeX's ranking but are outside the sparse checkout, so their contents were not read here."
+ ]
+}

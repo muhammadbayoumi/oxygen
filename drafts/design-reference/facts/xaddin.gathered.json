@@ -1,0 +1,1114 @@
+{
+ "summary": "Xadd-in (mbiXaddin) is a .NET Framework 4.8 / VSTO 4.0 Excel add-in. Its whole UI is WinForms + System.Drawing plus the VSTO Ribbon Designer, with one legacy IE WebBrowser surface. There is no WPF, WebView2 or XAML. The surfaces are: (1) a 4-tab ribbon. Its state buttons get Label/ScreenTip/Enabled from pure Core/UI views, and each label is also an icon key. Its dynamic menus are filled from _SYS_RIBBON_CONTROLS rows. (2) One CustomTaskPane per window (420 px, docked right) with four views. Data Explorer and ETL Inspector appear only in developer builds, because the Console group is hidden in Release. User Guide/Schema Guide has a click handler but no ribbon control. Required Update (SimpleUpdateView) is the only pane a Release user can reach. (3) A standalone 1400x820 Log Viewer Form (developer only). (4) Three custom FluentDialog dialogs, shown through DialogHelper, which falls back to a native MessageBox. (5) A ribbon notifications menu. (6) The Excel status bar. (7) ListObject worksheet output. Visual constants live in three parallel light-only palettes. DialogTheme is the nearest thing to a token layer: colours, a five-step Segoe UI type scale, button metrics and a DPI Scale(). Only the dialogs and SimpleUpdateView use it. ViewerTheme is private to LogViewerPanel, and four of its tokens are never used. EtlStyles is inline IE-compatible CSS whose palette is written up in a comment. On top of these, three task-pane views use SystemColors, and there are many inline outliers: ETL tab-bar colours, schema priority colours, IndianRed, and worksheet banner colours repeated in EtlInfoBuilder. Motion is limited to: a linear opacity fade of about 112 ms; a 240 ms shake + beep + red-border 'buzz'; a 1.2 s copy checkmark; 0.15 s / 0.3 s CSS transitions; status-bar throttle and auto-hide. DPI is a single primary-screen factor captured once per process and applied to dialogs only; task panes and the Log Viewer use raw pixels. There is no per-monitor DPI handling, no detection of Office's 'UI Theme', dark mode or high contrast, and no AccessibleName or TabIndex anywhere. The warning accent #F0A400 measures 2.10:1 contrast. RTL exists only in dialogs (Arabic auto-detected, ModernDialog mirrored by hand, MessageBox RtlReading) and in worksheet Direction. UI strings are English literals or constants in Core/UI; both .resx files are empty. Arabic appears only in bilingual ribbon group/menu labels. The copy is pinned by tests and follows a voice rule set out in CommandDialogCopy. The Conventions guide has no naming rules. Naming conventions show only in code: tab/grp/btn/mnu prefixes, and one name shared as designer Name = CONTROL_KEY = icons_map ControlName = Icons folder. The existing audit and mapping docs (dated 2026-08-09, written on another machine's copy) constrain any Supabase mapping: native controls, the Ribbon and ListObject stay native; #217346 is the Excel host accent, not the brand; the MessageBox fallback stays; only semantic intent may be shared across products; SystemColors is a valid adapter. Several details in the audit are now wrong: Log Viewer row height, FluentButton base class, CancelButton, icon count, and whether User Guide can be reached. Xadd-in contains no Supabase reference yet.",
+ "facts": [
+  {
+   "id": "F-001",
+   "facet": "surface",
+   "element": "Ribbon (mbiXRibbon)",
+   "claim": "VSTO Ribbon Designer partial class (RibbonBase) declared in InitializeComponent; 4 tabs: tabRateX ('RateX', placed after TabHome), tabRepository, tabEgypt, tabGCC (all three placed before TabInsert, Visible=false at design time); RibbonType Microsoft.Excel.Workbook; runtime init in mbiXRibbon_Load.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:3,35,188-190,432-435,632-635,645-648,653; Xadd-in/mbiXaddin/mbiXRibbon.cs:106-142",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-002",
+   "facet": "surface",
+   "element": "Ribbon groups on tabRateX",
+   "claim": "Groups in order: group1 'Profile' (label overwritten at load with Environment.UserName), group6 'Region' (ddRegion), group7 'BOQ', grpDynamic 'Resources', group10 'Crew' (declared with no items), group9 'Procurement', group4 'Third Parties', group5 'Hydrocarbon and Energy Hub', group2 'mbiX add-in' (update / icons / assets buttons), grpNotifications, grpConsole 'Console'.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:137,177-187,197,235,241,255-256,262,282,297,328,366,381; Xadd-in/mbiXaddin/mbiXRibbon.cs:114",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-003",
+   "facet": "surface",
+   "element": "Console group (developer-only diagnostics)",
+   "claim": "grpConsole holds btnLog, btnETLinspector, btnDataExplorer, mnuExport ('Update Table') and six icon-only social links. It is Visible only when LogMode.Current == Developer, which needs a DEBUG build or EnableDiagnosticLogging (a const, currently false). So the Log Viewer, ETL Inspector and Data Explorer cannot be reached in the public Release build.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:369-382; Xadd-in/mbiXaddin/mbiXRibbon.cs:116-125; Xadd-in/mbiXaddin/Infrastructure/Logging/LogSinks.cs:39-57",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-004",
+   "facet": "surface",
+   "element": "Custom task pane host (TaskPaneManager + HostControl)",
+   "claim": "One VSTO CustomTaskPane per Excel window HWND, titled Identity.Product ('mbiX add-in'), width 420, docked right, Visible=false until shown. It contains HostControl, a UserControl that caches views by string key, swaps them in O(1) and calls IActivatable.OnActivated. Attached to CustomTaskPanes at add-in startup.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/TaskPaneManager.cs:49-53,278-317; Xadd-in/mbiXaddin/UI/TaskPane/HostControl.cs:23-109; Xadd-in/mbiXaddin/ThisAddIn.cs:258-259; Xadd-in/mbiXaddin/Core/Identity.cs:39",
+   "value": "420 px, msoCTPDockPositionRight",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-005",
+   "facet": "surface",
+   "element": "Data Explorer pane (DataExplorerPanel)",
+   "claim": "WinForms UserControl: toolbar (table ComboBox, info Label, 'Export to Sheet' Button), DataGridView preview, footer Label, spinner Label. Coloured with SystemColors. Opened by btnDataExplorer_Click via Toggle(\"explorer\"). Its export writes a ListObject sheet.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:34-205,457-516; Xadd-in/mbiXaddin/mbiXRibbon.cs:1290-1294",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-006",
+   "facet": "surface",
+   "element": "ETL Inspector pane (EtlInspectorView)",
+   "claim": "WinForms UserControl with a hand-made Label tab bar ('Console', 'Info'), an entity ComboBox bar, and a legacy WebBrowser that shows HTML strings (DocumentText) built by EtlConsoleBuilder / EtlInfoBuilder and wrapped by EtlStyles.WrapPage. Pseudo-URLs view:/entity: are cancelled and routed in the Navigating handler. Opened by btnETLinspector_Click via Toggle(\"etl\").",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:39-118,336-343,360-389,457-465; Xadd-in/mbiXaddin/mbiXRibbon.cs:1245-1250",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-007",
+   "facet": "surface",
+   "element": "User Guide + Schema Guide (UserGuideView / SchemaGuidePanel)",
+   "claim": "UserGuideView (header with a page ComboBox) hosts SchemaGuidePanel: a workflow banner, then a SplitContainer with a TabControl of 4 DataGridViews above a read-only Consolas TextBox. The handler btnUserGuide_Click exists, but no btnUserGuide control is declared in the Designer, so this pane cannot be reached from the ribbon as built.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/UserGuideView.cs:17-87; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:30-101; Xadd-in/mbiXaddin/mbiXRibbon.cs:1235-1243; Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:37-104",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-008",
+   "facet": "surface",
+   "element": "Required Update pane (SimpleUpdateView)",
+   "claim": "Class SimpleUpdateView, in file UpdateRequiredView.cs: an AutoScroll 'status sheet' of TableLayoutPanels (heading, bordered facts card with Installed/Available, a native install Button or a ribbon-pointer stripe, then WHAT'S NEW notes). UpdateService shows it through taskPaneManager.Show(\"update_required_view\"). It is the only task pane a Release user can reach.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/UpdateRequiredView.cs:1-21,33,76-105; Xadd-in/mbiXaddin/Infrastructure/Update/UpdateService.cs:660-661",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-009",
+   "facet": "surface",
+   "element": "Log Viewer window (LogViewerPanel.ShowWindow)",
+   "claim": "A self-contained UserControl (ViewerTheme, GdiHelpers, parser and controls all in one file) hosted in a plain Form 'MBI — Log Viewer', 1400x820, CenterScreen, standard Windows chrome, shown in the taskbar. Layout is a TableLayoutPanel: top bar, stats pills, filters bar, then a session sidebar (owner-drawn ListBox) beside an owner-drawn ListView and a detail TextBox, then a status bar. Opened by btnLog_Click.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:18-37,524-613,1603-1619; Xadd-in/mbiXaddin/mbiXRibbon.cs:1316-1319",
+   "value": "1400x820",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-010",
+   "facet": "surface",
+   "element": "Custom dialog family (FluentDialog subclasses)",
+   "claim": "Abstract FluentDialog : Form owns the shared chrome: borderless, DWM rounded corners and shadow, fade-in, painted close button, drag region, Escape, outside-click buzz, product signature. Its subclasses are ModernDialog (MessageBox replacement, via DialogHelper), FileListDialog (file manifest, from AssetCommand) and LicenseActivationDialog (from SubscriptionCommand).",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:1-19,31-57; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:24; Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:55,369-380; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:33; Xadd-in/mbiXaddin/UI/Commands/AssetCommand.cs:320; Xadd-in/mbiXaddin/UI/Commands/SubscriptionCommand.cs:363-375",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-011",
+   "facet": "surface",
+   "element": "DialogHelper",
+   "claim": "Static router. Mode defaults to Modern (ModernDialog); any exception falls back silently to Classic (native MessageBox). Dialogs are parented to Excel's HWND. Say(DialogCopy) maps the tone to ShowError / ShowWarning / ShowInfo. RunVisualTest() shows 8 sample dialogs, including an Arabic one.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:64-152,182-199,211-271,288-299",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-012",
+   "facet": "surface",
+   "element": "Native dialogs outside DialogHelper",
+   "claim": "LogViewerPanel calls MessageBox.Show directly in 3 places and uses SaveFileDialog for export. ThisAddIn shows a 'Startup Error' MessageBox only under #if DEBUG.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:1338,1379,1384,1417; Xadd-in/mbiXaddin/ThisAddIn.cs:269-278",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-013",
+   "facet": "surface",
+   "element": "Notifications (NotificationPresenter / mnuNotifications)",
+   "claim": "The ribbon menu mnuNotifications (Dynamic; Enabled=false in the designer) is owned by NotificationPresenter. When empty it is greyed out with ScreenTip 'No notifications'. Otherwise it lists a header '{n} notifications', rows '[HH:mm] title' prefixed with a ✖ or ▲ mark, and 'Dismiss all (n)'. Clicking a row opens it in a DialogHelper box chosen by level, then dismisses it. The icon switches through StateIcons keys idle / pending / error; the label never changes.",
+   "source": "Xadd-in/mbiXaddin/UI/Notifications/NotificationUi.cs:45-57,144-211,236-298,304-323; Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:355-367; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:810-815",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-014",
+   "facet": "surface",
+   "element": "Excel status bar (StatusBarService)",
+   "claim": "Writes Application.StatusBar as '{Identity.Product} > {scope} | {service} | [■■■■□□□□□□] 40% | {detail}', turning DisplayStatusBar on if needed. Only scopes started by a user action show; background-origin requests are discarded. Completion text auto-clears.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/StatusBarService.cs:100-144,196-207,210-245,248-276,320-345; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:102-128",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-015",
+   "facet": "surface",
+   "element": "Worksheet output (WorksheetRenderer / ExportEngine)",
+   "claim": "Data goes out as an Excel ListObject: default style TableStyleMedium2, AutoFilter dropdown, frozen top row, AutoFit skipped above 5000 rows. ExportEngine also applies UX_CONFIG TabColor/Direction and per-column HeaderColor, adds header banners (12 pt, centred) and footers (9 pt) in named banner styles, and writes teaser cells '🔒 Upgrade'.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/Engines/WorksheetRenderer.cs:42,353-378,433-470; Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:373-390,612-646,1051,1070,1121-1156,1211-1213; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:493-509",
+   "value": "TableStyleMedium2; AutoFitRowLimit 5000",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-016",
+   "facet": "surface",
+   "element": "Tooltips and popups",
+   "claim": "Ribbon ScreenTip/SuperTip are set at runtime, by RibbonButtonApplier for state buttons and from data rows for dynamic menus. A WinForms ToolTip 'Copy Device ID' sits in the licence dialog. The plan picker is a ToolStripDropDown (DropShadowEnabled) hosting an owner-drawn ListBox.",
+   "source": "Xadd-in/mbiXaddin/UI/Commands/RibbonButtonApplier.cs:94-110; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:208-209,309-344",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-017",
+   "facet": "technology",
+   "element": "mbiXaddin.csproj",
+   "claim": "TargetFrameworkVersion v4.8, DefineConstants VSTO40, OfficeApplication Excel, TargetCulture en, LoadBehavior 3, ClickOnce publish with UpdateInterval 7 days. Bootstrapper packages are .NET 4.8 and the VSTO 4.0 runtime.",
+   "source": "Xadd-in/mbiXaddin/mbiXaddin.csproj:29-30,35-49,52-67,73",
+   "value": "v4.8 / VSTO40",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-018",
+   "facet": "technology",
+   "element": "Office version",
+   "claim": "Project flavour OfficeVersion=\"15.0\", VstxVersion 4.0. Debugging launches excel.exe from the Office 16.0 install root. COM references are Microsoft.Office.Core 2.7 and Microsoft.Office.Interop.Excel 1.8 with embedded interop types; a conditional path uses the Office 15.0 PIAs.",
+   "source": "Xadd-in/mbiXaddin/mbiXaddin.csproj:218-253,544",
+   "value": "OfficeVersion 15.0; debug Office 16.0",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-019",
+   "facet": "technology",
+   "element": "UI references",
+   "claim": "References System.Windows.Forms and System.Drawing. The Accessibility assembly is referenced but no code uses it. No WPF (PresentationFramework/PresentationCore/WindowsBase), no WebView2, and 0 .xaml files. UI-relevant packages: Svg 3.4.7 (icon rendering) and ExCSS 4.2.3.",
+   "source": "Xadd-in/mbiXaddin/mbiXaddin.csproj:127-195; Xadd-in/mbiXaddin/packages.config",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-020",
+   "facet": "technology",
+   "element": "HTML ETL inspector engine",
+   "claim": "Uses the legacy WinForms WebBrowser control with its context menu, drop and shortcuts disabled and script errors suppressed; content is set through DocumentText. The page head declares X-UA-Compatible IE=edge and inlines one cached CSS string. Nothing in the repo sets a FEATURE_BROWSER_EMULATION registry value.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:101-109,457-465; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:49-52,438-452",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-021",
+   "facet": "technology",
+   "element": "Data-driven ribbon content",
+   "claim": "Dynamic menus (ItemsLoading → RibbonControlService.FillMenu) and bound buttons take Label/ScreenTip/SuperTip/Icon/Action from rows of the SQLite table _SYS_RIBBON_CONTROLS, filtered by region. Menu shapes are Nested / Grouped / Flat, each at Regular or Large (32 px tiles); default Nested. A menu declared in the Designer cannot change ItemSize at runtime.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.cs:256-263,1096-1101; Xadd-in/mbiXaddin/UI/Commands/RibbonControlService.cs:486-489,701-703,916-918,1193-1195; Xadd-in/mbiXaddin/Core/UI/MenuLayout.cs:20-25,49-101",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-022",
+   "facet": "technology",
+   "element": "Ribbon icon pipeline",
+   "claim": "Icons come from a manifest, Icons/icons_map.json: 28 entries of ControlName, FileName and optional StateIcons keyed by label, plus one folder per control. The repo copy holds 286 image files (266 .png, 1 .PNG, 19 .svg) and is documented as not wired into the build. IconService renders SVG to bitmap at logical 16/32 px times the DPI scale. A 'Mso:' prefix forces an Office built-in image.",
+   "source": "Xadd-in/Icons/icons_map.json; Xadd-in/mbiXaddin/Infrastructure/Icon/IconService.cs:137-157; Xadd-in/mbiXaddin/UI/Commands/RibbonContentBuilder.cs:332-337; Xadd-in/docs/RibbonButtonStates.md:13-20,113-117; Xadd-in/mbiXaddin/GUIDE/[GUIDE] RibbonContentBuilder.md:346",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-023",
+   "facet": "technology",
+   "element": "DialogTheme (existing token layer)",
+   "claim": "public static class calling itself the 'single source of truth' for dialogs. It holds: Scale(px); colour tokens Surface, FooterSurface, HairLine, WindowBorder, Body, Label, TextMuted, FieldBorder, FieldFill, SelectionBg, RowSeparator, ButtonSecondaryBorder/Hover, CloseGlyph, CloseHoverBg, AccentPrimary/Warn/Error/Question, with AccentFor(MessageBoxIcon); type scale FontTitle / FontBody / FontBodyStrong / FontLabel / FontSection; ButtonWidth / ButtonHeight / ButtonSpacing; RoundRect, Lighten, Clamp, ApplyRoundedCorners.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:1-16,27-133,140-182",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-024",
+   "facet": "technology",
+   "element": "DialogTheme consumers",
+   "claim": "Used by FluentDialog, FluentButton, ModernDialog, FileListDialog, LicenseActivationDialog and SimpleUpdateView, with 131 Scale() calls across 5 files. The type-scale methods are used only by FileListDialog, SimpleUpdateView and FluentDialog (for the signature). Data Explorer, the Schema/User Guide, ETL Inspector and the Log Viewer do not use DialogTheme.",
+   "source": "grep of 'DialogTheme.' across Xadd-in/mbiXaddin (counts computed); Xadd-in/mbiXaddin/UI/TaskPane/Views/UpdateRequiredView.cs:12-13,44-48; Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:226-231,302-307,341-345",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-025",
+   "facet": "technology",
+   "element": "ViewerTheme",
+   "claim": "internal static class inside LogViewerPanel.cs: surfaces, text, accents, level colours, row tints, 7 font factory methods and 8 measurement consts. Only that file uses it. BorderStrong, TextFaint, AccentSelection and RowHeight have zero references.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:59-114 (usage counts computed)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-026",
+   "facet": "technology",
+   "element": "EtlStyles",
+   "claim": "static class with one Lazy-cached CSS string and C# HTML component helpers: Card, Section (collapsible), Kv, Row, DataTable, Badge, Dot, Swatch, Alert, InfoHint, Stat, ProgressBar, FlowNode, MapRow, TimelineItem, PersistentAlert, StatusBadge, EntityStatusDot, TierBadge. One StatusVisuals table is keyed by SyncStatus. The palette is written up in a header comment because CSS variables are avoided for IE compatibility.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:8-30,49-52,451-860,665-719",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-027",
+   "facet": "technology",
+   "element": "SystemColors adapter",
+   "claim": "DataExplorerPanel, SchemaGuidePanel and UserGuideView take colours from SystemColors (Window, ControlText, GrayText, ControlLight, ControlLightLight, Highlight, HighlightText) and fonts from SystemFonts.MessageBoxFont.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:69-205; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:40-176; Xadd-in/mbiXaddin/UI/TaskPane/Views/UserGuideView.cs:30-73",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-028",
+   "facet": "technology",
+   "element": "Core/UI presentation vocabulary",
+   "claim": "Pure classes with no WinForms or COM, file-linked into the net8 UI.Tests project, that a token or copy layer can build on: RibbonButtonView with LicenseLabels / DataLabels / UpdateLabels / IconLabels, AssetButtonView, NotificationStates / AssetStates / IconStates, ProgressBarText, RibbonText, RequiredUpdateCopy, CommandDialogCopy (DialogTone, DialogCopy), MenuLayout, BootPresentation.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:1-11,22-994; Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:32-245; Xadd-in/tests/UI.Tests/UI.Tests.csproj:24-51",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-029",
+   "facet": "color-constant",
+   "element": "DialogTheme surfaces / text / fields",
+   "claim": "Surface White; FooterSurface (250,250,250); HairLine (236,236,236); WindowBorder (216,216,216); Body (50,50,50); Label (90,90,90); TextMuted (120,120,120); FieldBorder (207,207,207); FieldFill (247,247,247); SelectionBg (215,236,226), a green tint; RowSeparator (238,238,238). Comment: 'light theme — matches Office 365 / Win 11'. Used by the custom dialogs and SimpleUpdateView.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:45-64",
+   "value": "#FFFFFF #FAFAFA #ECECEC #D8D8D8 #323232 #5A5A5A #787878 #CFCFCF #F7F7F7 #D7ECE2 #EEEEEE",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-030",
+   "facet": "color-constant",
+   "element": "DialogTheme controls and accents",
+   "claim": "ButtonSecondaryBorder #CCCCCC, ButtonSecondaryHover #F0F0F0, CloseGlyph #828282, CloseHoverBg #E83C3C. AccentPrimary #217346 (commented 'Excel Green (default/info)'), AccentWarn #F0A400, AccentError #DA3232, AccentQuestion #0078D4. AccentFor maps Error → AccentError, Warning → AccentWarn, Question → AccentQuestion, Information and default → AccentPrimary.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:108-133",
+   "value": "#CCCCCC #F0F0F0 #828282 #E83C3C #217346 #F0A400 #DA3232 #0078D4",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-031",
+   "facet": "color-constant",
+   "element": "FluentButton",
+   "claim": "Primary: fill AccentColor (default AccentPrimary; ModernDialog passes the severity accent), hover Lighten(+0.1), pressed Lighten(-0.1), text Color.White, focus ring a White dotted 1.5 px pen. Secondary: fill = parent BackColor, hover #F0F0F0, pressed Lighten(#F0F0F0, -0.05), border #CCCCCC at 1 px, or AccentColor at 2 px when focused. Secondary text is Color.Black, not DialogTheme.Body.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:25,45,76,88-120",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-032",
+   "facet": "color-constant",
+   "element": "FluentDialog chrome colours",
+   "claim": "Border defaults to WindowBorder at 1 px; ModernDialog overrides it to the severity accent at 1.5 px. During the buzz the border flashes (230,40,40). The close glyph is CloseGlyph, turning White on a CloseHoverBg fill when hovered. The signature text is TextMuted.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:71-74,161-162,182-209,228; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:91-92",
+   "value": "buzz flash #E62828",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-033",
+   "facet": "color-constant",
+   "element": "ModernDialog title and severity icon",
+   "claim": "The title text is drawn in the severity accent colour and the body in DialogTheme.Body. Vector icons (circle 'i', triangle '!', circle X, circle '?') have a 2 px stroke in the accent and a fill of the accent at alpha 28. The icon is rendered once to a 40x40 bitmap.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:181-199,205-227,296-336",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-034",
+   "facet": "color-constant",
+   "element": "LicenseActivationDialog colours",
+   "claim": "Every colour comes from DialogTheme: title in AccentPrimary; HWID field outlined in AccentPrimary on Surface; picker FieldFill with a FieldBorder outline; list hover/selection SelectionBg; plan tile AccentPrimary with a white initial; footer FooterSurface with a HairLine top rule; link AccentPrimary (active Lighten -0.15); copy icon strokes AccentPrimary with ButtonSecondaryHover on hover.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:154-163,172-184,219-232,250-271,373-384,419-453,668-705",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-035",
+   "facet": "color-constant",
+   "element": "ViewerTheme palette (Log Viewer)",
+   "claim": "Background White, SurfaceAlt #FAFAFA, SidebarBg #F5F5F5, SidebarHover #EAEAEA, Border #E1E1E1, BorderStrong #C8C8C8, Text #202020, TextMuted #696969, TextFaint #969696, AccentExcelGreen #217346, AccentSelection #E6F2ED, LvlError #DA3232, LvlWarn #F0A400, LvlInfo #0078D4, LvlDebug #757575, RowErrorBg #FDF0F0, RowWarnBg #FFF9E7, RowSelected #DCECE6, RowZebra #FCFCFC, RowSeparator #EFEFEF. The comment says it 'intentionally matches ModernDialog.cs'.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:61-94",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-036",
+   "facet": "color-constant",
+   "element": "Log Viewer inline outliers",
+   "claim": "Colours set outside ViewerTheme: table chip #F0F0F0, detail TextBox #FCFCFC, sidebar row rule #EBEBEB, selected sidebar row Color.White with a 3 px AccentExcelGreen bar. Pill tints are the level colour at alpha 28 (row pills), 22 (stats pills) and 40 (count pills).",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:154,743,1032,1109,1541-1551,1588,1597",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-037",
+   "facet": "color-constant",
+   "element": "EtlStyles CSS palette",
+   "claim": "Header comment palette: Primary #0078D4, Success #107C10, Warning #FFB900, Error #D13438, Bg #FAFAFA, Card #FFFFFF, Border #E5E5E5, Muted #A0A0A0, Text #242424, Label #5C5C5C, Subtle #707070. The CSS also uses warning text #C67F00, section header #F3F3F3 (hover #EBEBEB), row hover #F5F5F5, clickable-row hover #EFF6FC, muted border #D1D1D1, cell text #424242, ::selection #B4D6FA, scrollbar thumb #C8C8C8.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:27-30,59-431",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-038",
+   "facet": "color-constant",
+   "element": "EtlStyles badges and alerts",
+   "claim": "Badge background/foreground pairs: pk #0078D4/#FFF; req #FFB900/#3D3200; engine #107C10/#FFF; ok #DFF6DD/#0E700E; warn #FFF4CE/#835C00; err #FDE7E9/#A80000; info and derived #E0F0FF/#004E8C; teaser #F3E8FF/#5C2D91; hidden #FFF3CD/#856404; type and skip #F0F0F0 on #505050/#707070. Alert bg/border/text: info #EFF6FC/#BDE0FF/#004E8C; success #DFF6DD/#9BE09B/#0E700E; warning #FFF4CE/#FFE090/#835C00; error #FDE7E9/#F1BBBC/#A80000. Dots: green #107C10, amber #FFB900, red #D13438, gray #A0A0A0, blue #0078D4.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:188-214,236-243",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-039",
+   "facet": "color-constant",
+   "element": "EtlInspectorView WinForms chrome",
+   "claim": "Hard-coded: background Color.White; tab bar bottom rule (237,237,237); active tab text and 2 px underline (0,120,212); inactive tab (96,96,96); hovered tab (50,50,50); entity bar (250,250,250) with a (229,229,229) bottom rule; 'Entity:' label (96,96,96).",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:80,128,137,145,163,174,180,202,213,234,259-261",
+   "value": "#EDEDED #0078D4 #606060 #323232 #FAFAFA #E5E5E5",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-040",
+   "facet": "color-constant",
+   "element": "SchemaGuidePanel priority colours",
+   "claim": "ForeColor of the 'Req' column: R (205,49,49), I (215,130,20), U (180,150,20), anything else SystemColors.GrayText. Workflow step boxes are outlined in SystemColors.Highlight.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:134-140,183-186",
+   "value": "#CD3131 #D78214 #B49614",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-041",
+   "facet": "color-constant",
+   "element": "DataExplorerPanel state colours",
+   "claim": "The info label turns Color.IndianRed (#CD5C5C) for the empty-table message and returns to SystemColors.GrayText otherwise. The loading label uses SystemColors.Highlight.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:123-131,299-316",
+   "value": "#CD5C5C",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-042",
+   "facet": "color-constant",
+   "element": "Worksheet banner colours (ExportEngine)",
+   "claim": "ApplyBannerStyle: Note = Color.Gray (#808080) Consolas italic; Source = (100,100,100) Consolas at size-1; Warning = (200,100,0) bold; Marketing = (0,102,153) bold; TableHeader = workbook theme Accent 1 fill with white bold text. A HeaderColor override picks white text when (R+G+B)/3 < 140, otherwise black.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:618-638,1115-1156",
+   "value": "#808080 #646464 #C86400 #006699; threshold 140",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-043",
+   "facet": "color-constant",
+   "element": "EtlInfoBuilder.StyleColor (duplicate)",
+   "claim": "Repeats the worksheet banner colours for the HTML preview (#808080, #646464, #C86400, #006699) and uses #4472C4 as a stand-in for the TableHeader theme colour.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlInfoBuilder.cs:326-338",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-044",
+   "facet": "color-constant",
+   "element": "Duplicate groups across the three custom palettes",
+   "claim": "Same role, different hex. Accent/positive: #217346 (DialogTheme.AccentPrimary = ViewerTheme.AccentExcelGreen) vs #107C10 (EtlStyles success). Warning: #F0A400 (DialogTheme, ViewerTheme) vs #FFB900/#C67F00 (EtlStyles) vs #D78214 (SchemaGuide) vs #C86400 (worksheet). Error: #DA3232 (DialogTheme, ViewerTheme) vs #D13438 (EtlStyles) vs #CD3131 (SchemaGuide) vs #CD5C5C (DataExplorer). Info: #0078D4 everywhere. Subtle surface: #FAFAFA in 4 places. Borders: #D8D8D8 / #ECECEC / #E1E1E1 / #E5E5E5 / #EDEDED. Body text: #323232 / #202020 / #242424. Muted text: #787878 / #696969 / #707070 / #A0A0A0. Selection: #D7ECE2 / #DCECE6 / #B4D6FA / SystemColors.Highlight.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:50-120; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:67-94; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:27-30,409; Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:137,202,234; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:183-185; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:302; Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:1139",
+   "notes": "Confirms the audit's three parallel palettes (DialogTheme, ViewerTheme, EtlStyles) plus inline outliers.",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-045",
+   "facet": "font-constant",
+   "element": "DialogTheme type scale",
+   "claim": "FontTitle Segoe UI Semibold 13.5 Regular; FontBody Segoe UI 9.5; FontBodyStrong Segoe UI Semibold 9.5; FontLabel Segoe UI 9; FontSection Segoe UI 8.25 Bold, with its text stored already uppercase. Point sizes are deliberately not DPI-scaled. Each method returns a new Font the caller must dispose. Rule in the code: 'Semibold carries the weight — do not add FontStyle.Bold on top'.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:66-101",
+   "value": "13.5 / 9.5 / 9.5 SB / 9 / 8.25 B (pt)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-046",
+   "facet": "font-constant",
+   "element": "Dialog font outliers",
+   "claim": "FluentButton hard-codes Segoe UI 9.5. ModernDialog uses a title of Segoe UI Semibold 13 Bold, a body of Segoe UI 9.5, and icon glyphs in Segoe UI Bold at r*0.85 / r*0.7. LicenseActivationDialog uses Segoe UI 10, Segoe UI 8.25, Semibold 11 Bold (tile glyph), Semibold 13.5 Bold (title), Consolas 10.5 (HWID), Consolas 9.5 (price), Segoe UI 9.5 (link) and Segoe UI 9 (captions). The Semibold+Bold combinations break DialogTheme's own rule.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:41; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:130-131,302,318; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:51-53,158,192,239,267,353",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-047",
+   "facet": "font-constant",
+   "element": "ViewerTheme fonts",
+   "claim": "StatsFont Segoe UI Semibold 11 Bold; LabelFont Segoe UI 9; LabelSmallFont 8.5; LabelBoldFont Semibold 9 Bold; LabelSmallBoldFont Semibold 8.5 Bold; MonoFont Consolas 9; MonoSmallFont Consolas 8.5; the window Font is Segoe UI 9. Paint handlers call these factories directly, creating a new Font per draw that is never disposed.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:96-103,948,979,987,997,1008,1023,1028,1032,1560-1572,1615",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-048",
+   "facet": "font-constant",
+   "element": "Task-pane fonts",
+   "claim": "EtlInspectorView: Segoe UI 9.5 for tabs (Bold when active, with a new Font created on every tab change) and Segoe UI 9 for the entity bar. DataExplorerPanel: SystemFonts.MessageBoxFont, plus Segoe UI 8.5 (info), the MessageBoxFont family at 11 (spinner) and 8 (footer), and Bold headers. SchemaGuidePanel: MessageBoxFont family at 8 (tabs), 8.5 Bold, 12 Bold, 6.5 and 11, plus Consolas 8.75 for details. UserGuideView: MessageBoxFont.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:162,212,220,257-258; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:89,100,128,156,168,195,528; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:62,76,90,115,136-140,169,171; Xadd-in/mbiXaddin/UI/TaskPane/Views/UserGuideView.cs:46,55",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-049",
+   "facet": "font-constant",
+   "element": "EtlStyles typography",
+   "claim": "font-family 'Segoe UI', system-ui, -apple-system, sans-serif; body 12px with line-height 1.5; h1 16px/600; section titles 13px/600; kv and data tables 11.5px, th 11px/600; badges 10px/600; stat number 20px/700; stat label 9px uppercase with 0.5px letter-spacing; monospace 'Cascadia Code','Consolas'.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:59-70,129,142,163,177-186,278-279,286-291",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-050",
+   "facet": "font-constant",
+   "element": "Worksheet fonts",
+   "claim": "Header banners are 12 pt and centred; footers and the truncation warning are 9 pt; the Note and Source banner styles switch to Consolas.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:1051,1070,1089-1092,1123-1135",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-051",
+   "facet": "metric-constant",
+   "element": "FluentDialog chrome",
+   "claim": "Close button 28x28 at an 8 px inset, glyph inset 10, hover radius 4, all Scale()d. Window border radius 6 (scaled). Signature band 22 (scaled) with a 16 margin. DWM: DWMWA_WINDOW_CORNER_PREFERENCE (33) = DWMWCP_ROUNDSMALL, plus a 1 px frame extension for the shadow.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:92-100,129-133,170,186,198,202; Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:167-182",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-052",
+   "facet": "metric-constant",
+   "element": "ModernDialog layout",
+   "claim": "Content padding 24, title top 20, icon 40, button panel 56, width clamped to 350–550, icon-to-text gap 16, close reserve 28, title-to-body gap 16. Buttons use DialogTheme 84x28 with spacing 8, vertically centred then shifted -4 px. All values pass through Scale().",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:27-34,144-158,263-278; Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:103-106",
+   "value": "pad 24; buttons 84x28 gap 8; width 350–550",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-053",
+   "facet": "metric-constant",
+   "element": "FluentButton geometry",
+   "claim": "Corner radius 5 and focus-ring radius 3 are literal values, not Scale()d. The focus ring is inset 2 px. Border is 1 px, or 2 px when focused.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:59,97-101,111-112",
+   "value": "radius 5",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-054",
+   "facet": "metric-constant",
+   "element": "FileListDialog",
+   "claim": "Width 600, padding 20, row 24, header strip 28, caption row 20, list height capped at 148, status column 100, date columns 104, cell padding 10. The OK button is 96x30, not DialogTheme.ButtonWidth/ButtonHeight, and IsPrimary is never set, so it renders as a secondary button. StartPosition is CenterScreen.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:57-69,91-93,149-154,234,317",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-055",
+   "facet": "metric-constant",
+   "element": "LicenseActivationDialog",
+   "claim": "Width 430, padding 24, field height 32, close reserve 36, title at y=40 and 30 high, picker 40, plan list item 34, footer 52, plan icon tile 26 (radius 6), field and picker radius 3, copy button 34 wide.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:146-151,154-163,186,219-222,250,312,444-449",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-056",
+   "facet": "metric-constant",
+   "element": "Task-pane host and Data Explorer",
+   "claim": "Task pane default width 420; HostControl design size 400x700. Data Explorer: toolbar 62 high (padding 12,8,12,4); table combo 220x23 at (54,5); Export button 115x25 at (285,4); info label 350x18; footer 50. Grid: row 22, header 28, row header 40; columns auto-size then are capped at 200 with a minimum of 50; preview limited to 200 rows. Raw pixels, no Scale().",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/TaskPaneManager.cs:53,303; Xadd-in/mbiXaddin/UI/TaskPane/HostControl.Designer.cs:17; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:36,72-200,291-296",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-057",
+   "facet": "metric-constant",
+   "element": "Schema Guide / User Guide",
+   "claim": "Workflow banner 80 high (padding 12,8); step boxes 80x44; split distance 300; detail header 22; grid header 26 and row 22; fixed columns Column 115, Req 35, Type 60, Role 150. User Guide header 56; page combo 260 wide at (56,11).",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:42-57,71,134,170-176; Xadd-in/mbiXaddin/UI/TaskPane/Views/UserGuideView.cs:33-57",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-058",
+   "facet": "metric-constant",
+   "element": "ETL Inspector chrome",
+   "claim": "Tab bar 34 high (padding 4,0,4,0); tabs start at x=8, label at y=9 with padding 6,0,6,0, 16 gap between tabs; active underline 2 px. Entity bar 36 high (padding 8,4,8,4); combo 260 wide at (56,6).",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:124-188,198-223,265-269",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-059",
+   "facet": "metric-constant",
+   "element": "SimpleUpdateView",
+   "claim": "Root padding 16/16/16/20 (scaled). Facts card: a 1 px FieldBorder frame with inner padding 12/10/12/12. Heading bottom margin 14. Install button: minimum 120 x DialogTheme.ButtonHeight, padding 14/4, top margin 16. Ribbon-pointer stripe: 3 px column in AccentQuestion. Notes top margin 18. All via Scale().",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/UpdateRequiredView.cs:79-80,122,129-145,201-215,250-274,298",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-060",
+   "facet": "metric-constant",
+   "element": "Log Viewer measurements",
+   "claim": "Top bar 48, stats 60, filters 82, status 26, detail 140, sidebar 230, session item 58. ListView columns: Time 76, Level 70, Source 130, Table 140, Message 620, Count 60. Toolbar buttons 26 high; stats pill 136x30; level pill 56 wide; chip radius 3; pill radius 4; window 1400x820. ViewerTheme.RowHeight = 24 is declared but never applied, so ListView rows are sized by the font.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:105-113,155,171,664-675,717-757,923-928,1019-1033,1603-1609",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-061",
+   "facet": "metric-constant",
+   "element": "EtlStyles spacing and radii",
+   "claim": "Body padding 12. Card: radius 4, padding 10/12, margin 6, shadow 0 1px 2px rgba(0,0,0,.04), hover 0 2px 4px rgba(0,0,0,.08). Section header padding 8/10. Badge radius 3, padding 2/8. Dot 8. Stat padding 8/14, min-width 65. Progress bar 6 high, radius 3. Scrollbar 6. Responsive breakpoints at 420 / 320 / 250 px.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:64,75-90,103-113,177-187,203-209,269-277,311-312,403-406,412-431",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-062",
+   "facet": "motion",
+   "element": "Dialog fade-in",
+   "claim": "Opacity starts at 0. On Shown, a WinForms Timer with Interval 14 ms adds 0.14 per tick until 1.0: 8 ticks, about 112 ms nominal, linear, no easing.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:52,56,102-111",
+   "value": "14 ms x 8 ≈ 112 ms, linear",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-063",
+   "facet": "motion",
+   "element": "Outside-click 'buzz'",
+   "claim": "Triggered by a mouse-down outside the modal dialog (low-level WH_MOUSE_LL hook) or by WM_NCACTIVATE with wParam 0. Plays SystemSounds.Beep, then runs a 30 ms Timer for 8 steps (240 ms): the window x moves ±8 px on steps 1–6 and returns on 7–8, and the border flashes #E62828 on even steps. It can be turned off through EnableBuzz / SuppressBuzz; FileListDialog suppresses it, and LicenseActivationDialog suppresses it while its dropdown is open.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:76-83,213-252,268-322; Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:90; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:343-344",
+   "value": "30 ms x 8 = 240 ms; ±8 px",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-064",
+   "facet": "motion",
+   "element": "Copy confirmation (CopyIconButton)",
+   "claim": "After a successful copy the icon switches to a checkmark for 1200 ms (Timer), then reverts.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:659-666,684-691",
+   "value": "1200 ms",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-065",
+   "facet": "motion",
+   "element": "HTML inspector transitions",
+   "claim": ".section-toggle uses transition transform 0.15s ease (the chevron rotates -90deg when collapsed); .progress-bar .fill uses transition width 0.3s ease; card hover changes the shadow without a transition.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:83,120-127,312",
+   "value": "0.15s ease; 0.3s ease",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-066",
+   "facet": "motion",
+   "element": "Status bar timing",
+   "claim": "Renders are throttled to one per 50 ms, except forced ones at 0% and 100%. The completion message auto-hides after 3000 ms.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/StatusBarService.cs:62,97,186-187,335-344",
+   "value": "50 ms; 3000 ms",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-067",
+   "facet": "motion",
+   "element": "Loading and progress presentation",
+   "claim": "No animated spinner or progress control exists in the WinForms UI. Loading is a static Label '●  Loading...' in Data Explorer. Progress is a text bar [■■■■□□□□□□] n% (10 segments) in the ribbon label (first run) and the status bar. Hover and press states repaint instantly, with no tween.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:123-131,387-396; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:102-128,741-759; Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:47-50",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-068",
+   "facet": "motion",
+   "element": "First-run boot presentation",
+   "claim": "On first run every ribbon group is hidden except btnSyncIcons, captioned 'Setting Up mbiX... [bar] n%'. The ribbon comes back on any terminal icon state, or after a 30 s backstop Timer.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.cs:307-388; Xadd-in/mbiXaddin/Core/UI/BootPresentation.cs:38,76-78; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:687,741-759",
+   "value": "30 s backstop",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-069",
+   "facet": "state",
+   "element": "Ribbon button state machines",
+   "claim": "The state-carrying buttons get (Label, ScreenTip, Enabled) from pure views. Each label is also that control's StateIcons key, and the design rule is 'no two states of a button share a Label'. RibbonButtonApplier writes the properties (clamped to 1024 chars) and refreshes the icon when the label changes.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:22-53,134-140; Xadd-in/mbiXaddin/UI/Commands/RibbonButtonApplier.cs:49-110; Xadd-in/docs/RibbonButtonStates.md:9-22",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-070",
+   "facet": "state",
+   "element": "btnSubscription (licence)",
+   "claim": "Labels: License Locked; Checking License...; {Tier}; {Tier} (Grace); {Tier} (Unverified); Suspended; Expired; Retry Verification; Offline; Subscribe. Tiers are Free / Standard / Premium / Admin.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:141-155,201-298; Xadd-in/docs/RibbonButtonStates.md:26-45",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-071",
+   "facet": "state",
+   "element": "splitbtnData (data)",
+   "claim": "Labels: Data Locked; Loading Data...; Syncing Data...; Awaiting License; No Data; Offline; Frozen; Sync Failed; Limited Access; Data Updated; Deferred; No Changes; Current Data; Synchronized; Ready; Awaiting Sync. docs/RibbonButtonStates.md leaves out Awaiting License, Deferred and Current Data.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:161-189,357-449; Xadd-in/docs/RibbonButtonStates.md:49-67",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-072",
+   "facet": "state",
+   "element": "btnCheckUpdates and btnSyncIcons",
+   "claim": "Update labels: Checking Updates...; Installing Update...; Restart Excel; Updates Offline; Update Check Failed; Critical Update; Update Available; Up to Date; Check for Updates. Icon labels: Icons Locked; Checking Icons...; Downloading Icons...; Offline Icons; Cached Icons; Icon Sync Failed; Icons Updated; Latest Icon Set; Synchronize Icons; plus the first-run 'Setting Up mbiX...'.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:459-471,563-643,656-698,705-798",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-073",
+   "facet": "state",
+   "element": "btnSyncAssets and mnuNotifications (explicit state keys)",
+   "claim": "Asset labels include counts ('3 Assets Updated'), so their icons use state names: locked, initializing, unprovisioned, ready, checking, updated, uptodate, offline, failed. mnuNotifications keeps a fixed label and uses idle / pending / error. docs/RibbonButtonStates.md documents neither button.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:800-994; Xadd-in/mbiXaddin/UI/Notifications/NotificationUi.cs:49-57,221-227",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-074",
+   "facet": "state",
+   "element": "Required-update lock",
+   "claim": "While a required update is pending, every ribbon control except btnCheckUpdates is disabled, held by a RequiredUpdateLock latch. State buttons show '... Locked' labels, and the pane instruction names the 'Critical Update' button.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:473-506; Xadd-in/mbiXaddin/mbiXRibbon.cs:59-69; Xadd-in/mbiXaddin/UI/Notifications/NotificationUi.cs:80-87",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-075",
+   "facet": "state",
+   "element": "ETL HTML status vocabulary (StatusVisuals)",
+   "claim": "SYNCED: badge ok, green dot. REBUILT: warn, gray. NEW: info, gray. TEASER: teaser, gray. NEVER: skip, blue hollow ○. PARTIAL: warn, amber. FAILED: err, red. Inactive entities get a gray dot or ○.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:665-719",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-076",
+   "facet": "state",
+   "element": "Dialog severity model",
+   "claim": "DialogTone has Info / Warning / Error, mapped onto MessageBoxIcon. ShowSuccess uses MessageBoxIcon.Information (green accent), so there is no separate success role. ShowConfirm uses Question (blue) with Button2 as the default button.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:38-47; Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:79-120; Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:122-133",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-077",
+   "facet": "state",
+   "element": "Custom control interaction states",
+   "claim": "FluentButton has hover, pressed and focused states only; its paint code never reads Enabled, so a disabled button looks the same as an enabled one. FileListDialog's header shows 'Hide'/'Show' on hover, with a chevron pointing down or right. In the licence plan list a hovered row overrides the selected row (SelectionBg). The licence picker has three states: 'Loading plans…', a plan, or 'No plans available — see our website', and drops the chevron and hand cursor when empty.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:27-28,47-52,79-121; Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:221-264; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:123-129,386-417,427-431",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-078",
+   "facet": "state",
+   "element": "Task-pane and window empty/loading/error texts",
+   "claim": "Data Explorer: 'Select a table to view its data...', 'No data tables found.', 'Could not load tables — see the log for details.', 'Table is empty. No data to display.', spinner overlay, 'Exporting...'. ETL Inspector: 'Coming Soon' and 'Render Error' alerts. Log Viewer status line: 'Ready', 'Parsing … …', 'Loaded.', 'No log files found in …'.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:103,254-256,299-303,387-396,415; Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:316-329; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:568,1136,1166,1204",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-079",
+   "facet": "state",
+   "element": "Log Viewer row states",
+   "claim": "Selected row #DCECE6; ERROR / FATAL / CRITICAL rows #FDF0F0; WARN rows #FFF9E7; other rows alternate White and #FCFCFC. The level pill is drawn in the level colour. In the sidebar the selected item is White with a 3 px green bar, and the hot item is #EAEAEA.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:958-966,1019-1047,1540-1551",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-080",
+   "facet": "naming-convention",
+   "element": "'Conventions & Coding Rules' guide",
+   "claim": "Contains ten coding rules (UI-thread posting, HashUtility, IHttpClientService, SanitizePath, COM release, global handlers, CacheService, IRibbonItemDescriptor, ConfigureAwait, volatile) and a review checklist. It states no naming rules for classes, files, controls, resources or ribbon ids. The only nearby items are 'Magic strings in SystemConstants' and 'Public API has XML doc comments'. The header is in Arabic.",
+   "source": "Xadd-in/mbiXaddin/GUIDE/mbiXaddin — Conventions & Coding Rules.md:3-5,9-22,420-464,636-637",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-081",
+   "facet": "naming-convention",
+   "element": "Naming rules in other guides",
+   "claim": "MASTER INSTRUCTION asks every reviewed file for a naming-and-location check and a 3–5 line header comment. The Document Library guide (in Arabic) fixes a designer control's Name and uses that same name as the CONTROL_KEY of its _SYS_RIBBON_CONTROLS row. The ETL guide states that Google-Sheet tabs SYS_* are mirrored to SQLite as _SYS_*.",
+   "source": "Xadd-in/mbiXaddin/GUIDE/MASTER INSTRUCTION.md:269-279; Xadd-in/mbiXaddin/GUIDE/[GUIDE] Document Library.md:142-155; Xadd-in/mbiXaddin/GUIDE/[GUIDE] ETL & Data-Driven System (Dual-Perspective).md:20-22",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-082",
+   "facet": "naming-convention",
+   "element": "Ribbon control ids (as coded)",
+   "claim": "Type prefixes: tab*, grp*, btn*, mnu*, dd*, tgl*, splitbtn*, sep*. Country codes appear with an underscore (mnuSA_…, grpEG_…, sepSA_1). Designer default names were never renamed (group1, group2, group4–group11; an Icons/button2 folder). One name ties four artefacts together: designer Name = _SYS_RIBBON_CONTROLS.CONTROL_KEY = icons_map ControlName = Icons/<folder>.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:37-104,715-785; Xadd-in/Icons/icons_map.json; Xadd-in/mbiXaddin/GUIDE/[GUIDE] Document Library.md:155",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-083",
+   "facet": "naming-convention",
+   "element": "Designer labels and tips",
+   "claim": "Labels mix casing and placeholders: 'add-in Version' and 'icon Version' (replaced at runtime by state labels), 'ETL inspector', 'Linkedin', 'Whatsapp', 'Github', 'Update Table' on mnuExport. The social buttons have ShowLabel=false. The Designer sets no ScreenTip, SuperTip or KeyTip at all (0 occurrences).",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:221,333,339,387,394-426",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-084",
+   "facet": "naming-convention",
+   "element": "Classes, files, namespaces",
+   "claim": "Files open with a 'FILE: / NAMESPACE:' banner comment. Namespaces follow folders (Infrastructure.UI, UI.TaskPane, UI.TaskPane.Views, UI.Commands, UI.Notifications, Core.UI), except that EtlStyles, EtlConsoleBuilder and EtlInfoBuilder sit in UI/TaskPane but declare UI.TaskPane.Views.EtlInspector. Class suffixes: Dialog, View, Panel, Theme, Styles, Builder, Command, Service, Manager, Presenter. The file UpdateRequiredView.cs contains class SimpleUpdateView.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:1-3; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:2-3,41; Xadd-in/mbiXaddin/UI/TaskPane/EtlConsoleBuilder.cs:28; Xadd-in/mbiXaddin/UI/TaskPane/EtlInfoBuilder.cs:42; Xadd-in/mbiXaddin/UI/TaskPane/Views/UpdateRequiredView.cs:33",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-085",
+   "facet": "naming-convention",
+   "element": "Fields, view keys, state keys",
+   "claim": "Private fields are _camelCase with control-type prefixes (_cmbTable, _lblInfo, _btnExport, _txtDetail, _chkError, _pnlFooter). Task-pane view keys mix styles: \"guide\", \"etl\", \"explorer\", \"update_required_view\". Explicit icon state keys are lowercase (\"idle\", \"uptodate\", \"firstrun\").",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:42-50; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:527-545; Xadd-in/mbiXaddin/mbiXRibbon.cs:1237,1248,1292; Xadd-in/mbiXaddin/Infrastructure/Update/UpdateService.cs:660; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:697,810-833",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-086",
+   "facet": "naming-convention",
+   "element": "Token names: three vocabularies",
+   "claim": "DialogTheme says Surface / FooterSurface / HairLine / WindowBorder / Body / Label / TextMuted / Field* / Accent*. ViewerTheme says Background / SurfaceAlt / Border / BorderStrong / Text / TextMuted / TextFaint / Lvl* / Row*. EtlStyles CSS uses .card, .badge.ok|warn|err|info, .dot.green|amber|red|gray|blue, .alert.info|success|warning|error. The same role has different names: Body vs Text, WindowBorder vs Border, AccentWarn vs LvlWarn vs warning/amber.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:49-120; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:66-94; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:84-88,188-243",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-087",
+   "facet": "naming-convention",
+   "element": "Copy voice rule (CommandDialogCopy)",
+   "claim": "The owner's voice is quoted as 'professional like Android or Windows': short sentence-case titles that state the outcome; second person; contractions; no exclamation marks, apologies or marketing; the product name always comes from Identity.Product; 'Reference files', never 'assets'.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:13-30",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-088",
+   "facet": "dpi",
+   "element": "DialogTheme.Scale",
+   "claim": "The factor is primary-screen DpiX/96, read from Graphics.FromHwnd(IntPtr.Zero) once per process and cached; Scale returns Math.Round(px x factor). There is no per-monitor or DPI-change handling.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:29-43",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-089",
+   "facet": "dpi",
+   "element": "Scaling coverage",
+   "claim": "Scale() covers dialog layout and SimpleUpdateView. Fonts are in points and deliberately not scaled. Some geometry stays literal: FluentButton radius 5, focus radius 3, pen widths 1 / 1.5 / 2, and the buzz offset of ±8 px. Data Explorer, the Schema/User Guide, ETL Inspector and the Log Viewer use raw pixel constants with no Scale().",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:77-78; Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:59,99; Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:204,227; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:75-200; Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:127,201; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:106-113",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-090",
+   "facet": "dpi",
+   "element": "AutoScaleMode",
+   "claim": "HostControl is the only control in the add-in that sets AutoScaleMode (Font, with AutoScaleDimensions 6x13). No view, dialog or form sets it.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/HostControl.Designer.cs:14-15; grep 'AutoScaleMode|AutoScaleDimensions' across Xadd-in/mbiXaddin (no other hits)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-091",
+   "facet": "dpi",
+   "element": "Icon DPI",
+   "claim": "IconService reads DpiX/96 once, clamps it to 1–4, and renders icons at logical 16/32 px x scale with DPI 96 x scale, so ribbon icons stay sharp on high-DPI screens.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/Icon/IconService.cs:137-157",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-092",
+   "facet": "dpi",
+   "element": "Absent DPI APIs",
+   "claim": "DeviceDpi, DpiChanged, GetDpiForWindow, SetThreadDpiAwarenessContext / SetProcessDpiAwareness and LogicalToDeviceUnits appear nowhere in mbiXaddin.",
+   "source": "grep across Xadd-in/mbiXaddin/**/*.cs (no matches)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-093",
+   "facet": "accessibility",
+   "element": "Accessible metadata",
+   "claim": "The add-in has zero AccessibleName / AccessibleDescription / AccessibleRole settings and zero TabIndex assignments. The only explicit accessibility attribute is role='alert' on EtlStyles alerts.",
+   "source": "grep across Xadd-in/mbiXaddin (only TabStop=false at Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:197,653); Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:560",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-094",
+   "facet": "accessibility",
+   "element": "FluentButton base class",
+   "claim": "FluentButton derives from System.Windows.Forms.Button, so it is a tab stop by default and exposes its Text through Button's standard accessibility object. The audit's table gives its base as 'Control'.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:22; Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:515",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-095",
+   "facet": "accessibility",
+   "element": "Mouse-only controls",
+   "claim": "The painted close (X) is hit-tested only in OnMouseDown; Escape still closes the dialog. CopyIconButton derives from Control with TabStop=false, and the HWID TextBox has TabStop=false. The plan picker is a Panel with only a Click handler. ETL Inspector tabs are Labels with Click handlers and no keyboard path.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:55,190-209,326-331; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:187-199,219-231,642-654; Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:157-185",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-096",
+   "facet": "accessibility",
+   "element": "Focus indication",
+   "claim": "Primary FluentButton: a white dotted 1.5 px ring inset 2 px. Secondary FluentButton: the border turns accent at 2 px. The owner-drawn ListBox and ListView items draw no focus rectangle.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:97-101,111-112; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:419-437; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:953-1017",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-097",
+   "facet": "accessibility",
+   "element": "Contrast (computed, WCAG 2 relative luminance)",
+   "claim": "Failing pairs: white text on AccentWarn #F0A400 (the primary button of Warning dialogs) 2.10:1; the #F0A400 warning title on white 2.10:1; DialogTheme.TextMuted #787878 on white 4.42:1 (signature, captions), and on FieldFill 4.12:1; EtlStyles muted #A0A0A0 2.61:1; EtlStyles warn text #C67F00 3.26:1; LvlWarn #F0A400 checkbox text 2.10:1 and on its pill 1.93:1; SchemaGuide U #B49614 2.87:1 and I #D78214 2.96:1; IndianRed 3.98:1. Passing pairs: Body #323232 12.82:1; white on #217346 5.82:1, on #DA3232 4.68:1, on #0078D4 4.53:1. Non-text: secondary border #CCCCCC 1.61:1, window border #D8D8D8 1.43:1, close glyph #828282 3.84:1.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:50-120; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:75-87; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:27-30,159; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:183-185; ratios computed with python",
+   "notes": "Computed by this agent; thresholds are 4.5:1 for normal text and 3:1 for large text or non-text.",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-098",
+   "facet": "accessibility",
+   "element": "High contrast, colour-only cues, sound",
+   "claim": "Nothing checks SystemInformation.HighContrast or handles UserPreferenceChanged; only the three SystemColors views follow system colours. HTML entity status dots are colour-only empty spans. ModernDialog plays a SystemSound per severity (Hand / Exclamation / Question / Asterisk).",
+   "source": "grep 'HighContrast|UserPreferenceChanged' (none); Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:203-214,706-711; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:108-118",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-099",
+   "facet": "theme-detection",
+   "element": "Office / Windows theme detection",
+   "claim": "Nothing reads Office's 'UI Theme' registry value or any Office theme API, and nothing detects dark mode or high contrast. Every custom surface uses a fixed light palette (commented 'light theme — matches Office 365 / Win 11').",
+   "source": "grep 'UI Theme|Theme|HighContrast|Registry' across Xadd-in/mbiXaddin; Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:45-46",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-100",
+   "facet": "theme-detection",
+   "element": "Surfaces that do follow a theme",
+   "claim": "The worksheet TableHeader banner fills with workbook theme Accent 1, so it re-colours with Page Layout > Colors. The default ListObject style TableStyleMedium2 is a workbook-theme style. The three task-pane views follow Windows SystemColors.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:640-646,1145-1153; Xadd-in/mbiXaddin/UI/TaskPane/Views/DataExplorerPanel.cs:69; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:40; Xadd-in/mbiXaddin/UI/TaskPane/Views/UserGuideView.cs:30",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-101",
+   "facet": "rtl",
+   "element": "Dialog RTL detection",
+   "claim": "DialogHelper sets isRtl when the message or the title matches the regex \\p{IsArabic}. On the Classic (MessageBox) path it adds MessageBoxOptions.RightAlign | RtlReading.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:71-73,133,191-193,277-281",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-102",
+   "facet": "rtl",
+   "element": "ModernDialog mirroring",
+   "claim": "Sets RightToLeft=Yes on the form, mirrors the title / icon / body / button X positions by hand, draws text with TextFormatFlags.Right, reverses the button order, and moves the close button to the top-left. It sets neither RightToLeftLayout nor TextFormatFlags.RightToLeft. Button captions stay English (OK / Cancel / Yes / No / Retry).",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:81,160-166,187,198,270-277,280-290; Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:92-100",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-103",
+   "facet": "rtl",
+   "element": "RTL outside ModernDialog",
+   "claim": "FileListDialog, LicenseActivationDialog, every task pane and the Log Viewer have no RightToLeft handling. For worksheets, UX_CONFIG.Direction 'RTL' sets sheet.DisplayRightToLeft (allowed values LTR / RTL).",
+   "source": "grep 'RightToLeft|Rtl' across Xadd-in/mbiXaddin; Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:387-390; Xadd-in/mbiXaddin/Core/Configuration/ConfigVocabulary.cs:26",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-104",
+   "facet": "rtl",
+   "element": "Arabic text in the UI",
+   "claim": "Ribbon group and menu labels are bilingual 'English | Arabic' (Egypt | مصر; Saudi Arabia | المملكة العربية السعودية; UAE | الإمارات; Kuwait | الكويت; Qatar | قطر; Bahrain | البحرين; Oman | عُمان; Building materials price list | نشرة أسعار مواد البناء; Business Directory | دليل الشركات), and two are Arabic-only (grpEG_Housing, mnuEG_CompensationRates). DialogHelper.RunVisualTest includes an Arabic sample. The Schema guide lists DISPLAY_NAME_AR / DISPLAY_HEADER_AR only as FUTURE.",
+   "source": "Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:470,487,507,515,530,545,560,575,591,598,607,622; Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:249-253; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:252,322-323",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-105",
+   "facet": "rtl",
+   "element": "Culture",
+   "claim": "TargetCulture is en. Nothing reads CurrentUICulture or Office LanguageSettings. ar-SA appears only in data parsing (SmartConverter), and EtlStyles.RelativeDate guards against a non-Gregorian default calendar.",
+   "source": "Xadd-in/mbiXaddin/mbiXaddin.csproj:38; Xadd-in/mbiXaddin/Core/Utils/SmartConverter.cs:39; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:826-842",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-106",
+   "facet": "strings",
+   "element": "Language and storage of UI strings",
+   "claim": "All UI strings are in English, either as C# string literals or as constants in Core/UI (RibbonButtonView label classes, RequiredUpdateCopy, CommandDialogCopy). Properties/Resources.resx and mbiXRibbon.resx each contain 0 <data> entries (only the template). There is no localisation layer.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:141-189,459-555,656-698; Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:68-244; Xadd-in/mbiXaddin/Properties/Resources.resx; Xadd-in/mbiXaddin/mbiXRibbon.resx (entries counted)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-107",
+   "facet": "strings",
+   "element": "Data-driven strings",
+   "claim": "Dynamic ribbon labels, screentips and supertips come from SQLite (_SYS_RIBBON_CONTROLS rows, SYS_DEFINITIONS display names, export views) that are authored in Google Sheets. All ribbon text is clamped to 1024 characters.",
+   "source": "Xadd-in/mbiXaddin/UI/Commands/RibbonControlService.cs:486-489,701-703,916-918,1193-1195,1290-1308; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:59-85",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-108",
+   "facet": "strings",
+   "element": "Copy pinned by tests",
+   "claim": "Tests guard: label vocabulary (LabelVocabularyTests); that every label has an icon and every icon key has a label (StateIconCoverageTests); dialog copy (CommandDialogCopyTests, RequiredUpdateCopyTests); and, by reading source text, that commands take their dialog words from CommandDialogCopy (DialogVocabularyGuardTests).",
+   "source": "Xadd-in/tests/UI.Tests/LabelVocabularyTests.cs:9-23; Xadd-in/tests/Icon.Tests/StateIconCoverageTests.cs:11-22; Xadd-in/tests/Sync.Tests/DialogVocabularyGuardTests.cs:9-21",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-109",
+   "facet": "strings",
+   "element": "Copy inconsistencies",
+   "claim": "Both 'licence' (RibbonButtonView.cs:392-393, SyncManager.cs:442) and 'License' (LicenseLabels) appear. Dialogs say 'reference files' while the button says 'Assets', against CommandDialogCopy's own rule. The product is spelled 'mbiX add-in', 'mbiX Add-in', 'MBI — Log Viewer', and the tab reads 'RateX'. Ribbon labels use ASCII '...' while other text uses '…' ('Installing…', 'Loading plans…', 'Export…', 'Visit website…'). DialogHelper's default titles are Title Case ('Information', 'Error', 'Warning', 'Success', 'Confirm'), as are titles such as 'Copy Failed' and 'Couldn't Open WhatsApp', while CommandDialogCopy titles are sentence case.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:144-150,392-393,554,909-993; Xadd-in/mbiXaddin/UI/Commands/AssetCommand.cs:151-307; Xadd-in/mbiXaddin/mbiXRibbon.Designer.cs:188,345; Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:29-30,98,122,165,190; Xadd-in/mbiXaddin/Core/Identity.cs:39; Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:262,393,539,550,575; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:651,1607; Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:79-89,117",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-110",
+   "facet": "strings",
+   "element": "Glyphs and emoji in text",
+   "claim": "Developer-only 'Update Table' menu labels (RibbonContentBuilder) start with ✅ ⚠ ⏳ 🔒 ● or ○, and their ScreenTips are raw ENTITY_KEY / SOURCE_KEY values. Notification rows use ✖ and ▲. The User Guide page is titled '📋 Schema Reference (System Tables)'. Worksheet teasers read '🔒 Upgrade'. EtlStyles' design rule, by contrast, bans emoji in HTML and uses entities ● ○.",
+   "source": "Xadd-in/mbiXaddin/UI/Commands/RibbonContentBuilder.cs:228-230,262-264,280-282,323-327,384-390; Xadd-in/mbiXaddin/mbiXRibbon.cs:1240,1270-1280; Xadd-in/mbiXaddin/UI/Notifications/NotificationUi.cs:292-298; Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:1211-1213; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:22",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-111",
+   "facet": "strings",
+   "element": "SuperTip format",
+   "claim": "The verbose multi-line SuperTips are built in the commands: an outcome headline uppercased at runtime with ToUpperInvariant, a rule of dashes, then 'SOURCE BREAKDOWN:' blocks with aligned counts.",
+   "source": "Xadd-in/mbiXaddin/UI/Commands/DataCommand.cs:445-530",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-112",
+   "facet": "strings",
+   "element": "Stale comments and help text",
+   "claim": "EtlInspectorView's header lists EtlLogExplorerBuilder.cs and a 'log' route; neither exists (the tabs are console and info, and any other key shows 'Coming Soon'). LogViewerPanel refers to an ETL Inspector 'Raw Log' tab that does not exist. FluentDialog's signature comment says 'bottom-right' and then 'BOTTOM-LEFT'; the code draws it on the left. SchemaGuidePanel's help says UX_CONFIG is 'NOT applied yet', but ExportEngine applies TabColor and Direction.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:14,19,51-52,316-320; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:654; Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:141,149,163-166; Xadd-in/mbiXaddin/UI/TaskPane/Views/SchemaGuidePanel.cs:298-300; Xadd-in/mbiXaddin/Infrastructure/Engines/ExportEngine.cs:373-390",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-113",
+   "facet": "audit-conclusion",
+   "element": "Audit provenance and charter",
+   "claim": "The UI audit and the global mapping are dated 2026-08-09, credit 'Kimi Code CLI', and audited C:/Users/User01/source/repos/mbiXaddin. Both say they only record what exists: they do not redesign, copy the Website/ScrapeX visual system, normalise native controls, or create tokens.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:3-8; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:3-7",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-114",
+   "facet": "audit-conclusion",
+   "element": "#217346 is the Excel host accent, not the brand",
+   "claim": "#217346 is the Excel host accent, not the confirmed global MbiX brand. #107C10 is a semantic success colour, not brand. #0078D4 is a Windows/Office Fluent reference. The future global 'brand' is still pending, with ScrapeX green as the preferred direction, and it must not be forced onto Office-native surfaces.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:27,664-674,1084; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:53-59,79",
+   "value": "#217346",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-115",
+   "facet": "audit-conclusion",
+   "element": "Native controls stay native",
+   "claim": "These stay native: Ribbon chrome and layout (theming limited to Office Fluent defaults), DataGridView behaviour (no web-table patterns), standard WinForms controls, SaveFileDialog, Excel ListObject tables (not to be standardised visually), the Excel status bar, and native title bars on full windows.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:391,394,889,896-905,991-1007; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:233,324-343",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-116",
+   "facet": "audit-conclusion",
+   "element": "MessageBox fallback is kept",
+   "claim": "The Classic MessageBox path is an intentional WINDOWS-NATIVE SAFETY FALLBACK for cases where the custom Fluent renderer cannot be used: 'Do not deprecate'.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:902,1067,1105; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:341,352",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-117",
+   "facet": "audit-conclusion",
+   "element": "Only semantic intent is global",
+   "claim": "Only semantic intent may be global. WinForms controls, DWM chrome, FluentButton rendering, grid and list behaviour, Ribbon rendering and exact pixel metrics remain add-in implementations. Components should consume semantic roles (success, warning, error, information, accent, border, surface), not palette ids. The palette registry does not require the add-in to offer palette switching, and any alternative palette needs an explicit decision.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:732-750,910,922; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:31-49",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "F-118",
+   "facet": "audit-conclusion",
+   "element": "SystemColors is a valid adapter",
+   "claim": "SystemColors in the native task panes is a valid adapter, not duplication to remove. The add-in may legitimately mix SystemColors, add-in dialog tokens, IE-compatible CSS and window-profile tokens.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:689-698,1021; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:355",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-119",
+   "facet": "audit-conclusion",
+   "element": "Profiles and density",
+   "claim": "Proposes four profiles: ADD-IN DIALOG (comfortable/compact), TASKPANE (350–420 px, compact), WINDOW (Log Viewer, dense) and DATA. The Log Viewer cannot share the task-pane profile.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:268-277,298,771-812,1075-1080",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-120",
+   "facet": "audit-conclusion",
+   "element": "Status semantics as separate axes",
+   "claim": "Statuses form separate axes: connectivity, health, activity, freshness, availability, readiness. Do not map NEVER_SYNCED to 'pending' (it is freshness); up-to-date does not mean ready. A distinct success role is not established (positive results route through Information). Licensing and sync terms stay product-specific.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:576-659,1085; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:152-225",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "F-121",
+   "facet": "audit-conclusion",
+   "element": "Never standardise globally",
+   "claim": "Excel ribbon layouts, region/country groups, the HWID activation UI, the developer ETL HTML, domain sync/licensing terms, and the owner-drawn implementations themselves (their contracts may be global). The ETL Inspector and Log Viewer are classed as developer-only, product-specific tools.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:977-987,1107-1114; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:305-320",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-122",
+   "facet": "audit-conclusion",
+   "element": "Platform constraints the audit names",
+   "claim": "WebBrowser allows IE-compatible markup only: no CSS variables, no modern layout. The task pane is narrow (about 420 px). The status bar takes plain text only. Under ClickOnce, no major runtime UI framework change is possible without deployment risk. Migrating to WebView2 should be evaluated 'only if strategic'.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:885-894; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:351",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-123",
+   "facet": "audit-conclusion",
+   "element": "Website/ScrapeX concepts the add-in lacks",
+   "claim": "The mapping marks these as not supported or 'Different' in the add-in: comfortable/editorial density, cream/mint surfaces, pill CTAs (FluentButton is rounded, not a pill), token-driven CSS (only the ETL HTML has CSS), and the ScrapeX Chrome side panel (the task pane is similar but hosted by Office). Motion vocabulary is still pending.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:294-301,374,400-410",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-124",
+   "facet": "audit-conclusion",
+   "element": "Audit statements that no longer match the code (verified)",
+   "claim": "(a) The Log Viewer's 'Row height 24 px': ViewerTheme.RowHeight is never applied. (b) FluentButton's base is 'Control': it is Button. (c) ModernDialog 'sets AcceptButton/CancelButton': it sets only AcceptButton; Escape gives Cancel through the base class. (d) '~322 icon files': the repo has 286 images. (e) User Guide is listed as a pane destination: it has no ribbon control. Data Explorer, ETL Inspector and the Log Viewer exist only in developer builds.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:118,354,515,820,871; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:112; Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:22; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:96-100,253-256; Xadd-in/mbiXaddin/mbiXRibbon.cs:125,1235",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-125",
+   "facet": "constraint",
+   "element": "Labels double as icon keys",
+   "claim": "Renaming any state label also requires renaming the matching icons_map.json StateIcons key; otherwise the button silently falls back to its default icon. Tests also have to be updated.",
+   "source": "Xadd-in/docs/RibbonButtonStates.md:15-22; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:134-140; Xadd-in/tests/Icon.Tests/StateIconCoverageTests.cs:11-22",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-126",
+   "facet": "constraint",
+   "element": "Ribbon platform limits",
+   "claim": "Label, ScreenTip and SuperTip are limited to 1024 characters (the COM setter throws). ItemSize on menus declared in the Designer is frozen after load. Disabling a dynamic menu from inside its own ItemsLoading callback cannot be undone.",
+   "source": "Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:55-85; Xadd-in/mbiXaddin/Core/UI/MenuLayout.cs:20-25; Xadd-in/mbiXaddin/UI/Notifications/NotificationUi.cs:158-163",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-127",
+   "facet": "constraint",
+   "element": "FluentButton on transparent parents",
+   "claim": "FluentButton clears to Parent.BackColor before painting. On Color.Transparent containers that left black edges, so the task pane uses a native FlatStyle.System Button, reasoning that task panes read as Excel chrome.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/FluentButton.cs:45,84; Xadd-in/mbiXaddin/UI/TaskPane/Views/UpdateRequiredView.cs:187-218",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-128",
+   "facet": "constraint",
+   "element": "Font ownership",
+   "claim": "DialogTheme font methods return a new Font that the caller must dispose; shared static Font instances were rejected on purpose. ViewerTheme's factories are called on every paint and never disposed.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:80-83; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:948,979,987,997",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-129",
+   "facet": "constraint",
+   "element": "Dialog copy discipline",
+   "claim": "A command may raise a dialog, but its words must come from CommandDialogCopy. A guard test checks this against the source text.",
+   "source": "Xadd-in/tests/Sync.Tests/DialogVocabularyGuardTests.cs:9-21; Xadd-in/mbiXaddin/Core/UI/CommandDialogCopy.cs:1-34",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-130",
+   "facet": "constraint",
+   "element": "LicenseActivationDialog covers the signature",
+   "claim": "Its 52 px footer panel (FooterSurface), docked at the bottom, paints over the 22 px signature band, because its ClientSize does not reserve SignatureHeight. ModernDialog and FileListDialog do reserve it.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/LicenseActivationDialog.cs:249-253; Xadd-in/mbiXaddin/Infrastructure/UI/FluentDialog.cs:129-138; Xadd-in/mbiXaddin/Infrastructure/UI/ModernDialog.cs:152-156; Xadd-in/mbiXaddin/Infrastructure/UI/FileListDialog.cs:190-192",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-131",
+   "facet": "constraint",
+   "element": "Icon set source",
+   "claim": "The repo copy of icons_map.json is documented as not wired into the build; the live icon set is synced at runtime (btnSyncIcons). So the repo's 286 images may differ from the icons users actually see.",
+   "source": "Xadd-in/docs/RibbonButtonStates.md:113-117; Xadd-in/mbiXaddin/Core/UI/RibbonButtonView.cs:656-667",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "F-132",
+   "facet": "constraint",
+   "element": "No Supabase reference yet",
+   "claim": "Xadd-in contains no reference to Supabase. The existing design docs map instead to a future 'MbiX Design System'.",
+   "source": "grep '(?i)supabase' over Xadd-in (no files); Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:1-7",
+   "scope": "xaddin-specific"
+  }
+ ],
+ "open_questions": [
+  "Is Excel's process, and so these WinForms windows and task panes, system-DPI-aware or per-monitor-aware? The code never sets DPI awareness, so reading it cannot tell whether the raw-pixel task panes are stretched by Windows or drawn too small at 150%+. A live check at 150% DPI is needed.",
+  "Does HostControl's AutoScaleMode.Font (6x13) scale views that are added later in code? Only a run at a non-100% font or DPI setting will show.",
+  "Which IE document mode does the ETL Inspector's WebBrowser actually render? X-UA-Compatible IE=edge is set but FEATURE_BROWSER_EMULATION is not, so flexbox, CSS transitions, border-radius and ::-webkit-scrollbar in EtlStyles may not apply.",
+  "Is CustomTaskPane.Width (DefaultWidth 420) in pixels or points, and how does it interact with DPI? The repo does not say.",
+  "Should the developer-only surfaces (ETL Inspector, Data Explorer, Log Viewer, 'Update Table' menu) be in scope for a Supabase mapping at all, given they are hidden in Release and the audit calls them developer-only diagnostics?",
+  "Is the User Guide / Schema Guide pane meant to be wired to a ribbon button? btnUserGuide_Click exists but no control does.",
+  "Should Xadd-in follow Office's dark or black theme, or Windows high contrast? Nothing detects either today; this is an owner decision before any dark tokens are mapped.",
+  "Is a full Arabic/RTL UI wanted beyond dialogs and bilingual ribbon group labels? There are no resources, no localisation layer, and no RTL in task panes or other dialogs.",
+  "Does #217346 stay as the Excel host accent beside a Supabase-based brand, or is it replaced? The audit leaves the brand pending, with ScrapeX green preferred.",
+  "Which of the three palettes is canonical when they disagree (e.g. warning #F0A400 vs #FFB900, error #DA3232 vs #D13438)? None of the docs settle the values.",
+  "The legacy RateX-addin .xlsm/VBA workbooks under mbiXaddin/RateX-addin were not inventoried. Are they part of the UI to be mapped?",
+  "The live icon set is synced at runtime and the repo copy is 'not wired into the build'. What does the shipped icon set look like (style, stroke, sizes)?"
+ ],
+ "silent": [
+  "The Conventions & Coding Rules guide says nothing about naming for classes, files, controls, resources or ribbon ids.",
+  "No document defines spacing or grid scale tokens; only per-surface pixel literals exist.",
+  "No motion or easing tokens or guidance; timings are literals inside FluentDialog, LicenseActivationDialog, StatusBarService and the EtlStyles CSS.",
+  "No dark mode, high-contrast or Office-theme design specification exists anywhere in Xadd-in.",
+  "No elevation or shadow scale beyond the DWM drop shadow and two CSS box-shadows.",
+  "No disabled-state visual is defined for custom owner-drawn controls (FluentButton, CopyIconButton, plan picker).",
+  "No keyboard shortcut, KeyTip or tab-order specification for the ribbon, dialogs or task panes.",
+  "No localisation strategy or resource files with content (both .resx files are empty templates).",
+  "No focus-ring specification for task panes or owner-drawn lists.",
+  "No empty-state illustration or icon assets; empty states are text-only labels.",
+  "docs/RibbonButtonStates.md does not cover btnSyncAssets, mnuNotifications, or the newer data states Awaiting License, Deferred and Current Data.",
+  "No icon style specification (stroke, grid, corner) beyond logical 16/32 px sizes and an SVG stroke-width thickening regex.",
+  "No typography guidance for the HTML inspector beyond the inline CSS, and no line-height or letter-spacing tokens for the WinForms surfaces."
+ ]
+}

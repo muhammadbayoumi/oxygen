@@ -1,0 +1,1012 @@
+{
+ "summary": "Under the owner's rules, every skill lives in mbi-skills. A project keeps one `.claude/<skill>-profile.md` per shared skill, built from that skill's `profile-template.md`, and mbi-skills changes only through the skills session's worktree-and-PR loop, which the owner merges. So connecting Xadd-in means four things. (1) No skills are added to Xadd-in; it has no `.claude/` folder today. (2) Xadd-in gets `.claude/review-profile.md` from PR #8's template now. (3) It gets `.claude/design-the-experience-profile.md` once ScrapeX's design skill is split into a shared core plus a template of its own. (4) Xadd-in's `.gitignore` line `.claude/` becomes `.claude/*` plus `!.claude/*-profile.md`. An exception after `.claude/` alone leaves the file ignored, which `git ls-files -c -i -x` shows read-only. None of this reaches a session until the per-machine `~/.claude/skills` junction is restored. It is absent now, on purpose, behind a five-step order. ScrapeX's design-the-experience is mostly portable. 35 of its 228 lines carry a ScrapeX path, tool, surface word, width, milestone 47 or the pin's SHA. 21 lines use he/him/his for a person who is both user and approver in ScrapeX; in Xadd-in the users are licensed Excel users and the owner only approves. Those facts move to twelve profile fields: surfaces and users; base, pin and notice; sources document; components, tokens and transcription; harness; widths, heights, scales and themes; real data; states; record; rules and copy; cost and tests; accessibility mechanism. Xadd-in's repository fills about half of them. Surfaces: the Ribbon, a 420 px right-docked task pane, a 350 px update view, a 1400×820 Log Viewer window, the custom dialogs and an IE-based WebBrowser inspector. Tokens: three palettes (DialogTheme, ViewerTheme, EtlStyles). It draws light only, switches dialogs to RTL when the text is Arabic, and has offline, required-update, Excel-busy and licence states. Records go to GitHub issues plus BACKLOG.md, and tests are ten xunit projects run one by one on windows-2022. The owner decides the base pin and notice, the sources document, the harness, a rules document, the host-native boundary and the mock-up sizes. Main risks: (1) same-name skills (review now, design-the-experience after the port), plus a ScrapeX design skill already visible to parent-folder sessions; (2) guards that cannot see project-bound words; (3) a description that triggers only on ScrapeX's surfaces; (4) stage 9 telling a session to edit the shared skill; (5) a profile-heading sweep that PR #8 promises and PR #2's steward does not run.",
+ "facts": [
+  {
+   "id": "G-001",
+   "facet": "profile-convention",
+   "element": ".claude/<skill>-profile.md",
+   "claim": "A project's facts for a shared skill go in that project's `.claude/<skill>-profile.md`, where that project's own suite verifies them. The global instructions every session loads repeat the rule.",
+   "source": "mbi-skills/README.md:41-44; C:/Users/Muham/.claude/CLAUDE.md:15-16",
+   "value": ".claude/<skill>-profile.md",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-002",
+   "facet": "profile-convention",
+   "element": "review skill, profile lookup (PR #8)",
+   "claim": "The re-derived review core names its project half as `.claude/review-profile.md` “at the root of the repository the change is in”, read first. With no profile it reviews on the skill alone, and the report names each template section it could not ground. The PR #8 commit gives the reason for that wording: every session on this machine starts in the folder above the repositories.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:8-14; mbi-skills commit 2bde508 message",
+   "scope": "platform-agnostic",
+   "notes": "main's text only says “.claude/review-profile.md. Read it first.” (mbi-skills/skills/review/SKILL.md:8-13)."
+  },
+  {
+   "id": "G-003",
+   "facet": "profile-convention",
+   "element": "how a skill reaches its template",
+   "claim": "A skill that reads a profile ships `profile-template.md` beside its SKILL.md and points at it as `${CLAUDE_SKILL_DIR}/profile-template.md`. A project without a profile builds one from a copy.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:9-12",
+   "value": "skills/<name>/profile-template.md",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-004",
+   "facet": "profile-convention",
+   "element": "one template per skill",
+   "claim": "Owner decision of 2026-11-28: every skill lives in mbi-skills and projects keep only profiles. There is one template per skill, not one per project, and the template file is the only place a profile's section list lives.",
+   "source": "~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:11, :18; mbi-skills/.claude/worktrees/review-core/tests/test_skills.py:79-83",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-005",
+   "facet": "profile-convention",
+   "element": "what a profile may contain",
+   "claim": "A profile holds standing facts only; findings, plans and progress go to the project's record. It contains no file:line, no path from one machine and no secret.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:14-17; mbi-skills/.claude/review-profile.md:7-8",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-006",
+   "facet": "profile-convention",
+   "element": "verifying a profile inside its project",
+   "claim": "mbi-skills' suite cannot see a project's profile. ScrapeX sets the precedent on unmerged branch claude/review-profile (2c671286): `.claude/review-profile.md` joins the DOCUMENTS tuple of its citation guard. That guard's `_read` asserts the file exists, so the profile cannot be deleted from under the gate. Xadd-in has no documents guard of any kind.",
+   "source": "ScrapeX/.claude/worktrees/review-profile/tests/test_the_documents_cite_what_they_claim.py:106-113, :202-204",
+   "scope": "platform-agnostic",
+   "notes": "Xadd-in's suite is C#/xunit, so an equivalent guard would be new."
+  },
+  {
+   "id": "G-007",
+   "facet": "profile-convention",
+   "element": "guards on main",
+   "claim": "main's guards check four things: no BOM, front matter carrying name and description, a name equal to its directory, and no file:line in a skill. A floor of 2 sits under the glob. CI runs `python -m pytest tests/ -q` on every push to main and every PR.",
+   "source": "mbi-skills/tests/test_skills.py:19-96; mbi-skills/.github/workflows/ci.yml:3-19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-008",
+   "facet": "profile-convention",
+   "element": "guards in PR #2",
+   "claim": "PR #2 extends the guards to mbi-skills' own `.claude/skills/*/SKILL.md` (floor 1). It also walks every text file and refuses any path inside one Windows user profile. Measured here: 18 passed.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/tests/test_skills.py:21-32, :112-145",
+   "value": "18 passed",
+   "scope": "platform-agnostic",
+   "notes": "Run with python -B -m pytest -p no:cacheprovider; git status was unchanged afterwards."
+  },
+  {
+   "id": "G-009",
+   "facet": "template",
+   "element": "the only template",
+   "claim": "mbi-skills has exactly one template, review's, and only on PR #8. It opens with `# Review profile — <project>` and a comment with the instructions: copy it to `.claude/review-profile.md` at the repository root, replace every <…> and italic instruction, delete the comments, and add a .gitignore exception if `.claude/` is ignored.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:1-7",
+   "value": "skills/review/profile-template.md",
+   "scope": "platform-agnostic",
+   "notes": "Found by a Glob for *template* over mbi-skills, worktrees included."
+  },
+  {
+   "id": "G-010",
+   "facet": "template",
+   "element": "the contract",
+   "claim": "The numbered sections are the contract the skill reads: keep all six, with the same headings and the same numbering. A section that does not apply stays and says “None” with the reason. When the template changes, every profile is brought into line, and “the skills session's sweep compares each profile's headings with these”.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:9-12, :19-20",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-011",
+   "facet": "template",
+   "element": "review template sections",
+   "claim": "There are six numbered sections, followed by optional `## Also, …` notes. The sections: 1 the rules document; 2 the controls a reviewer opens; 3 the real scale; 4 proving the environment; 5 the surfaces a cold read crosses, and where a change's twin hides; 6 the record. The notes cover generated copies and the merge, reads every change of a kind owes, and suites the main runner never reaches.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:26-93",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-012",
+   "facet": "template",
+   "element": "template guards (PR #8)",
+   "claim": "PR #8 lists every skill whose text names a `.claude/<name>-profile.md`, and guards that list against being empty. For each listed skill, `profile-template.md` must sit beside it and be named in its text. The template's `## N.` sections must run from 1 with no gap and hold no file:line. mbi-skills' own review profile must carry the template's numbered headings word for word. Measured here: 12 passed.",
+   "source": "mbi-skills/.claude/worktrees/review-core/tests/test_skills.py:84-127",
+   "value": "12 passed",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-013",
+   "facet": "template",
+   "element": "what the guard demands of a ported design skill",
+   "claim": "A shared design-the-experience that names `.claude/design-the-experience-profile.md` would enter that list. It must then ship `skills/design-the-experience/profile-template.md`, name it, and number its sections from `## 1.` with no gap. No test compares any project's profile with that template; only mbi-skills' own review profile is compared.",
+   "source": "mbi-skills/.claude/worktrees/review-core/tests/test_skills.py:84-87, :96-127",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-014",
+   "facet": "template",
+   "element": "a filled example",
+   "claim": "ScrapeX's review profile, built from the PR #8 template on unmerged branch claude/review-profile, shows the shape filled in: §1 is CLAUDE.md, with AGENTS.md as a generated copy; §3 is “~17,900 contractor profiles, 408,547 memberships, a 2.1 GB database”; §4 checks `scrapex.__file__` plus a symbol the change added. An Also note says user-facing text is read against Supabase's copywriting.mdx at the pin.",
+   "source": "ScrapeX/.claude/worktrees/review-profile/.claude/review-profile.md:12-22, :42-57, :89-93",
+   "scope": "scrapex-specific"
+  },
+  {
+   "id": "G-015",
+   "facet": "skill-inventory",
+   "element": "review (main; re-derived in PR #8)",
+   "claim": "review is shared and reads `.claude/review-profile.md`. Xadd-in needs one, built from PR #8's template. Without it, a review of Xadd-in runs on the skill alone and says so.",
+   "source": "mbi-skills/skills/review/SKILL.md:8-13; mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:8-14",
+   "value": "Xadd-in profile: needed",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-016",
+   "facet": "skill-inventory",
+   "element": "i-have-adhd (main)",
+   "claim": "A shared skill that shapes output, with `disable-model-invocation: true`; it is invoked by name. It reads no profile.",
+   "source": "mbi-skills/skills/i-have-adhd/SKILL.md:1-9",
+   "value": "Xadd-in profile: not needed",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-017",
+   "facet": "skill-inventory",
+   "element": "PR #8 scope",
+   "claim": "PR #8 changes skills/review/SKILL.md, adds skills/review/profile-template.md and extends tests/test_skills.py. It does not touch README.md.",
+   "source": "git diff --stat main...review-core in mbi-skills",
+   "value": "3 files, +241 −23",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-018",
+   "facet": "skill-inventory",
+   "element": "skill-feedback (PR #2)",
+   "claim": "skill-feedback is shared. Any session in any project records a signal (wrong, stale, missed-trigger, false-trigger, project-bound or gap) as a skill-feedback issue on muhammadbayoumi/mbi-skills, or in ~/.claude/skill-inbox/ when GitHub is out of reach. It reads no profile.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/skills/skill-feedback/SKILL.md:2-3, :16-27, :36-63",
+   "value": "Xadd-in profile: not needed",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-019",
+   "facet": "skill-inventory",
+   "element": "skill-steward (PR #2)",
+   "claim": "skill-steward is mbi-skills' own skill under .claude/skills. The junction does not serve it to other projects. It runs the loop that changes shared skills.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:1-15",
+   "value": "Xadd-in profile: not needed",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-020",
+   "facet": "skill-inventory",
+   "element": "design-the-experience (ScrapeX; not yet shared)",
+   "claim": "A 228-line ScrapeX project skill. Under the owner's decision it moves to mbi-skills as a portable core plus a profile template. Xadd-in needs `.claude/design-the-experience-profile.md` once that happens. Until then the junction is off and Xadd-in has no design skill.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:1-228; ~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:11, :17",
+   "value": "Xadd-in profile: needed after the port",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-021",
+   "facet": "skill-inventory",
+   "element": "record-it (ScrapeX; not yet shared)",
+   "claim": "40 lines whose substance is ScrapeX's gh commands, R-/OP- numbers and docs/archive. The README cites it as the example of a skill that stays in its project, a ruling the owner reversed on 2026-11-28. If it is split, Xadd-in's profile would name its record: GitHub issues (a study's results on #24, a redesign tracked as #25) plus BACKLOG.md in the repository.",
+   "source": "ScrapeX/.claude/skills/record-it/SKILL.md:8-23; mbi-skills/README.md:48-50; ~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:11; Xadd-in/tools/study/README.md:3; Xadd-in/BACKLOG.md:1-4",
+   "value": "Xadd-in profile: needed if ported",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-022",
+   "facet": "skill-inventory",
+   "element": "study-a-source (ScrapeX; not yet shared)",
+   "claim": "247 lines on studying a web source before writing a connector or adding a `sources.yaml` entry. Xadd-in has no sources.yaml (0 files) but does ingest TSV sources.",
+   "source": "ScrapeX/.claude/skills/study-a-source/SKILL.md:2-3; Xadd-in/mbiXaddin/Infrastructure/Services/Ingestion/DataIngestionService.cs",
+   "value": "owner decides",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-023",
+   "facet": "skill-inventory",
+   "element": "Xadd-in's own skills",
+   "claim": "Xadd-in has no `.claude/` folder: no project skills, no profiles, no settings. Nothing in it needs migrating or deleting.",
+   "source": "Xadd-in/.gitignore:367-368; `ls Xadd-in/.claude` (no such directory)",
+   "value": "none",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-024",
+   "facet": "scrapex-bound-line",
+   "element": "design-the-experience L3 (description)",
+   "claim": "“How anything he sees or does is designed” and “Use before changing any page of the panel, the extension or the web UI”. Panel, extension and web UI are ScrapeX's surfaces. The description is the only text a model reads before loading a skill, so no profile can widen it, and an Xadd-in dialog, task-pane or ribbon task would not match.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:3; mbi-skills/tests/test_skills.py:54-56",
+   "value": "the panel, the extension or the web UI",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “How anything a user sees or does is designed … Use before changing anything a user sees or does (a page, screen, dialog, pane, menu, ribbon or toolbar control, message or generated output), before writing interface copy, and whenever a design or UI review is asked for.” Field: none for triggering; §1 lists the real surfaces."
+  },
+  {
+   "id": "G-025",
+   "facet": "scrapex-bound-line",
+   "element": "L6, L8, L134 (he = the user)",
+   "claim": "“Designing what he sees and does” (L6), “what will he see, what will he do” (L8), and “what he selected, typed, focused or opened survives the redraw” (L134). In ScrapeX the owner is the only user: “He works only from the extension panel”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:6, :8, :134; ScrapeX/CLAUDE.md:42",
+   "value": "he = the user",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “the user”. Field: §1 who uses the surfaces."
+  },
+  {
+   "id": "G-026",
+   "facet": "scrapex-bound-line",
+   "element": "15 approver lines (he = the approver)",
+   "claim": "L35 “his preference”, L38 “shown to him”, L40 “He chooses from the picture”, L41, L47, L51, L96, L105, L116 “his choice”, L148, L188 “His confirmation”, L190, L196, L197, L203 “parts he approves”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:35, :38, :40, :41, :47, :51, :96, :105, :116, :148, :188, :190, :196, :197, :203",
+   "value": "he = the approver",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “the owner”, the word the shared skills already use (mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:45; mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:104-105). No field."
+  },
+  {
+   "id": "G-027",
+   "facet": "scrapex-bound-line",
+   "element": "L18 (states)",
+   "claim": "“the states: loading, empty, failed, engine down, long text, his Arabic data”. The engine and his Arabic source names are ScrapeX facts.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:18",
+   "value": "engine down; his Arabic data",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “… failed, each service the surface depends on unavailable, long text, and the scripts and directions of the real data”. Fields: §8 states, §7 real data."
+  },
+  {
+   "id": "G-028",
+   "facet": "scrapex-bound-line",
+   "element": "L22-23 (pin file and sources order)",
+   "claim": "“the commit `design/supabase.NOTICE.txt` names, read in the order `docs/DESIGN-SYSTEM-SOURCES.md` ranks its sources”. Both are ScrapeX files.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:22-23",
+   "value": "design/supabase.NOTICE.txt; docs/DESIGN-SYSTEM-SOURCES.md",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “the commit the profile's pin file names, read in the order the profile's sources document ranks”. Fields: §2, §3."
+  },
+  {
+   "id": "G-029",
+   "facet": "scrapex-bound-line",
+   "element": "L24-27, L79 (Supabase's own structure)",
+   "claim": "The four-tier order (documentation, registry, packages/ui and packages/ui-patterns, Studio) and “Search `apps/studio/components`” describe Supabase's own structure, mirroring ScrapeX's source-conflict order. They are base-bound, not ScrapeX-bound: portable only while every project's base is Supabase.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:24-27, :79; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:192-197",
+   "scope": "platform-agnostic",
+   "notes": "If the base becomes a profile field, this order moves to §3 too. Open question for the owner."
+  },
+  {
+   "id": "G-030",
+   "facet": "scrapex-bound-line",
+   "element": "L41, L211-212 (sources document path)",
+   "claim": "“A departure he approves becomes a row in `docs/DESIGN-SYSTEM-SOURCES.md`” and “The gap and mandate rows from stage 3 land in `docs/DESIGN-SYSTEM-SOURCES.md` in the same PR”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:41, :211-212",
+   "value": "docs/DESIGN-SYSTEM-SOURCES.md",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “a row in the profile's sources document”. Field: §3."
+  },
+  {
+   "id": "G-031",
+   "facet": "scrapex-bound-line",
+   "element": "L44-48 (comparison framing)",
+   "claim": "“the whole panel, rail included, at the three widths side by side, one image per option … the tooltip open, the log expanded”. The panel and its rail are ScrapeX's chrome.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:44-48",
+   "value": "panel, rail, three widths",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “the whole surface with the chrome always drawn around it, at every width the profile lists, one image per option”. Fields: §1 chrome, §6 widths."
+  },
+  {
+   "id": "G-032",
+   "facet": "scrapex-bound-line",
+   "element": "L55-57 (record)",
+   "claim": "“The record of each lives on the page's study issue (milestone 47 for the panel's pages); nothing is recorded in a repository file but the sources table and the skill itself.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:55-57",
+   "value": "milestone 47",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “The record lives where the profile says studies are recorded; nothing is recorded in a repository file but the sources document and the profile.” “The skill itself” cannot stay once the skill is shared (G-050). Field: §9."
+  },
+  {
+   "id": "G-033",
+   "facet": "scrapex-bound-line",
+   "element": "L72 (pin checkout)",
+   "claim": "“python tools/checkout_supabase_pin.py # prints the directory; re-runs are cheap”. This ScrapeX tool fetches the pinned commit, sparse and blobless, into ~/.cache/scrapex/supabase-<first 12 of the SHA>.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:72; ScrapeX/tools/checkout_supabase_pin.py:9-14, :52-55",
+   "value": "tools/checkout_supabase_pin.py",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Check out the base at its pin with the command the profile names”. Field: §2."
+  },
+  {
+   "id": "G-034",
+   "facet": "scrapex-bound-line",
+   "element": "L78, L176 (pin SHA)",
+   "claim": "“Cite it as `path@86c813ec:line`” and “Every string against `copywriting.mdx@86c813ec`”. 86c813ec is the commit ScrapeX's notice pins; a re-pin, or another project's pin, changes it.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:78, :176; ScrapeX/design/supabase.NOTICE.txt:18-20",
+   "value": "86c813ec",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “`path@<pin>:line`” and “against the base's copy guide at the pin”. Fields: §2 pin, §10 copy guide."
+  },
+  {
+   "id": "G-035",
+   "facet": "scrapex-bound-line",
+   "element": "L93-94 (gap sources)",
+   "claim": "“A gap gets a widely followed official source: W3C (WCAG, WAI-ARIA, APG, CSS), ECMA-402, the Chrome extension APIs, or a published design system for vocabulary only.” The Chrome extension APIs are ScrapeX's platform.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:93-94",
+   "value": "the Chrome extension APIs",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “… ECMA-402, the platform's own official documentation the profile names, or a published design system for vocabulary only”. Field: §3. In Xadd-in only the inspector is HTML (Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:5; Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:22)."
+  },
+  {
+   "id": "G-036",
+   "facet": "scrapex-bound-line",
+   "element": "L112-113 (harness)",
+   "claim": "“Render it through `tools/panel_harness.py` (the panel) or `tools/tabpage_harness.py` (the extension's own pages), so the rail, fonts, tokens and theme are the shipped ones.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:112-113",
+   "value": "tools/panel_harness.py; tools/tabpage_harness.py",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Render it through the harness the profile names for that surface, so the chrome, fonts, tokens and theme are the shipped ones.” Field: §5."
+  },
+  {
+   "id": "G-037",
+   "facet": "scrapex-bound-line",
+   "element": "L114-115 (shared components)",
+   "claim": "“Use the shared components in `extension/components.css` and their tokens. No height, radius or colour typed into the mock's own CSS.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:114-115",
+   "value": "extension/components.css",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Use the shared components and tokens the profile names; no height, radius or colour typed into the mock-up's own code.” Field: §4."
+  },
+  {
+   "id": "G-038",
+   "facet": "scrapex-bound-line",
+   "element": "L116-117 (widths)",
+   "claim": "“Widths: 320, 400 and 480 px, his choice. 320 is the WCAG reflow floor, and 480 is Supabase's smallest breakpoint.” The set is the owner's choice for ScrapeX's panel. The 480 reason is a Supabase token: `--breakpoint-xs: 480px`.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:116-117; packages/config/css/theme.css@86c813ec:370",
+   "value": "320, 400, 480 px",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Widths: every width the profile lists, each with its reason.” Field: §6."
+  },
+  {
+   "id": "G-039",
+   "facet": "scrapex-bound-line",
+   "element": "“three widths” and “both themes”",
+   "claim": "“the three widths” recurs at L44, L147, L206 and L218. “Both themes” appears at L118, and at L150 (“every state is rendered at every width in both themes”).",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:44, :118, :147, :150, :206, :218",
+   "value": "three widths; light and dark",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “every width and every theme the profile lists”. Field: §6."
+  },
+  {
+   "id": "G-040",
+   "facet": "scrapex-bound-line",
+   "element": "L119-120 (real data)",
+   "claim": "“Real data: his sources' names (Arabic among them) and the engine's own strings, never prettier copy. A sentence the engine does not produce is not shown.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:119-120",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Real data: the product's real records and the strings its code produces, never prettier copy. A sentence the code does not produce is not shown.” Field: §7."
+  },
+  {
+   "id": "G-041",
+   "facet": "scrapex-bound-line",
+   "element": "L130 (engine down)",
+   "claim": "“engine down” appears in the stage-4 state list.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:130",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “each service the surface depends on, unavailable (the profile lists them)”. Field: §8."
+  },
+  {
+   "id": "G-042",
+   "facet": "scrapex-bound-line",
+   "element": "L135 (short height)",
+   "claim": "“a short panel, 320 px high: the last element of the page can be scrolled to”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:135",
+   "value": "320 px high",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “the shortest height the profile lists”. Field: §6."
+  },
+  {
+   "id": "G-043",
+   "facet": "scrapex-bound-line",
+   "element": "L138-141 (CSS trap)",
+   "claim": "“`.visually-hidden` is absolute, so a live region with no positioned ancestor stretches the document and the scroll slides the whole panel; during the animation a transformed view contains it”. This is a CSS layout trap in ScrapeX's panel.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:138-141",
+   "scope": "web-specific",
+   "notes": "Portable state: “a scroll to the element, measured after the view's entry animation, leaves the surface's frame where it was”. The mechanism moves to the profile as a known trap of that technology (an Also note)."
+  },
+  {
+   "id": "G-044",
+   "facet": "scrapex-bound-line",
+   "element": "L143 (`main`)",
+   "claim": "“render `main` from a temporary worktree at that moment”. `main` is the trunk's name.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:143; mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:16",
+   "scope": "platform-agnostic",
+   "notes": "Portable under the convention the shared review core already states: the trunk is the branch PRs merge into, and commands write main. Xadd-in's trunk is main (Xadd-in/.github/workflows/ci.yml:16-20). No field."
+  },
+  {
+   "id": "G-045",
+   "facet": "scrapex-bound-line",
+   "element": "L171-173 (honesty of the data)",
+   "claim": "“Does every sentence and number exist in the engine's payload?” and “Where a shared component draws a record the row only matched”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:171-173",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Does every sentence and number exist in the data the code holds? The profile names the source of truth for what each surface shows.” Field: §7."
+  },
+  {
+   "id": "G-046",
+   "facet": "scrapex-bound-line",
+   "element": "L174-175 (the repo's rules)",
+   "claim": "“No control without its capability, and no control drawn for a route that 404s. One feature in one place. No silent failure. A plan is not an approval.” These restate ScrapeX's CLAUDE.md.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:174-175; ScrapeX/CLAUDE.md:44-46, :65-66",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “The project's rules, as the rules document named in the profile states them.” Field: §10."
+  },
+  {
+   "id": "G-047",
+   "facet": "scrapex-bound-line",
+   "element": "L178 (narrow width and Arabic)",
+   "claim": "“Narrow width and Arabic. Nothing that identifies a row is cut at 320 px. Bidi holds.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:178",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Narrowest width and the data's scripts. Nothing that identifies a row is cut at the narrowest width the profile lists; mixed-direction text holds.” Fields: §6, §7."
+  },
+  {
+   "id": "G-048",
+   "facet": "scrapex-bound-line",
+   "element": "L179-181 (cost)",
+   "claim": "“Requests added to the engine, polling, and anything that needs an engine change or a `VERSION` bump. A live page is also measured in the browser: what each tick redraws, and the longest task it costs at the largest real list.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:179-181",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “Load added to the back end the profile names, polling, and anything that needs a release (the profile names the version source and what a release costs). A live surface is measured where it runs, with the instrument the profile names.” Field: §11."
+  },
+  {
+   "id": "G-049",
+   "facet": "scrapex-bound-line",
+   "element": "L205-208 (tests first)",
+   "claim": "“DOM tests through the same harness, at the three widths; the contrast of every state colour; each control's route.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:205-208",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “tests through the profile's harness at every listed width; the contrast of every state colour; that each control's action exists, checked the way the profile says”. Fields: §5, §11."
+  },
+  {
+   "id": "G-050",
+   "facet": "scrapex-bound-line",
+   "element": "L226-228 (teaching the skill)",
+   "claim": "“Each run ends by asking what this skill missed … The answer is edited into this file in the same PR.” Once the skill is shared, a project PR cannot edit it, and the shared rules forbid editing it in place.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:226-228; mbi-skills/.claude/worktrees/feedback-loop/skills/skill-feedback/SKILL.md:69-71, :76-78",
+   "scope": "scrapex-specific",
+   "notes": "Portable: “The answer is recorded with the skill-feedback skill when it would read the same in any repository, or written into the project's profile in the same PR when it is the project's fact.”"
+  },
+  {
+   "id": "G-051",
+   "facet": "scrapex-bound-line",
+   "element": "measured share of project-bound lines",
+   "claim": "A regex pass over the 228 lines finds 35 lines with a ScrapeX-bound token: a ScrapeX path or tool; the words panel, extension, engine, rail, route, payload, tick, DOM or browser; the widths; milestone 47; `main`/worktree; or the pin's short SHA. 21 lines use he/him/his, and 50 lines carry one or both. Of the other 178, a few (L24-27, L79) are bound to Supabase rather than to ScrapeX.",
+   "source": "computed with python over ScrapeX/.claude/skills/design-the-experience/SKILL.md",
+   "value": "35 + 21 → 50 of 228",
+   "scope": "scrapex-specific",
+   "notes": "One false positive (“version” at L38) was removed. The session memory records 47 of 228 under a different classification (~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:17)."
+  },
+  {
+   "id": "G-052",
+   "facet": "portable-core",
+   "element": "the question and its scope",
+   "claim": "L8-17: one question before any code (“what will he see, what will he do, and what does each part of it rest on?”), covering the interface, the work, the words and the states. It reads the same in any project once “he” becomes “the user”.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:8-17",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-053",
+   "facet": "portable-core",
+   "element": "departures",
+   "claim": "An element leaves the base for exactly three reasons, with the reason written beside it: a gap, the owner's preference, or a study-backed proposal. Every departure is shown side by side with the measurements that decide it, and is chosen from the picture. Every departure is re-opened when the pin moves.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:29-40, :50-51; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:232-237",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-054",
+   "facet": "portable-core",
+   "element": "stage gating, intake, reference map",
+   "claim": "Stages close in order. Intake reads the study issue and every issue it links, lists colliding open PRs, and records the current code with file:line. Every element gets a row (element · reference · class). The class is S for the base's own clause, atom or production code, G for silent with a gap source recorded, N for silent with nothing recorded, and it is honest (“three of seven”).",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:53-65, :75-87",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-055",
+   "facet": "portable-core",
+   "element": "a base value that fails WCAG",
+   "claim": "A base value that fails WCAG is not quietly replaced; first find a composition that keeps the base's values. The worked example holds at the pin: `--warning-600` is hsl(30.3 80.3% 47.8%), #DC7B18, 3.05:1 on white. So the colour goes on the icon, which needs 3:1, and the words take the foreground colour.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:98-103; packages/ui/build/css/themes/light.css@86c813ec:49",
+   "value": "#DC7B18 = 3.05:1 on #FFFFFF",
+   "scope": "platform-agnostic",
+   "notes": "Contrast computed with python (WCAG relative luminance). For comparison, Xadd-in's warning colours today are rgb(240,164,0) = 2.10:1 on white (Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:118) and #FFB900 = 1.72:1 (Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:28)."
+  },
+  {
+   "id": "G-056",
+   "facet": "portable-core",
+   "element": "generic states",
+   "claim": "These states from L121-145 read the same anywhere: the normal list; filtered, and filtered to nothing, naming which narrowing emptied it; a menu open; a dialog; loading; refresh in progress; a failed read, and a press that fails or gets no answer; empty; the longest real text; each transitional status; the limit or paging case; a live refresh that keeps what the user selected, typed, focused or opened; every optional block absent at once; a change that moves when a sentence is said; words that depend on something that changes while the surface is open.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:121-145",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-057",
+   "facet": "portable-core",
+   "element": "critical review",
+   "claim": "An independent reviewer (a subagent given only the mock-up, the sheet and the list) ranks findings the way the shared review skill does. Its axes: references; values; accessibility measured (4.5:1 for text, 3:1 for icons and borders, keyboard path, focus order, how each overlay closes, touch targets); states; honesty; words (each count at 0, 1 and many); collisions. Every must fix or should fix sends the proposal back to its stage.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:152-186",
+   "scope": "platform-agnostic",
+   "notes": "“Live regions” (L168) is a web term; the platform's mechanism belongs in the profile (§12)."
+  },
+  {
+   "id": "G-058",
+   "facet": "portable-core",
+   "element": "confirmation, build, PR",
+   "claim": "Before anything is built, the owner sees the images, the sheet, the departures and the review. An interface question is answered by the study, never handed to the owner. The build splits at the review skill's 1,000-line rule, which the shared core carries too. Tests come first, then the change, then the fix broken on purpose. The PR body carries the reference table, before-and-after images, the departures and the review, and the PR merges through the review gate.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:188-222; mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:121-122",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-059",
+   "facet": "profile-field",
+   "element": "§1 The surfaces, and who uses them",
+   "claim": "Holds each surface the skill governs, the chrome always drawn around it, which surfaces stay host-native, who uses them and who approves. Replaces the ScrapeX words at L3, L6, L8, L44-48 and L134. ScrapeX's value: the extension panel with its rail, the extension's own pages and the web UI; the owner is the only user.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:3, :44-48; ScrapeX/CLAUDE.md:42",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-060",
+   "facet": "profile-field",
+   "element": "§2 The base, its pin and its notice",
+   "claim": "Holds the base design system, the pinned commit, the file that pins it and carries the attribution, and the command that checks it out. Replaces L22, L72, L78 and L176. ScrapeX's value: Supabase at 86c813ec (2026-08-28), pinned in design/supabase.NOTICE.txt, which doubles as the attribution notice, and checked out with tools/checkout_supabase_pin.py.",
+   "source": "ScrapeX/design/supabase.NOTICE.txt:4-13, :18-20; ScrapeX/tools/checkout_supabase_pin.py:1-19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-061",
+   "facet": "profile-field",
+   "element": "§3 The sources document",
+   "claim": "Holds the path of the document with the gap and mandate rows, its precedence order, its barred sources and the platform's gap sources. Replaces L23, L41, L94 and L211-212, plus L24-27 if the base is not fixed in the skill. ScrapeX's value: docs/DESIGN-SYSTEM-SOURCES.md, with its order, gap table and mandates, and “Barred: Carbon, Material 3, Polaris, Atlassian, GOV.UK and Office”.",
+   "source": "ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:190-205, :207-228, :230-257",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-062",
+   "facet": "profile-field",
+   "element": "§4 Shared components, tokens and transcription",
+   "claim": "Holds where the shared components and tokens live, and how a base value becomes this platform's value. Replaces L114 and the “shared components” of L161-162. ScrapeX's value: extension/components.css and its tokens; “What a Supabase value or class string says is transcribed into CSS.”",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:114, :161-162; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:20",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-063",
+   "facet": "profile-field",
+   "element": "§5 The harness for each surface",
+   "claim": "Holds the command that renders each surface from its shipped parts, and the known layout traps of that technology. Replaces L112-113, L138-141 and L206. ScrapeX's value: tools/panel_harness.py and tools/tabpage_harness.py.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:112-113, :138-141, :206",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-064",
+   "facet": "profile-field",
+   "element": "§6 Widths, heights, scales and themes",
+   "claim": "Holds every width a mock-up must show (each with its reason), the shortest height, any display scale, and every theme. Replaces L44, L116-118, L135, L147, L150, L178, L206 and L218. ScrapeX's value: 320, 400 and 480 px wide; 320 px high; light and dark.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:116-118, :135",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-065",
+   "facet": "profile-field",
+   "element": "§7 Real data",
+   "claim": "Holds where real records and the code's own strings come from, the scripts and directions in them, and the source of truth for every fact a surface shows. Replaces L18, L119-120, L171-173 and L178. ScrapeX's value: his sources' names, Arabic among them, and the engine's strings and payload.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:18, :119-120, :171-173",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-066",
+   "facet": "profile-field",
+   "element": "§8 The surfaces' own states",
+   "claim": "Holds the states the generic list does not name: each dependency down, and the product's own modes. Replaces L18 and L130. ScrapeX's value: engine down.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:18, :130",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-067",
+   "facet": "profile-field",
+   "element": "§9 The record",
+   "claim": "Holds where a study, its reference sheet and the owner's confirmation are recorded (issue, milestone), and what may live in a repository file. Replaces L55-57, L148 and L196. ScrapeX's value: one study issue per page under milestone 47, and only the sources table kept in a file.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:55-57, :148, :196",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-068",
+   "facet": "profile-field",
+   "element": "§10 Rules and copy",
+   "claim": "Holds the rules document whose interface rules review axis 6 checks, and the copy guide axis 7 checks against. Replaces L174-176. ScrapeX's value: CLAUDE.md (a capability ships with its control, no control for a route that 404s, a plan is not an approval) and Supabase's copywriting.mdx at the pin.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:174-176; ScrapeX/CLAUDE.md:44-46, :65-66",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-069",
+   "facet": "profile-field",
+   "element": "§11 Cost and tests",
+   "claim": "Holds the back end a change loads, the version source and what a release costs, the instrument that measures a live surface, and the test tier a UI change owes. Replaces L179-181 and L205-208. ScrapeX's value: engine requests and polling, a VERSION bump, the browser's longest task, and DOM tests through the harness.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:179-181, :205-208",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-070",
+   "facet": "profile-field",
+   "element": "§12 The accessibility mechanism",
+   "claim": "Holds how the keyboard path, focus order, announcements of change (“live regions”, L168) and touch targets are built and checked on this platform. The rest of L163-169 is portable; only the mechanism differs. ScrapeX's value: the web platform, through W3C sources (WAI-ARIA, APG).",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:93, :163-169",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-071",
+   "facet": "xaddin-value",
+   "element": "§1 surfaces and users",
+   "claim": "Surfaces: the Ribbon (mbiXRibbon); one custom task pane per window, titled “mbiX add-in”, 420 px and docked right, hosting UserGuideView with SchemaGuidePanel, EtlInspectorView, DataExplorerPanel and SimpleUpdateView; the Log Viewer in its own window; the custom dialogs ModernDialog, LicenseActivationDialog and FileListDialog, with the native MessageBox as fallback; the Excel status bar; the notification menu; worksheet output (WorksheetRenderer, ExportEngine). The users are licensed Excel users (“Every release prompts every user to restart Excel”); the owner approves. The August 2026 audit calls the Ribbon Office-native (“Excel owns this pattern”).",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/TaskPaneManager.cs:52-53, :302-304; Xadd-in/mbiXaddin/Core/Identity.cs:39; Xadd-in/mbiXaddin/mbiXRibbon.cs:1237-1249, :1292-1293; Xadd-in/mbiXaddin/Infrastructure/Update/UpdateService.cs:660-662; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:1603-1618; Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:133-151; Xadd-in/.github/workflows/release.yml:13-14; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:131",
+   "value": "Which surfaces stay host-native: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-072",
+   "facet": "xaddin-value",
+   "element": "§2 base, pin, notice",
+   "claim": "The base is Supabase, by the owner's decision of 2026-11-28. That decision is recorded only in session memory: Xadd-in's repository never names Supabase (0 matches). No pin notice exists in Xadd-in. A sparse checkout already sits at ~/.cache/scrapex/supabase-86c813ec03e3, built by ScrapeX's tool.",
+   "source": "~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/xaddin-design-system-supabase.md:11, :16; Grep for “supabase” over Xadd-in (0 matches); ScrapeX/tools/checkout_supabase_pin.py:52-55",
+   "value": "Supabase; pin, notice and checkout command: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-073",
+   "facet": "xaddin-value",
+   "element": "§3 sources document",
+   "claim": "There is none. docs/design-system/ holds two audits dated 2026-08-09 that predate the decision. Their charter rules out copying ScrapeX's system into the add-in and normalising native Windows/Office controls, and their WINDOWS/OFFICE-NATIVE class “Belongs to the host platform; Design System should not replace it”. ScrapeX's sources document bars Office as a governing source.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:5-8; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:23; ScrapeX/docs/DESIGN-SYSTEM-SOURCES.md:257",
+   "value": "owner decides (path, order, barred list, platform gap sources)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-074",
+   "facet": "xaddin-value",
+   "element": "§4 components, tokens, transcription",
+   "claim": "Tokens live in three places. DialogTheme.cs is the “SINGLE SOURCE OF TRUTH for the add-in's dialog design system”: Segoe UI, 9.5 pt body, 13.5 pt title, buttons Scale(28) high, accents rgb(33,115,70), rgb(240,164,0), rgb(218,50,50) and rgb(0,120,212). ViewerTheme inside LogViewerPanel.cs's palette “intentionally matches ModernDialog.cs”. EtlStyles.cs holds the inspector's CSS, with colours written out “(not CSS variables — IE compat)”. The August audit lists the three palettes as debt. Supabase's tokens are HSL triplets in CSS custom properties, used through Tailwind classes. Here they would become C# Color/Font values and literal IE-safe CSS.",
+   "source": "Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:5-9, :85-95, :105, :117-120; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:60-64; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:5-6, :24; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:355; packages/ui/build/css/themes/light.css@86c813ec:49; apps/design-system/content/docs/theming.mdx@86c813ec:24-30",
+   "value": "DialogTheme / ViewerTheme / EtlStyles; transcription tool: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-075",
+   "facet": "xaddin-value",
+   "element": "§5 harness",
+   "claim": "The repository has no render harness. UI.Tests (net8) compiles only presentation sources with no VSTO or WinForms dependency. The dotnet CLI cannot build the add-in (MSB4019), which also needs Office installed. The inspector renders in the legacy WebBrowser control under X-UA-Compatible IE=edge. tools/use-addin.ps1 points Excel at the Visual Studio build, so today the only real harness is Excel itself.",
+   "source": "Xadd-in/tests/UI.Tests/UI.Tests.csproj:20-23; Xadd-in/.github/workflows/ci.yml:5-14; Xadd-in/mbiXaddin/UI/TaskPane/Views/EtlInspectorView.cs:59, :101-108; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:440; Xadd-in/tools/use-addin.ps1:1-14",
+   "value": "owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-076",
+   "facet": "xaddin-value",
+   "element": "§6 widths, heights, scales, themes",
+   "claim": "The task pane opens at 420 px, docked right, and the inspector's CSS “adapts to TaskPane width changes”. The update view opens at 350 px and the Log Viewer window at 1400×820. Dialog metrics scale by one process-wide DPI factor (DPI/96, computed once); per-monitor DPI is not implemented. Drawing is light only (“light theme — matches Office 365 / Win 11”), with no dark or high-contrast code in mbiXaddin's C#. Supabase's themes at the pin: Light, Dark (Classic dark), Deep dark, System.",
+   "source": "Xadd-in/mbiXaddin/UI/TaskPane/TaskPaneManager.cs:53, :302-304; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:25; Xadd-in/mbiXaddin/Infrastructure/Update/UpdateService.cs:660-662; Xadd-in/mbiXaddin/UI/TaskPane/Views/LogViewerPanel.cs:1608-1609; Xadd-in/mbiXaddin/Infrastructure/UI/DialogTheme.cs:33-46; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:276; apps/design-system/content/docs/theming.mdx@86c813ec:8-16",
+   "value": "420 / 350 / 1400×820; light only; mock-up set: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-077",
+   "facet": "xaddin-value",
+   "element": "§7 real data",
+   "claim": "Real data: SQLite tables browsed in Data Explorer, worksheet output, and regional Ribbon tabs (Egypt, GCC). Dialogs detect Arabic in a message or title and switch to right-to-left reading: RightAlign and RtlReading for the native box, isRtl for ModernDialog. An ar-SA culture case is under test.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:105-108, :116; Xadd-in/mbiXaddin/Infrastructure/Engines/WorksheetRenderer.cs; Xadd-in/mbiXaddin/Infrastructure/UI/DialogHelper.cs:71-73, :133, :167, :192-193; Xadd-in commit f88cf79 (tests/Core.Tests/SyncDateTokenCultureTests.cs)",
+   "value": "sample set for mock-ups: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-078",
+   "facet": "xaddin-value",
+   "element": "§8 states",
+   "claim": "Connectivity: Unknown, Checking, Online, Offline. Boot lanes: License, Data, Update, Icon. A ribbon-wide required-update lock. Excel refusing a COM call (“Excel is busy, try later”, decided at eleven call sites). Licence states: expired, suspended, grace, and teaser. Activity: checking, syncing, downloading.",
+   "source": "Xadd-in/mbiXaddin/Core/ConnectivityStatus.cs:18-30; Xadd-in/mbiXaddin/Core/BootLane.cs:23-28; Xadd-in/mbiXaddin/Core/UI/RequiredUpdateLock.cs:5-6; Xadd-in/tests/Core.Tests/ExcelBusyRecognitionTests.cs:9-17; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:76-77, :176-178",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-079",
+   "facet": "xaddin-value",
+   "element": "§9 record",
+   "claim": "GitHub issues already hold studies (“All finished results live on #24 as comments”; a redesign “tracked as #25”). BACKLOG.md is also a record kept in the repository: “items move between sections rather than being deleted”.",
+   "source": "Xadd-in/tools/study/README.md:3; Xadd-in commit cbadb43; Xadd-in/BACKLOG.md:1-4",
+   "value": "milestone, issue per surface, and BACKLOG.md's future: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-080",
+   "facet": "xaddin-value",
+   "element": "§10 rules and copy",
+   "claim": "Xadd-in has no rules document: the only tracked README is tools/study/README.md, and there is no CLAUDE.md, AGENTS.md or CONTRIBUTING.md. mbiXaddin/GUIDE/REVIEW.md is a generic review prompt with a setup card, not project rules. Copy is already code under test: CommandDialogCopy.cs, LabelVocabularyTests, RequiredUpdateCopyTests.",
+   "source": "git ls-files over Xadd-in; Xadd-in/mbiXaddin/GUIDE/REVIEW.md:1-23; Xadd-in/tests/UI.Tests/UI.Tests.csproj:39",
+   "value": "rules: owner decides; copy guide: Supabase's copywriting.mdx at the pin, if the owner confirms",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-081",
+   "facet": "xaddin-value",
+   "element": "§11 cost and tests",
+   "claim": "Version has one source, `<addinVersion>` in Directory.Build.props (1.0.1.78), matched by AssemblyInfo.cs and read by the release workflow. A release “prompts every user to restart Excel mid-session”, while icons, plans.json and Assets/ ship without one. Existing UI timing: a menu-build stopwatch and an icon-apply timer. Tests: 10 xunit 2.9.2 projects (131 *Tests.cs files), each run as `dotnet test <csproj> --configuration Release` on windows-2022 with .NET 8.",
+   "source": "Xadd-in/Directory.Build.props:31, :41; Xadd-in/.github/workflows/release.yml:13-15, :76-90; Xadd-in/.github/workflows/publish-assets.yml:3-8; Xadd-in/.github/workflows/publish-data-assets.yml:3-4; Xadd-in/BACKLOG.md:16-18; Xadd-in/.github/workflows/ci.yml:35, :42-45, :56-71",
+   "value": "a harness-based UI test tier: owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-082",
+   "facet": "xaddin-value",
+   "element": "§12 accessibility mechanism",
+   "claim": "mbiXaddin's C# never uses AccessibleName, AccessibleRole, AccessibleDescription or AccessibilityNotifyClients (0 matches). The August audit lists the gaps: “no AccessibleName on custom owner-drawn controls, custom close button is not keyboard-focusable, tab order is implicit, color-only status dots in HTML”.",
+   "source": "Grep over Xadd-in/mbiXaddin (*.cs); Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:28",
+   "value": "owner decides (mechanism and gap source)",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-083",
+   "facet": "xaddin-value",
+   "element": "review profile §1 (rules document)",
+   "claim": "There is none (G-080). The template keeps a section that does not apply and has it say “None” with the reason.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:9-12",
+   "value": "None, until the owner names one",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-084",
+   "facet": "xaddin-value",
+   "element": "review profile §2 (candidate controls)",
+   "claim": "Controls the repository already documents, for the owner to confirm: (1) CI tests the projects one by one, never the solution, which “PASSES every test and still exits 1”; (2) there is one version source, and a tag that disagrees with it fails the release; (3) version.json has one writer, release.yml; (4) the legacy endpoint was retired by freezing it, never by deleting it; (5) the Excel-busy predicate decides at eleven call sites.",
+   "source": "Xadd-in/.github/workflows/ci.yml:5-9; Xadd-in/.github/workflows/release.yml:39-49, :92-102; Xadd-in/.github/workflows/publish-assets.yml:18-20; Xadd-in/tests/Core.Tests/ExcelBusyRecognitionTests.cs:14-17",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-085",
+   "facet": "xaddin-value",
+   "element": "review profile §3 (real scale)",
+   "claim": "No real-scale numbers were found in the repository. The template allows “None” with the reason; mbi-skills' own profile is an example of that.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:49-52; mbi-skills/.claude/review-profile.md:29-33",
+   "value": "owner decides",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-086",
+   "facet": "xaddin-value",
+   "element": "review profile §4 (proving the environment)",
+   "claim": "The VS build and the ClickOnce release own the same HKCU Addins key, so Excel may be running either; tools/use-addin.ps1 with no switch reports which. A build needs MSBuild with the Office/SharePoint workload and Excel. The dotnet CLI cannot build the add-in, so CI never loads it.",
+   "source": "Xadd-in/tools/use-addin.ps1:4-14; Xadd-in/docs/SETUP-NEW-MACHINE.md:42-57; Xadd-in/.github/workflows/ci.yml:5-14",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-087",
+   "facet": "xaddin-value",
+   "element": "review profile §5 (surfaces and twins)",
+   "claim": "A change can cross from the add-in inside Excel to the public delivery repository mbiX-hub (version.json, Icons/, plans.json, Assets/), which three workflows write. The version is decided in more than one place: Directory.Build.props, AssemblyInfo.cs and the version.json mirror.",
+   "source": "Xadd-in/.github/workflows/release.yml:52-58, :101; Xadd-in/.github/workflows/publish-assets.yml:3-8; Xadd-in/.github/workflows/publish-data-assets.yml:3-4; Xadd-in/Directory.Build.props:31",
+   "value": "owner confirms",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-088",
+   "facet": "xaddin-value",
+   "element": "review profile §6 (record) and branch rule",
+   "claim": "The record is GitHub issues on the origin repository, plus BACKLOG.md. On the branch rule, the PR #8 commit says two of the three repositories have none, and ScrapeX's profile says ScrapeX's ruleset requires an up-to-date head. By elimination Xadd-in has none; this is inferred, not read from GitHub.",
+   "source": "Xadd-in `git remote -v`; mbi-skills commit 2bde508 message; ScrapeX/.claude/worktrees/review-profile/.claude/review-profile.md:86-87",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-089",
+   "facet": "xaddin-value",
+   "element": "review profile tests note",
+   "claim": "CI runs every tests/*.csproj in Release on windows-2022 and keeps going after a failure. SyncDb.Tests targets net48 and needs Windows. The add-in itself is built only by the release workflow on the owner's self-hosted runner, so no CI run builds or loads it.",
+   "source": "Xadd-in/.github/workflows/ci.yml:11-14, :54-77; Xadd-in/.github/workflows/release.yml:6-11, :63",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-090",
+   "facet": "process",
+   "element": "who changes mbi-skills",
+   "claim": "All skill work runs one loop: intake → triage → change → release → close. The triage goes to the owner as a table (signal, evidence, proposed end) before anything is written: “Which skills exist and what they demand is the owner's decision.”",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:8-11, :104-105",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-091",
+   "facet": "process",
+   "element": "how a change is made",
+   "claim": "Work happens on a branch in a worktree (`git worktree add .claude/worktrees/<name> -b <name>`), one signal per PR, naming its issue. The guards run with `python -m pytest tests/ -q`, and a changed guard is proved by tools/break_guards.py from a worktree. The diff goes through review with mbi-skills' own profile. A change to a skill's rules earns a behavioural cold read: a fresh agent, the skill and a realistic task.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:107-128",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-092",
+   "facet": "process",
+   "element": "who merges",
+   "claim": "“The owner merges.” Then the main clone runs `git pull --ff-only`, and the release is proved live: the junction points at the clone, HEAD is the merge, and a session lists the skill. The skills session never merges for the owner.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:130-141; ~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/skills-session-role.md:19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-093",
+   "facet": "process",
+   "element": "split, not move",
+   "claim": "“A skill that is mostly portable splits rather than moves: the portable half here, the project half as a profile the skill reads.” For design-the-experience that means the core and its profile-template.md in mbi-skills, ScrapeX's facts in ScrapeX/.claude/design-the-experience-profile.md and Xadd-in's in Xadd-in/.claude/design-the-experience-profile.md. Each project file comes in through that project's own PR.",
+   "source": "mbi-skills/README.md:52-55; mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:96-99",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-094",
+   "facet": "process",
+   "element": "delete the project copy last",
+   "claim": "A project's own copy goes last. First the core and the profile merge and the junction is restored on the owner's word; then the project's PR deletes its copy and moves its test rows. ScrapeX's design-the-experience is a row in its citation guard's DOCUMENTS tuple, so that PR edits ScrapeX's test too.",
+   "source": "~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:16; mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:68-72; ScrapeX/tests/test_the_documents_cite_what_they_claim.py:113-117",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-095",
+   "facet": "process",
+   "element": "the junction today",
+   "claim": "`%USERPROFILE%/.claude/skills` does not exist (checked in this session). It was removed on purpose on 2026-11-26, and nothing recreates it. Restore order on record: (1) mbi-skills PR #2 merges; (2) PR #8 merges; (3) ScrapeX's profile PR; (4) the junction is made from the real Terminal on the owner's word, targeting C:/Users/Muham/Desktop/mbi/mbi-skills/skills; (5) ScrapeX deletes its review copy.",
+   "source": "PowerShell Test-Path check (this session); ~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/junction-off-until-issue-3.md:11, :15-20; mbi-skills/.claude/worktrees/feedback-loop/README.md:21-24",
+   "value": "absent",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-096",
+   "facet": "process",
+   "element": "what a session in Xadd-in does",
+   "claim": "It records skill problems with skill-feedback and carries on, and never edits a shared skill. A “this project does it differently” fix becomes a line in Xadd-in's `.claude/<skill>-profile.md`, filed as project-bound. The global instructions every session loads already carry this section.",
+   "source": "mbi-skills/.claude/worktrees/feedback-loop/skills/skill-feedback/SKILL.md:29-32, :69-78; C:/Users/Muham/.claude/CLAUDE.md:3-19; mbi-skills/.claude/worktrees/feedback-loop/README.md:37-60",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-097",
+   "facet": "process",
+   "element": "Xadd-in's .gitignore exception",
+   "claim": "Xadd-in ignores the whole `.claude/` folder (“never part of the product”). Git does not re-include a file inside an excluded directory, so `!.claude/review-profile.md` after `.claude/` leaves the profile ignored. `.claude/*` followed by `!.claude/*-profile.md` re-includes the profiles and keeps `.claude/skills` and worktrees ignored. Shown read-only with `git ls-files -c -i -x` in an mbi-skills worktree. ScrapeX's alternative ignores only `.claude/worktrees/` and `.claude/settings.local.json`. The line changes in an Xadd-in PR under Xadd-in's rules.",
+   "source": "Xadd-in/.gitignore:367-368; computed in mbi-skills/.claude/worktrees/feedback-loop: `git ls-files -c -i -x '.claude/' -x '!.claude/review-profile.md'` lists the profile, `-x '.claude/*' -x '!.claude/*-profile.md'` does not; ScrapeX/.gitignore:54-60",
+   "value": ".claude/* then !.claude/*-profile.md",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-098",
+   "facet": "process",
+   "element": "the two open PRs",
+   "claim": "Both PRs edit tests/test_skills.py; PR #2 also changes README, the review profile, .gitignore and tools/break_guards.py. Whichever merges second must first contain the trunk, as step 6 of the review core requires. Measured here: PR #8 has 12 passing tests, PR #2 has 18.",
+   "source": "git diff --stat main...review-core and main...feedback-loop in mbi-skills; mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:94-102",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-099",
+   "facet": "process",
+   "element": "where shared skills reach",
+   "claim": "Shared skills reach only machines that have the junction. They do not reach cloud sessions or Cowork (docs read on 2026-11-28, as recorded).",
+   "source": "~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/all-skills-in-mbi-skills.md:19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-100",
+   "facet": "risk",
+   "element": "same-name skills",
+   "claim": "ScrapeX keeps .claude/skills/review (198 lines) while mbi-skills ships skills/review. The recorded precedence is: a personal skill beats a project skill of the same name; a nested project's skill loads once Claude works on files there, listed as ScrapeX:review, and both stay available with the one whose directory holds the files preferred (mbi-skills #3). Porting design-the-experience repeats the collision until ScrapeX deletes its copy. Xadd-in has no .claude folder, so no collision inside it.",
+   "source": "~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/junction-off-until-issue-3.md:13, :21; ScrapeX/.claude/skills/review/SKILL.md (198 lines)",
+   "scope": "platform-agnostic",
+   "notes": "The precedence rests on the session's reading of the docs on 2026-11-28 and was not re-verified here. Before any shared skill goes live, every project's .claude/skills is checked for a shared name."
+  },
+  {
+   "id": "G-101",
+   "facet": "risk",
+   "element": "ScrapeX's design skill is already visible to Xadd-in work",
+   "claim": "This session, opened on the parent folder, listed design-the-experience three times: unscoped with ScrapeX's description, as ScrapeX:design-the-experience, and as a copy scoped to a ScrapeX worktree. Unscoped entries also appeared for record-it and study-a-source, but not for review. A session designing Xadd-in UI could load ScrapeX's text and apply its 320/400/480 widths, panel harness and components.css.",
+   "source": "this session's skill listing (system message, 2026-11-28); an observation, not a file",
+   "scope": "xaddin-specific",
+   "notes": "The cause of the unscoped entries was not established."
+  },
+  {
+   "id": "G-102",
+   "facet": "risk",
+   "element": "guards cannot see project-bound words",
+   "claim": "ScrapeX's design-the-experience passes every regex guard mbi-skills has, unchanged: it starts with ---, carries no file:line and no machine path, and names no profile. Portability therefore rests on triage and the behavioural cold read, not on CI.",
+   "source": "computed with the regexes of mbi-skills/tests/test_skills.py:81-83 and mbi-skills/.claude/worktrees/feedback-loop/tests/test_skills.py:112-113 over ScrapeX/.claude/skills/design-the-experience/SKILL.md",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-103",
+   "facet": "risk",
+   "element": "the template's exception advice",
+   "claim": "PR #8's template says that if .gitignore ignores `.claude/`, “add an exception for this file”. Under a `.claude/` line an exception alone does nothing (G-097); the line itself must change. Xadd-in is the first repository where this advice applies.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:5-7; Xadd-in/.gitignore:368",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-104",
+   "facet": "risk",
+   "element": "a promised sweep nobody runs",
+   "claim": "PR #8 says the skills session's sweep compares each project profile's headings with its template. PR #2's skill-steward has no such step: its drift check compares project copies of skills, not profiles. Until one of the two changes, nothing outside Xadd-in checks an Xadd-in profile.",
+   "source": "mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:19-20; mbi-skills/.claude/worktrees/review-core/tests/test_skills.py:79-81; mbi-skills/.claude/worktrees/feedback-loop/.claude/skills/skill-steward/SKILL.md:68-72",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-105",
+   "facet": "risk",
+   "element": "a missed trigger in Xadd-in",
+   "claim": "If the shared description keeps “page of the panel, the extension or the web UI”, the skill will not load for an Xadd-in dialog, ribbon or task-pane task. No profile can fix a missed trigger.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:3; mbi-skills/tests/test_skills.py:54-56",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-106",
+   "facet": "risk",
+   "element": "stage 9 edits the skill",
+   "claim": "Stage 9 tells the session to edit the skill in the same PR. For a shared skill that is the in-place edit every shared rule forbids, so it must become a skill-feedback record or a profile line.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:226-228; C:/Users/Muham/.claude/CLAUDE.md:5-7; mbi-skills/.claude/worktrees/feedback-loop/skills/skill-feedback/SKILL.md:69-71",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-107",
+   "facet": "risk",
+   "element": "user and owner conflated",
+   "claim": "In ScrapeX “he” is both user and approver; in Xadd-in the users are licensed Excel users. Carried over unchanged, “what will he see” designs for the owner, and “his sources' names” picks the wrong sample data.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:6-8, :119; ScrapeX/CLAUDE.md:42; Xadd-in/.github/workflows/release.yml:13-14",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-108",
+   "facet": "risk",
+   "element": "no real harness in Xadd-in",
+   "claim": "Stage 4 demands a mock-up “in the real harness, from the real parts”. Xadd-in has no harness, CI cannot build the add-in, and the inspector's engine is IE. A modern-browser render of EtlStyles' HTML, or a hand-drawn WinForms picture, would only approximate.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:109-110; Xadd-in/.github/workflows/ci.yml:5-14; Xadd-in/mbiXaddin/UI/TaskPane/EtlStyles.cs:24, :440",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-109",
+   "facet": "risk",
+   "element": "a second review procedure in Xadd-in",
+   "claim": "Xadd-in carries its own review procedure, mbiXaddin/GUIDE/REVIEW.md (“Generalized Template for Any AI Agent”, with a setup card). The shared review skill expects its project half in .claude/review-profile.md, which leaves two procedures for one decision unless the owner retires one or folds it into the other.",
+   "source": "Xadd-in/mbiXaddin/GUIDE/REVIEW.md:1-23; mbi-skills/.claude/worktrees/review-core/skills/review/SKILL.md:8-14",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-110",
+   "facet": "risk",
+   "element": "Xadd-in's earlier design audits",
+   "claim": "Both audits date from 2026-08-09, before the Supabase decision. They call #217346 the Excel host accent, keep Office-native controls outside the design system, and each names a repository path on another machine. A profile that uses them must reconcile them openly, must not overwrite them silently, and must not copy those paths.",
+   "source": "Xadd-in/docs/design-system/MBIXADDIN_UI_AUDIT.md:3-8; Xadd-in/docs/design-system/MBIXADDIN_GLOBAL_MAPPING.md:3, :23, :55; ~/.claude/projects/C--Users-Muham-OneDrive-Desktop-mbi/memory/xaddin-design-system-supabase.md:17; mbi-skills/.claude/worktrees/review-core/skills/review/profile-template.md:16-17",
+   "scope": "xaddin-specific"
+  },
+  {
+   "id": "G-111",
+   "facet": "risk",
+   "element": "statements that are no longer true",
+   "claim": "mbi-skills main's README says the review profile lives at `.claude/review-profile.md` inside ScrapeX. ScrapeX main has no such file; it exists only on unmerged branch claude/review-profile. The README's mklink line targets a folder that is not this clone. The global instructions say the shared skills “are a junction into its clone”, but the junction is absent.",
+   "source": "mbi-skills/README.md:17, :52-55; ScrapeX git history (2c671286 is not an ancestor of main); C:/Users/Muham/.claude/CLAUDE.md:5-7",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "G-112",
+   "facet": "risk",
+   "element": "conflicting rules on where records live",
+   "claim": "ScrapeX's design skill and record-it allow nothing to be recorded in a repository file but the sources table, while Xadd-in keeps BACKLOG.md as a record. Carried into Xadd-in, that rule conflicts with current practice until the owner decides.",
+   "source": "ScrapeX/.claude/skills/design-the-experience/SKILL.md:55-57; ScrapeX/.claude/skills/record-it/SKILL.md:8-9; Xadd-in/BACKLOG.md:1-4",
+   "scope": "xaddin-specific"
+  }
+ ],
+ "open_questions": [
+  "Should the shared design-the-experience name Supabase as the base, since both products use it, or take the base, pin and precedence order from each profile?",
+  "Does Xadd-in share ScrapeX's pin (86c813ec in ScrapeX's design/supabase.NOTICE.txt) or keep a notice of its own, and where does Xadd-in's attribution notice live if it transcribes Supabase values into C#?",
+  "Which Xadd-in surfaces does Supabase govern, and which stay host-native: the Ribbon, Excel status bar, native MessageBox fallback, SaveFileDialog, worksheet ListObject output? How is that reconciled with the August 2026 audits, and may Office or Windows guidance serve as a gap source for Office-native surfaces, which ScrapeX's sources document bars?",
+  "Which widths, heights, DPI scales and themes must every Xadd-in mock-up show? The repository has a 420 px pane, a 350 px update view, a 1400×820 log window and light-only drawing; Supabase lists Light, Dark, Deep dark and System.",
+  "What renders an Xadd-in mock-up from the real parts: Excel running the VS build (tools/use-addin.ps1), a new net48 harness project, or HTML for the inspector only (knowing its live engine is IE)?",
+  "Where do Xadd-in design studies and confirmations live (an issue per surface? a milestone?), and does BACKLOG.md stay a record?",
+  "Does Xadd-in get a rules document (CLAUDE.md) for review §1 and design review axis 6, and what happens to mbiXaddin/GUIDE/REVIEW.md?",
+  "Should Xadd-in's own C#/xunit suite guard its profiles, as ScrapeX's DOCUMENTS row does on its unmerged branch?",
+  "Which .gitignore form for Xadd-in: `.claude/*` plus `!.claude/*-profile.md`, or ScrapeX's form, ignoring only `.claude/worktrees/` and `.claude/settings.local.json`?",
+  "Typography: Supabase's --font-sans (Circular, custom-font, Helvetica Neue, Helvetica, Arial, sans-serif; packages/config/css/theme.css@86c813ec:360-368) against Xadd-in's Segoe UI (DialogTheme.cs:85-86). Is this a gap, a mandate, or host-native?",
+  "Should the skills session correct PR #8's template comment on the .gitignore exception, and add to PR #2's steward the profile-heading comparison that PR #8 promises? Both go through the steward loop and the owner.",
+  "In Xadd-in, is 'the user' the licensed Excel user and the owner the only approver of departures, as the split of ScrapeX's 'he' implies?"
+ ],
+ "silent": [
+  "No design-the-experience profile template exists anywhere; the only template in mbi-skills is review's, on PR #8.",
+  "No mbi-skills source says whether a shared skill may name Supabase or must take its base design system from a profile.",
+  "Xadd-in's repository never mentions Supabase; the owner's 2026-11-28 decision is recorded only in session memory.",
+  "No Xadd-in source states the mock-up widths, heights, DPI scales or themes the owner wants.",
+  "Xadd-in has no render harness, no pin notice, no design sources document and no rules document.",
+  "No source decides whether Office or Windows guidance may act as a gap source for Xadd-in's Office-native surfaces.",
+  "No mbi-skills test or steward step compares a project's profile with its template, although PR #8 says the sweep does.",
+  "Supabase's LICENSE is not in the sparse checkout; the Apache-2.0 and trademark statements available here come only from ScrapeX's own docs (DESIGN-SYSTEM-SOURCES.md:280-284).",
+  "The Supabase files opened here (theming.mdx, theme.css, light.css) define themes and tokens in web terms (CSS custom properties, Tailwind classes); no Supabase guidance on desktop or WinForms translation was found. The search was not exhaustive.",
+  "Xadd-in's GitHub issues, milestones and branch rules were not read, because no network calls were made; the branch-rule status is an inference from the PR #8 commit message.",
+  "Skill-loader precedence for same-name skills was not re-verified; it rests on memory notes from 2026-11-28."
+ ]
+}
