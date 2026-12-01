@@ -1,0 +1,17 @@
+{
+  "id": "0003-pointer-r74",
+  "kind": "pointer",
+  "date": "2026-08-28",
+  "title": "R-74: the design system is Supabase's, and a palette may change nothing but colour",
+  "points_to": [
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/archive/RULINGS.md:2939-2946",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/archive/RULINGS.md:2952-2981",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/DESIGN-SYSTEM.md:39-40"
+  ],
+  "where": "ScrapeX's record of rulings; its guard lives in ScrapeX's design-system page and test",
+  "ruled_by": [
+    "0006-switching-between-systems"
+  ],
+  "for_oxygen": "Ruled for Oxygen by 0006. Its guard, that a palette may change nothing but colour, is Oxygen's rule for palettes (blueprint 3.4). Its first part, that Supabase is the design system and not an option, does not hold in Oxygen: a whole system may become a choice that a product enables. In ScrapeX the ruling and its test change only by his ruling there.",
+  "status": "ruled for Oxygen by 0006"
+}

@@ -2,7 +2,7 @@
 
 Each guard names the failure it exists for. Each one also asserts that it found at least a
 floor of things to check, because "a glob that matches nothing turns the whole file green"
-(mbi-skills@66ea77c:tests/test_skills.py:25-27), and `tools/break_guards.py` breaks every
+(mbi-skills@66ea77cfa59747944c95fa20246b85b5117719fa:tests/test_skills.py:25-27), and `tools/break_guards.py` breaks every
 guard on purpose to prove it can fail.
 
 Test cases are read from the files themselves (the tracked tree, `schemas/oxygen/index.json`,
@@ -51,13 +51,13 @@ def test_the_guards_see_the_repository():
 def test_no_tracked_file_starts_with_a_byte_order_mark():
     """P7. An editor that adds a BOM changes every byte comparison and every hash after it,
     and PowerShell 5.1's `Set-Content -Encoding utf8` adds one without saying so
-    (mbi-skills@66ea77c:tests/test_skills.py:47-53). A BOM is a hand edit."""
+    (mbi-skills@66ea77cfa59747944c95fa20246b85b5117719fa:tests/test_skills.py:47-53). A BOM is a hand edit."""
     found = [path for path in TRACKED if (ROOT / path).read_bytes()[:3] == b"\xef\xbb\xbf"]
     assert not found, f"{found} start with a UTF-8 BOM; write them as UTF-8 without one"
 
 
 # A path inside one Windows user profile, as cmd, PowerShell, a JSON string or Git Bash
-# writes it. Ported from mbi-skills@66ea77c:tests/test_skills.py:161-165.
+# writes it. Ported from mbi-skills@66ea77cfa59747944c95fa20246b85b5117719fa:tests/test_skills.py:161-165.
 SEP = r"(?:\\{1,2}|/)"
 MACHINE_PATH = re.compile(rf"(?:[A-Za-z]:|/[a-z]){SEP}Users{SEP}[\w.\-]+{SEP}")
 

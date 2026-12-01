@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+# Sessions work in worktrees under .claude/worktrees/, as in mbi-skills; one is never committed.
+.claude/worktrees/

@@ -1,0 +1,17 @@
+{
+  "id": "0005-pointer-issue-1040",
+  "kind": "pointer",
+  "date": "2026-09-23",
+  "title": "#1040: Supabase governs everything it covers; a second source only for a change he asks for",
+  "points_to": [
+    "https://github.com/muhammadbayoumi/ScrapeX/issues/1040",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/DESIGN-SYSTEM.md:10-29",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/DESIGN-SYSTEM-SOURCES.md:260"
+  ],
+  "where": "ScrapeX issue #1040 (closed 2026-09-24), carried into ScrapeX's design-system page",
+  "ruled_by": [
+    "0008-strict-contrast-floor"
+  ],
+  "for_oxygen": "Partly ruled for Oxygen. Rule 1 holds per system: within a system, that system governs what it covers (blueprint 7.1). Rule 3's answer that a Supabase value failing WCAG ships for now is superseded for Oxygen by 0008, strict WCAG 2.2 AA in every pack. Rule 3's Barred line is not yet ruled for Oxygen: it is re-scoped only when a second system is offered (blueprint 3.8, T4). In ScrapeX nothing changes until his ruling there.",
+  "status": "partly ruled for Oxygen by 0008"
+}

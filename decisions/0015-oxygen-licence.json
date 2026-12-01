@@ -1,0 +1,11 @@
+{
+  "id": "0015-oxygen-licence",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "Oxygen stays unlicensed while private; a file it writes into a product is covered by that product's licence",
+  "question": "Blueprint Decision 10: Oxygen's own licence, and what its files carry in a public product",
+  "chose": "A, as offered («ترخيص المنتج يغطي ملفاته (موصى به)»)",
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "Oxygen has no LICENSE while it is private. Every generated header, the bootstrap's included, carries one line: \"Covered by the licence of the repository that holds it\". In a public MIT product that is MIT; in a private product with no licence every right stays his. Not legal advice: the effect of the line is unverified.",
+  "status": "in force"
+}

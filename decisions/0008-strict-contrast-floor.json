@@ -1,0 +1,24 @@
+{
+  "id": "0008-strict-contrast-floor",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "Strict WCAG 2.2 AA in every pack; where a source is imprecise, Oxygen sets its own exact limit",
+  "question": "Blueprint Decision 3, part 1: the contrast floor for Oxygen's packs",
+  "chose": "B, as offered («AA صارم في كل حزمة»)",
+  "words": [
+    "لو فى قاعدة عند اى reference غير محددة بشكل دقيق سنتجنب المشكلة بوضع حد لنا",
+    "وايضا ضع فى الحسبان نعدل scrapex فى المستقبل لهذه النقطة"
+  ],
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "Every pack meets WCAG 2.2 AA: text at least 4.5:1, large text 3:1, non-text and focus 3:1. Where Supabase's own values fall short, a mandate moves the value, each new value chosen by him from pictures; no departure is allowed. Where any source states a rule imprecisely, Oxygen sets an exact limit of its own and records it. ScrapeX is to adopt the same in its own session when it joins.",
+  "changes": [
+    "sources/mandates.json and the mandate scaffold arrive in v0.1 (trigger T11 comes forward)",
+    "departures.json and the departure machinery leave v0.1; part 2 of blueprint Decision 3 is moot and was not asked",
+    "The class of every contrast pair, decorative included, is one of Oxygen's own exact limits, put to him with the pictures",
+    "Nothing in ScrapeX changes until its own session adopts the same mandates"
+  ],
+  "supersedes": [
+    "0005-pointer-issue-1040 (its answer that a Supabase value failing WCAG ships for now, for Oxygen only)"
+  ],
+  "status": "in force"
+}

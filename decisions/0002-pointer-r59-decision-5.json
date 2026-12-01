@@ -1,0 +1,12 @@
+{
+  "id": "0002-pointer-r59-decision-5",
+  "kind": "pointer",
+  "date": "2026-08-09",
+  "title": "R-59 decision 5: shared inside ScrapeX is not a global contract",
+  "points_to": [
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/archive/RULINGS.md:2438-2439"
+  ],
+  "where": "ScrapeX's record of rulings",
+  "for_oxygen": "Not yet ruled for Oxygen. It is to be superseded for the design layer before ScrapeX's design layer becomes Oxygen output (blueprint 3.8 and 8.4); nothing in Oxygen v0.1 depends on it.",
+  "status": "not yet ruled for Oxygen"
+}

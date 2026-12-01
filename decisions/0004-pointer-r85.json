@@ -1,0 +1,17 @@
+{
+  "id": "0004-pointer-r85",
+  "kind": "pointer",
+  "date": "2026-08-31",
+  "title": "R-85: Supabase exactly, and supabase the only colour choice",
+  "points_to": [
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/archive/RULINGS.md:3766-3770",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/archive/RULINGS.md:3868",
+    "ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/DESIGN-SYSTEM.md:35-38"
+  ],
+  "where": "ScrapeX's record of rulings",
+  "ruled_by": [
+    "0006-switching-between-systems"
+  ],
+  "for_oxygen": "Ruled for Oxygen by 0006: the single choice is a stage, not a ban. Oxygen holds one system, Supabase, until it is complete and stable, and offers no switch until then. In ScrapeX it changes only by his ruling there.",
+  "status": "ruled for Oxygen by 0006"
+}

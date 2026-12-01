@@ -1,0 +1,14 @@
+{
+  "id": "0014-leaving-zero-major",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "1.0.0 is the release a second product first pins; until then the kind moves the number one place down",
+  "question": "Blueprint Decision 9: when Oxygen leaves 0.y.z",
+  "chose": "A, as offered («1.0.0 مع منتج ثانٍ (موصى به)»)",
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "While Oxygen's major version is 0, a breaking change raises the middle number and any other change the last, as Cargo documents for 0.y.z; no 0.0.z is ever released. The pull request that registers a second product declares 1.0.0, and from then the kinds map as SemVer says.",
+  "changes": [
+    "tools/oxygen/ledger.py computes versions by this rule, and tests/test_ledger.py holds it"
+  ],
+  "status": "in force"
+}

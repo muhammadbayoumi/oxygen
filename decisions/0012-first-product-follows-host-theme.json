@@ -1,0 +1,11 @@
+{
+  "id": "0012-first-product-follows-host-theme",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "The first product shows no appearance choice; it follows its host's light or dark",
+  "question": "Blueprint Decision 7: a visible choice in the first product's first version",
+  "chose": "A, as offered («اتباع Office فقط (موصى به)»)",
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "The first product follows Office's light or dark theme, as its own decision D7 of 2026-11-30 says; it shows no setting and stores no choice, so the stored-choice schema and its vectors (T2) stay out of v0.1.",
+  "status": "in force"
+}
