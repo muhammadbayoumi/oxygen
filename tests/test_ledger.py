@@ -1,0 +1,193 @@
+"""The ledger: one entry per pull request, the version the tool writes (never typed), the
+changelog it renders, and what a release may tag (blueprint 7.4).
+
+The owner "approves each bump, not its number" (ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:CLAUDE.md:72-75),
+and "A rebase drops a VERSION commit silently"
+(ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:.github/workflows/version-intent.yml:3-8),
+so the number is computed from main's version and the kind, and checked on every pull request.
+"""
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from conftest import entry
+from oxygen import ledger, repo
+
+ROOT = repo.ROOT
+
+
+# Decision 9 A (2026-12-01): while the major is 0, the kind moves the number one place down,
+# as Cargo documents for 0.y.z; no 0.0.z is ever released; 0.1.0 and 1.0.0 are declared.
+@pytest.mark.parametrize("base,kind,to,expected", [
+    ("0.0.0", "patch", None, "0.0.0"),
+    ("0.0.0", "minor", None, "0.0.0"),
+    ("0.0.0", "major", None, "0.0.0"),
+    ("0.0.0", "minor", "0.1.0", "0.1.0"),
+    ("0.1.0", "patch", None, "0.1.1"),
+    ("0.1.0", "minor", None, "0.1.1"),
+    ("0.1.0", "major", None, "0.2.0"),
+    ("0.4.7", "major", None, "0.5.0"),
+    ("0.4.7", "minor", "1.0.0", "1.0.0"),
+    ("1.2.3", "patch", None, "1.2.4"),
+    ("1.2.3", "minor", None, "1.3.0"),
+    ("1.2.3", "major", None, "2.0.0"),
+])
+def test_the_version_moves_by_the_rules_of_7_4(base, kind, to, expected):
+    assert ledger.next_version(base, kind, to=to, adds_second_product=(to == "1.0.0")) == expected
+
+
+def test_0_1_0_is_declared_only_from_0_0_0():
+    with pytest.raises(ledger.LedgerError, match="0.1.0"):
+        ledger.next_version("0.1.0", "minor", to="0.1.0")
+
+
+def test_1_0_0_is_declared_only_by_the_pull_request_that_adds_a_second_product():
+    with pytest.raises(ledger.LedgerError, match="second product"):
+        ledger.next_version("0.3.0", "major", to="1.0.0", adds_second_product=False)
+
+
+def test_an_unknown_kind_is_refused():
+    with pytest.raises(ledger.LedgerError, match="kind"):
+        ledger.next_version("0.1.0", "huge")
+
+
+def test_the_version_is_the_one_the_ledger_implies():
+    entries = ledger.load_entries(ROOT)
+    assert entries, "the ledger holds no entry; every pull request adds one"
+    assert ledger.read_version(ROOT) == ledger.implied_version(entries), (
+        "ledger/version.json disagrees with the entries; it is written by `oxygen.py intent`, "
+        "never by hand")
+
+
+def test_the_changelog_is_its_rendering_and_says_it_is_generated():
+    """CHANGELOG.md is generated from ledger/ and never edited by hand: an edit to a generated
+    copy is erased by the next run "with no diff, no failing test"
+    (ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:tests/test_design_system.py:30-52)."""
+    text = repo.read_text(ROOT / "CHANGELOG.md")
+    assert text is not None, "CHANGELOG.md is missing"
+    assert text.startswith(ledger.GENERATED_HEADER), "CHANGELOG.md does not say it is generated"
+    assert text == ledger.render_changelog(ledger.load_entries(ROOT)), (
+        "CHANGELOG.md differs from its rendering; run `python -I tools/oxygen.py intent`, "
+        "never edit it by hand")
+
+
+def test_the_changelog_keeps_unreleased_first_and_the_sections_in_their_order():
+    entries = [
+        dict(entry("minor", "0.0.0", "Skeleton", "2026-12-01", section="Added"), slug="a"),
+        dict(entry("minor", "0.1.0", "Packs", "2026-12-03", to="0.1.0", section="Added"), slug="b"),
+        dict(entry("patch", "0.1.1", "A value restored", "2026-12-04", section="Fixed"), slug="c"),
+        dict(entry("minor", "0.1.1", "A role", "2026-12-04", section="Added"), slug="d"),
+    ]
+    text = ledger.render_changelog(entries)
+    assert text.index("## [Unreleased]") < text.index("## [0.1.1] - 2026-12-04") < text.index(
+        "## [0.1.0] - 2026-12-03")
+    section = text[text.index("## [0.1.1]"):text.index("## [0.1.0]")]
+    assert section.index("### Added") < section.index("### Fixed")
+    released = text[text.index("## [0.1.0]"):]
+    assert "Skeleton" in released and "Packs" in released, (
+        "entries made at 0.0.0 are released with 0.1.0")
+
+
+def test_a_release_tags_only_what_the_ledger_says_and_never_twice(history):
+    h = history
+    h.commit("skeleton", {"ledger/version.json": {"version": "0.0.0"},
+                          "ledger/entries/skeleton.json": entry("minor", "0.0.0", "Skeleton")})
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "nothing" and "nothing to tag" in plan["message"]
+
+    h.commit("first release", {"ledger/version.json": {"version": "0.1.0"},
+                               "ledger/entries/packs.json": entry("minor", "0.1.0", "Packs", to="0.1.0")})
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "tag" and plan["tag"] == "v0.1.0"
+    assert "Skeleton" in plan["notes"] and "Packs" in plan["notes"]
+
+    h.tag("v0.1.0")
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "nothing" and "already exists" in plan["message"]
+
+
+def test_a_release_refuses_an_entry_that_came_after_its_tag_without_a_bump(history):
+    """Judge A14: two pull requests that bumped from the same main would ship under one
+    number. The second one's entry names a version that is already tagged."""
+    h = history
+    h.commit("first release", {"ledger/version.json": {"version": "0.1.0"},
+                               "ledger/entries/packs.json": entry("minor", "0.1.0", "Packs", to="0.1.0")})
+    h.tag("v0.1.0")
+    h.commit("late", {"ledger/entries/late.json": entry("patch", "0.1.0", "Late")})
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "refuse"
+    assert "late" in plan["message"]
+
+
+def _base_at(h, version: str) -> None:
+    h.commit("main", {"ledger/version.json": {"version": version},
+                      "ledger/entries/base.json": entry("minor", version, "Base"),
+                      "consumers/registry.json": {"products": [
+                          {"id": "first", "names": ["First"], "repository": "owner/first",
+                           "declaration": "oxygen.json"}]}})
+    h.git("checkout", "-q", "-b", "feature")
+
+
+def test_intent_writes_the_entry_the_version_and_the_changelog(history):
+    h = history
+    _base_at(h, "0.1.0")
+    ledger.intent(h.path, kind="minor", summary="Add a role", section="Added", base_ref="main",
+                  slug="add-a-role", today="2026-12-02")
+    assert ledger.read_version(h.path) == "0.1.1"
+    written = json.loads((h.path / "ledger" / "entries" / "add-a-role.json").read_text(encoding="utf-8"))
+    assert written["version"] == "0.1.1" and written["kind"] == "minor"
+    changelog = (h.path / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert changelog == ledger.render_changelog(ledger.load_entries(h.path))
+
+
+def test_intent_refuses_0_1_0_from_a_released_version(history):
+    h = history
+    _base_at(h, "0.1.0")
+    with pytest.raises(ledger.LedgerError, match="0.1.0"):
+        ledger.intent(h.path, kind="minor", summary="Again", base_ref="main", slug="again",
+                      to="0.1.0", today="2026-12-02")
+
+
+def test_verify_accepts_one_entry_and_the_version_it_implies(history):
+    h = history
+    _base_at(h, "0.1.0")
+    h.commit("feature", {"ledger/version.json": {"version": "0.1.1"},
+                         "ledger/entries/role.json": entry("minor", "0.1.1", "A role")})
+    assert ledger.verify_intent(h.path, "main") == []
+
+
+def test_verify_refuses_a_pull_request_without_an_entry(history):
+    h = history
+    _base_at(h, "0.1.0")
+    h.commit("feature", {"README.md": "changed\n"})
+    errors = ledger.verify_intent(h.path, "main")
+    assert errors and "no ledger entry" in errors[0]
+
+
+def test_verify_refuses_a_version_the_rebase_dropped(history):
+    h = history
+    _base_at(h, "0.1.0")
+    h.commit("feature", {"ledger/entries/role.json": entry("minor", "0.1.1", "A role")})
+    errors = ledger.verify_intent(h.path, "main")
+    assert errors and any("0.1.1" in error for error in errors)
+
+
+def test_verify_refuses_two_entries_in_one_pull_request(history):
+    h = history
+    _base_at(h, "0.1.0")
+    h.commit("feature", {"ledger/version.json": {"version": "0.1.1"},
+                         "ledger/entries/one.json": entry("minor", "0.1.1", "One"),
+                         "ledger/entries/two.json": entry("minor", "0.1.1", "Two")})
+    errors = ledger.verify_intent(h.path, "main")
+    assert errors and "one entry" in errors[0]
+
+
+def test_verify_reads_a_base_without_a_ledger_as_0_0_0(history):
+    h = history
+    h.commit("root", {"README.md": "# oxygen\n"})
+    h.git("checkout", "-q", "-b", "feature")
+    h.commit("skeleton", {"ledger/version.json": {"version": "0.0.0"},
+                          "ledger/entries/skeleton.json": entry("minor", "0.0.0", "Skeleton")})
+    assert ledger.verify_intent(h.path, "main") == []

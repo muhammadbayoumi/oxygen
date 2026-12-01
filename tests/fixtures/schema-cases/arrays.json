@@ -1,0 +1,58 @@
+{
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minItems": 1,
+    "maxItems": 3,
+    "uniqueItems": true
+  },
+  "valid": [
+    [
+      "a"
+    ],
+    [
+      "a",
+      "b",
+      "c"
+    ]
+  ],
+  "invalid": [
+    {
+      "instance": [],
+      "because": "at least one item"
+    },
+    {
+      "instance": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "because": "at most three items"
+    },
+    {
+      "instance": [
+        "a",
+        "a"
+      ],
+      "because": "items are unique"
+    },
+    {
+      "instance": [
+        "a",
+        ""
+      ],
+      "because": "an item is not empty"
+    },
+    {
+      "instance": [
+        "a",
+        1
+      ],
+      "because": "items are strings"
+    }
+  ]
+}

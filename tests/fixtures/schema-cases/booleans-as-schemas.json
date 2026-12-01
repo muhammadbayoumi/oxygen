@@ -1,0 +1,26 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "anything": true,
+      "never": false
+    }
+  },
+  "valid": [
+    {
+      "anything": [
+        1,
+        "x"
+      ]
+    },
+    {}
+  ],
+  "invalid": [
+    {
+      "instance": {
+        "never": 1
+      },
+      "because": "the false schema accepts nothing"
+    }
+  ]
+}

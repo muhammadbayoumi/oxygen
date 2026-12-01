@@ -1,0 +1,60 @@
+{
+  "schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      }
+    },
+    "patternProperties": {
+      "^x-": {
+        "type": "number"
+      }
+    },
+    "minProperties": 1,
+    "maxProperties": 3
+  },
+  "valid": [
+    {
+      "id": "a"
+    },
+    {
+      "id": "a",
+      "x-one": 1,
+      "x-two": 2
+    }
+  ],
+  "invalid": [
+    {
+      "instance": {},
+      "because": "id is required"
+    },
+    {
+      "instance": {
+        "id": "a",
+        "other": 1
+      },
+      "because": "other is not allowed"
+    },
+    {
+      "instance": {
+        "id": "a",
+        "x-one": "text"
+      },
+      "because": "x- properties are numbers"
+    },
+    {
+      "instance": {
+        "id": "a",
+        "x-1": 1,
+        "x-2": 2,
+        "x-3": 3
+      },
+      "because": "at most three properties"
+    }
+  ]
+}

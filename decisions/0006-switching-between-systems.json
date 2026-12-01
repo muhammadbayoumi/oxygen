@@ -1,0 +1,24 @@
+{
+  "id": "0006-switching-between-systems",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "Switching between whole systems is built; each product enables it or not; one system until it is complete and stable",
+  "question": "Blueprint Decision 1: user-visible switching, given R-74 and R-85",
+  "words": [
+    "فى OXGYGEN اول مصدر هيكون SUBABASE فى المستقبل ممكن اضيف مثلا ibm carbon وبعدين كل اداة ممكن اضيف فيها امكانية switch او لا",
+    "الغرض انى يكون عندى الاماكانية فى المستقبل switch بين اكثر من حاجة وممكن افعله او لا فا فى المرحلة الحالية حذفت كل شى فى scrapex وتركت نظام واحد حتى يكتمل ويستقر ثم ابدا فى التفكير هل فى حاجة لاضافة نظام اخر ام لا"
+  ],
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "Option A, in his own framing. Oxygen is built so that a user can switch between whole systems; a second system (his example: IBM Carbon) may come later; each product enables the switch or not. For now there is one system, Supabase, until it is complete and stable, and only then is a second one considered. The question had put option B first (the same looks in every product), because his answer to Decision 4 read that way; his answer describes A.",
+  "changes": [
+    "Nothing in v0.1: one system, and no product shows a switch; the probe packs prove the machinery in Oxygen's tests (blueprint 3.7)",
+    "R-85's single choice is a stage, not a ban (0004); R-74's first part does not hold in Oxygen, and its palette guard is Oxygen's rule for palettes (0003)",
+    "IBM Carbon is a candidate for the second system, named as an example; nothing is admitted",
+    "The follow-on rulings of blueprint Decision 1 (#1040 rule 3, R-59 decision 5, neutral labels) wait for the second system (T4)"
+  ],
+  "supersedes": [
+    "0003-pointer-r74 (its first part, for Oxygen only)",
+    "0004-pointer-r85 (as a permanent rule, for Oxygen only)"
+  ],
+  "status": "in force"
+}

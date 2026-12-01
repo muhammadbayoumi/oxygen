@@ -1,0 +1,13 @@
+{
+  "id": "0010-token-format-and-generator",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "Literal DTCG 2025.10 and Oxygen's own Python generator",
+  "question": "Blueprint Decision 5: the token format and the generator",
+  "words": [
+    "لا افهم فى هذا الامر نهائيا ويجب اختيار شى عملى قابل للتوسع اكثر استدامة"
+  ],
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "He left the choice to the session, with three criteria: practical, scalable, most sustainable. Option A was chosen for him: literal DTCG 2025.10 token files with no aliases, checked against the official schema, and one Python package that reads, derives, emits, checks and releases, with the standard library on every path a product runs. Practical: Python only, already on his machine, with no Node.js to install. Scalable: the packs are standard DTCG files any tool reads as they are (Terrazzo at T5 or T6, Style Dictionary at T7). Sustainable: the derive step and the C# emitter are Oxygen's own code in every option, so A adds the least code to keep.",
+  "status": "in force"
+}

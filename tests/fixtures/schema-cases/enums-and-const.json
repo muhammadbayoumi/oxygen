@@ -1,0 +1,68 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "enum": [
+          "patch",
+          "minor",
+          "major"
+        ]
+      },
+      "one": {
+        "const": 1
+      },
+      "flag": {
+        "const": true
+      },
+      "nothing": {
+        "enum": [
+          null,
+          0
+        ]
+      }
+    }
+  },
+  "valid": [
+    {
+      "kind": "minor",
+      "one": 1,
+      "flag": true
+    },
+    {
+      "one": 1.0
+    },
+    {
+      "nothing": null
+    },
+    {
+      "nothing": 0
+    }
+  ],
+  "invalid": [
+    {
+      "instance": {
+        "kind": "huge"
+      },
+      "because": "not one of the kinds"
+    },
+    {
+      "instance": {
+        "one": true
+      },
+      "because": "true is not 1"
+    },
+    {
+      "instance": {
+        "flag": 1
+      },
+      "because": "1 is not true"
+    },
+    {
+      "instance": {
+        "nothing": false
+      },
+      "because": "false is neither null nor 0"
+    }
+  ]
+}

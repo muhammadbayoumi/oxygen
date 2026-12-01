@@ -1,0 +1,26 @@
+{
+  "schema": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "integer"
+      }
+    ]
+  },
+  "valid": [
+    "x",
+    3
+  ],
+  "invalid": [
+    {
+      "instance": 1.5,
+      "because": "neither a string nor an integer"
+    },
+    {
+      "instance": null,
+      "because": "null is neither"
+    }
+  ]
+}

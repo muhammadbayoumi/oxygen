@@ -1,0 +1,25 @@
+{
+  "$comment": "Which schema governs which tracked JSON files. Every JSON file outside drafts/ and tests/fixtures/ matches exactly one pattern (a glob per path segment); the schemas themselves are held to the subset tools/oxygen/jsonsubset.py implements.",
+  "governs": [
+    {
+      "pattern": "consumers/registry.json",
+      "schema": "consumers-registry.schema.json"
+    },
+    {
+      "pattern": "decisions/*.json",
+      "schema": "decision.schema.json"
+    },
+    {
+      "pattern": "ledger/entries/*.json",
+      "schema": "ledger-entry.schema.json"
+    },
+    {
+      "pattern": "ledger/version.json",
+      "schema": "ledger-version.schema.json"
+    },
+    {
+      "pattern": "schemas/oxygen/index.json",
+      "schema": "schema-index.schema.json"
+    }
+  ]
+}

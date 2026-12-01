@@ -1,0 +1,57 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "object",
+        "properties": {
+          "Added": {
+            "$ref": "#/definitions/lines"
+          }
+        }
+      }
+    },
+    "definitions": {
+      "lines": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "valid": [
+    {
+      "changes": {
+        "Added": [
+          "x"
+        ]
+      }
+    },
+    {
+      "changes": {}
+    }
+  ],
+  "invalid": [
+    {
+      "instance": {
+        "changes": {
+          "Added": []
+        }
+      },
+      "because": "lines need one item"
+    },
+    {
+      "instance": {
+        "changes": {
+          "Added": [
+            ""
+          ]
+        }
+      },
+      "because": "a line is not empty"
+    }
+  ]
+}

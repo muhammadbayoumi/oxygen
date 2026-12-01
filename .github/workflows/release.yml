@@ -1,0 +1,83 @@
+name: Release
+
+# IT TAGS WHAT PASSED, NOT WHAT IS NEWEST, as ScrapeX's chain does
+# (ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:.github/workflows/tag-the-release.yml:8-12):
+# it waits for CI to conclude green on main and tags the exact commit CI ran on. What to tag is
+# never a choice: `oxygen.py release --dry-run` reads it from ledger/version.json, says "nothing
+# to tag" at 0.0.0, refuses an entry that arrived after its version was tagged, and is a no-op when
+# the tag exists. The release notes are that version's section of the changelog.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  # To re-run after a fix. It takes no input: what to tag is whatever the ledger says.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Two green runs on main minutes apart must not both try to create the same tag.
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # A manual dispatch; or a CI run that passed, on a push, from this repository: a pull request
+    # from a branch named main passes `branches:`, and a fork's main never reaches a job that
+    # writes tags.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: The commit CI passed, with every tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: What this commit releases
+        id: plan
+        run: python -I tools/oxygen.py release --dry-run --notes "$RUNNER_TEMP/notes.md" --github-output "$GITHUB_OUTPUT"
+      - name: Not already on the remote
+        id: remote
+        if: steps.plan.outputs.action == 'tag'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # Asked of the remote, not of the local tag list: a tag made by a run that started
+          # seconds earlier would not be in this checkout.
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "exists=yes" >> "$GITHUB_OUTPUT"
+            echo "${TAG} already exists on the remote: nothing to do."
+          else
+            echo "exists=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Tag the commit that passed, and release it
+        if: steps.plan.outputs.action == 'tag' && steps.remote.outputs.exists == 'no'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.event.workflow_run.html_url || 'a manual dispatch' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG" -m "Cut by .github/workflows/release.yml on the commit CI passed, $(git rev-parse HEAD), after $RUN_URL."
+          if ! git push origin "$TAG"; then
+            echo "::error::could not push $TAG: the workflow token cannot write tags here." >&2
+            echo "Allow read and write for workflows (Settings > Actions > General), then re-run." >&2
+            exit 1
+          fi
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

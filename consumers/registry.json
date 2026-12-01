@@ -1,0 +1,14 @@
+{
+  "$comment": "The one file that names products. A product's declaration path is set by its own onboarding pull request; null until then.",
+  "products": [
+    {
+      "id": "xaddin",
+      "names": [
+        "Xadd-in",
+        "Xaddin"
+      ],
+      "repository": "muhammadbayoumi/Xadd-in",
+      "declaration": null
+    }
+  ]
+}

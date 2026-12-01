@@ -1,0 +1,16 @@
+{
+  "id": "0009-how-products-consume",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "Products pin Oxygen and commit its generated files, under offline and online checks; products never differ",
+  "question": "Blueprint Decision 4: how products consume Oxygen",
+  "words": [
+    "pin والمشكلة التى طرحتها فى السؤال سواء كانت فى نفس المنتج او منتجات مختلفة تم انشاء Oxygen  للتوحيد وحل هذه المشكلة فمشاريعى سوف تتشارك كل شى لا اختلاف حتى لو طفيف بين واحد والاخر"
+  ],
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "Option A. Each product pins an Oxygen release by tag and full SHA, commits the files Oxygen generates for its platform, and proves them with an offline check on every push and an online check against the released tag. Until a second product joins (T3) the session that changes Oxygen re-pins the product; from then an update bot opens the pull requests, and he merges. With it, a principle for every later choice: Oxygen exists to unify; products share every value, with no difference between them, even a slight one.",
+  "changes": [
+    "Which looks a product offers stays per product (0006); the values never differ between products"
+  ],
+  "status": "in force"
+}

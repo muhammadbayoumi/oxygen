@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "An owner decision Oxygen rests on",
+  "description": "One file per decision (blueprint 7.2). A ruling quotes his words as he wrote them, or names the option he chose as it was offered, says where he said it, what it rules and changes, and what it supersedes. A pointer names a ruling made elsewhere, pinned, says what holds for Oxygen, and never restates it.",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "date",
+    "title",
+    "where",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "ruling",
+        "pointer"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "where": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ruled": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "points_to": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "for_oxygen": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ruled_by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-"
+      }
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

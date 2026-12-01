@@ -1,0 +1,55 @@
+name: CI
+
+# Every guard on Windows and Ubuntu, exactly as `python -I tools/oxygen.py check` runs them on a
+# session's machine; then every guard broken on purpose in a scratch copy, so a blind guard turns
+# this red; then what a release of this commit would do. On a pull request, the ledger entry and
+# the version are checked against main, because "A rebase drops a VERSION commit silently"
+# (ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:.github/workflows/version-intent.yml:4).
+#
+# `.github/workflows/release.yml` listens for this workflow by its name, "CI".
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        # One shell on both systems, so every step reads the same.
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # `intent --verify` reads main, and `release --dry-run` reads the tags.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: The test dependencies, pinned
+        run: python -m pip install --disable-pip-version-check pytest==9.1.1 jsonschema==4.26.0
+      - name: Every guard
+        run: python -I tools/oxygen.py check
+      - name: Every guard broken on purpose
+        run: python -I tools/break_guards.py
+      - name: What a release of this commit would tag
+        run: python -I tools/oxygen.py release --dry-run
+      - name: The ledger entry and the version agree with main
+        if: github.event_name == 'pull_request'
+        env:
+          # A pull request names its base; it reaches the script as data, never as shell text.
+          BASE_REF: ${{ github.base_ref }}
+        run: python -I tools/oxygen.py intent --verify --base "origin/${BASE_REF}"

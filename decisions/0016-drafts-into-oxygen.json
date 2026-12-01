@@ -1,0 +1,19 @@
+{
+  "id": "0016-drafts-into-oxygen",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "The design drafts live in Oxygen, not in a product, as old drafts",
+  "question": "Blueprint Decision 11: where the design reference drafts are versioned",
+  "words": [
+    "انا عملت repo علشان design system لا اريد ان يعيش فى المشروع اريده منفصلا لامكانية مشاركة تفضيلاتى بين المشاريع فى المستقبل لذلك افضل ان ننقلها",
+    "وبالمثل فكرة skills عندى skills بدل من بناء جديد لكل مشروع ساضعهم فى repo",
+    "انقلها draft فهى قديمة جدا"
+  ],
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "The design drafts move into Oxygen, not into the first product, as drafts and as they stand, because he wants the design system kept apart from every product so that his preferences can be shared across projects. They enter under drafts/, and each part is verified and moved to its place when a project first needs it. By the same reasoning a product's design record lives in Oxygen, not in the product. Neither option A (into the product) nor option B (split now) was taken as offered.",
+  "changes": [
+    "drafts/design-reference/ and drafts/oxygen-design/, from https://github.com/muhammadbayoumi/oxygen/pull/1",
+    "Blueprint 2.5 changes: Oxygen holds the drafts, product parts included, and the portability and machine-path guards exempt drafts/"
+  ],
+  "status": "in force"
+}

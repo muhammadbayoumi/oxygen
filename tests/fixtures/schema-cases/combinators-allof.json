@@ -1,0 +1,25 @@
+{
+  "schema": {
+    "allOf": [
+      {
+        "type": "string"
+      },
+      {
+        "minLength": 2
+      }
+    ]
+  },
+  "valid": [
+    "ab"
+  ],
+  "invalid": [
+    {
+      "instance": "a",
+      "because": "fails the second"
+    },
+    {
+      "instance": 12,
+      "because": "fails the first"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0013-pointer-line-for-sessions",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "One pointer line in the product's rules file carries the loop while the skills junction is off",
+  "question": "Blueprint Decision 8: how a session learns the loop while the junction is off",
+  "chose": "A, as offered («سطر إرشاد في Xadd-in (موصى به)»)",
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "A line in a file every session of the first product loads tells it to read the `oxygen` skill and the product's oxygen.json before typing a design value. The product has no rules file today, so its adoption pull request adds one.",
+  "status": "in force"
+}

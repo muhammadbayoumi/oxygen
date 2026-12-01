@@ -1,0 +1,11 @@
+{
+  "id": "0007-first-version-scope",
+  "kind": "ruling",
+  "date": "2026-12-01",
+  "title": "The first version holds what the first product's first need consumes",
+  "question": "Blueprint Decision 2: what moves in first",
+  "chose": "A, as offered («حاجة Xadd-in الأولى فقط (موصى به)»)",
+  "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
+  "ruled": "Oxygen v0.1 holds the first product's 47 colour roles, Supabase's light and dark themes, the C# output, the offline and online checks, the ledger and the release, upstream-checkout, and the probe packs that prove the system and palette axes before a second look exists. Everything else waits for its trigger (blueprint 2.4).",
+  "status": "in force"
+}
