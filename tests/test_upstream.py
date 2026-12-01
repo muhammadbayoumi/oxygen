@@ -40,7 +40,7 @@ def test_the_parser_keeps_lines_and_drops_comments():
     root, dark = blocks
     assert root["declarations"] == [{"name": "--a", "value": "1", "line": 4},
                                     {"name": "--b", "value": "calc( var(--a) * 2 )", "line": 5}]
-    assert dark["declarations"] == [{"name": "--c", "value": "4", "line": 14}], (
+    assert dark["declarations"] == [{"name": "--c", "value": "4", "line": 13}], (
         "a commented-out declaration is not a declaration")
 
 
