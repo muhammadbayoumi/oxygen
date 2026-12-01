@@ -47,3 +47,9 @@ apart: the query commands in
 temporary scratchpad path, and the sentence after them warned that the scratchpad would be cleared. Both now
 point here. Records of where a file was read from in the past (for example `oxygen-design/critique.json`)
 stay as they were written.
+
+Two files were added in transit, also in their own commit: `design-reference/tools/measure_winforms_timer.ps1`
+and `design-reference/tools/motion_numbers.py`. `design-reference/XADDIN-DESIGN-REFERENCE.md:482` names them,
+at their old scratchpad paths, as the source of its timer, curve, alpha, contrast and loader figures; they sat
+in the same temporary scratchpad and would have been lost with it. Both are read-only measurements, copied
+unchanged.
