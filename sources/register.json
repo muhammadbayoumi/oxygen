@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "id": "supabase",
+      "location": "https://github.com/supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94",
+      "licence": "Apache-2.0 at the root: LICENSE, \"Copyright 2024 Supabase\" (LICENSE:189), and \"license\": \"Apache-2.0\" (package.json:6). \"license\": \"MIT\" in packages/ui/package.json:6 and packages/config/package.json:5, which ship no licence text. Both are named, the conservative reading.",
+      "read_at": "LICENSE, package.json, packages/ui/package.json and packages/config/package.json, at the commit",
+      "read_on": "2026-12-01",
+      "governs": "systems/supabase: every value read or derived from the files its system.json lists"
+    },
+    {
+      "id": "oklab",
+      "location": "https://bottosson.github.io/posts/oklab/",
+      "licence": "\"The code is available in public domain, feel free to use it any way you please.\" \"It is also available under an MIT licensee if you for some reason can't or don't want to use public domain software.\" (the page's own words)",
+      "read_at": "the post, \"Published 23 Dec 2020\"; \"The matrices were updated 2021-01-25\"",
+      "read_on": "2026-12-01",
+      "governs": "tools/oxygen/color.py: the OKLab matrices in both directions, compared coefficient by coefficient with the page"
+    },
+    {
+      "id": "css-color-4",
+      "location": "https://www.w3.org/TR/css-color-4/",
+      "licence": "\"W3C® liability, trademark and permissive document license rules apply\", linking the W3C Software and Document License, https://www.w3.org/copyright/software-license/",
+      "read_at": "the copyright block of the \"W3C Candidate Recommendation Draft, 23 November 2026\"; the decode constants as section 10.2 prints them; section 19's own text was not read word for word",
+      "read_on": "2026-12-01",
+      "governs": "tools/oxygen/color.py: the sRGB transfer function"
+    },
+    {
+      "id": "scrapex-supabase-pin",
+      "location": "ScrapeX@c17f274c9ebe0d2d76952d21c965dfda91fe5cba:design/supabase.NOTICE.txt:20",
+      "records": "86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94",
+      "licence": "\"MIT License\" (ScrapeX@c17f274c9ebe0d2d76952d21c965dfda91fe5cba:LICENSE:1), the owner's own repository",
+      "read_at": "the Commit line of ScrapeX's Supabase notice",
+      "read_on": "2026-12-01",
+      "governs": "the cross-pin check in tests/test_supabase.py: until ScrapeX's readers retire into Oxygen's, both read Supabase at one commit (blueprint 3.3, R20)"
+    }
+  ]
+}

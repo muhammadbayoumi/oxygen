@@ -135,6 +135,71 @@ def _version_without_entry(copy):
     _write(copy, "ledger/version.json", {"version": "9.9.9"})
 
 
+SUPABASE = "systems/supabase"
+READING = f"{SUPABASE}/upstream/declarations.json"
+GOLDENS = "tests/fixtures/goldens/supabase.json"
+
+
+def _golden_edited(copy):
+    def change(data):
+        data["rows"][0]["hex"] = "#fefefe"
+    _edit(copy, GOLDENS, change)
+
+
+def _golden_cites_another_line(copy):
+    def change(data):
+        row = data["rows"][0]
+        path, line = row["formula"].rsplit(":", 1)
+        row["formula"] = f"{path}:{int(line) + 1}"
+    _edit(copy, GOLDENS, change)
+
+
+def _upstream_formula_moved(copy):
+    """As a re-pin would: Supabase changes --primary, and every value resting on it moves."""
+    def change(data):
+        for entry in data["files"]:
+            for block in entry["blocks"]:
+                for declared in block["declarations"]:
+                    if declared["name"] == "--primary":
+                        declared["value"] = declared["value"].replace("0.76", "0.70")
+    _edit(copy, READING, change)
+
+
+def _notice_lists_another_file(copy):
+    notice = copy / SUPABASE / "NOTICE.txt"
+    text = notice.read_text(encoding="utf-8")
+    notice.write_text(text.replace("    packages/ui/build/css/themes/dark.css\n",
+                                   "    packages/ui/build/css/themes/dark.css\n"
+                                   "    packages/ui/build/css/themes/classic-dark.css\n", 1), encoding="utf-8")
+
+
+def _system_repinned_alone(copy):
+    def change(data):
+        data["upstream"]["commit"] = "0" * 40
+    _edit(copy, f"{SUPABASE}/system.json", change)
+
+
+def _scrapex_pin_moved(copy):
+    def change(data):
+        for row in data["sources"]:
+            if row["id"] == "scrapex-supabase-pin":
+                row["records"] = "1" * 40
+    _edit(copy, "sources/register.json", change)
+
+
+def _system_without_admission(copy):
+    _edit(copy, f"{SUPABASE}/system.json", lambda data: data.update(admitted_by=["9999-never-ruled"]))
+
+
+def _light_declares_warning_default(copy):
+    def change(data):
+        for entry in data["files"]:
+            if entry["path"].endswith("themes/light.css"):
+                entry["blocks"][0]["declarations"].append(
+                    {"name": "--warning-default", "value": "30.3deg 80.3% 47.8%", "line": 999})
+    _edit(copy, READING, change)
+
+
 CASES = [
     ("a UTF-8 BOM on a decision", _bom,
      "test_no_tracked_file_starts_with_a_byte_order_mark"),
@@ -168,6 +233,22 @@ CASES = [
      "test_the_changelog_is_its_rendering_and_says_it_is_generated"),
     ("the version moved without an entry", _version_without_entry,
      "test_the_version_is_the_one_the_ledger_implies"),
+    ("a golden's hex edited", _golden_edited,
+     "test_every_derived_role_equals_the_reference"),
+    ("a golden citing another line than the reading's", _golden_cites_another_line,
+     "test_every_golden_describes_itself_and_cites_the_line_it_rests_on"),
+    ("an upstream formula moved in the reading", _upstream_formula_moved,
+     "test_every_derived_role_equals_the_reference"),
+    ("the NOTICE listing a file the reader does not read", _notice_lists_another_file,
+     "test_the_notice_lists_exactly_the_files_read"),
+    ("system.json re-pinned without the reading or the NOTICE", _system_repinned_alone,
+     "test_one_pin_everywhere"),
+    ("ScrapeX's recorded pin moved away from Oxygen's", _scrapex_pin_moved,
+     "test_scrapex_reads_supabase_at_the_same_pin"),
+    ("a system naming a decision that does not exist", _system_without_admission,
+     "test_every_system_names_the_decisions_that_admitted_it"),
+    ("light declaring the --warning-default it comments out", _light_declares_warning_default,
+     "test_light_declares_no_warning_default"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 

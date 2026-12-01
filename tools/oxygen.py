@@ -9,10 +9,14 @@ prove it.
     intent --verify --base REF   CI's check that the entry and the version match main
     release --dry-run            what a release of this commit would tag, or why it refuses
     break-guards                 break each guard on purpose in a scratch copy
+    upstream-checkout SYSTEM     check the system's upstream out at its pin, for a design study
+    read-upstream SYSTEM         read the pinned files again (--check: fail if the stored reading differs)
+    derive SYSTEM [--theme T]    print every colour the system derives, with the line it rests on
 """
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import subprocess
 import sys
@@ -21,7 +25,62 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from oxygen import ledger, repo  # noqa: E402
+from oxygen import css, derive, ledger, repo, upstream  # noqa: E402
+
+
+def _system(root: pathlib.Path, system_id: str) -> dict:
+    path = root / "systems" / system_id / "system.json"
+    if not path.is_file():
+        raise upstream.UpstreamError(f"no system {system_id!r}: {path.relative_to(root)} does not exist")
+    return json.loads(repo.read_text(path))
+
+
+def _upstream_checkout(root: pathlib.Path, args: argparse.Namespace) -> int:
+    system = _system(root, args.system)
+    commit = args.commit or system["upstream"]["commit"]
+    destination = args.dest or upstream.default_destination(system["id"], commit)
+    done = upstream.checkout(commit, destination, [*system["study_paths"], *args.path],
+                             args.remote or system["upstream"]["repository"])
+    print(done)
+    return 0
+
+
+def _read_upstream(root: pathlib.Path, args: argparse.Namespace) -> int:
+    system = _system(root, args.system)
+    pin = system["upstream"]["commit"]
+    if args.check and args.ref not in (None, pin):
+        print(f"read-upstream: --check reads at the pin system.json records ({pin[:12]}) and never "
+              f"another", file=sys.stderr)
+        return 2
+    commit = args.ref or pin
+    destination = args.dest or upstream.default_destination(system["id"], commit)
+    folders = {path.rsplit("/", 1)[0] for path in system["reads"]}
+    checked_out = upstream.checkout(commit, destination, [*system["study_paths"], *folders],
+                                    args.remote or system["upstream"]["repository"])
+    text = upstream.render(upstream.read(system, checked_out))
+    target = root / "systems" / system["id"] / "upstream" / "declarations.json"
+    if args.check:
+        current = repo.read_text(target) if target.exists() else ""
+        if current != text:
+            print(f"read-upstream: {target.relative_to(root).as_posix()} is stale at {commit[:12]}; run "
+                  f"`python -I tools/oxygen.py read-upstream {system['id']}`", file=sys.stderr)
+            return 1
+        print(f"read-upstream: {target.relative_to(root).as_posix()} equals {system['id']} at {commit[:12]}")
+        return 0
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8", newline="\n")
+    print(f"read-upstream: wrote {target.relative_to(root).as_posix()} at {commit[:12]}")
+    return 0
+
+
+def _derive(root: pathlib.Path, args: argparse.Namespace) -> int:
+    system = _system(root, args.system)
+    reading = json.loads(repo.read_text(root / "systems" / system["id"] / "upstream" / "declarations.json"))
+    themes = [args.theme] if args.theme else list(system["derive"]["themes"])
+    for theme in themes:
+        for name, found in sorted(derive.derive(system, reading, theme).items()):
+            print(f"{theme:<6} {name:<34} {found.hex:<10} {found.source}")
+    return 0
 
 
 def _check(root: pathlib.Path, quick: bool) -> int:
@@ -96,23 +155,39 @@ def main(argv: list[str] | None = None) -> int:
 
     commands.add_parser("break-guards", help="break each guard on purpose in a scratch copy")
 
+    study = commands.add_parser("upstream-checkout", help="check the system's upstream out at its pin")
+    study.add_argument("system")
+    study.add_argument("--path", action="append", default=[], help="a further upstream path (repeatable)")
+    study.add_argument("--commit", help=argparse.SUPPRESS)
+    study.add_argument("--dest", type=pathlib.Path, help="default: ~/.cache/oxygen/upstream/<system>-<sha12>")
+    study.add_argument("--remote", help=argparse.SUPPRESS)
+
+    reading = commands.add_parser("read-upstream", help="read the system's pinned files again")
+    reading.add_argument("system")
+    reading.add_argument("--ref", help="a re-pin: read at this full commit SHA instead")
+    reading.add_argument("--check", action="store_true", help="write nothing; fail if the reading differs")
+    reading.add_argument("--dest", type=pathlib.Path, help=argparse.SUPPRESS)
+    reading.add_argument("--remote", help=argparse.SUPPRESS)
+
+    deriving = commands.add_parser("derive", help="print every colour the system derives")
+    deriving.add_argument("system")
+    deriving.add_argument("--theme", help="one theme (default: every theme)")
+
     args, rest = parser.parse_known_args(argv)
     if rest and args.command != "break-guards":
         parser.error(f"unrecognised arguments: {' '.join(rest)}")
     root = args.root.resolve()
+    commands_by_name = {"intent": _intent, "release": _release, "upstream-checkout": _upstream_checkout,
+                        "read-upstream": _read_upstream, "derive": _derive}
     try:
         if args.command == "check":
             return _check(root, args.quick)
-        if args.command == "intent":
-            return _intent(root, args)
-        if args.command == "release":
-            return _release(root, args)
         if args.command == "break-guards":
             return subprocess.run([sys.executable, "-I", str(TOOLS / "break_guards.py"), *rest]).returncode
-    except ledger.LedgerError as refused:
+        return commands_by_name[args.command](root, args)
+    except (ledger.LedgerError, upstream.UpstreamError, css.CssError) as refused:
         print(f"{args.command}: {refused}", file=sys.stderr)
         return 1
-    return 2
 
 
 if __name__ == "__main__":

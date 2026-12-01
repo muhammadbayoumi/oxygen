@@ -53,3 +53,21 @@ jobs:
           # A pull request names its base; it reaches the script as data, never as shell text.
           BASE_REF: ${{ github.base_ref }}
         run: python -I tools/oxygen.py intent --verify --base "origin/${BASE_REF}"
+
+  upstream:
+    # The one job that needs the network: Supabase's pinned files, fetched again at the commit
+    # systems/supabase/system.json records, must equal the stored reading byte for byte
+    # (blueprint 3.7). Every other guard derives offline from that reading.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: The reading is what the pin says
+        run: python -I tools/oxygen.py read-upstream supabase --check

@@ -194,6 +194,24 @@ def test_every_reference_between_decisions_resolves():
     assert not dangling, f"{dangling}: a decision refers to one that does not exist"
 
 
+SYSTEMS = sorted(path for path in TRACKED if repo.path_matches(path, "systems/*/system.json"))
+
+
+def test_every_system_names_the_decisions_that_admitted_it():
+    """Automation makes adding a system cheap, which is exactly why a system needs his decision to
+    exist (blueprint 7.3). The guard proves a decision file is named and exists, not that he said
+    it: its value is that every admission becomes a visible, quoted file in the pull request he
+    merges."""
+    assert SYSTEMS, "found no systems/*/system.json; the admission guard is parametrised over them"
+    known = {load(path)["id"] for path in DECISIONS}
+    missing = {path: [ref for ref in load(path)["admitted_by"] if ref not in known] for path in SYSTEMS}
+    missing = {path: refs for path, refs in missing.items() if refs}
+    assert not missing, f"{missing}: a system names an admitting decision that does not exist"
+    folders = {path.split("/")[1] for path in SYSTEMS}
+    stray = sorted({path.split("/")[1] for path in TRACKED if repo.under(path, "systems")} - folders)
+    assert not stray, f"systems/{stray}: a system folder with no system.json, so no admission"
+
+
 PINNED = re.compile(r"^[A-Za-z0-9._-]+@[0-9a-f]{40}:[^\s:]+(?::\d+(?:-\d+)?)?$")
 
 
