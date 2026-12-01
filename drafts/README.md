@@ -38,8 +38,11 @@ what.
 
 ## Changed in transit
 
-Everything was copied byte for byte from `out/design-reference-drafts` and `out/oxygen-design`, with one
-correction, made in its own commit so it can be read apart: the query commands in
+Everything was copied from `out/design-reference-drafts` and `out/oxygen-design` unchanged except for line
+endings: the repository stores text with LF, so the 28 files that had Windows line endings (and one with mixed
+endings, `design-reference/XADDIN-DESIGN-REFERENCE.md`) are stored with LF. Each copied file was compared with
+its source after CRLF -> LF, and all 54 matched. One correction followed, in its own commit so it can be read
+apart: the query commands in
 `design-reference/XADDIN-DESIGN-REFERENCE.md` and `design-reference/parts/reference-00-status.md` named a
 temporary scratchpad path, and the sentence after them warned that the scratchpad would be cleared. Both now
 point here. Records of where a file was read from in the past (for example `oxygen-design/critique.json`)

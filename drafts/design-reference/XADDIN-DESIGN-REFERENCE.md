@@ -101,12 +101,12 @@ ScrapeX, the sibling product (a web UI and a Chrome extension), already uses Sup
 The reference stands on 1,172 facts, each with its citation, gathered from the Supabase checkout and the three repositories. Verified facts carry the status confirmed, corrected or missed; refuted facts were removed; "unverified" marks facts that were gathered but not checked again. The ScrapeX, Xadd-in and mbi-skills facts are unverified. Four of the five writers report re-opening every Xadd-in line they cite, and the editor re-opened every line the reconciliation turned on. Query them with:
 
 ```
-python -I "C:/Users/Muham/AppData/Local/Temp/claude/5bf4bdb34b0aa4e1/1ca798e5-90c5-42cc-b154-6eb805ed4bd2/scratchpad/tools/facts_query.py" --list
-python -I "C:/Users/Muham/AppData/Local/Temp/claude/5bf4bdb34b0aa4e1/1ca798e5-90c5-42cc-b154-6eb805ed4bd2/scratchpad/tools/facts_query.py" --group xaddin --facet "surface|audit"
-python -I "C:/Users/Muham/AppData/Local/Temp/claude/5bf4bdb34b0aa4e1/1ca798e5-90c5-42cc-b154-6eb805ed4bd2/scratchpad/tools/facts_query.py" --group foundations --grep "ring" --full
+python -I drafts/design-reference/tools/facts_query.py --list
+python -I drafts/design-reference/tools/facts_query.py --group xaddin --facet "surface|audit"
+python -I drafts/design-reference/tools/facts_query.py --group foundations --grep "ring" --full
 ```
 
-`--group` takes foundations (ids B-), motion (C-), inputs (D1-), overlays (D2-) and words (E-) for Supabase, and scrapex (A-), xaddin (F-) and skills (G-) for the repositories. `--facet REGEX`, `--grep REGEX` and `--id ID,ID` narrow the result, and `--full` prints each fact as JSON. The scratchpad that holds them is temporary: anything worth keeping should move somewhere durable before the session's files are cleared.
+`--group` takes foundations (ids B-), motion (C-), inputs (D1-), overlays (D2-) and words (E-) for Supabase, and scrapex (A-), xaddin (F-) and skills (G-) for the repositories. `--facet REGEX`, `--grep REGEX` and `--id ID,ID` narrow the result, and `--full` prints each fact as JSON. Run the commands from the root of the Oxygen repository; the facts are versioned there under `drafts/design-reference/facts/` (moved from a temporary scratchpad on 2026-12-01, the owner's Decision 11).
 
 ## 1. Surfaces
 
