@@ -1,0 +1,26 @@
+{
+  "schema": {
+    "type": "string",
+    "minLength": 2,
+    "maxLength": 5,
+    "pattern": "^[a-z]+$"
+  },
+  "valid": [
+    "ab",
+    "abcde"
+  ],
+  "invalid": [
+    {
+      "instance": "a",
+      "because": "shorter than 2"
+    },
+    {
+      "instance": "abcdef",
+      "because": "longer than 5"
+    },
+    {
+      "instance": "aB",
+      "because": "the pattern allows lowercase only"
+    }
+  ]
+}

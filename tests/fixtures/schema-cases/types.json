@@ -1,0 +1,106 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "s": {
+        "type": "string"
+      },
+      "n": {
+        "type": "number"
+      },
+      "i": {
+        "type": "integer"
+      },
+      "b": {
+        "type": "boolean"
+      },
+      "z": {
+        "type": "null"
+      },
+      "a": {
+        "type": "array"
+      },
+      "o": {
+        "type": "object"
+      },
+      "m": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "valid": [
+    {
+      "s": "x",
+      "n": 1.5,
+      "i": 3,
+      "b": true,
+      "z": null,
+      "a": [],
+      "o": {},
+      "m": null
+    },
+    {
+      "i": 2.0,
+      "n": 7,
+      "m": "y"
+    },
+    {}
+  ],
+  "invalid": [
+    {
+      "instance": {
+        "s": 1
+      },
+      "because": "a number is not a string"
+    },
+    {
+      "instance": {
+        "i": 1.5
+      },
+      "because": "1.5 is not an integer"
+    },
+    {
+      "instance": {
+        "i": true
+      },
+      "because": "a boolean is not an integer"
+    },
+    {
+      "instance": {
+        "n": false
+      },
+      "because": "a boolean is not a number"
+    },
+    {
+      "instance": {
+        "b": 0
+      },
+      "because": "0 is not a boolean"
+    },
+    {
+      "instance": {
+        "z": 0
+      },
+      "because": "0 is not null"
+    },
+    {
+      "instance": {
+        "a": {}
+      },
+      "because": "an object is not an array"
+    },
+    {
+      "instance": {
+        "m": 3
+      },
+      "because": "3 is neither a string nor null"
+    },
+    {
+      "instance": [],
+      "because": "the root must be an object"
+    }
+  ]
+}

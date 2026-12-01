@@ -1,0 +1,59 @@
+{
+  "schema": {
+    "type": "array",
+    "uniqueItems": true
+  },
+  "valid": [
+    [
+      1,
+      true
+    ],
+    [
+      0,
+      false
+    ],
+    [
+      {
+        "a": 1
+      },
+      {
+        "a": 2
+      }
+    ],
+    [
+      [
+        1
+      ],
+      [
+        true
+      ]
+    ]
+  ],
+  "invalid": [
+    {
+      "instance": [
+        1,
+        1.0
+      ],
+      "because": "1 and 1.0 are the same number"
+    },
+    {
+      "instance": [
+        {
+          "a": 1
+        },
+        {
+          "a": 1
+        }
+      ],
+      "because": "two equal objects"
+    },
+    {
+      "instance": [
+        null,
+        null
+      ],
+      "because": "two nulls"
+    }
+  ]
+}

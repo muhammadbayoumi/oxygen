@@ -1,0 +1,31 @@
+{
+  "schema": {
+    "oneOf": [
+      {
+        "type": "integer"
+      },
+      {
+        "type": "number",
+        "maximum": 0
+      }
+    ]
+  },
+  "valid": [
+    5,
+    -0.5
+  ],
+  "invalid": [
+    {
+      "instance": -1,
+      "because": "matches both"
+    },
+    {
+      "instance": 0.5,
+      "because": "matches neither"
+    },
+    {
+      "instance": "x",
+      "because": "matches neither"
+    }
+  ]
+}

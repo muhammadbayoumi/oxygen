@@ -1,0 +1,16 @@
+{
+  "schema": {
+    "type": "string",
+    "pattern": "b"
+  },
+  "valid": [
+    "abc",
+    "b"
+  ],
+  "invalid": [
+    {
+      "instance": "ac",
+      "because": "no b anywhere"
+    }
+  ]
+}
