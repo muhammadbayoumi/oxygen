@@ -1,0 +1,216 @@
+{
+ "summary": "Slice 2 of overlays (D2-094..D2-186, 93 facts) was checked line by line against the checkout at 86c813ec: 78 confirmed, 15 corrected, 0 refuted, and 10 missed facts added. Main systematic error: px conversions of text sizes used Tailwind's defaults, but Studio's globals.css (55-68, in the checkout) overrides the ramp. text-sm is 13px, text-base 15px, text-xl 18px and font-normal 450, and Tailwind's unitless line-height ratios are kept, so text-sm sits on an 18.57px line. This changes D2-143 (h3 title 15px, weight 600, not 16px), D2-152 (MetricCardValue 18px), D2-157 (table text 13px), D2-159 (body row about 50.6px plus 1px border, not 52px) and D2-131. The same wrong premise sits in slice 1's D2-001 and in slice 1 and 3 conversions (for example D2-016, D2-031, D2-058 and D2-092). Its silent topic is overturned here. Other corrections: D2-134 (connect-interstitials prescribes ShimmeringLoader for loading); D2-165 (hit-area-2 reaches 8px per side, and the docs' 'no overlap at gap-x-2' is arithmetically false); D2-183 (Confirm renders only with onConfirm); D2-125 (the full feedback ladder is only in connect-interstitials); D2-154 (group-hover needs an ancestor .group); and five rules whose strength was hardened ('avoid' or 'should' rewritten as 'never', 'must' or 'do not'): D2-103, D2-162, D2-166, D2-167 and D2-173. No slice fact carried a hex value. The missed facts add computed light and dark hex for every status and neutral role the slice's components paint, and every value matches ScrapeX/design/tokens.css. Two derived consequences: the SonnerProgress track is the same token as the toast surface, so it is invisible, and the Table header fill equals the Card fill. The missed facts also cover Studio's h3 weight of 600, Admonition's 448px and 512px container breakpoints, the default 150ms cubic-bezier(0.4,0,0.2,1) transition, Windows KeyboardShortcut labels, chip heights, AlertError and NoPermission copy, and the sparkline drawing numbers.",
+ "corrected": [
+  {
+   "id": "D2-103",
+   "claim": "A Badge adds contextual metadata, such as surrounding state or product category, and its purpose should be self-evident from context. Avoid altering its style (text case, roundedness) so it stays recognisable; use or create another component for other uses such as compute size and status. Keep the text to one or two words, because it supports other elements rather than communicating on its own. Badge is designed to stand out, so use it sparingly. Secondary is a content-only variant, like Button's text variant.",
+   "value": "",
+   "source": "apps/design-system/content/docs/components/badge.mdx@86c813ec:3,7,21-25,35",
+   "evidence": "badge.mdx:21 says 'Avoid altering the Badge style, such as text case or roundedness'; the gathered claim hardened this to 'Do not change'. Everything else matches lines 3, 7, 23, 25 and 35."
+  },
+  {
+   "id": "D2-125",
+   "claim": "forms.mdx best practice 6 gives three rungs: FormMessage or FieldError for field validation; submission failures shown inline near the form actions when the user needs to retry or change something; toasts reserved for non-blocking feedback or completed operations whose originating surface is no longer visible. The fuller ladder exists only in connect-interstitials.mdx ('Action feedback', scoped to interstitial cards): a field that must change gets FormMessage or FieldError beside it; a failed submission or action gets simple destructive text below the actions, separated by a subtle divider when composition needs it, with the current account, selections and actions kept visible for a retry; a whole interstitial that is blocked or materially changed (invalid link, wrong account, partly completed setup) gets an Admonition; a toast is only for non-blocking feedback or a completed action whose surface is gone, and never the only feedback for a failure the user must resolve on the card. It also says: clear stale feedback when the user retries or changes a relevant selection; error copy says what failed and, when not obvious, what to do next; replace passive footer copy with the error rather than stacking both.",
+   "value": "",
+   "source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:60; apps/design-system/content/docs/ui-patterns/connect-interstitials.mdx@86c813ec:208-232",
+   "evidence": "The gathered claim said both docs 'repeat the same scope ladder'. forms.mdx:60 has no Admonition rung, no divider and no stale-feedback or footer rule; those come only from connect-interstitials.mdx:208-232."
+  },
+  {
+   "id": "D2-131",
+   "claim": "While loading, MetricCard swaps each element for a Skeleton of roughly its size, not exactly its size: the value becomes w-32 h-7 (128x28px; the live value is text-xl, 18px on a 25.2px line in Studio); the differential becomes w-16 h-5 (64x20px; live text-sm, 13px on an 18.57px line); the sparkline becomes w-full h-[56px] rounded-none, 8px shorter than the live h-16 (64px) chart, so the card grows 8px when data arrives.",
+   "value": "128x28, 64x20, full x 56px (live chart 64px)",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:176-181,196-211,252-261; apps/studio/styles/globals.css@86c813ec:55-68",
+   "evidence": "index.tsx:253 gives the loading sparkline h-[56px]; index.tsx:261 gives the rendered sparkline h-16 (64px). The Skeleton sizes are right, but 'a Skeleton of that element's size' is false for the sparkline and only approximate for the text."
+  },
+  {
+   "id": "D2-134",
+   "claim": "No components/*.mdx or fragments/*.mdx page documents ShimmeringLoader, Loading, LoadingLine, LogoLoader or StatusIcon. One usage rule does exist elsewhere: connect-interstitials.mdx says to keep loading, invalid, error and success states inside the same card when the route can explain them, using ShimmeringLoader for loading and Admonition for warning, error, note and success copy. Loading, LoadingLine, LogoLoader and StatusIcon have no documented usage; only their code defines them.",
+   "value": "",
+   "source": "apps/design-system/content/docs/components@86c813ec (directory listing); apps/design-system/content/docs/fragments@86c813ec (directory listing); apps/design-system/content/docs/ui-patterns/connect-interstitials.mdx@86c813ec:244-248",
+   "evidence": "The gathered conclusion 'so only the code defines how they are used' is false for ShimmeringLoader: connect-interstitials.mdx:246-248 says 'Use `ShimmeringLoader` for loading, and `Admonition` for warning, error, note, and success copy.'"
+  },
+  {
+   "id": "D2-143",
+   "claim": "index.tsx renders an aside: border border-dashed, w-full, bg-surface-100, rounded-lg (8px), px-4 py-10 (16px/40px), flex-col items-center, gap-y-3 (12px). Order: icon (default lucide SquarePlus, 24px, strokeWidth 1.5, text-foreground-muted; a pre-rendered element is used as-is) -> title as an h3 -> description (text-sm, 13px in Studio, text-foreground-light, max-w-[640px]); the text column is centred with text-balance and has no gap between title and description -> children (the actions). In Studio the h3 title renders at 15px on a 22.5px line (typography.css's base-layer heading-subSection = text-base, which Studio sets to 0.9375rem), weight 600 (Studio's unlayered h1-h6 font-semibold rule) in font-heading. The gathered notes' '16px' is wrong.",
+   "value": "title 15px / 600; description 13px",
+   "source": "packages/ui-patterns/src/EmptyStatePresentational/index.tsx@86c813ec:52-106; packages/config/typography.css@86c813ec:10-12,63-65; apps/studio/styles/globals.css@86c813ec:57,211-229",
+   "evidence": "apps/studio/styles/globals.css:57 sets --text-base: 0.9375rem (15px), and lines 222-229 apply font-semibold to h1-h6 outside any cascade layer. The structure in the claim is right, but the notes field converts text-base with Tailwind's 16px default."
+  },
+  {
+   "id": "D2-152",
+   "claim": "packages/ui-patterns/src/MetricCard. A Card with group-hover:bg-surface-200 transition-colors. MetricCardHeader: p-card (16px), pb-0, a row with justify-between and gap-2 (8px). MetricCardContent: p-card, pt-0, flex-1, items-start, gap-1 (4px), orientation vertical (default) or horizontal. MetricCardIcon: text-foreground-light. MetricCardLabel: a CardTitle (text-xs 12px mono uppercase, weight 600 in Studio because CardTitle is an h3) in text-foreground-light, gap-2, with an optional 14px HelpCircle tooltip (max-w-xs, 320px). MetricCardValue: font-normal (450 in Studio), text-xl (18px on a 25.2px line in Studio), tabular-nums. MetricCardSparkline: w-full h-16 (64px), a step area chart in the brand colour with a 1.5px stroke and a fading gradient.",
+   "value": "value 18px / 450",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:46-186,249-285; apps/studio/styles/globals.css@86c813ec:59,68,222-229",
+   "evidence": "text-xl is 1.125rem (18px) in Studio (globals.css:59), not Tailwind's 20px, and font-normal is 450 (globals.css:68). The line height keeps Tailwind's ratio calc(1.75 / 1.25), recorded in ScrapeX/tests/fixtures/supabase-value-axes.json:77."
+  },
+  {
+   "id": "D2-154",
+   "claim": "With href or linkTooltip, the header shows a chevron Button: variant text, size tiny, px-1, ChevronRight 14px (strokeWidth 1.5), absolute right-3 (12px), text-foreground-lighter, sr-only label 'More information', optional tooltip. Its group-hover:text-foreground, like the card's own group-hover:bg-surface-200, responds to hover on an ancestor with the group class. MetricCard does not add that class and neither docs example supplies one, so the hover change appears only when the consumer wraps the card in a group element such as a link. Omit href when the whole card is already a link, because nested anchors are invalid.",
+   "value": "",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:46-58,63-111; apps/design-system/registry/default/example/metric-card-with-icon-link-tooltip.tsx@86c813ec:35-56",
+   "evidence": "index.tsx:93 uses group-hover:text-foreground, and the Card at :51 carries no 'group' class (Button.tsx's base classes carry none either). The examples wrap the card in a plain div, so 'turning text-foreground on card hover' does not happen by itself."
+  },
+  {
+   "id": "D2-157",
+   "claim": "table: group/table, w-full, caption-bottom, text-sm (13px on an 18.57px line in Studio). TableHead: h-10 (40px), px-4 (16px), text-left, align-middle, heading-meta (text-xs 12px on a 16px line, font-mono, uppercase, tracking-wider, font-medium 500), whitespace-nowrap, text-foreground-lighter; checkbox cells get pr-0. TableCell: p-4 (16px on every side), align-middle. TableCaption: border-t, p-4, text-sm (13px), text-foreground-muted.",
+   "value": "body 13px; head 12px; head 40px",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:18,72-75,155,165-174; packages/config/typography.css@86c813ec:22-24; apps/studio/styles/globals.css@86c813ec:56",
+   "evidence": "Studio sets --text-sm: 0.8125rem (globals.css:56), so text-sm is 13px, not 14px. Tailwind's --text-sm--line-height calc(1.25 / 0.875) is not overridden (ScrapeX/tests/fixtures/supabase-value-axes.json:74), giving 18.57px."
+  },
+  {
+   "id": "D2-159",
+   "claim": "Table has one density; there is no size or density variant. A single-line body row is 16 + 18.57 (Studio's text-sm line: 13px x 1.25/0.875) + 16, about 50.6px, plus the 1px row border (about 51.6px pitch); the header row is 40px. Other densities in the checkout: tokens --datatable-rowheight 28px and --datatable-headericon 16px; the Data Grid examples (data-grid-demo and data-grid-empty-state) with rowHeight 44 and headerRowHeight 36; TreeView rows of 28px; the interactive table row in the accessibility docs at h-16 (64px). The docs give no guidance on density.",
+   "value": "about 50.6px body row + 1px border; 40px header",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:18,72,155; apps/studio/styles/globals.css@86c813ec:56; packages/ui/build/css/source/global.css@86c813ec:133-134; apps/design-system/registry/default/example/data-grid-demo.tsx@86c813ec:142-143; apps/design-system/registry/default/example/data-grid-empty-state.tsx@86c813ec:25-26; packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:28; apps/design-system/content/docs/accessibility.mdx@86c813ec:89",
+   "evidence": "The gathered 52px used Tailwind's default text-sm (14px with a 20px line). Studio's text-sm is 13px (globals.css:56), and the unitless line-height ratio calc(1.25 / 0.875) (ScrapeX/tests/fixtures/supabase-value-axes.json:74) gives 18.57px. accessibility.mdx:89 adds a fifth density: className 'relative cursor-pointer h-16 focus-inset'."
+  },
+  {
+   "id": "D2-162",
+   "claim": "Table Caption describes the table's purpose or content (like the label of a diagram) and should contain only a single text node. Like its <caption> counterpart, it should be the first child of Table (before Table Body) whatever its final visual position. Table Footer is a semantic grouping of the final rows, typically used for column summaries, totals or footnotes; it is a sibling of Table Body and typically holds the same children (Table Row, Table Cell).",
+   "value": "",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:80-90; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:165-172",
+   "evidence": "table.mdx:82-84 says caption 'should only contain a single text node' and 'should be the first child'; the gathered claim hardened 'should' to 'must'."
+  },
+  {
+   "id": "D2-165",
+   "claim": "Put actions in the last column so users read the data left to right before reaching the controls. Compact action buttons get hit-area-2, which extends the clickable area 8px beyond every edge (a ::before inset at -0.5rem, so 16px wider and taller in total) without changing layout. Adjacent actions keep at least gap-x-2 (8px). The docs say two adjacent hit-area-2 buttons at gap-x-2 'meet at the midpoint but do not overlap', but their 8px reaches overlap across the whole 8px gap; they would only meet at a 16px gap. When a row has several actions, show one primary action as a button and put the rest in an overflow menu. The example pairs a default tiny 'Inspect' button with a w-7 EllipsisVertical overflow button, both hit-area-2, in a flex gap-x-2 cell; the menu opens side bottom, align end, w-40 (160px).",
+   "value": "hit area +8px per side; gap >= 8px",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:193-203; apps/design-system/registry/default/example/table-actions.tsx@86c813ec:56-79; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-49",
+   "evidence": "hit-area.css:31-49 sets each of --hit-area-t/r/b/l to --spacing(2 * -1) = -0.5rem, which is 8px per side; table.mdx:197 itself says 'by 8px on each side'. The gathered '(an 8px larger target)' understates this by half. ScrapeX/design/tokens.css:276-281 records the same overlap at gap-x-2."
+  },
+  {
+   "id": "D2-166",
+   "claim": "Link to related resources from cells with text-link-table-cell: truncated, pointer cursor, underline offset 4 (4px), decoration-foreground-muted/50 turning decoration-foreground-lighter/80 on hover, 100 ms colour transition; it hints interactivity while keeping the look of tertiary content. Avoid making the whole row interactive when cells hold cross-links (several interactive areas in one row invite mis-taps and ambiguity); keep cross-links as discrete elements in their cells and keep a dedicated action column for row-level actions.",
+   "value": "",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:205-211; packages/config/typography.css@86c813ec:44-46",
+   "evidence": "table.mdx:211 says 'Avoid making the entire row interactive when using cross-links'; the gathered claim hardened this to 'do not make'."
+  },
+  {
+   "id": "D2-167",
+   "claim": "The whole row may be tappable when navigation is its sole or primary action; avoid adding other actions then. The row must be keyboard accessible with proper focus management, and the docs then list affordances to consider: handle Enter and Space; show a focus indicator with a class like focus-inset (a 2px solid outline at -2px offset in the ring colour, radius-md); support Ctrl/Cmd and middle-click for opening in a new tab (consider createNavigationHandler); avoid bubbling action events up from within the row. The accessibility page's example row is 'relative cursor-pointer h-16 focus-inset' (64px tall) with tabIndex 0. Its click and keydown handlers ignore events whose target is not the row itself, and Enter or Space calls preventDefault and then navigates.",
+   "value": "example row 64px",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:213-227; apps/design-system/content/docs/accessibility.mdx@86c813ec:57-71,84-107; packages/config/css/utilities.css@86c813ec:200-208",
+   "evidence": "table.mdx:217 says 'Avoid adding other actions', and :221 says 'Also consider these affordances' before the list. The gathered claim turned them into 'add no other actions' and 'Requirements'. Only keyboard accessibility is a 'must'."
+  },
+  {
+   "id": "D2-173",
+   "claim": "Use it for button accessories, menu shortcuts, tooltips and helper copy. Avoid placing it directly inside button label text; render it in a right-side accessory slot such as iconRight instead. Use pill (the default) for menus, tooltips and standalone shortcut chips; use inline when it sits on the same line as surrounding text or inside a button accessory slot (the docs example is Button iconRight with an inline Meta+Enter).",
+   "value": "",
+   "source": "apps/design-system/content/docs/components/keyboard-shortcut.mdx@86c813ec:9-11,44-60",
+   "evidence": "keyboard-shortcut.mdx:11 says 'Avoid placing it directly inside button label text'; the gathered claim hardened this to 'Never put it'."
+  },
+  {
+   "id": "D2-183",
+   "claim": "Default footer: flex justify-end, gap-2 (8px), p-4 (16px), bg-overlay, border-t. Cancel always renders: Button variant default, disabled while loading, calls onCancel if given, label cancelText (default 'Cancel'). Confirm renders only when onConfirm is passed: Button with its default variant primary, type submit, disabled when disabled or loading, spinner while loading, label confirmText (default 'Confirm'). It always sits in a Tooltip trigger span, and the tooltip (side bottom) renders only when tooltip is set. Both buttons take Button's default size tiny (26px tall per ScrapeX's record of constants.ts; constants.ts is not in the checkout). hideFooter removes the footer and customFooter replaces it.",
+   "value": "",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:84-122; packages/ui/src/components/Button/Button.tsx@86c813ec:192-193",
+   "evidence": "SidePanel.tsx:104 renders Confirm only under '{!!onConfirm && (...)}'; the gathered claim implied it is always there. Button.tsx:192-193 give the defaults size 'tiny' and variant 'primary'. The 26px height is ScrapeX/design/tokens.css:259-266, citing constants.ts@86c813ec:61-65."
+  }
+ ],
+ "refuted": [],
+ "missed": [
+  {
+   "id": "D2-M2-001",
+   "facet": "Metrics basis",
+   "element": "type ramp that this slice's components render on",
+   "claim": "This slice's text renders on Studio's ramp, not Tailwind's default. apps/studio/styles/globals.css sets --text-sm 0.8125rem (13px), --text-base 0.9375rem (15px), --text-lg 1rem (16px), --text-xl 1.125rem (18px), --text-2xl 1.375rem (22px) and --font-weight-normal 450. --text-xs is not overridden (12px). Line heights keep Tailwind's unitless ratios, so: text-xs 12/16px, text-sm 13/18.57px, text-base 15/22.5px, text-lg 16/24.9px, text-xl 18/25.2px. Applied to this slice: 13px for Alert, Admonition and CollapsibleAlert text, toast body, SonnerProgress message and percentage, TreeView rows and rename input, Table body and caption, CardDescription, EmptyStatePresentational description, ErrorDisplay title and footer, MetricCard differential and SuccessCheck step labels. 12px for toast and SonnerProgress descriptions, CardTitle and MetricCardLabel, TableHead (heading-meta), ErrorDisplay message and CollapsibleCardSection trigger. 18px for MetricCardValue; 15px for the EmptyStatePresentational h3. Badge (9px) and KeyboardShortcut (11px) are explicit. Studio has no mono reset, so text-sm font-mono stays 13px there.",
+   "value": "xs 12/16, sm 13/18.57, base 15/22.5, xl 18/25.2; normal 450",
+   "source": "apps/studio/styles/globals.css@86c813ec:55-68; ScrapeX/tests/fixtures/supabase-value-axes.json:34-87",
+   "scope": "platform-agnostic",
+   "notes": "The gathered D2-001 (slice 1) says no --text-* is redefined and converts text-sm to 14px, text-base to 16px and text-xl to 20px; that premise is wrong for Studio. ScrapeX's fixture (Tailwind 4.2.4, the version Supabase's lockfile pins) records the same sans ramp for the design-system docs app, plus a .font-mono reset there to stock sizes (text-sm 14px) that Studio lacks. Spacing, radius, container, shadow and transition defaults stay Tailwind's, and neither tailwindcss nor tw-animate-css is in the checkout."
+  },
+  {
+   "id": "D2-M2-002",
+   "facet": "Metrics basis",
+   "element": "h3 titles in Card, EmptyStatePresentational and ErrorDisplay",
+   "claim": "Studio applies font-semibold to h1-h6 in a rule outside every cascade layer. Unlayered styles outrank all of Tailwind's layers, including utilities, so every h3 in this slice renders at weight 600 in Studio whatever its classes say. That covers CardTitle (h3, text-xs mono uppercase), and so MetricCardLabel; EmptyStatePresentational's title (h3, 15px); and ErrorDisplay's title (h3, text-sm 13px). Studio's base layer also gives h1-h6 font-heading. A font-mono utility such as CardTitle's outranks that base layer, so CardTitle stays mono, while the EmptyState and ErrorDisplay titles take the heading face.",
+   "value": "h3 weight 600",
+   "source": "apps/studio/styles/globals.css@86c813ec:211-229; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:30-34; packages/ui-patterns/src/EmptyStatePresentational/index.tsx@86c813ec:68; packages/ui-patterns/src/ErrorDisplay/ErrorDisplay.tsx@86c813ec:57",
+   "scope": "platform-agnostic",
+   "notes": "Derived from cascade-layer precedence: Tailwind v4 emits utilities inside @layer utilities, and Studio's lines 222-229 are unlayered. Foundations fact B-081 states the general rule; this fact applies it to the slice's components."
+  },
+  {
+   "id": "D2-M2-003",
+   "facet": "Feedback colours",
+   "element": "status colours of Alert, Admonition, toasts, ErrorDisplay, StatusIcon, Badge, SuccessCheck and MetricCard",
+   "claim": "Resolved hex values (light | dark) for the status tokens this slice's components use. Computed from the theme files' HSL literals and semantic.css's OKLCH formulas; every value matches ScrapeX/design/tokens.css. warning-200 #fefbf5 | #291900: Alert warning fill, warning toast fill, ErrorDisplay band; also the glyph colour on warning tiles. warning-400 #ffe3a2 | #4a2900: Alert warning border. warning-500 #f3ba63 | #693f05: warning toast border, ErrorDisplay band border, Badge warning border. warning-600 #dc7b18 | #db8e00: Alert, Admonition and StatusIcon warning tiles, ErrorDisplay message text, Badge warning text. --warning #ca8a10 | #f2af48: ErrorDisplay icon tile. destructive-200 #fffcfc | #1d1412: Alert destructive fill, error toast fill; also the glyph colour on destructive tiles. destructive-400 #fdd8d3 | #541c15: Alert destructive border. destructive-500 #f3b0a2 | #7f2315: error toast border. destructive-600 #ca3214 | #f16a50: destructive icon tiles and the bare StatusIcon critical glyph. --destructive #ab413e | #fa8880: Badge destructive text, MetricCard negative. brand (brand-default) #3fcf8e | #3ecf8e: SuccessCheck, MetricCard positive and sparkline, Admonition success tile (light), LogoLoader. brand-400 #72e3ad (light): Admonition success border and 15% fill. brand-500 #16b674 | #006239: Badge success border, Admonition success border (dark). brand-600 #097c4f | #85e0ba: Badge success text. brand-link #0a844e | #00c573: Admonition success glyph (dark). Alpha fills composited over the card (#ffffff | #181a19): Badge warning bg #faf3e7 | #2e291e; Badge success bg #ecfaf4 | #1c2c25; Badge destructive bg #f7ecec | #2f2523; Badge destructive border (destructive at 30%) #e6c6c5 | #5c3b38; Admonition success bg #eafbf3 (light, brand-400 at 15%) | #1c2c25 (dark, brand at 10%).",
+   "value": "warning 200/400/500/600 #fefbf5/#ffe3a2/#f3ba63/#dc7b18 | #291900/#4a2900/#693f05/#db8e00; destructive 200/400/500/600 #fffcfc/#fdd8d3/#f3b0a2/#ca3214 | #1d1412/#541c15/#7f2315/#f16a50",
+   "source": "packages/ui/build/css/themes/light.css@86c813ec:24-25,41-59; packages/ui/build/css/themes/dark.css@86c813ec:25-43; packages/ui/build/css/source/semantic.css@86c813ec:109-118,139-142,223-226; packages/config/css/theme.css@86c813ec:30-32,62-78; ScrapeX/design/tokens.css:145,171,187,194-214,567,582,587-603",
+   "scope": "platform-agnostic",
+   "notes": "HSL to sRGB via colorsys, x255, rounded half up. OKLCH to sRGB via Ottosson's matrices, checked with oklch(0.627955 0.257683 29.2339) -> #ff0000. Composites are source-over in sRGB with the Tailwind /N alpha. Dark --warning-default (#db8e00) is not what bg-warning paints; bg-warning is the OKLCH --warning."
+  },
+  {
+   "id": "D2-M2-004",
+   "facet": "Display colours",
+   "element": "neutral roles in this slice, and two consequences",
+   "claim": "Neutral roles (light | dark): text-foreground #030303 | #edefee; text-foreground-light #464646 | #bcbdbc; text-foreground-lighter and text-foreground-muted are one token, #696969 | #989a99. bg-surface-75, bg-surface-100 and bg-200 are all --card, #ffffff | #181a19. bg-popover is #ffffff | #1b1d1c. bg-overlay and bg-surface-300 are both --secondary, #ffffff | #1e201f. bg-surface-200 and bg-muted are both --muted (foreground at 2.68% | 3.29%): #f8f8f8 | #1f2120 on the card, #f7f7f7 | #1a1b1b on the page. Alpha borders on the card: border #ebebeb | #282a29; border-strong #dadada | #353636. border-overlay on the overlay is #dbdbdb | #3a3b3a. Consequence 1: the Progress track (bg-surface-300) is the same token as the toast surface (bg-overlay), so SonnerProgress's track is invisible on its toast in both themes. In light it is #ffffff on a #fdfdfd page, so only the bg-foreground fill reads. Consequence 2: the Table header row (bg-200) has the Card's own fill, so inside a Card the header is set apart only by its bottom border and heading-meta text. Row hover (bg-surface-200) and selection (bg-muted) paint the same #f8f8f8 | #1f2120.",
+   "value": "card #ffffff | #181a19; overlay #ffffff | #1e201f; muted on card #f8f8f8 | #1f2120; border on card #ebebeb | #282a29",
+   "source": "packages/ui/build/css/source/semantic.css@86c813ec:70-91,145-194,252-257; packages/ui/build/css/source/compat.css@86c813ec:13-55; packages/ui/build/css/themes/light.css@86c813ec:1-18; packages/ui/build/css/themes/dark.css@86c813ec:1-13; packages/config/css/theme.css@86c813ec:300-320; packages/ui/src/components/shadcn/ui/progress.tsx@86c813ec:14; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:42; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:31,56; ScrapeX/design/tokens.css:110-139,545-565",
+   "scope": "platform-agnostic",
+   "notes": "Computed from the OKLCH inputs. Light card, popover and secondary all clamp at L 1 and are pure white. Every value agrees with ScrapeX/design/tokens.css (bg, surface, surface-raised, text, muted, text-subtle, and the muted, border and accent alphas). The two consequences are derived from token identity, not stated by Supabase."
+  },
+  {
+   "id": "D2-M2-005",
+   "facet": "Admonition",
+   "element": "responsive layout breakpoints in px",
+   "claim": "layout='responsive' switches the Admonition from vertical to horizontal when its own width reaches the @md container size, 28rem (448px), with gap-x-6 (24px). The gap grows to gap-x-8 (32px) at @lg, 32rem (512px). In responsive Admonitions the docs' split-button wrapper turns from w-full to w-auto at @lg (512px). layout='horizontal' instead uses the viewport lg breakpoint (1024px) for its 32px gap. A task pane narrower than 448px therefore always shows the stacked layout.",
+   "value": "@md 448px, @lg 512px",
+   "source": "packages/ui-patterns/src/Admonition/Admonition.tsx@86c813ec:47,61-69,104; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:59,77; packages/config/css/theme.css@86c813ec:359-377",
+   "scope": "platform-agnostic",
+   "notes": "Container sizes are Tailwind v4's --container-md and --container-lg defaults; packages/config defines no --container-* override."
+  },
+  {
+   "id": "D2-M2-006",
+   "facet": "Admonition",
+   "element": "AlertError and NoPermission wording and behaviour",
+   "claim": "AlertError builds its warning Admonition as follows. The title is the subject. The description stacks three parts: first 'Error: ' plus the message (the prefix can be turned off; a message containing '503' is rewritten to '503 Service Temporarily Unavailable'); then, unless turned off, 'Try refreshing your browser, but if the issue persists for more than a few minutes, please reach out to us via support.'; then any children. Its action is a 'Contact support' Button (variant default, w-min) linking to the support form with category DASHBOARD_BUG, the project ref, the subject and the error message. Additional actions go before it; hideContactSupport removes it. The layout is responsive by default and forced to vertical when additional actions exist. NoPermission is a warning Admonition titled 'You need additional permissions to {resourceText}' with the description 'Contact your organization owner or administrator for assistance.'; isFullPage centres it in a max-w-lg (512px) box.",
+   "value": "",
+   "source": "apps/studio/components/ui/AlertError.tsx@86c813ec:24-115; apps/studio/components/ui/NoPermission.tsx@86c813ec:8-26",
+   "scope": "platform-agnostic",
+   "notes": "Complements D2-116; the exact strings are product copy, reusable as a pattern."
+  },
+  {
+   "id": "D2-M2-007",
+   "facet": "MetricCard",
+   "element": "sparkline and tooltip drawing details",
+   "claim": "The sparkline is a Recharts AreaChart filling a w-full h-16 (64px) box, with chart margin top 5px and 0 elsewhere. The Area is type 'step', stroked in hsl(--brand-default) at 1.5px. Its fill is a vertical linear gradient of the brand colour, stop-opacity 0.8 at 5% fading to 0 at 95%, with fillOpacity 0.1 on top. With no data the sparkline renders nothing. The hover tooltip is bg-black/90 with white text, p-2 (8px), rounded-sm (4px) and text-xs: a timestamp line formatted 'MMM D, h' plus am/pm (for example 'Nov 29, 3pm') in text-white/60 (dark: text-foreground-light), then the value with no decimals.",
+   "value": "64px tall; 1.5px step stroke; gradient 0.8 -> 0",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:220-285",
+   "scope": "platform-agnostic",
+   "notes": "D2-152 says only 'a fading gradient'; these are the numbers a GDI+ redraw needs."
+  },
+  {
+   "id": "D2-M2-008",
+   "facet": "Motion basis",
+   "element": "timing of this slice's unqualified transitions",
+   "claim": "Transition utilities in this slice that name no duration or curve run Tailwind 4.2.4's defaults, 150ms with cubic-bezier(0.4, 0, 0.2, 1). That covers the Progress indicator (transition-all), toast description and close-button fades (transition-opacity), TableHead, TableCell and TreeView row colours, MetricCard's card fill, the LoadingLine fade (transition-all), and the Accordion trigger. Explicit durations in the slice: chevrons in Accordion, CollapsibleAlert and TreeView at duration-200 (the curve is still the default), text-link-table-cell at duration-100, and the Loading wrapper's duration-300, which never animates because the opacity change sits on the outer element.",
+   "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "source": "ScrapeX/tests/fixtures/supabase-value-axes.json:106; ScrapeX/design/tokens.css:463-470; packages/ui/src/components/shadcn/ui/progress.tsx@86c813ec:18; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:47,57; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:74,155; packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:28,236; packages/config/typography.css@86c813ec:45; packages/ui/src/components/Loading/Loading.tsx@86c813ec:14-20",
+   "scope": "platform-agnostic",
+   "notes": "Supabase declares no --default-transition-* (motion C-003). The values are Tailwind's at the version Supabase's lockfile pins, as ScrapeX read them from tailwindcss theme.css@v4.2.4; they are not in this checkout."
+  },
+  {
+   "id": "D2-M2-009",
+   "facet": "KeyboardShortcut",
+   "element": "labels as rendered on Windows",
+   "claim": "On a non-Mac platform such as Windows, Meta reads 'Ctrl' and Alt reads 'Alt', so a combination with a word in it is joined with spaces: ['Meta','S'] -> 'Ctrl S', ['Shift','Meta','M'] -> '⇧ Ctrl M', ['Meta','Enter'] -> 'Ctrl ↵', ['Alt','ArrowUp'] -> 'Alt ↑'. All-symbol combinations stay compact: ['Shift','Enter'] -> '⇧↵'. Shift is always the ⇧ glyph, never the word. The Mac rendering of ['Shift','Meta','M'] is '⇧⌘M'.",
+   "value": "'Ctrl S', '⇧ Ctrl M'",
+   "source": "packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:16-52; packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.test.tsx@86c813ec:41-47",
+   "scope": "platform-agnostic",
+   "notes": "Derived by running the code's rules by hand. The test asserts 'Ctrl ↑' for Meta+ArrowUp on Linux. Relevant because Xadd-in runs only on Windows."
+  },
+  {
+   "id": "D2-M2-010",
+   "facet": "Badge",
+   "element": "rendered heights of Badge and KeyboardShortcut chips",
+   "claim": "A Badge box is 17px tall: a 9px line (text-[9px] leading-none) + 2 x 3px padding + 2 x 1px border. The secondary variant sets border-transparent but no border width, so it has no border and is 15px tall; its width is also 2px narrower. The width is the uppercase text at 0.07em tracking + 2 x 5.5px + 2px border. A KeyboardShortcut pill is 19px tall: an 11px line (leading-none) + 2 x 3px + 2 x 1px border, with 5px side padding and a 4px radius. The inline variant has no box (leading inherit, no padding or border).",
+   "value": "Badge 17px (secondary 15px); KBD pill 19px",
+   "source": "packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:7-17; packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:56-61; ScrapeX/tests/fixtures/supabase-value-axes.json:86",
+   "scope": "platform-agnostic",
+   "notes": "Derived arithmetic; leading-none is line-height 1 (Tailwind 4.2.4, per the ScrapeX fixture)."
+  }
+ ],
+ "silent_overturned": [
+  "Tailwind default theme values and tw-animate-css class definitions: the packages are not in the checkout, so px conversions rely on Tailwind v4 defaults."
+ ]
+}

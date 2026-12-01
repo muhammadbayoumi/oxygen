@@ -1,0 +1,910 @@
+{
+"slice": [
+76,
+151
+],
+"gathered_summary": "Supabase's visual foundations at 86c813ec, taken only from files in the sparse checkout. All hex values are computed (method in B-001); none are quoted from the source.\n\n1. **Colour system.** It is no longer the Figma-exported HSL token set. It is a shadcn-style semantic system worked out in OKLCH (packages/ui/build/css/source/semantic.css). About 12 inputs per theme drive it (themes/light.css, dark.css).\n   - compat.css maps the old names onto it: foreground-light, bg-surface-100, border-strong and the rest.\n   - Only brand, warning, destructive and the purple 'secondary' remain as per-theme HSL steps.\n   - The 15-hue Radix palette lives in packages/config/css/colors.css.\n\n2. **Several documented tiers now give the same colour.**\n   - foreground-lighter and foreground-muted are one token.\n   - border, border-muted, border-secondary, border-alternative and border-button are one token.\n   - border-strong is the same as border-control.\n   - bg, bg-studio and bg-alternative all resolve to --background.\n   - In light mode, card, popover and secondary go past L=1, are clamped, and become #ffffff.\n   - Main values, light / dark:\n     - background #fdfdfd / #131413\n     - foreground #030303 / #edefee\n     - foreground-light #464646 / #bcbdbc\n     - foreground-lighter #696969 / #989a99\n     - primary #45cd8e in both\n     - brand #3fcf8e / #3ecf8e\n     - brand-link #0a844e / #00c573\n     - focus ring = primary at 55%\n\n3. **Themes.** classic-dark is a third, greener dark theme. Studio imports it, and the code labels it 'Deep Dark'. faux-classic-dark claims to follow dark: its steps match dark.css but its neutrals do not, and no file imports it.\n\n4. **Typography.** The token is --font-sans: Circular, custom-font, Helvetica Neue, Helvetica, Arial, sans-serif.\n   - Studio ships Inter for body text, Manrope for headings and Source Code Pro for mono.\n   - Studio overrides Tailwind's sizes: sm 13, base 15, lg 16, xl 18, 2xl 22px. Body weight is 450.\n   - Headings use the typography.css shorthands, and Studio forces them to weight 600.\n   - The docs say nothing about fonts. No line-height or letter-spacing tokens exist.\n\n5. **Spacing, radius, shadows, breakpoints, z-index.** These are Tailwind v4 defaults, which are not vendored in the checkout. The only overrides are:\n   - --spacing-content 21px\n   - --spacing-card 1rem\n   - --radius-panel 6px\n   - --breakpoint-xs 480px\n   - a --radius-md fallback of 0.375rem\n\n   All floating layers use z-50.\n\n6. **Focus.** One shared ring, focus-ring: ring-2, ring-offset-2, colour --ring. Dense rows use focus-inset instead: a 2px outline at -2px offset.\n\n7. **Icons.** Lucide for UI icons. Custom icons default to 24px with stroke 1.5. The doc examples use 16px with stroke 1.\n\nMany doc statements no longer match the code; they are listed in open_questions.",
+"verifier_summary": "Slice 2 (B-077..B-151, 75 facts) re-read line by line at 86c813ec: 68 confirmed, 7 corrected, 0 refuted, 9 missed. Every hex and WCAG ratio was recomputed from semantic.css, compat.css and the theme files (OKLCH to sRGB with Ottosson's matrices and clipping, HSL via colorsys, round half up, gamma-sRGB compositing) and all match the gathered values. ScrapeX/design/tokens.css agrees everywhere except the dark focus composite: ScrapeX ships #2f7a57, the gatherer #2e7a57. The Supabase expression oklch(from var(--primary) l c h / 55%) over the dark --background gives R = 46.36, so #2e7a57 (3.55:1) stands; ScrapeX's value comes from blending already-rounded 8-bit channels at an exact 0.55 alpha (46.5 rounds up). Corrections: B-082 (text-link sets foreground-light, it does not inherit it), B-086 (article headings set only top and bottom margins), B-087 (line-height and letter-spacing literals go well beyond the 'only' lists; Badge carries tracking-[0.07em]; Studio's size overrides keep Tailwind's paired line-heights), B-114 (the NavigationMenu viewport is not z-50; button.mdx states z-10 rules), B-127 (862 files import lucide-react, not 856), B-145 (two 'consider' suggestions were stated as rules), B-149 (Studio reactflow.css and the shadcn Accordion also handle reduced motion; accessibility.mdx does have a motion rule). Missed facts add what a WinForms build needs: the 4px spacing step as evidenced inside the checkout, tap-target enlargement figures, the full opacity ladder, Button's undefined font-regular, glyph sizes inside primitives, the contrast of every border tier, every radius number, Sidebar widths, and Studio grid controls that drop focus. Three silent entries are overturned because the checkout does hold values: line-height and letter-spacing (now in corrected B-087) and radius (now B-M2-007). Tailwind's default theme numbers (radius scale, shadows, text-xs, leading/tracking, ring widths) remain absent from the checkout.",
+"facts": [
+{
+"id": "B-077",
+"facet": "typography",
+"element": "Studio type scale ('font sizing and weights optimized for Inter')",
+"claim": "Studio overrides Tailwind's --text-* sizes (px at a 16px root). text-xs is not overridden, so its size is Tailwind's default (not in the checkout).",
+"value": "text-sm 0.8125rem (13px); text-base 0.9375rem (15px); text-lg 1rem (16px); text-xl 1.125rem (18px); text-2xl 1.375rem (22px); text-3xl 1.75rem (28px); text-4xl 2.125rem (34px); text-5xl 2.875rem (46px); text-6xl 3.625rem (58px); text-7xl 4.375rem (70px); text-8xl 5.875rem (94px); text-9xl 7.875rem (126px); --text-grid 13px",
+"source": "apps/studio/styles/globals.css@86c813ec:14-15,55-67",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-078",
+"facet": "typography",
+"element": "Body weight and rendering",
+"claim": "Normal weight is 450, applied to the page root, with antialiased smoothing.",
+"value": "--font-weight-normal: 450; html, body, #__next, .main { font-weight: 450; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; bg-dash-sidebar; text-foreground }",
+"source": "apps/studio/styles/globals.css@86c813ec:68,194-205",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-079",
+"facet": "typography",
+"element": "Typography shorthands (packages/config/typography.css)",
+"claim": "Reusable heading/text utilities composed from Tailwind classes.",
+"value": "heading-title = scroll-m-20 text-2xl tracking-tight; heading-section = scroll-m-20 text-xl; heading-subSection = scroll-m-20 text-base; heading-default = scroll-m-20 text-sm font-medium; heading-compact = scroll-m-20 text-xs font-medium; heading-meta = text-xs font-mono uppercase tracking-wider font-medium; text-default = text-base; text-subTitle = text-lg; text-compact = text-xs",
+"source": "packages/config/typography.css@86c813ec:1-37",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-080",
+"facet": "typography",
+"element": "Element defaults (@layer base)",
+"claim": "typography.css maps elements to the shorthands. It is imported by apps/studio/styles/globals.css:3; tailwind.config.css does not import it.",
+"value": "body text-default; h1 heading-title; h2 heading-section; h3 heading-subSection; h4 & h5 heading-default; h6 heading-compact; small text-compact; strong font-medium",
+"source": "packages/config/typography.css@86c813ec:53-81; apps/studio/styles/globals.css@86c813ec:3",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-081",
+"facet": "typography",
+"element": "Effective Studio scale (combined)",
+"claim": "Combining B-077..B-080: the unlayered rule h1..h6 { @apply font-semibold } outranks typography.css's base-layer heading weights (cascade-layer precedence), so Studio headings render 600 including h4/h5, whose heading-default says font-medium; likewise the unlayered '.prose strong, strong, b { font-bold }' overrides typography.css's strong font-medium.",
+"value": "h1 22px tracking-tight; h2 18px; h3 15px; h4/h5 13px; h6 text-xs; body 15px weight 450; small text-xs; headings Manrope 600; strong/b 700",
+"source": "apps/studio/styles/globals.css@86c813ec:222-229,462-466; packages/config/typography.css@86c813ec:14-20,53-81",
+"notes": "Inference from CSS cascade layers (unlayered beats layered), not a sentence in the source.",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-082",
+"facet": "typography",
+"element": "Link shorthands (text-link, text-link-table-cell)",
+"claim": "text-link sets the light text tier explicitly (text-foreground-light; the link colour is not inherited from the parent), underlines it with an inherited decoration colour at underline-offset-4, and turns text and underline to foreground on hover with transition-colors. text-link-table-cell truncates, with a faint underline (foreground-muted at 50%) that becomes foreground-lighter at 80% on hover, transition-colors duration-100. (Prose links are the ones that inherit: typography.config.js a { color: inherit }.)",
+"value": "text-link: text-foreground-light underline underline-offset-4 decoration-inherit hover:decoration-foreground transition-colors hover:text-foreground | text-link-table-cell: truncate cursor-pointer underline underline-offset-4 decoration-foreground-muted/50 hover:decoration-foreground-lighter/80 transition-colors duration-100",
+"source": "packages/config/typography.css@86c813ec:39-46; packages/config/typography.config.js@86c813ec:127-143",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "typography.css:41 applies text-foreground-light directly, so 'inherit the light text tier' misdescribes it; only the underline colour is inherited (decoration-inherit). The inheriting link is the prose a rule (typography.config.js:133-134, 'inherit body color'). Value re-read and unchanged."
+},
+{
+"id": "B-083",
+"facet": "typography",
+"element": "text-code-inline",
+"claim": "Docs: apply to a code element for inline code or similar custom inline content.",
+"value": "break-all text-xs tracking-tight bg-surface-200 border border-muted rounded-md px-1 py-0.5 text-foreground font-medium",
+"source": "packages/config/typography.css@86c813ec:48-51; apps/design-system/content/docs/typography.mdx@86c813ec:14",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-084",
+"facet": "typography",
+"element": "text-brand-link",
+"claim": "Docs: 'Supabase green text that meets contrast requirements in light and dark modes'. Computed: 4.67:1 on light --background (4.75:1 on white), 8.12:1 on dark --background; by contrast text-brand (#3fcf8e) is only 1.96:1 on light --background.",
+"value": "light hsl(153.4deg 86.5% 27.8%) = #0a844e; dark hsl(155deg 100% 38.6%) = #00c573; classic-dark #3ecf8e",
+"source": "apps/design-system/content/docs/typography.mdx@86c813ec:15; packages/config/css/theme.css@86c813ec:78; packages/ui/build/css/themes/light.css@86c813ec:41; packages/ui/build/css/themes/dark.css@86c813ec:25",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-085",
+"facet": "typography",
+"element": "Typography doc source pointer",
+"claim": "typography.mdx says the shorthands are composed of Tailwind utilities and points to apps/studio/styles/typography.scss; no such file exists at the pin (the shorthands live in packages/config/typography.css).",
+"value": "stale path: apps/studio/styles/typography.scss",
+"source": "apps/design-system/content/docs/typography.mdx@86c813ec:6-8",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-086",
+"facet": "typography",
+"element": "Prose overrides (@tailwindcss/typography: prose, prose-toc, prose-docs)",
+"claim": "Long-form content uses the light text tier for body, default for headings, and normal heading weight.",
+"value": "body/lead/bold/counters/quotes var(--foreground-light) (prose links too; prose-docs links inherit); headings & code var(--foreground-default); bullets & pre-code var(--foreground-muted); captions var(--border-strong); hr/quote/th borders surface-300; pre-bg surface-200; h1-h6 weight 400 (prose-docs h1-h5); h4 1.15em; h5 colour scale-1200; article h2-h6 margin-top 2em and margin-bottom 1em (side margins not set); p 400; strong 500; code 400, padding 0.2rem 0.4rem, bg surface-200, 1px solid surface-300, radius var(--radius-lg); a colour inherit, underline 1px, offset 2px, padding-bottom 2px, weight 400, transition all 0.18s ease, hover foreground-default; ul markers 0.5rem x 0.125rem bars at top 0.75rem / left -1rem, radius 0.25rem, border-strong; ol counters 1.2rem boxes, 12px, radius 0.25rem, surface-100 + 1px border-default, foreground-muted; img 1px border-muted radius 4px; figcaption Office Code Pro foreground-muted; toc links 0.8rem foreground-light (nested foreground-lighter), hover foreground-default",
+"source": "packages/config/typography.config.js@86c813ec:16-230",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "typography.config.js:54-57 sets only marginTop '2em' and marginBottom '1em' on article h2-h6; the gathered shorthand 'margin 2em 0 1em' would also zero the side margins, which the source does not do. Added the caption colour (:33), the prose-docs link and heading differences (:204, :228), and the bar/counter radius and link padding (:76, :97, :130). Every other value re-read and confirmed."
+},
+{
+"id": "B-087",
+"facet": "typography",
+"element": "Line height and letter-spacing",
+"claim": "No line-height or letter-spacing tokens exist anywhere in the checkout (no --leading-*, --tracking-* or --text-*--line-height), and no design-system doc mentions either. So Studio's --text-* overrides (B-077) change sizes only: each step keeps Tailwind's default paired line-height, which is not vendored. Literal values do exist. Line-height: Studio .form-group leading-5 and .billing-input-fixed leading-tight; grid header line-height var(--header-row-height), grid cells inherit; shadcn primitives use leading-none (Badge, Label, Dialog title, Chart tooltip row), leading-snug (Field content, label, title), leading-normal (Field description, Form label) and leading-5 (Breadcrumb item); plain CSS line-heights in packages/config/code-hike.css (19px, 1.2rem, 1.4em, 24px) and in Studio's code.css, markdown-preview.css and stripe.css. Letter-spacing: tracking-tight (heading-title, text-code-inline), tracking-wider (heading-meta, Select label, Command group heading), tracking-widest (keyboard-shortcut hints in DropdownMenu, ContextMenu, Menubar, Command), one literal tracking-[0.07em] on Badge (text-[9px] uppercase font-medium leading-none), and letter-spacing: 0 in code-hike.css. The numbers behind the leading-* and tracking-* utility names are Tailwind defaults, not vendored.",
+"value": "no tokens, no doc rule | literals: Badge tracking-[0.07em]; code-hike line-height 19px / 1.2rem / 1.4em / 24px and letter-spacing 0 | utilities leading-none / -snug / -normal / -tight / -5 and tracking-tight / -wider / -widest resolve to Tailwind defaults (not in checkout)",
+"source": "packages/config/typography.css@86c813ec:2-24,50; apps/studio/styles/ui.css@86c813ec:24; apps/studio/styles/globals.css@86c813ec:55-68,297; apps/studio/styles/grid.css@86c813ec:22,130-133; packages/config/code-hike.css@86c813ec:109-111,188-189,250,292; packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:7; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:175; packages/ui/src/components/shadcn/ui/chart.tsx@86c813ec:215; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:96,107,122,135; packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:107; packages/ui/src/components/shadcn/ui/breadcrumb.tsx@86c813ec:34; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:141; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:126,166; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:186; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:166; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:197",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "The gathered 'only literal uses' and 'tracking appears only as' lists are wrong: globals.css:297 has leading-tight; code-hike.css, code.css:106, markdown-preview.css and stripe.css:69 declare line-heights; packages/ui/src/components/shadcn/ui alone has leading-none x4, leading-snug x3, leading-normal x2, leading-5 x1 and tracking-widest x4, tracking-wider x2, tracking-[0.07em] x1. grep for --leading, --tracking and --text-*--line-height finds nothing, and grep of apps/design-system/content/docs for line-height/leading-/letter-spacing/tracking- finds nothing."
+},
+{
+"id": "B-088",
+"facet": "spacing",
+"element": "Spacing scale",
+"claim": "Tailwind v4 default, not custom: packages/config defines no --spacing base, only --spacing-content and --spacing-card, and custom utilities multiply var(--spacing) (shimmer-spread, hit-area). Tailwind v4 is evidenced by @tailwindcss/postcss ^4.2.4, @import 'tailwindcss' and @theme blocks; tailwindcss itself is 'catalog:' and its default theme is not in the sparse checkout.",
+"value": "Tailwind default --spacing (base value not in checkout); overrides --spacing-content 21px, --spacing-card var(--card-padding-x)",
+"source": "packages/config/css/theme.css@86c813ec:373-374; packages/config/css/utilities.css@86c813ec:167-170; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-40; packages/config/package.json@86c813ec:15-16; packages/config/tailwind.config.css@86c813ec:1",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-089",
+"facet": "spacing",
+"element": "--spacing-content",
+"claim": "Custom spacing token (generates p-content, px-content, gap-content…, used in Studio components).",
+"value": "21px",
+"source": "packages/config/css/theme.css@86c813ec:373",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-090",
+"facet": "spacing",
+"element": "Card padding (--spacing-card, --card-padding-x)",
+"claim": "Card header/content/footer use py-4 and px-(--card-padding-x); header border-b; content border-b last:border-none.",
+"value": "--spacing-card = var(--card-padding-x) = var(--padding-x-sm) = 1rem (/* px-4 */); --card-padding-x-md = var(--padding-x-md) = 1.5rem (/* px-6 */)",
+"source": "packages/config/css/theme.css@86c813ec:374; packages/ui/build/css/source/global.css@86c813ec:129-132; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:23,49,60",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-091",
+"facet": "spacing",
+"element": "Figma spacing/sizing tokens in global.css",
+"claim": "Defined but unreferenced outside global.css in the sparse checkout (only --card-padding-x / --padding-x-* are used).",
+"value": "--spacing-scale 2px; --spacing-xs 4px; sm 8px; md 16px; lg 32px; xl 64px; --sizing-scale 1.5px; --sizing-xs 4px; sm 6px; md 9px; lg 13.5px; xl 20.25px; --panel 2px; --panel2 4px; --xxl 128px; --datatable-rowheight 28px; --datatable-headericon 16px; --options-icon 18px; --input-sm-height 28px; --content-width-screen-xl 1128px",
+"source": "packages/ui/build/css/source/global.css@86c813ec:102-139",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-092",
+"facet": "spacing",
+"element": "Studio layout constants",
+"claim": "Fixed dimensions declared in Studio styles.",
+"value": "--header-height 3rem; .settings-container mx-auto max-w-4xl xl:max-w-6xl; data-grid cell padding-inline 0.5rem; legacy .form-group inputs px-4 py-2",
+"source": "apps/studio/styles/globals.css@86c813ec:159,268-272,403-405; apps/studio/styles/grid.css@86c813ec:18",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-093",
+"facet": "spacing",
+"element": "hit-area utilities",
+"claim": "Enlarge a control's click target without changing layout, via an absolutely positioned ::before inset by negative --spacing multiples (hit-area-N, -x-, -y-, -l/-r/-t/-b-); hit-area-debug outlines it.",
+"value": "--hit-area-*: --spacing(--value(number) * -1)",
+"source": "packages/config/tailwind-plugins/hit-area.css@86c813ec:1-144",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-094",
+"facet": "radius",
+"element": "--radius-panel",
+"claim": "Only custom radius token (rounded-panel).",
+"value": "6px",
+"source": "packages/config/css/theme.css@86c813ec:372",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-095",
+"facet": "radius",
+"element": "--radius-md (rounded-md)",
+"claim": "The only Tailwind radius number stated in the checkout: focus-inset uses var(--radius-md, 0.375rem). The rest of Tailwind's radius scale (xs, sm, lg, xl, …) is neither defined nor vendored.",
+"value": "0.375rem (fallback)",
+"source": "packages/config/css/utilities.css@86c813ec:206; apps/design-system/content/docs/accessibility.mdx@86c813ec:67",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-096",
+"facet": "radius",
+"element": "Figma radius tokens (--borderradius-*)",
+"claim": "Defined in global.css, unreferenced elsewhere in the sparse checkout.",
+"value": "xs 2px; sm 4px; lg 8px; xl 16px; tableheader 4px",
+"source": "packages/ui/build/css/source/global.css@86c813ec:114-118",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-097",
+"facet": "radius",
+"element": "Radius in components",
+"claim": "rounded-md is the working default; Card and Dialog are rounded-lg. Tally counted by me over packages/ui/src/components/shadcn/ui/*.tsx.",
+"value": "rounded-md: Button, Input, Textarea, Select trigger/content, Popover, DropdownMenu, Tooltip, HoverCard, ContextMenu, Menubar, text-code-inline; Card rounded-lg; Dialog content sm:rounded-lg; Button rounded prop = rounded-full; prose code var(--radius-lg), prose images 4px | tally: rounded-md 43, rounded-xs 18, rounded-full 14, rounded-lg 6, rounded-sm 2, rounded-xl 1",
+"source": "packages/ui/src/components/Button/Button.tsx@86c813ec:22,110-112; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:72; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14; packages/config/typography.config.js@86c813ec:108-126",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-098",
+"facet": "border",
+"element": "Border widths",
+"claim": "Width tokens exist only in global.css (unreferenced); components use Tailwind's border (1-unit width from Tailwind defaults, not vendored) plus a few literal widths.",
+"value": "Figma: --borderwidth-none 0, xs 1px, sm 2px, md 4px, lg 8px | in use: explicit 1px in prose and the grid selection ring; 2px focus outline; 2px inset bars on grid added/deleted rows; border-4 on the checked grid header checkbox; border-dashed on the dashed Button",
+"source": "packages/ui/build/css/source/global.css@86c813ec:119-123; packages/config/typography.config.js@86c813ec:99,109,114,118,124; apps/studio/styles/grid.css@86c813ec:39,68,89,156; packages/config/css/utilities.css@86c813ec:203; packages/ui/src/components/Button/Button.tsx@86c813ec:57-63",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-099",
+"facet": "border",
+"element": "Default border colour",
+"claim": "Studio's base layer makes a bare border paint the --border token.",
+"value": "*, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--border-default, currentColor) }",
+"source": "apps/studio/styles/globals.css@86c813ec:184-192",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-100",
+"facet": "border",
+"element": "Border utility namespaces",
+"claim": "--border-color-* entries generate border-only utilities; --color-border-* entries generate the colour for every utility (bg-border-overlay, text-border-muted…), which 'should be discouraged and deprecated'.",
+"value": "border-default, -overlay, -muted, -control, -strong, -stronger, -control-hover, -secondary, -alternative, -button, -button-hover",
+"source": "packages/config/css/theme.css@86c813ec:322-350",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-101",
+"facet": "usage-rule",
+"element": "Border tiers (documented) and what they resolve to",
+"claim": "At the pin, 'alternative' is not inverted, and 'strong' (documented for hover/focus) is the resting control border; hover chrome moved to border-control-hover (Input hover:border-control-hover; default Button border-strong -> hover:border-control-hover).",
+"value": "doc: DEFAULT 'Default border'; secondary 'Secondary border'; alternative 'Alternative border (inverted)'; overlay 'Overlays, Dropdowns, Popovers'; control 'Inputs, Radios, Checkboxes'; strong 'Hover, Focus'; stronger 'Highlighted border'; button 'Button default border'; button-hover 'Button default border hover' | pin: default = secondary = alternative = button = muted = --border (alpha light 8.1% / dark 7.5%); overlay 14.4% / 13.4%; control = strong = --input 14.6% / 13.5%; stronger = button-hover 18.8% / 17.4%; control-hover 29.8% / 28.0%",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:136-156; packages/ui/build/css/source/compat.css@86c813ec:42-55; packages/ui/build/css/source/semantic.css@86c813ec:252-265; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14; packages/ui/src/components/Button/Button.tsx@86c813ec:38-44",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-102",
+"facet": "elevation",
+"element": "Resolved elevation steps (computed)",
+"claim": "Light mode has ~0.005 L of headroom between canvas and white, so every elevated surface is white and depth comes from borders/shadows.",
+"value": "light: background #fdfdfd -> card, popover, secondary all #ffffff (L 1.019 / 1.031 / 1.043 clamp to 1) | dark: #131413 -> card #181a19 -> popover #1b1d1c -> secondary #1e201f | classic-dark: #151816 -> #1c1f1d -> #1f2321 -> #232724",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:7-14; packages/ui/build/css/source/semantic.css@86c813ec:156-174 (computed)",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-103",
+"facet": "elevation",
+"element": "Shadows",
+"claim": "No --shadow-* tokens exist in the checkout; shadow geometry comes from Tailwind defaults (not vendored). Docs are silent on shadows. Component usage (tally counted over shadcn/ui).",
+"value": "Card shadow-xs; Dialog & AlertDialog content shadow-md dark:shadow-xs; DropdownMenuContent shadow-md; DropdownMenuSubContent shadow-lg; Popover, HoverCard, Tooltip, Select content, ContextMenu, Menubar shadow-md; Sheet content shadow-lg; Studio legacy inputs shadow-xs | tally shadow-md 12, shadow-lg 6, shadow-xs 5, shadow-sm 2, shadow-xl 1",
+"source": "packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:67; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:124; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:110; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:63; apps/studio/styles/globals.css@86c813ec:259",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-104",
+"facet": "elevation",
+"element": "highlight / subhighlight utilities",
+"claim": "1px inset top/bottom edge highlights; both marked 'may be unused'.",
+"value": "highlight-<color>: box-shadow inset 0 1px 0 0 <color>; subhighlight-<color>: inset 0 -1px 0 0 <color>",
+"source": "packages/config/css/utilities.css@86c813ec:49-60",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-105",
+"facet": "opacity",
+"element": "Overlay scrims",
+"claim": "Modal backdrops are translucent black or the alternative background with a slight blur.",
+"value": "Dialog/AlertDialog overlay bg-black/40 backdrop-blur-xs; Sheet overlay bg-alternative/90 backdrop-blur-xs; Drawer overlay bg-black/50; fadeInOverlayBg keyframes end at opacity 0.75 ('may be unused'); Studio image-zoom overlay bg-background at opacity 0.8",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:55; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:53; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32; packages/config/css/animations.css@86c813ec:24-27,128-144; apps/studio/styles/globals.css@86c813ec:445-448",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-106",
+"facet": "usage-rule",
+"element": "Overlays vs dialogs",
+"claim": "color-usage.mdx: use bg-overlay for overlays; not to be confused with Dialogs, which use the same app background colour as the site. Implementation matches: Dialog content bg-dash-sidebar (= --background); Popover & DropdownMenu bg-overlay + border-overlay; Select, HoverCard, ContextMenu, Menubar bg-overlay + border; Tooltip bg-alternative (= --background); Sheet bg-popover.",
+"value": "overlay surfaces = bg-overlay (= --secondary: light #ffffff, dark #1e201f); dialogs = app background",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:58-61; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:73; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:87; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:63",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-107",
+"facet": "focus",
+"element": "focus-ring utility",
+"claim": "Canonical keyboard focus for buttons, inputs and most controls: outline-hidden always on (no browser outline on mouse click); a ring only on :focus-visible, in --ring with an offset in --background. The px meaning of ring-2 / ring-offset-2 is Tailwind's (not in the checkout).",
+"value": "outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background | ring #45cd8e8c; offset light #fdfdfd / dark #131413",
+"source": "packages/config/css/utilities.css@86c813ec:184-198; apps/design-system/content/docs/accessibility.mdx@86c813ec:28-55,71",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-108",
+"facet": "focus",
+"element": "focus-inset utility",
+"claim": "For dense/flush surfaces such as interactive <tr>: uses outline, because ring is box-shadow and browsers often skip it on display:table-row (notably Safari). Never pair with outline-hidden (which sets outline-style none).",
+"value": ":focus-visible { outline-style: solid; outline-width: 2px; outline-offset: -2px; outline-color: var(--ring); border-radius: var(--radius-md, 0.375rem) }",
+"source": "packages/config/css/utilities.css@86c813ec:189-208; apps/design-system/content/docs/accessibility.mdx@86c813ec:57-69",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-109",
+"facet": "focus",
+"element": "Focus rules",
+"claim": "One shared focus ring so users recognise the state instantly; rules as listed.",
+"value": "prefer :focus-visible over :focus; never outline-none/outline-hidden without a ring or outline replacement; always the shared colour (ring-ring / outline-ring): primary/danger/warning variants do not change focus colour; do not animate the focus indicator (avoid transition-all / transition, prefer transition-colors); prefer focus-ring / focus-inset over copied class stacks; on interactive <tr> use focus-inset only; when a parent shows the ring (group / :has()), keep explicit group-focus-visible:ring-* / has-[…]:focus-visible:ring-* stacks",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:28,73-82",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-110",
+"facet": "focus",
+"element": "Components with focus built in",
+"claim": "Button has focus, tabIndex and the shared ring built in (its base classes include focus-ring and transition-colors). An explicit tabIndex default is also baked into Checkbox, Switch, Select Trigger, Toggle, Accordion Trigger, Collapsible Trigger, Dropdown Menu Trigger, Popover Trigger, Dialog Trigger, Sheet Trigger, Alert Dialog Trigger, Sidebar Menu and action buttons. Bespoke interactive elements (e.g. TableRow) must add tabIndex, key handlers and focus-inset manually.",
+"value": "Button base: rounded-md transition-colors focus-ring border",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:84-105; packages/ui/src/components/Button/Button.tsx@86c813ec:14-26",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-111",
+"facet": "focus",
+"element": "Input focus and invalid states",
+"claim": "Inputs strengthen their border on focus as well as showing the ring. Studio's legacy input.is-invalid recolours the ring (focus-visible:ring-destructive), contrary to accessibility.mdx's 'Variants … do not change focus colour'.",
+"value": "Input/Textarea: focus:border-control-hover + focus-ring; invalid: bg-destructive-200 border-destructive-400, hover/focus border-destructive | Studio .form-group inputs: rounded-md shadow-xs border-strong bg-studio focus-ring ('over legacy green box-shadow'); input.is-invalid: bg-red-100 border-red-700 focus-ring focus-visible:ring-destructive",
+"source": "packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14-16; packages/ui/src/components/shadcn/ui/textarea.tsx@86c813ec:12; apps/studio/styles/globals.css@86c813ec:236-266,281-286; apps/design-system/content/docs/accessibility.mdx@86c813ec:77",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-112",
+"facet": "focus",
+"element": "Ring visibility (computed)",
+"claim": "Computed observation; no source states a target ratio for the focus indicator.",
+"value": "ring composited over background: light #98e3c0 = 1.47:1 vs #fdfdfd; dark #2e7a57 = 3.55:1 vs #131413; classic-dark #2f7c58 = 3.53:1 vs #151816",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:266 (computed)",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-113",
+"facet": "breakpoint",
+"element": "Breakpoints",
+"claim": "Only one breakpoint is added; the rest are Tailwind defaults (not vendored). Components use sm/md/lg/xl.",
+"value": "--breakpoint-xs: 480px | Dialog sizes tiny sm:max-w-xs, small sm:max-w-sm, medium sm:max-w-lg, large md:max-w-xl, xlarge md:max-w-3xl, xxlarge md:max-w-6xl, xxxlarge md:max-w-7xl; non-centred dialog offsets sm:pt-12 md:pt-20 lg:pt-32 xl:pt-40; Studio .settings-container xl:max-w-6xl; --width-listbox 320px; Figma --content-width-screen-xl 1128px (unreferenced)",
+"source": "packages/config/css/theme.css@86c813ec:370-371; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:57,77-84; apps/studio/styles/globals.css@86c813ec:403-405; packages/ui/build/css/source/global.css@86c813ec:139",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-114",
+"facet": "z-index",
+"element": "Layering in components",
+"claim": "No z-index tokens or scale exist in the checkout. Every portalled floating layer sits at z-50; the NavigationMenu viewport is not portalled: it is an absolutely positioned panel under its root, stacked by the root's z-10. Local stacking uses small numbers. The docs have no scale but do state one z-index rule: in a split button the primary half takes hover:z-10 and both halves focus-visible:z-10, so the shared 1px border and the focus ring stack above the neighbour.",
+"value": "z-50: Dialog overlay & content, AlertDialog, Sheet portal/overlay/content, Drawer overlay & content, Popover, DropdownMenu (+sub), ContextMenu, HoverCard, Menubar, Select content, Tooltip | z-20: Sidebar rail, Calendar focus-within | z-10: Sidebar container, NavigationMenu root, Resizable handle, active InputOTP slot | z-5: Calendar | z-1: NavigationMenu indicator | NavigationMenu viewport: no z-index of its own (inside root z-10) | docs: split button hover:z-10, focus-visible:z-10",
+"source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:56,67; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:98,113,124; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:27,53,63; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32,51; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:110; packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:236,300; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:54,62,74; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:23,110; packages/ui/src/components/shadcn/ui/resizable.tsx@86c813ec:107; packages/ui/src/components/shadcn/ui/input-otp.tsx@86c813ec:42; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:86-96; apps/design-system/content/docs/components/button.mdx@86c813ec:132-136",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "navigation-menu.tsx:89-93: the viewport is 'absolute left-0 top-full' with shadow-lg and no z-50, inside the root's 'relative z-10' (:23), so 'every floating layer sits at z-50' is too broad. button.mdx:134 and :136 prescribe hover:z-10 and focus-visible:z-10, so the docs are not silent on z-index. Every z-* in shadcn/ui re-listed and matches the gathered list."
+},
+{
+"id": "B-115",
+"facet": "z-index",
+"element": "Studio z-index overrides",
+"claim": "Studio lifts Radix portals to near the maximum int and pins popper wrappers to z-50 (marked 'to do: remove').",
+"value": "div[data-radix-portal]:not(.portal--toast) { z-index: 2147483646 !important }; [data-radix-popper-content-wrapper] { z-50! }; grid @supports-not fallback z-index 0, and z-index 1 at grid.css:269",
+"source": "apps/studio/styles/globals.css@86c813ec:341-343,398-401; apps/studio/styles/grid.css@86c813ec:106-111,269",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-116",
+"facet": "opacity",
+"element": "Opacity modifiers on colour tokens",
+"claim": "tailwind-classes.mdx: every theme colour supports opacity rules (example bg-surface-300/90, /80, /75, /50), 'generated using Tailwind opacity, like hsl(--background-default) / var(--tw-bg-opacity)'. At the pin semantic tokens are complete OKLCH colours in @theme inline, so the stated mechanism is outdated; the modifier syntax is still used (e.g. text-foreground-lighter/75).",
+"value": "/90 /80 /75 /50 examples",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:68-81; packages/config/css/theme.css@86c813ec:1-9; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:141",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-117",
+"facet": "opacity",
+"element": "Disabled and dimming conventions",
+"claim": "Disabled controls drop to 50% opacity; Input instead dims its text.",
+"value": "Button disabled: opacity-50 cursor-not-allowed pointer-events-none; Select trigger & Textarea disabled:opacity-50; Input disabled: text-foreground-muted; Button overlay base: bg-background opacity-50; grid row edit action opacity-0 -> 100 on row hover",
+"source": "packages/ui/src/components/Button/Button.tsx@86c813ec:103-109; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:50; packages/ui/src/components/shadcn/ui/textarea.tsx@86c813ec:12; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:15; apps/studio/styles/grid.css@86c813ec:178-187",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-118",
+"facet": "opacity",
+"element": "Alpha values baked into tokens and styles",
+"claim": "Recurring alpha levels in the foundations.",
+"value": "status borders 30%; --ring 55%; --field 1.5% light / 12% dark; --control-raised 65% of muted alpha; muted/accent/tertiary per B-008; grid dirty 0.75, added/deleted 0.3 (hover 0.5); text-link-table-cell decoration /50 -> /80 on hover; Select group label text-foreground-lighter/75; Studio markdown links opacity-75 -> 100; LoadingLine gradient rgba(255,255,255,0.65) / rgba(33,33,33,0.65); flash-code rgba(63,207,142,0.1)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:218-220,246-250,266; apps/studio/styles/grid.css@86c813ec:49-77; packages/config/typography.css@86c813ec:44-46; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:141; apps/studio/styles/ui.css@86c813ec:405-409; packages/config/css/utilities.css@86c813ec:19-36; packages/config/css/animations.css@86c813ec:255-262",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-119",
+"facet": "icon",
+"element": "UI icon library",
+"claim": "'We rely on Lucide for any standard UI icon needs'; lucide-react is one of the base libraries.",
+"value": "Lucide (lucide-react)",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:22-24; apps/design-system/content/docs/index.mdx@86c813ec:29-33",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-120",
+"facet": "icon",
+"element": "Custom icons package",
+"claim": "Create custom icons only when Lucide lacks one; they are imported from the 'icons' package (packages/icons, not in the sparse checkout).",
+"value": "import { BucketAdd, InsertCode, ReplaceCode } from 'icons'",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:26-46",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-121",
+"facet": "icon",
+"element": "Default icon props",
+"claim": "Defaults come from the source SVG's root attributes and can be intentionally overridden at the call site.",
+"value": "size 24; strokeWidth 1.5 (stroke icons); stroke='none' (fill-only icons)",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:48",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-122",
+"facet": "icon",
+"element": "Custom SVG contract",
+"claim": "Requirements for a new custom icon; the build validates the contract and propagates root attributes as component defaults.",
+"value": "24x24, viewBox 0 0 24 24; stroke='currentColor'; stroke-width 1.5; fill='none'; artwork optically centred, ~18x18 inside the frame; no clipPath / defs / g wrappers, only <path>; shared fill / stroke / stroke-width / stroke-linecap / stroke-linejoin on the root <svg> (good example: round caps and joins); child-level stroke styling rejected; fill-only icons: stroke='none' on root and fill='currentColor' on paths; kebab-case file -> CamelCase component; npm run build:icons, pnpm validate:icons",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:50-135",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-123",
+"facet": "icon",
+"element": "Sizes and stroke widths shown in docs",
+"claim": "Docs show examples but name no required size per context.",
+"value": "ReplaceCode/InsertCode size 16 strokeWidth 1 (text-light); BucketAdd size 24 (text-foreground-muted); MyNewIcon size 16 strokeWidth 1; BucketIcon size 16; ChevronRight size 14; Box size 24 strokeWidth 1.5 (assistant-chat); table icon size 16 text-foreground-muted",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:34-46,76; apps/design-system/content/docs/accessibility.mdx@86c813ec:145-157; apps/design-system/content/docs/fragments/assistant-chat.mdx@86c813ec:17; apps/design-system/content/docs/components/table.mdx@86c813ec:184",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-124",
+"facet": "icon",
+"element": "Icon tint rule",
+"claim": "Tint icons with the same classes as text (e.g. text-foreground-muted). Like text, don't tint icons with text-destructive for destructive actions; the confirmation dialog right after handles the destructive styling.",
+"value": "text-* classes; never text-destructive on destructive-action icons",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:12-20",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-125",
+"facet": "icon",
+"element": "Icon principles",
+"claim": "Three principles for icons.",
+"value": "Paired (accompany text; rarely obvious alone); Clear (legible at small sizes, unembellished, text does the heavy lifting); Consistent (same icons for similar actions)",
+"source": "apps/design-system/content/docs/icons.mdx@86c813ec:6-10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-126",
+"facet": "icon",
+"element": "Legacy IconBase named sizes",
+"claim": "The legacy icon wrapper maps named sizes to px; Button's icon container uses the same px set per button size.",
+"value": "tiny 14, small 18, medium 20, large 20, xlarge 24, xxlarge 30, xxxlarge 42; 21 when neither size nor context size is set; colour/stroke currentColor, fill none; src icons drawn on a 16x16 viewBox",
+"source": "packages/ui/src/components/Icon/IconBase.tsx@86c813ec:42-58,74-112; packages/ui/src/components/Button/Button.tsx@86c813ec:124-134",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-127",
+"facet": "icon",
+"element": "Icon usage in code (count, not a rule)",
+"claim": "Counted by me with grep over apps/studio/components, packages/ui/src and packages/ui-patterns/src in the sparse checkout.",
+"value": "strokeWidth={1.5} 438, {2} 145, {1} 97, {3} 17; size={14} 623, {16} 283, {12} 245, {15} 53, {18} 43, {20} 37, {24} 15; 862 files import lucide-react (856 .tsx + 6 .ts), 43 import 'icons'",
+"source": "computed (grep) over apps/studio/components, packages/ui/src, packages/ui-patterns/src @86c813ec",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "grep -rlE \"from ['\\\"]lucide-react['\\\"]\" over apps/studio/components, packages/ui/src and packages/ui-patterns/src lists 862 files; 856 is the count when only .tsx files are searched. The prop counts (occurrences) were re-run and match exactly."
+},
+{
+"id": "B-128",
+"facet": "icon",
+"element": "Icon accessibility",
+"claim": "Icons that are not strictly images get an accessible name; purely visual aids are hidden from assistive tech, but never on focusable elements.",
+"value": "aria-label on meaningful icons; aria-hidden={true} on purely visual aids; never aria-hidden on focusable elements",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:143-159",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-129",
+"facet": "icon",
+"element": "Figma icon tokens (unreferenced)",
+"claim": "Defined in global.css only.",
+"value": "--icon-xs 12px; --icon-sm 16px; --icon-md 18px; --iconwidth-default 1px",
+"source": "packages/ui/build/css/source/global.css@86c813ec:124-127",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-130",
+"facet": "usage-rule",
+"element": "Use the shorthand colour utilities",
+"claim": "The shorthand utility classes give sensible, contrast-checked defaults; use them whenever possible for accessible text colours and balanced background fills.",
+"value": "prefer text-foreground*, bg-surface-*, border-* shorthands",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:6",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-131",
+"facet": "usage-rule",
+"element": "Accent text colours",
+"claim": "Use accent text colours (e.g. text-destructive, text-warning) sparingly to avoid visual overload.",
+"value": "sparingly",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-132",
+"facet": "usage-rule",
+"element": "Foreground tiers (doc)",
+"claim": "Documented tiers; any token may also be used on bg/border (e.g. bg-foreground-light). At the pin lighter and muted are the same colour (B-019), so there are three distinct text colours.",
+"value": "foreground (DEFAULT optional) 'Default text'; foreground-light 'Light text' ('one notch softer than the default'); foreground-lighter 'Lighter text'; foreground-muted 'Muted text' | pin: light #030303 / #464646 / #696969; dark #edefee / #bcbdbc / #989a99",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:28-66,89-106; packages/ui/build/css/source/compat.css@86c813ec:15-18",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-133",
+"facet": "usage-rule",
+"element": "Foreground tiers in shipped styles",
+"claim": "How the shipped components spend the tiers.",
+"value": "prose body/lead/bold/quotes foreground-light, headings & code foreground-default, bullets/pre-code/figcaption foreground-muted; TOC links foreground-light, nested foreground-lighter; Card title text-xs font-mono uppercase, description text-sm text-foreground-lighter; Input placeholder & disabled text-foreground-muted, read-only text-foreground-light; Select placeholder text-foreground-lighter; DropdownMenu/ContextMenu body text-foreground-light; Button default icon text-foreground-lighter; Studio form help text & placeholders text-foreground-lighter",
+"source": "packages/config/typography.config.js@86c813ec:23-34,145,172,188; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:32,41; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14-15; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:50; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:87; packages/ui/src/components/Button/Button.tsx@86c813ec:135-140; apps/studio/styles/globals.css@86c813ec:231-234,288-294",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-134",
+"facet": "usage-rule",
+"element": "Contrast of text and status tokens (computed)",
+"claim": "WCAG 2 ratios computed by me from the hexes above; no source states ratios. Notably light brand #3fcf8e and light warning #ca8a10 are weak as text, which is what text-brand-link exists for.",
+"value": "light on #fdfdfd: foreground 20.28, foreground-light 9.28, lighter/muted 5.40 | dark on #131413: 15.99, 9.80, 6.52 | classic-dark on #151816: 16.47, 8.22, 4.57 (4.25 on card) | on-fill: light warning-fg 6.92, destructive-fg 5.67, info-fg 5.15, primary-fg 10.19; dark 10.65, 8.60, 7.34, 9.12 | as text on background: light warning 2.89, destructive 5.80, info 5.23, brand 1.96, brand-link 4.67, brand-600 5.15; dark warning 9.67, destructive 7.82, info 6.67, brand 9.25, brand-link 8.12",
+"source": "computed from packages/ui/build/css/source/semantic.css@86c813ec:145-244 and themes/light.css, dark.css, classic-dark.css@86c813ec",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-135",
+"facet": "usage-rule",
+"element": "App background per site",
+"claim": "www and docs use a darker background, so they have an extra background/surface colour; studio uses bg-studio. At the pin both bg and bg-studio resolve to var(--background).",
+"value": "./www & ./docs: <body className='bg'>; ./studio: <body className='bg-studio'>",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:18-41; packages/config/css/utilities.css@86c813ec:12-14; packages/config/css/theme.css@86c813ec:320",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-136",
+"facet": "usage-rule",
+"element": "Surface layering (doc)",
+"claim": "Documented meaning of each background; the 'background' part can be dropped on the bg utility (bg-surface-100, bg-overlay, bg-alternative).",
+"value": "DEFAULT 'Main body background'; surface-100 'Panels and surfaces on the same level of the main background'; surface-200 'Surfaces that overlap the main content (ex. dropdowns)'; surface-300 'Surfaces that are stacked above background-surface-200'; alternative 'Alternative background (inverted)'; overlay 'Overlays, Dropdowns, Popovers'; control 'Inputs, Radios, Checkboxes'; button DEFAULT 'Button default'",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:110-132",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-137",
+"facet": "usage-rule",
+"element": "Surface stack examples",
+"claim": "For the studio dashboard use bg-surface-100, bg-surface-200, bg-surface-300, nested, each with border; www/docs use bg with a bg-surface-75 panel and border-muted.",
+"value": "studio: bg-studio > bg-surface-100 + border > bg-surface-200 + border > bg-surface-300 + border (rounded-md) | www/docs: bg > bg-surface-75 + border-muted",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:35-47; apps/design-system/registry/default/example/color-usage-surface-studio.tsx@86c813ec:8-34; apps/design-system/registry/default/example/color-usage-surface-www-and-docs.tsx@86c813ec:8-17",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-138",
+"facet": "usage-rule",
+"element": "Data grid and frame space",
+"claim": "Data grids use the alternative background for empty space to add depth; large empty areas in data display may be filled with bg-200 or bg.",
+"value": "grid header bg-surface-200 + border (shadow-sm); content rows bg-200 + border-secondary; empty frame space bg-alternative (labelled border-stronger)",
+"source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:49-56; apps/design-system/registry/default/example/color-usage-surface-studio-frame.tsx@86c813ec:8-47",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-139",
+"facet": "usage-rule",
+"element": "When the brand green is used",
+"claim": "Primary (green) button for data insertion, confirming purchases and strong positive actions; on Admonitions only on a default Admonition, and rarely even then; text-brand-link for green text that must meet contrast. Default (neutral) is the most-used button. Implementation: primary bg-brand-400 (light) / bg-brand-500 (dark) with text-foreground; link variant text-brand-600.",
+"value": "primary = strong positive action; default = most actions",
+"source": "apps/design-system/content/docs/components/button.mdx@86c813ec:52-63; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:47; apps/design-system/content/docs/typography.mdx@86c813ec:15; packages/ui/src/components/Button/Button.tsx@86c813ec:30-37,65-72",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-140",
+"facet": "usage-rule",
+"element": "Status colour usage",
+"claim": "Secondary: data/config change, less serious than primary; Warning: side effect, less serious than destructive; Destructive (variant 'danger'): serious destructive side effect like deleting data. Style an Admonition's button by the context of the action, not by the Admonition type.",
+"value": "warning < destructive in severity",
+"source": "apps/design-system/content/docs/components/button.mdx@86c813ec:66-86; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:40",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-141",
+"facet": "usage-rule",
+"element": "Token naming conventions",
+"claim": "foreground/background prefixes follow the design-token standard (Tailwind uses text/bg); shorthands avoid double typing. At the pin text-muted and border-strong exist, but no bare bg-surface utility is defined (only surface-75/100/200/300/400).",
+"value": "text-muted = text-foreground-muted; bg-surface = bg-background-surface-100 (not generated at pin); border-strong = border-border-strong",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:41-51; packages/config/css/theme.css@86c813ec:309-313,344,356",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-142",
+"facet": "usage-rule",
+"element": "DEFAULT shade of a scale",
+"claim": "The shade of DEFAULT is variable; sometimes fixed at a shade (such as 500 or 600) but only when contrast is sufficient. Documented brand values include 'button', which has no token at the pin.",
+"value": "brand: 200, 300, 400, 500, DEFAULT, 600, button; destructive & warning: 200, 300, 400, 500, DEFAULT, 600",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:83-87,158-190",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-143",
+"facet": "usage-rule",
+"element": "Origin of the primitives (doc claim vs file)",
+"claim": "tailwind-classes.mdx says the primitives (background, foreground, border, brand, warning, destructive) are exported from Figma as JSON and transformed via scripts under packages/ui/internals/tokens. At the pin semantic.css is hand-written OKLCH and colors.css is 'Hand-edited'; packages/ui/internals is not in the sparse checkout.",
+"value": "doc: Figma JSON -> scripts; files: hand-authored",
+"source": "apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:12-23; packages/ui/build/css/source/semantic.css@86c813ec:1-8; packages/config/css/colors.css@86c813ec:4",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-144",
+"facet": "usage-rule",
+"element": "Accessibility checklist",
+"claim": "Minimum check before pushing code.",
+"value": "interactive elements keyboard-focusable; all elements announceable by a screen reader; text legible and scalable; usable on smaller/older devices | affordances: keyboard navigation, legible & resizable elements, large tap targets, clear and simple language",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:6-20",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-145",
+"facet": "usage-rule",
+"element": "Keyboard reachability",
+"claim": "All interactive page elements should be reachable by keyboard: add tabIndex={0} to all buttons, links and non-text inputs, ideally at the component level, and consider tying tabIndex to the component's disabled state where applicable. Chromium and Firefox tab by default; Safari needs Option held with Tab unless macOS Keyboard navigation is on (which makes links non-tabbable). Anything you can do with a mouse should be replicable by keyboard; consider ctrl/meta support for opening in a new tab; interactive rows activate on Enter and Space (preventDefault) in onKeyDown.",
+"value": "tabIndex={0}; Enter/Space activation; suggestions: tabIndex tied to disabled, ctrl/meta new-tab support",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:22-28,86-109",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "accessibility.mdx:24 says 'Consider tying the state of tabIndex to the disabled state of a component, if applicable' and :107 'Consider also affordances like ctrl and meta key support ... Anything that you can do with a mouse input should be replicable by keyboard'. The gathered claim turned both suggestions into requirements ('tie it', 'must')."
+},
+{
+"id": "B-146",
+"facet": "usage-rule",
+"element": "Radio groups",
+"claim": "A single-select group behaves as one control.",
+"value": "Tab focuses only the first item; the next Tab leaves the group; arrow keys (↑ ↓ ← →) move between options; Space activates (Enter secondary)",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:111-115",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-147",
+"facet": "usage-rule",
+"element": "Jumping ahead in long content",
+"claim": "Help users jump in content with hundreds or thousands of items; apps with persistent header/sidebar chrome expose a skip link as the first focusable element (Skip to Content fragment).",
+"value": "search & filtering; pagination or virtualization; skip links and jump-to shortcuts",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:117-125",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-148",
+"facet": "usage-rule",
+"element": "Screen-reader content",
+"claim": "Images get an objective alt describing the content, not its context; visual-only scaffolding (e.g. an unlabeled Actions column) gets sr-only text.",
+"value": "alt = objective description; sr-only labels for scaffolding",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:127-141,161-169",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-149",
+"facet": "usage-rule",
+"element": "Reduced motion",
+"claim": "In the foundation CSS (packages/config and packages/ui/build) the shimmer rule is the only prefers-reduced-motion handling. Elsewhere in the checkout: Studio's reactflow.css stops animated React Flow edges under reduced motion, and the shadcn Accordion uses motion-reduce:transition-none / motion-reduce:duration-0 / motion-reduce:animate-none. accessibility.mdx says nothing about reduced motion; its only motion rule is not to animate the focus indicator (prefer transition-colors).",
+"value": "@media (prefers-reduced-motion: reduce) { .shimmer { animation: none; background-image: none; -webkit-text-fill-color: currentColor } } | Studio reactflow.css: .react-flow__edge.animated path { animation: none } | Accordion: motion-reduce:transition-none motion-reduce:duration-0, motion-reduce:animate-none",
+"source": "packages/config/css/utilities.css@86c813ec:176-182; apps/studio/styles/reactflow.css@86c813ec:12-16; packages/ui/src/components/shadcn/ui/accordion.tsx@86c813ec:48,67,69; apps/design-system/content/docs/accessibility.mdx@86c813ec:78",
+"scope": "web-specific",
+"status": "corrected",
+"evidence": "grep for prefers-reduced-motion and motion-reduce: utilities.css:176 is the only hit under packages/config and packages/ui/build, but apps/studio/styles/reactflow.css:12 and accordion.tsx:48,67,69 also handle reduced motion. accessibility.mdx:78 ('Do not animate the focus indicator') is a motion rule, so 'does not mention motion' is too strong; it is silent on reduced motion only."
+},
+{
+"id": "B-150",
+"facet": "color",
+"element": "Studio text selection",
+"claim": "Selection uses a hard-coded mint, not a token (Firefox uses bg-brand).",
+"value": "::selection { background-color: #6ee7b7; color: #333 !important } | ::-moz-selection { bg-brand; color #333 }",
+"source": "apps/studio/styles/ui.css@86c813ec:304-313",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-151",
+"facet": "color",
+"element": "apps/design-system/registry/colors.ts (do not use as Supabase tokens)",
+"claim": "This registry file holds Tailwind's default palette (slate … rose, 50-950) and a shadcn colorMapping (e.g. light primary {{base}}-900, ring {{base}}-950, dark border {{base}}-800); it is not Supabase's theme and its values differ from semantic.css/colors.css.",
+"value": "Tailwind/shadcn palette, not Supabase tokens",
+"source": "apps/design-system/registry/colors.ts@86c813ec:1-1556",
+"scope": "platform-agnostic",
+"status": "confirmed"
+}
+],
+"missed": [
+{
+"id": "B-M2-001",
+"facet": "spacing",
+"element": "Spacing step (one Tailwind spacing unit)",
+"claim": "The checkout never declares --spacing, but three statements inside it fix the step: global.css comments equate --padding-x-sm 1rem with px-4 and --padding-x-md 1.5rem with px-6, and table.mdx says hit-area-2 enlarges a tap target by 8px on each side (hit-area-N insets by --spacing(N)). All three give one step = 0.25rem = 4px at a 16px root (no root font-size override exists in the checkout's CSS), so a spacing or sizing class N resolves to N x 4px.",
+"value": "1 step = 0.25rem = 4px: p-1 4px, p-2 8px, p-3 12px, p-4 16px, p-6 24px, gap-x-2 8px, h-7 28px, h-10 40px; fractional steps scale the same (py-1.5 6px, h-3.5 14px)",
+"source": "packages/ui/build/css/source/global.css@86c813ec:129-130; apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-40",
+"scope": "platform-agnostic",
+"notes": "Inference from in-checkout equivalences; Tailwind's default theme is still not vendored (B-088). Arbitrary values such as px-[5.5px] or h-[34px] are literal px.",
+"status": "missed"
+},
+{
+"id": "B-M2-002",
+"facet": "usage-rule",
+"element": "Tap-target enlargement (hit-area) figures",
+"claim": "table.mdx: compact controls in table action cells get hit-area-2, enlarging the tap target by 8px on each side without changing layout; adjacent actions keep at least gap-x-2 so their hit areas meet at the midpoint without overlapping. The Dialog close button (X size 16, p-0.5) and the Sheet close button (X h-4 w-4) both carry hit-area-6, an invisible 24px extension on every side. These are the only tap-target figures in the checkout; accessibility.mdx's 'Large tap targets' gives no number.",
+"value": "action cells +8px per side (hit-area-2), neighbours at least 8px apart (gap-x-2); Dialog and Sheet close +24px per side (hit-area-6)",
+"source": "apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:115-121; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:182-188; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-50; apps/design-system/content/docs/accessibility.mdx@86c813ec:10",
+"scope": "platform-agnostic",
+"notes": "24px follows from hit-area-6 at the 4px step (B-M2-001). For WinForms: hit-test a rectangle inflated by 8px (24px for close glyphs) without moving the drawn control.",
+"status": "missed"
+},
+{
+"id": "B-M2-003",
+"facet": "opacity",
+"element": "Opacity levels used by the shadcn primitives",
+"claim": "disabled:opacity-50 is the norm (shadcn Button, Checkbox, Switch, Toggle, Tabs trigger, Slider, RadioGroup item, TextArea, Command input, NavigationMenu trigger; menu and select items via data-disabled:opacity-50). Other fixed levels: a Label beside a disabled peer drops to 70%; Calendar month-nav buttons rest at 50%, go to 100% on hover and stay at 25% when aria-disabled, and outside or disabled days are 50%; the Dialog corner close button rests at 20%, DialogClose and the Sheet close at 70%, all 100% on hover; DropdownMenuShortcut text is 60%; the Command search icon 50%; the Table sort icon 80% (40% from md), 80% on header hover.",
+"value": "50 disabled | 70 label of a disabled peer, DialogClose / Sheet close at rest | 25 Calendar nav when disabled | 20 Dialog corner close at rest | 60 menu shortcut | 80 / 40 Table sort icon | hover -> 100",
+"source": "packages/ui/src/components/shadcn/ui/button.tsx@86c813ec:11; packages/ui/src/components/shadcn/ui/checkbox.tsx@86c813ec:24; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:29; packages/ui/src/components/shadcn/ui/slider.tsx@86c813ec:44; packages/ui/src/components/shadcn/ui/radio-group.tsx@86c813ec:31; packages/ui/src/components/shadcn/ui/text-area.tsx@86c813ec:17; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:61,65; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:47; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:83,99,122; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:105,121,144,186; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:114,130,153; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:159; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:53-55,61-63,92-95; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:117,200; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:184; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:124-125",
+"scope": "platform-agnostic",
+"notes": "Complements B-117 (Button, Select trigger, Textarea, Input). The opacity applies to the whole control, text and border included.",
+"status": "missed"
+},
+{
+"id": "B-M2-004",
+"facet": "typography",
+"element": "Button text weight (font-regular)",
+"claim": "Button's base classes include font-regular, but no --font-weight-regular is defined anywhere in the checkout; the only font-weight token is Studio's --font-weight-normal: 450. Unless Tailwind's own default theme supplies a 'regular' weight (not vendored), the class emits nothing and Button text inherits the surrounding weight, which in Studio is the root's 450.",
+"value": "font-regular: no token in the checkout; effective Studio Button weight 450 (inherited)",
+"source": "packages/ui/src/components/Button/Button.tsx@86c813ec:13-26; apps/studio/styles/globals.css@86c813ec:68,194-205",
+"scope": "platform-agnostic",
+"notes": "Inference; confirm against the --font-weight-* list of the pinned tailwindcss version (the gathered open question on Tailwind defaults).",
+"status": "missed"
+},
+{
+"id": "B-M2-005",
+"facet": "icon",
+"element": "Glyph sizes inside the shadcn primitives",
+"claim": "Primitives size their glyphs with classes rather than size props: the chevrons (Select trigger and scroll buttons, ContextMenu and Menubar sub-menu triggers, Calendar nav), the Check item indicators and the Command search icon are h-4 w-4; checkbox and radio boxes are h-4 w-4; menu item indicator slots are h-3.5 w-3.5; the Dialog close X is size={16} and the Sheet close X h-4 w-4. At the 4px step that is 16px glyphs in 14px or 16px slots. The Select chevron is strokeWidth 1.5 in text-foreground-lighter.",
+"value": "glyphs 16px (h-4 w-4 / size 16); indicator slots 14px (h-3.5 w-3.5); checkbox and radio 16px; Select chevron stroke 1.5, foreground-lighter",
+"source": "packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:62,80,97,164-165; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:37,105-107; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:127-129; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:65,136-138; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:117,121; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:61; packages/ui/src/components/shadcn/ui/checkbox.tsx@86c813ec:20; packages/ui/src/components/shadcn/ui/radio-group.tsx@86c813ec:31; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:121; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:188",
+"scope": "platform-agnostic",
+"notes": "Complements B-123 and B-127 (doc examples and app-wide counts, where size 14 dominates app code).",
+"status": "missed"
+},
+{
+"id": "B-M2-006",
+"facet": "border",
+"element": "Non-text contrast of the border tiers (computed)",
+"claim": "WCAG ratio of each border tier composited over its plate, measured against that plate. No tier reaches 3:1 and no source states a target: resting borders sit near 1.2:1, control borders near 1.4:1, and the hover/focus control border (border-control-hover) near 2.1:1 in light and 2.3:1 in dark.",
+"value": "light vs #fdfdfd: border 1.19, input/strong 1.39, overlay 1.39, stronger 1.55, control-hover 2.06 (on card #ffffff: 1.19, 1.40, 1.38, 1.54, 2.07) | dark vs #131413: 1.20, 1.43, 1.42, 1.62, 2.32 (on card #181a19: 1.21, 1.44, 1.44, 1.65, 2.34)",
+"source": "computed from packages/ui/build/css/source/semantic.css@86c813ec:252-265 and packages/ui/build/css/source/compat.css@86c813ec:45-53 with packages/ui/build/css/themes/light.css@86c813ec:4-16 and packages/ui/build/css/themes/dark.css@86c813ec:4-9",
+"scope": "platform-agnostic",
+"notes": "Composites as in B-030..B-034. ScrapeX/design/tokens.css:120,133,560 records the same figures (stronger 1.542:1 on card; control-hover 2.073:1 light, 2.338:1 dark).",
+"status": "missed"
+},
+{
+"id": "B-M2-007",
+"facet": "radius",
+"element": "Every radius number in the checkout",
+"claim": "No design-system doc page covers radius. Tailwind's radius scale (rounded-xs, -sm, -md, -lg, -xl, ...) is not defined in the checkout; its only stated value is the --radius-md fallback 0.375rem (6px) in focus-inset. The other radius numbers present: --radius-panel 6px (rounded-panel), used nowhere in the sparse checkout; the unreferenced Figma --borderradius-* tokens (xs 2px, sm 4px, lg 8px, xl 16px, tableheader 4px); prose literals (images 4px; list bars and ordered-list counters 0.25rem; code and iframes var(--radius-lg)); rounded-[2px] on chart legend and tooltip swatches; and InputGroup's rounded-[calc(var(--radius)-5px)], whose --radius is defined nowhere. Chart examples in the docs pass radius={4} to bars.",
+"value": "md fallback 0.375rem (6px) | panel 6px (unused) | Figma 2 / 4 / 8 / 16 / 4px (unreferenced) | prose 4px, 0.25rem | chart swatches 2px | var(--radius) undefined",
+"source": "packages/config/css/utilities.css@86c813ec:206; packages/config/css/theme.css@86c813ec:372; packages/ui/build/css/source/global.css@86c813ec:114-118; packages/config/typography.config.js@86c813ec:76,97,110,115,125; packages/ui/src/components/shadcn/ui/chart.tsx@86c813ec:195,284; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:82; apps/design-system/content/docs/components/chart.mdx@86c813ec:154-155",
+"scope": "platform-agnostic",
+"notes": "Replaces the gathered silent entry on radius, whose 'the only numbers are --radius-panel 6px and the --radius-md fallback' is contradicted by B-096 and the prose literals. grep finds no rounded-panel use under packages/ or apps/, and no --radius declaration.",
+"status": "missed"
+},
+{
+"id": "B-M2-008",
+"facet": "spacing",
+"element": "Sidebar widths (shadcn Sidebar)",
+"claim": "The Sidebar primitive sets --sidebar-width to 13rem when expanded and 18rem in the mobile sheet, and --sidebar-width-icon to 3rem when collapsed to icons; the floating and inset variants add --spacing(4) to the icon width (plus 2px on the container). Width changes animate over 100ms, linear.",
+"value": "13rem (208px) expanded; 18rem (288px) mobile; 3rem (48px) icon rail, +16px for floating/inset; width transition 100ms linear",
+"source": "packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:20-22,128-129,196,224-242",
+"scope": "platform-agnostic",
+"notes": "px at a 16px root and the 4px step (B-M2-001).",
+"status": "missed"
+},
+{
+"id": "B-M2-009",
+"facet": "focus",
+"element": "Studio data-grid controls that drop the focus indicator",
+"claim": "Studio's grid styles remove focus indication with no replacement: grid checkboxes get focus:ring-0 focus:outline-hidden, the header checkbox's focus box-shadow is none, and the segmented-control buttons get focus:outline-hidden (only focus:z-10). That contradicts accessibility.mdx's rule never to use outline-none / outline-hidden without a ring or outline replacement. Like Studio's input.is-invalid ring colour (B-111), it departs from the documented focus rules.",
+"value": ".sb-grid [type=checkbox]: focus:ring-0 focus:outline-hidden; .rdg-header-row checkbox :focus box-shadow none; .rdg__segmented-control__button: focus:outline-hidden focus:z-10",
+"source": "apps/studio/styles/grid.css@86c813ec:158-160,241-250,262-270; apps/design-system/content/docs/accessibility.mdx@86c813ec:76",
+"scope": "web-specific",
+"notes": "The conflict is between two sources at the pin; the docs rule is the documented standard.",
+"status": "missed"
+}
+],
+"refuted": [],
+"silent": [
+"Font families: no design-system .mdx mentions Inter, Manrope, Circular or Source Code Pro.",
+"Spacing: no doc page and no --spacing override; only --spacing-content 21px and --spacing-card.",
+"Shadows/elevation in the docs: no --shadow-* tokens anywhere.",
+"z-index: no scale or tokens, in docs or CSS.",
+"Breakpoints in the docs: the only custom one is --breakpoint-xs 480px, in CSS.",
+"Border widths in the docs: the Figma borderwidth tokens are unreferenced.",
+"Disabled-state opacity in the docs: it appears only in component code.",
+"accessibility.mdx: no colour-contrast ratios, no minimum tap-target size in px ('Large tap targets' has no number), nothing on reduced motion or focus-ring contrast.",
+"icons.mdx: no per-context icon sizes, and no stroke width for Lucide icons; the 24 / 1.5 defaults are for custom icons only.",
+"Info colour: no stepped scale (no info-200..600).",
+"Docs: nothing on what classic-dark and faux-classic-dark are for; only file comments and the theme list.",
+"Default theme: no defaultTheme anywhere in the checkout.",
+"Tailwind v4 default theme values: not vendored in the sparse checkout."
+],
+"silent_overturned": [
+"Letter-spacing: no values; only the Tailwind utility names tracking-tight and tracking-wider.",
+"Line-height: no tokens or rules in the docs or CSS.",
+"Radius: no doc page; the only numbers are --radius-panel 6px and the --radius-md fallback 0.375rem."
+],
+"open_questions": [
+"Tailwind v4 default theme values are not in the sparse checkout (no node_modules; tailwindcss is 'catalog:' and pnpm-workspace.yaml is absent). Fetch them from the exact tailwindcss version: --spacing base, the radius scale (xs/sm/lg/xl), shadow-xs/sm/md/lg/xl, the sm/md/lg/xl/2xl breakpoints, the text-xs size, every --text-*--line-height, tracking-tight/wider and the px meaning of ring-2/ring-offset-2.",
+"Light mode: card, popover and secondary compute to L > 1 and clamp to #ffffff, so surface-100, surface-300, overlay and dialog are all white. Is that intended, given light.css's 'headroom to brighten toward white' comment?",
+"Which theme is Studio's default? No defaultTheme exists in the checkout. semantic.css says root defaults 'mirror the dark theme', but the values differ from dark.css.",
+"faux-classic-dark says it 'intentionally follows the standard dark theme', yet its OKLCH inputs differ from dark.css. Which file is authoritative for the doc's 'Deep dark'?",
+"Studio uses bg-info-200 and border-info-400 (CreateBranchModal.tsx:456), but no info-200/400 tokens exist. Do those classes render nothing at the pin?",
+"Docs that no longer match the files at the pin: tailwind-classes.mdx 'alternative (inverted)'; 'border-strong: Hover, Focus' (now the resting control border); the bg-surface shorthand (not generated); brand 'button' (no token); the 'hsl(--background-default) / var(--tw-bg-opacity)' opacity mechanism; the Figma -> packages/ui/internals/tokens pipeline. Also color-usage.mdx '--colors-{name}{1..12}', typography.mdx 'apps/studio/styles/typography.scss', and theming.mdx theme names vs singleThemes.ts.",
+"Studio's input.is-invalid uses focus-visible:ring-destructive, against accessibility.mdx's rule that variants never change the focus colour. Which wins?",
+"Where are Circular and custom-font (in --font-sans) defined? No @font-face for them in the checkout; perhaps the www/docs apps.",
+"Are --sidebar-* tokens defined for apps other than Studio? Only Studio's globals.css defines them.",
+"The per-token descriptions rendered by <Colors definition=...>, <ColorPalette>, <Icons> and <ThemeSettings> on color-usage.mdx, icons.mdx and theming.mdx are not readable: those component sources are not in the sparse checkout.",
+"For a non-CSS renderer: translucent tokens (muted, accent, tertiary, field, control-raised, every border, ring) depend on the plate beneath. This report gives composites over --background and --card only; other plates need their own compositing."
+],
+"counts": {
+"slice": 75,
+"confirmed": 68,
+"corrected": 7,
+"refuted": 0,
+"missed": 9
+}
+}

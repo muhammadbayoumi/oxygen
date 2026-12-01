@@ -1,0 +1,917 @@
+{
+"slice": [
+0,
+76
+],
+"gathered_summary": "Supabase's visual foundations at 86c813ec, taken only from files in the sparse checkout. All hex values are computed (method in B-001); none are quoted from the source.\n\n1. **Colour system.** It is no longer the Figma-exported HSL token set. It is a shadcn-style semantic system worked out in OKLCH (packages/ui/build/css/source/semantic.css). About 12 inputs per theme drive it (themes/light.css, dark.css).\n   - compat.css maps the old names onto it: foreground-light, bg-surface-100, border-strong and the rest.\n   - Only brand, warning, destructive and the purple 'secondary' remain as per-theme HSL steps.\n   - The 15-hue Radix palette lives in packages/config/css/colors.css.\n\n2. **Several documented tiers now give the same colour.**\n   - foreground-lighter and foreground-muted are one token.\n   - border, border-muted, border-secondary, border-alternative and border-button are one token.\n   - border-strong is the same as border-control.\n   - bg, bg-studio and bg-alternative all resolve to --background.\n   - In light mode, card, popover and secondary go past L=1, are clamped, and become #ffffff.\n   - Main values, light / dark:\n     - background #fdfdfd / #131413\n     - foreground #030303 / #edefee\n     - foreground-light #464646 / #bcbdbc\n     - foreground-lighter #696969 / #989a99\n     - primary #45cd8e in both\n     - brand #3fcf8e / #3ecf8e\n     - brand-link #0a844e / #00c573\n     - focus ring = primary at 55%\n\n3. **Themes.** classic-dark is a third, greener dark theme. Studio imports it, and the code labels it 'Deep Dark'. faux-classic-dark claims to follow dark: its steps match dark.css but its neutrals do not, and no file imports it.\n\n4. **Typography.** The token is --font-sans: Circular, custom-font, Helvetica Neue, Helvetica, Arial, sans-serif.\n   - Studio ships Inter for body text, Manrope for headings and Source Code Pro for mono.\n   - Studio overrides Tailwind's sizes: sm 13, base 15, lg 16, xl 18, 2xl 22px. Body weight is 450.\n   - Headings use the typography.css shorthands, and Studio forces them to weight 600.\n   - The docs say nothing about fonts. No line-height or letter-spacing tokens exist.\n\n5. **Spacing, radius, shadows, breakpoints, z-index.** These are Tailwind v4 defaults, which are not vendored in the checkout. The only overrides are:\n   - --spacing-content 21px\n   - --spacing-card 1rem\n   - --radius-panel 6px\n   - --breakpoint-xs 480px\n   - a --radius-md fallback of 0.375rem\n\n   All floating layers use z-50.\n\n6. **Focus.** One shared ring, focus-ring: ring-2, ring-offset-2, colour --ring. Dense rows use focus-inset instead: a 2px outline at -2px offset.\n\n7. **Icons.** Lucide for UI icons. Custom icons default to 24px with stroke 1.5. The doc examples use 16px with stroke 1.\n\nMany doc statements no longer match the code; they are listed in open_questions.",
+"verifier_summary": "Verified B-001..B-076 against the sparse checkout at 86c813ec: 71 confirmed, 5 corrected, 0 refuted, 9 missed, 4 silent topics overturned.\n\nColours, all recomputed with python -I:\n- Every OKLCH-derived token for :root, light, dark, classic-dark and faux-classic-dark. Method: Ottosson matrices, L clamped to [0,1], clipped. The two out-of-gamut light status foregrounds fall inside the CSS gamut-mapping JND, so clipping gives the CSS result.\n- Every HSL literal in the four theme files.\n- colors.css: 15 Radix hues plus scale and brand, light and dark.\n- global.css, including its 8-bit alphas.\n- Studio's chart tokens, including both color-mix values.\nEvery hex in the slice matched.\n\nTranslucent composites match only when computed from unrounded channels. Compositing the 8-bit hex instead changes 19 of them by one unit. That is the only disagreement with ScrapeX/design/tokens.css:\n- dark ring over --background: ScrapeX #2f7a57, here #2e7a57;\n- dark --border-stronger over --card: ScrapeX #3d3f3e, here #3e3f3e.\nThe Supabase expression itself settles both in favour of the gathered values: for the ring, R = 46.36. Every opaque ScrapeX value agrees.\n\nCorrected:\n- B-001: states the unrounded compositing.\n- B-024: the status-hue pull is 15% of --primary-hue's offset from 159, so it is 0 at the default. It is not 15% of the way toward the hue.\n- B-041: the HSL DEFAULT steps are also consumed by TS chart configs, LogsBarChart, Query Insights' critical colour and the ReactFlow failed edge. Light has no --warning-default.\n- B-063: color-usage.mdx:75 does mention a --colors- pattern.\n- B-067: grid.css holds other literal colours: the checkbox reset, white/black SVG glyphs and hover:text-white.\n\nMissed, added for WinForms:\n- composites over the menu plate (--secondary) and the sheet plate (--popover);\n- the rest of classic-dark, including its near-invisible 0.015 field and Studio rules that skip it;\n- chart colours;\n- code syntax colours;\n- letter-spacing values;\n- line-height values;\n- radius numbers;\n- the stated default appearance;\n- the Arabic/RTL font gap.\n\nSilent topics overturned: Line-height, Letter-spacing, Radius, Default theme. The other 12 were re-checked by grep over the docs and CSS and hold.",
+"facts": [
+{
+"id": "B-001",
+"facet": "color",
+"element": "Conversion method used for every hex in this report",
+"claim": "Hex values are computed, not quoted. OKLCH: L clamped to [0,1], C to >=0 (as CSS does for calc results), OKLCH -> OKLab -> linear sRGB with Ottosson's matrices (checked: #ff0000 -> oklch(0.627955 0.257683 29.2339)), out-of-gamut channels clipped, gamma-encoded, x255, round half up. HSL: standard HSL->RGB (Python colorsys), x255, round half up. Translucent tokens: #RRGGBBAA with AA = round_half_up(alpha*255), plus the opaque result of source-over compositing in gamma sRGB over the theme's --background and over --card, computed from the UNROUNDED sRGB channels of both colours and the unrounded alpha, then rounded once. Compositing the rounded 8-bit hex values instead moves 19 of the composites in this slice by one unit (e.g. dark --ring over --background #2f7a57 instead of #2e7a57; dark --border-stronger over --card #3d3f3e instead of #3e3f3e). WCAG ratios use the rounded 8-bit hex.",
+"value": "OKLCH->sRGB (clip), HSL->sRGB, round half up; alpha composited over --background / --card from unrounded channels and alpha, rounded once",
+"source": "computed with python -I from packages/ui/build/css/source/semantic.css@86c813ec:144-266 and packages/ui/build/css/themes/light.css, dark.css, classic-dark.css, faux-classic-dark.css@86c813ec",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "I recomputed every composite in B-015..B-037 and B-068 both ways. All gathered composites equal the unrounded computation. 19 distinct ones differ by one unit from a computation on the 8-bit hex: e.g. B-015 light muted over --background is #f7f7f7 unrounded but #f6f6f6 from the hex; B-035's dark ring R channel is 46.36 unrounded but 46.50 from #45cd8e over #131413. ScrapeX/design/tokens.css:558 and :580 ship the 8-bit results #3d3f3e and #2f7a57; the expression in semantic.css@86c813ec:252-266 gives #3e3f3e and #2e7a57. The method text did not say which inputs were used."
+},
+{
+"id": "B-002",
+"facet": "color",
+"element": "Token layer import order",
+"claim": "tailwind.config.css defines the semantic system first and then overrides inputs per theme; the comment says the order is significant because :root and a single class selector have equal specificity. classic-dark.css is not imported here (Studio imports it itself).",
+"value": "global.css -> semantic.css -> compat.css -> themes/dark.css -> themes/light.css -> unset-tw-colors.css -> css/colors.css -> css/theme.css -> animations.css -> utilities.css -> hit-area.css -> variants.css -> base.css; @config typography.config.js",
+"source": "packages/config/tailwind.config.css@86c813ec:9-41",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-003",
+"facet": "color",
+"element": "Semantic colour model",
+"claim": "Themes override a small set of inputs; every semantic colour is derived from them in OKLCH. The stepped numeric scales (brand / warning / destructive / secondary) are NOT derived: they are per-theme literal values in the theme files, mapped to utilities in packages/config/css/theme.css.",
+"value": "inputs -> OKLCH derivations; stepped scales = per-theme HSL literals",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:1-8",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-004",
+"facet": "color",
+"element": "Light theme inputs ([data-theme='light'], .light)",
+"claim": "Values as written. Because --chroma is 0, every neutral (background, text, borders) is pure gray and --surface-hue 34 has no visible effect; --primary-hue stays var(--hue)=159. Comment: soft-gray canvas (not pure white) so elevated surfaces can brighten toward white; expressive fills run darker than the dark anchors to hold contrast on near-white.",
+"value": "--hue 159; --surface-hue 34; --chroma 0; --surface 0.995; --elevation-step 0.024; --contrast 0.53; --foreground-lightness 0.1; --muted-foreground-level 0.65; --tertiary-foreground-level 0.5; --warning-lightness 0.68; --destructive-lightness 0.52; --info-lightness 0.54; --field-alpha not set (root 0.015)",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:1-26; packages/ui/build/css/source/semantic.css@86c813ec:218",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-005",
+"facet": "color",
+"element": "Dark theme inputs ([data-theme='dark'], .dark)",
+"claim": "Values as written; --surface-hue and --primary-hue inherit var(--hue). Comment on --field-alpha: the light default (0.015) disappears on dark plates. Status lightness is not set, so the :root anchors apply.",
+"value": "--hue 159; --chroma 0.005; --surface 0.19; --elevation-step 0.025; --contrast 0.5; --foreground-lightness 0.95; --muted-foreground-level 0.8; --tertiary-foreground-level 0.65; --field-alpha 0.12; (root) --warning-lightness 0.8, --destructive-lightness 0.75, --info-lightness 0.7",
+"source": "packages/ui/build/css/themes/dark.css@86c813ec:1-13; packages/ui/build/css/source/semantic.css@86c813ec:139-142",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-006",
+"facet": "color",
+"element": ":root defaults",
+"claim": "Root sets the hue ('Supabase green ≈159° in OKLCH'), splits --surface-hue/--primary-hue (both default to --hue) and says 'Root defaults mirror the dark theme (the app's default appearance)'. At the pin they do not equal dark.css (chroma 0.016 vs 0.005, surface 0.17 vs 0.19, no literal elevation-step, field-alpha 0.015 vs 0.12). Unthemed result (computed): background #0d110e, foreground #eaf0ec.",
+"value": "--hue 159; --chroma 0.016; --surface 0.17; --foreground-lightness 0.95; levels 0.8 / 0.65; --contrast 0.5; --field-alpha 0.015",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:10-31,46,218",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-007",
+"facet": "color",
+"element": "Contrast knob (--contrast) and derived factors",
+"claim": "--contrast 0..1 (0.5 baseline) drives --contrast-delta=(c-0.5)/0.5, --contrast-up/down (positive/negative halves), --contrast-text = 1-(1-0.9)*down, --contrast-border = (0.05+0.95*c)^2. Computed: light (0.53) delta 0.06, up 0.06, down 0, contrast-text 1, contrast-border 0.306362; dark (0.5) delta 0, up 0, contrast-text 1, contrast-border 0.275625.",
+"value": "light contrast-border 0.306362; dark 0.275625",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:33-57",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-008",
+"facet": "elevation",
+"element": "Elevation model (lightness steps, not shadows)",
+"claim": "Each surface steps its lightness away from --background by --elevation-step x ratio (ratios shared across themes; step signed). Default step = (foreground-lightness - surface) x 0.04; light overrides it to +0.024 and lowers --surface so higher surfaces brighten toward white: one 'higher = lighter' model in both modes; 0 = flat. Translucent muted/accent/tertiary are --foreground at alpha = step/|tone-span| x e1/e2/e3. --elevation-4 has no consumer in the checkout.",
+"value": "--elevation-1..4 = 1, 1.5, 2, 3; computed alphas light muted 0.026816 / accent 0.040223 / tertiary 0.053631; dark 0.032895 / 0.049342 / 0.065789",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:59-91; packages/ui/build/css/themes/light.css@86c813ec:7-14",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-009",
+"facet": "color",
+"element": "--background (bg-background, bg, bg-studio, bg-alternative, bg-dash-sidebar, bg-dash-canvas)",
+"claim": "Canvas colour. Legacy --background-default, --background-alternative-default, --background-dash-sidebar, --background-dash-canvas all alias it; the bg utility and bg-studio use it too.",
+"value": "formula oklch(var(--surface) calc(var(--chroma) * 0.5) var(--surface-hue)) | light oklch(0.995 0 34) = #fdfdfd | dark oklch(0.19 0.0025 159) = #131413",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:145; packages/ui/build/css/source/compat.css@86c813ec:22,24,38-39; packages/config/css/theme.css@86c813ec:10,301,304,318-320; packages/config/css/utilities.css@86c813ec:12-14",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-010",
+"facet": "color",
+"element": "--foreground (text-foreground, text-default, hi-contrast; also card/popover/secondary/accent-foreground)",
+"claim": "Primary text colour; card-, popover-, secondary- and accent-foreground are var(--foreground).",
+"value": "formula oklch(calc(var(--surface) + var(--tone-span) * var(--contrast-text)) calc(var(--chroma) * 0.55) var(--surface-hue)) | light oklch(0.1 0 34) = #030303 | dark oklch(0.95 0.00275 159) = #edefee",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:146-150,157,159,175,195; packages/ui/build/css/source/compat.css@86c813ec:15; packages/config/css/theme.css@86c813ec:11,294,353",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-011",
+"facet": "color",
+"element": "--foreground-contrast (text-contrast, text-foreground-contrast)",
+"claim": "Inverse of --foreground: canvas-coloured text for inverted fills (bg-foreground, bg-black / dark:bg-white); explicitly not --primary-foreground.",
+"value": "oklch(var(--surface) calc(var(--chroma) * 0.55) var(--surface-hue)) | light oklch(0.995 0 34) = #fdfdfd | dark oklch(0.19 0.00275 159) = #131413",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:151-154; packages/ui/build/css/source/compat.css@86c813ec:19; packages/config/css/theme.css@86c813ec:44,357",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-012",
+"facet": "color",
+"element": "--card (bg-card, bg-surface-100, bg-surface-75, bg-200, bg-alternative-200)",
+"claim": "First elevation step. In light the computed L exceeds 1 and clamps, so it is pure white.",
+"value": "oklch(from var(--background) calc(l + var(--elevation-step) * var(--elevation-1)) c h) | light L 0.995+0.024 = 1.019 -> 1 = #ffffff | dark oklch(0.215 0.0025 159) = #181a19",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:156-157; packages/ui/build/css/source/compat.css@86c813ec:23,25,28-29",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-013",
+"facet": "color",
+"element": "--popover (bg-popover, bg-dialog)",
+"claim": "1.5 elevation steps; light clamps to white.",
+"value": "l + step*1.5 | light L 1.031 -> 1 = #ffffff | dark oklch(0.2275 0.0025 159) = #1b1d1c",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:158-159; packages/ui/build/css/source/compat.css@86c813ec:37",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-014",
+"facet": "color",
+"element": "--secondary (bg-secondary, bg-surface-300, bg-overlay, bg-button)",
+"claim": "Two elevation steps; this shadcn 'secondary' is a neutral surface (the purple scale is exposed as _secondary). Light clamps to white.",
+"value": "l + step*2 | light L 1.043 -> 1 = #ffffff | dark oklch(0.24 0.0025 159) = #1e201f",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:172-175; packages/ui/build/css/source/compat.css@86c813ec:31,33,36",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-015",
+"facet": "color",
+"element": "--muted (bg-muted, bg-surface-200, bg-background-muted)",
+"claim": "Translucent foreground overlay at elevation-1 alpha; composites with whatever plate is beneath.",
+"value": "oklch(from var(--foreground) l c h / var(--muted-alpha)) | light #03030307 (over bg #f7f7f7, over card #f8f8f8) | dark #edefee08 (over bg #1a1b1b, over card #1f2120)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:78-89,185; packages/ui/build/css/source/compat.css@86c813ec:30,35",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-016",
+"facet": "color",
+"element": "--accent (bg-accent, bg-selection, bg-control, bg-overlay-hover)",
+"claim": "Translucent foreground at elevation-2 alpha; legacy selection, control and overlay-hover backgrounds alias it.",
+"value": "foreground / var(--accent-alpha) | light #0303030a (over bg #f3f3f3, over card #f5f5f5) | dark #edefee0d (over bg #1e1f1e, over card #232423)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:90,194-195; packages/ui/build/css/source/compat.css@86c813ec:26-27,34",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-017",
+"facet": "color",
+"element": "--tertiary (bg-tertiary, bg-surface-400)",
+"claim": "Translucent foreground at elevation-3 alpha.",
+"value": "foreground / var(--tertiary-alpha) | light #0303030e (over bg #f0f0f0, over card #f2f2f2) | dark #edefee11 (over bg #212322, over card #262827)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:91,176; packages/ui/build/css/source/compat.css@86c813ec:32",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-018",
+"facet": "color",
+"element": "--muted-foreground (text-foreground-light, text-light)",
+"claim": "Second text tier: a surface->foreground mix at the theme's muted level, eased by contrast.",
+"value": "oklch(calc(var(--surface) + var(--tone-span) * mix) fg-chroma surface-hue), mix = level + (1-level)*up - level*0.5*down | light mix 0.671 -> oklch(0.394455 0 34) = #464646 | dark mix 0.8 -> oklch(0.798 0.00275 159) = #bcbdbc",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:186-193; packages/ui/build/css/source/compat.css@86c813ec:16; packages/config/css/theme.css@86c813ec:41,354",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-019",
+"facet": "color",
+"element": "--tertiary-foreground (text-foreground-lighter, text-lighter AND text-foreground-muted, text-muted)",
+"claim": "Both legacy tiers --foreground-lighter and --foreground-muted alias this one token, so 'lighter' and 'muted' text are the same colour at the pin.",
+"value": "light mix 0.53 -> oklch(0.52065 0 34) = #696969 | dark mix 0.65 -> oklch(0.684 0.00275 159) = #989a99",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:177-184; packages/ui/build/css/source/compat.css@86c813ec:17-18; packages/config/css/theme.css@86c813ec:42-43,355-356",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-020",
+"facet": "color",
+"element": "--primary (bg-primary, text-primary)",
+"claim": "Brand-derived accent: a fixed vivid Supabase green on --primary-hue, mode-invariant, decoupled from --chroma. The brand utility is deliberately NOT this token.",
+"value": "oklch(0.76 0.15 var(--primary-hue)) | light & dark oklch(0.76 0.15 159) = #45cd8e (inside sRGB)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:161-167",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-021",
+"facet": "color",
+"element": "--primary-foreground",
+"claim": "Stays dark for the vivid primary fill (unlike --foreground-contrast).",
+"value": "oklch(min(var(--surface), var(--foreground-lightness)) calc(var(--chroma) * 0.45) var(--primary-hue)) | light oklch(0.1 0 159) = #030303 | dark oklch(0.19 0.00225 159) = #131413",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:151-153,168-170",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-022",
+"facet": "color",
+"element": "--field (bg-field)",
+"claim": "Sunk text-entry plate (Input, Textarea, filled MultiSelect): an alpha overlay relative to the local plate (page, sheet, card) that always sinks via black. Input and Textarea use bg-field + border-control.",
+"value": "oklch(0 0 0 / var(--field-alpha)) | light black @0.015 = #00000004 (over bg #fafafa, over card #fbfbfb) | dark black @0.12 = #0000001f (over bg #111211, over card #161716)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:197-219; packages/ui/build/css/themes/dark.css@86c813ec:12-13; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-023",
+"facet": "color",
+"element": "--control-raised / --control (bg-control-raised)",
+"claim": "Raised chooser plate (Select, empty MultiSelect): a soft white lift so selects read button-like; borders carry most hover chrome. No --color-control utility is added on purpose (it would collide with border-control and legacy bg-control = accent). Select trigger: bg-control-raised + border-strong.",
+"value": "oklch(1 0 0 / calc(var(--muted-alpha) * 0.65)) | light white @0.017430 = #ffffff04 (over bg #fdfdfd, i.e. no visible lift) | dark white @0.021382 = #ffffff05 (over bg #181918)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:197-221; packages/config/css/theme.css@86c813ec:27-29; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:50",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-024",
+"facet": "color",
+"element": "Status hues (--warning-hue, --destructive-hue, --info-hue, --expressive-chroma)",
+"claim": "Status hues are anchored at amber 75, red 25 and violet 288. Each shifts by 15% of the brand hue's offset from its reference: (--primary-hue - --brand-hue-reference 159) x --status-hue-pull 0.15. The result is then clamped to the hue's category range. At the default --primary-hue 159 the pull term is 0, so the hues resolve to exactly 75 / 25 / 288. The comment's 'pull a fraction of the way toward the brand --primary-hue' means this relative shift, not 15% of the distance to 159. Warning sits at 75, not yellower, because yellow cannot darken without going olive. --expressive-chroma 0.14 is a flat constant, not derived from --chroma, so status colours stay legible when the brand is dialled toward grayscale.",
+"value": "warning 75 (clamp 65-95); destructive 25 (12-42); info 288 (272-302); --status-hue-pull 0.15; --brand-hue-reference 159; --expressive-chroma 0.14",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:93-139",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "semantic.css@86c813ec:109-113 is --warning-hue: clamp(65, calc(75 + (var(--primary-hue) - var(--brand-hue-reference)) * var(--status-hue-pull)), 95); :114-123 do the same for destructive and info. :97-99 say 'At the default --primary-hue the pull term is 0, so these resolve to their bases (warning 75 / destructive 25 / info 288)'. Reading 'pull 15% toward --primary-hue' literally gives 75 + 0.15 x (159 - 75) = 87.6, a value the formula never produces."
+},
+{
+"id": "B-025",
+"facet": "color",
+"element": "--warning (text-warning, bg-warning)",
+"claim": "Anchored to a fixed target lightness per mode, not to the text ramp.",
+"value": "oklch(var(--warning-lightness) var(--expressive-chroma) var(--warning-hue)) | light oklch(0.68 0.14 75) = #ca8a10 | dark oklch(0.8 0.14 75) = #f2af48",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:124-142,223; packages/ui/build/css/themes/light.css@86c813ec:19-24; packages/config/css/theme.css@86c813ec:30",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-026",
+"facet": "color",
+"element": "--destructive (text-destructive, bg-destructive)",
+"claim": "Same construction as warning on hue 25.",
+"value": "light oklch(0.52 0.14 25) = #ab413e | dark oklch(0.75 0.14 25) = #fa8880",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:141,224-226; packages/ui/build/css/themes/light.css@86c813ec:25; packages/config/css/theme.css@86c813ec:32",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-027",
+"facet": "color",
+"element": "--info (text-info, bg-info)",
+"claim": "Violet, 'matching the no additional charge badge'. No stepped info scale exists: no --info-200 / --color-info-200 in any CSS in the checkout, yet apps/studio/components/interfaces/BranchManagement/CreateBranchModal.tsx:456 uses bg-info-200 border-info-400.",
+"value": "light oklch(0.54 0.14 288) = #6c5eba | dark oklch(0.7 0.14 288) = #9b8ff0",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:102-105,142,241; packages/ui/build/css/themes/light.css@86c813ec:26; packages/config/css/theme.css@86c813ec:34-35",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-028",
+"facet": "color",
+"element": "--warning-foreground, --destructive-foreground, --info-foreground",
+"claim": "Text on the solid status fill: a hard flip around L≈0.62, dark ink on light fills, near-white on dark fills, with a trace of hue chroma.",
+"value": "oklch(from <fill> clamp(0.12, calc((0.62 - l) * 100), 0.99) calc(c * 0.08) h) | light: warning-fg oklch(0.12 0.0112 75) = #080503; destructive-fg oklch(0.99 0.0112 25) = #fff9f8 (slightly outside sRGB, clipped); info-fg oklch(0.99 0.0112 288) = #fbfbff (clipped) | dark: #080503; oklch(0.12 0.0112 25) = #090504; oklch(0.12 0.0112 288) = #060509",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:227-244",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-029",
+"facet": "border",
+"element": "--border-destructive, --border-warning, --border-info, --border-brand (border-border-*)",
+"claim": "Status border tokens for subtle/tinted surfaces; --border-brand derives from --primary, not --brand-default.",
+"value": "fill at 30% | light: destructive #ab413e4d (over bg #e5c5c4), warning #ca8a104d (#eedbb6), info #6c5eba4d (#d2cde9), brand #45cd8e4d (#c6efdc) | dark: #fa88804d (#583734), #f2af484d (#564323), #9b8ff04d (#3c3955), #45cd8e4d (#224c38)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:246-250; packages/config/css/theme.css@86c813ec:332-335",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-030",
+"facet": "border",
+"element": "--border (border, border-default, border-muted, border-secondary, border-alternative, border-button)",
+"claim": "Resting hairline. compat maps border-default, border-muted, border-secondary (via border-muted), border-alternative and border-button-default all to this one token.",
+"value": "oklch(from var(--foreground) l calc(c * 0.54) h / calc(2% + 20% * var(--contrast-border))) | light alpha 0.081272 = #03030315 (over bg #e9e9e9, over card #ebebeb) | dark alpha 0.075125 = #eeefee13 (over bg #232524, over card #282a29)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:252-254; packages/ui/build/css/source/compat.css@86c813ec:42-44,49,54; packages/config/css/theme.css@86c813ec:36,340,342,347-349",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-031",
+"facet": "border",
+"element": "--input (border-input, border-control, border-strong)",
+"claim": "Control border at rest; border-control and border-strong are the same token at the pin.",
+"value": "foreground, c*0.5, alpha 3% + 38%*contrast-border | light 0.146418 = #03030325 (over bg #d9d9d9, over card #dadada) | dark 0.134738 = #eeefee22 (over bg #303231, over card #353636)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:255-257; packages/ui/build/css/source/compat.css@86c813ec:48,50",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-032",
+"facet": "border",
+"element": "--border-overlay (border-overlay)",
+"claim": "Defined only in compat.css; within one 8-bit step of --input when composited.",
+"value": "foreground, c*0.5, alpha 4% + 34%*cb | light 0.144163 = #03030325 (over bg #d9d9d9, over card #dbdbdb) | dark 0.133713 = #eeefee22 (over bg #303131, over card #353635)",
+"source": "packages/ui/build/css/source/compat.css@86c813ec:45-47",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-033",
+"facet": "border",
+"element": "--border-stronger (border-stronger, border-button-hover)",
+"claim": "Highlighted border; border-button-hover aliases it.",
+"value": "alpha 5% + 45%*cb | light 0.187863 = #03030330 (over bg #cecece, over card #d0d0d0) | dark 0.174031 = #eeefee2c (over bg #393a39, over card #3e3f3e)",
+"source": "packages/ui/build/css/source/compat.css@86c813ec:51-53,55",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-034",
+"facet": "border",
+"element": "--border-control-hover (border-control-hover)",
+"claim": "Shared interactive border for control chrome (inputs, selects, default/dashed Button, radio cards); 'Stronger than --border-stronger; softer than a full muted-foreground stroke.'",
+"value": "alpha 12% + 58%*cb | light 0.297690 = #0303034c (over bg #b3b3b3, over card #b4b4b4) | dark 0.279863 = #eeefee47 (over bg #505151, over card #545555)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:258-265",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-035",
+"facet": "focus",
+"element": "--ring (ring-ring, outline-ring)",
+"claim": "Single focus colour: primary at 55% alpha, identical in every theme.",
+"value": "oklch(from var(--primary) l c h / 55%) = #45cd8e8c | over light bg #98e3c0 | over dark bg #2e7a57",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:266; packages/config/css/theme.css@86c813ec:38",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-036",
+"facet": "color",
+"element": "Legacy alias layer (compat.css)",
+"claim": "Maps the old token names onto the semantic system so components can migrate gradually; 'Nothing new should reference them'; entries are deleted as consumers move; must load after semantic.css. theme.css re-exposes them as backwards-compatible utilities.",
+"value": "foreground-default->foreground; foreground-light->muted-foreground; foreground-lighter & foreground-muted->tertiary-foreground; background-default, alternative-default, dash-sidebar, dash-canvas->background; background-200, alternative-200, surface-75, surface-100->card; surface-200 & background-muted->muted; surface-300, overlay-default, button-default->secondary; surface-400->tertiary; selection, control, overlay-hover->accent; dialog-default->popover; border-default, muted, secondary, alternative, button-default->border; border-control & border-strong->input; border-overlay & border-stronger own formulas; border-button-hover->border-stronger",
+"source": "packages/ui/build/css/source/compat.css@86c813ec:1-56; packages/config/css/theme.css@86c813ec:40-61",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-037",
+"facet": "color",
+"element": "Resolved surface ladder at the pin (computed)",
+"claim": "What the documented layers actually paint. In light, surface-100, surface-300, overlay and dialog are all pure white (elevated L clamps at 1); 'alternative' equals the canvas (no longer inverted).",
+"value": "light: background #fdfdfd; surface-75/100 #ffffff; surface-200 #f7f7f7 on bg (#f8f8f8 on card); surface-300 #ffffff; surface-400 #f0f0f0 on bg; overlay #ffffff; dialog #ffffff; alternative #fdfdfd; control/selection #f3f3f3 on bg | dark: background #131413; surface-75/100 #181a19; surface-200 #1a1b1b on bg (#1f2120 on card); surface-300 #1e201f; surface-400 #212322 on bg; overlay #1e201f; dialog #1b1d1c; alternative #131413; control/selection #1e1f1e on bg",
+"source": "packages/ui/build/css/source/compat.css@86c813ec:22-39 with packages/ui/build/css/source/semantic.css@86c813ec:145-195 (computed)",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-038",
+"facet": "color",
+"element": "Brand stepped scale (--brand-200..600, --brand-default, --brand-link -> bg-brand-*, bg-brand, text-brand-link)",
+"claim": "Per-theme literal HSL triples wrapped as hsl(var(--brand-*)). Light runs light->dark from 200 to 600; dark runs dark->light.",
+"value": "light: link 153.4deg 86.5% 27.8% = #0a844e; default 152.9deg 60% 52.9% = #3fcf8e; 600 156.5deg 86.5% 26.1% = #097c4f; 500 155.3deg 78.4% 40% = #16b674; 400 151.3deg 66.9% 66.9% = #72e3ad; 300 147.5deg 72% 80.4% = #a9f1ca; 200 147.6deg 72.5% 90% = #d3f8e4 | dark: link 155deg 100% 38.6% = #00c573; default 153.1deg 60.2% 52.7% = #3ecf8e; 600 154.9deg 59.5% 70% = #85e0ba; 500 154.9deg 100% 19.2% = #006239; 400 155.5deg 100% 9.6% = #00311d; 300 155.1deg 100% 8% = #002918; 200 162deg 100% 2% = #000a07",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:41-47; packages/ui/build/css/themes/dark.css@86c813ec:25-31; packages/config/css/theme.css@86c813ec:72-78",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-039",
+"facet": "color",
+"element": "Warning stepped scale (--warning-200..600, --warning-default)",
+"claim": "In light.css --warning-default is commented out; dark sets it equal to 600.",
+"value": "light: 600 30.3deg 80.3% 47.8% = #dc7b18; 500 36.3deg 85.7% 67.1% = #f3ba63; 400 41.9deg 100% 81.8% = #ffe3a2; 300 44.3deg 100% 91.8% = #fff4d5; 200 40deg 81.8% 97.8% = #fefbf5; /* --warning-default: 30.3deg 80.3% 47.8% */ | dark: default 38.9deg 100% 42.9% = #db8e00; 600 38.9deg 100% 42.9% = #db8e00; 500 34.8deg 90.9% 21.6% = #693f05; 400 33.2deg 100% 14.5% = #4a2900; 300 32.3deg 100% 10.2% = #341c00; 200 36.6deg 100% 8% = #291900",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:48-53; packages/ui/build/css/themes/dark.css@86c813ec:32-37; packages/config/css/theme.css@86c813ec:67-71",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-040",
+"facet": "color",
+"element": "Destructive stepped scale (--destructive-200..600, --destructive-default)",
+"claim": "Default is the same in light and dark.",
+"value": "light: default 10.2deg 77.9% 53.9% = #e54d2e; 600 9.9deg 82% 43.5% = #ca3214; 500 10.4deg 77.1% 79.4% = #f3b0a2; 400 7.1deg 91.3% 91% = #fdd8d3; 300 7.1deg 100% 96.7% = #fff0ee; 200 0deg 100% 99.4% = #fffcfc | dark: default 10.2deg 77.9% 53.9% = #e54d2e; 600 9.7deg 85.2% 62.9% = #f16a50; 500 7.9deg 71.6% 29% = #7f2315; 400 6.7deg 60% 20.6% = #541c15; 300 7.5deg 51.3% 15.3% = #3b1813; 200 10.9deg 23.4% 9.2% = #1d1412",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:54-59; packages/ui/build/css/themes/dark.css@86c813ec:38-43; packages/config/css/theme.css@86c813ec:62-66",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-041",
+"facet": "color",
+"element": "DEFAULT steps vs the warning / destructive utilities",
+"claim": "text-/bg-warning and text-/bg-destructive resolve to the OKLCH --warning / --destructive, not to the HSL --warning-default / --destructive-default. The HSL DEFAULT steps are consumed directly by charts and a few status visuals, not only by Studio chart tokens and the data grid:\n- Studio's --chart-destructive (both blocks) and dark --chart-warning;\n- series colours in chart configs: ComputeAndDiskUsageCharts RAM and WAL, the Edge Function and Unified Logs error series, Charts.constants RED_1, and ui-patterns LogsBarChart RED_1 and its YELLOW_1 fallback;\n- Query Insights' 'critical' health colour;\n- the failed-replication edge in ReactFlow;\n- the data grid's deleted-row text, border and inset bar.\nIn light, --warning-default is commented out (light.css:48), so hsl(var(--warning-default)) has no value there.",
+"value": "--color-warning: var(--warning); --color-destructive: var(--destructive)",
+"source": "packages/config/css/theme.css@86c813ec:30-33,62-71; apps/studio/styles/globals.css@86c813ec:149,170,172; apps/studio/styles/grid.css@86c813ec:82-89; apps/studio/components/interfaces/DiskManagement/ComputeAndDiskUsageCharts.tsx@86c813ec:63,78; apps/studio/components/interfaces/Functions/EdgeFunctionOverview/EdgeFunctionOverview.utils.ts@86c813ec:94; apps/studio/components/interfaces/UnifiedLogs/UnifiedLogs.tsx@86c813ec:86; apps/studio/components/ui/Charts/Charts.constants.ts@86c813ec:10; packages/ui-patterns/src/LogsBarChart/index.tsx@86c813ec:14,16; apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.constants.ts@86c813ec:23; apps/studio/components/ui/ReactFlow/EdgeVisual.tsx@86c813ec:33; packages/ui/build/css/themes/light.css@86c813ec:48",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "Grepping the checkout for 'warning-default' and 'destructive-default' outside the theme files finds 16 consumer lines. Nine of them are in .ts/.tsx: ComputeAndDiskUsageCharts.tsx:63,78; LogsBarChart/index.tsx:14,16; EdgeFunctionOverview.utils.ts:94; UnifiedLogs.tsx:86; Charts.constants.ts:10; QueryInsightsHealth.constants.ts:23; EdgeVisual.tsx:33. The rest are globals.css:149,170,172 and grid.css:82,83,84,89."
+},
+{
+"id": "B-042",
+"facet": "color",
+"element": "Secondary (purple) scale exposed as _secondary",
+"claim": "Mapped to --color-_secondary, --color-_secondary-400, --color-_secondary-200 (underscore) because --color-secondary is the neutral shadcn surface.",
+"value": "light & dark identical: default 247.8deg 100% 70% = #7a66ff; 400 248.3deg 54.5% 25.9% = #281e66; 200 248deg 53.6% 11% = #110d2b (classic-dark: all three 0deg 0% 100% = #ffffff)",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:38-40; packages/ui/build/css/themes/dark.css@86c813ec:22-24; packages/ui/build/css/themes/classic-dark.css@86c813ec:18-20; packages/config/css/theme.css@86c813ec:18,79-81",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-043",
+"facet": "color",
+"element": "Code colours (--code-block-1..5, --code-token-string)",
+"claim": "Mapped to code_block-1..5 utilities; --code-token-string(-expression) is only defined in light.",
+"value": "light 1..5: 170.6deg 43.2% 51% = #4cb8a7; 33.1deg 80% 52.9% = #e79127; 83.8deg 61.6% 48% = #8ac62f; 276.3deg 60% 52.9% = #963fcf; 14deg 80.4% 58% = #ea663e; --code-token-string #c46a0a | dark 1..5: 170.8deg 43.1% 61.4% = #72c7ba; 33.2deg 90.3% 75.7% = #f9c789; 83.8deg 61.7% 63.1% = #addb67; 276.1deg 67.7% 74.5% = #c792ea; 13.8deg 89.7% 69.6% = #f78c6c",
+"source": "packages/ui/build/css/themes/light.css@86c813ec:28-35; packages/ui/build/css/themes/dark.css@86c813ec:15-19; packages/config/css/theme.css@86c813ec:82-86",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-044",
+"facet": "color",
+"element": "brand utility vs --primary",
+"claim": "--color-brand is hsl(var(--brand-default)) per theme, deliberately not --primary, keeping master behaviour 'while we resolve how brand is used across the interface'. So bg-brand/text-brand = #3fcf8e (light) / #3ecf8e (dark) while primary/ring/border-brand = #45cd8e.",
+"value": "brand #3fcf8e / #3ecf8e vs primary #45cd8e",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:161-166; packages/config/css/theme.css@86c813ec:77",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-045",
+"facet": "color",
+"element": "Brand 100-1200 scale (--color-brand-*)",
+"claim": "Steps 200-600 come from the theme files; the rest are literals. color-usage.mdx: the Brand scale's non-uniformity is known and needs refactoring, and 'The brand-200 variable in the dark themes is also bad' (dark brand-200 = #000a07).",
+"value": "LIGHT 100 hsla(153, 80%, 99%, 1)=#fafefd; 200-600 hsl(var(--brand-200..600)); 700 hsla(149, 43%, 69%, 1)=#8ed2af; 800 hsla(154, 55%, 45%, 1)=#34b27b; 900 hsla(153, 60%, 53%, 1)=#3fcf8e; 1000 hsla(153, 50%, 50%, 1)=#40bf86; 1100 hsla(153, 50%, 34%, 1)=#2b825b; 1200 hsla(153, 40%, 12%, 1)=#122b20 | DARK 100 hsla(153, 75%, 6%, 1)=#041b10; 700 hsla(154, 62%, 22%, 1)=#155b3d; 800 hsla(153, 60%, 28%, 1)=#1d724c; 900 hsla(153, 60%, 53%, 1)=#3fcf8e; 1000 hsla(153, 60%, 70%, 1)=#85e0b7; 1100 hsla(153, 60%, 50%, 1)=#33cc87; 1200 hsla(153, 60%, 95%, 1)=#ebfaf3",
+"source": "packages/config/css/colors.css@86c813ec:9-11,210-221,417-428; apps/design-system/content/docs/color-usage.mdx@86c813ec:78",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-046",
+"facet": "color",
+"element": "scale-100..1200 namespace (--color-scale-*)",
+"claim": "The Supabase 'scale' namespace maps to slate in light and gray in dark; dark scale-1100 is a hard-coded #bbbbbb override that predates the migration.",
+"value": "LIGHT = slate: 100 #fbfcfd; 200 #f8f9fa; 300 #f1f3f5; 400 #eceef0; 500 #e6e8eb; 600 #dfe3e6; 700 #d7dbdf; 800 #c1c8cd; 900 #889096; 1000 #7e868c; 1100 #687076; 1200 #11181c | DARK = gray: 100 #161616; 200 #1c1c1c; 300 #232323; 400 #282828; 500 #2e2e2e; 600 #343434; 700 #3e3e3e; 800 #505050; 900 #707070; 1000 #7e7e7e; 1100 #bbbbbb; 1200 #ededed",
+"source": "packages/config/css/colors.css@86c813ec:4-7,198-209,405-416",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-047",
+"facet": "color",
+"element": "Radix amber 100-1200 (--color-amber-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(39, 70%, 99%)=#fefdfb; 200 hsl(40, 100%, 96.5%)=#fff9ed; 300 hsl(44, 100%, 91.7%)=#fff4d5; 400 hsl(43, 100%, 86.8%)=#ffecbc; 500 hsl(42, 100%, 81.8%)=#ffe3a2; 600 hsl(38, 99.7%, 76.3%)=#ffd386; 700 hsl(36, 86.1%, 67.1%)=#f3ba63; 800 hsl(35, 85.2%, 55.1%)=#ee9d2b; 900 hsl(39, 100%, 57%)=#ffb224; 1000 hsl(35, 100%, 55.5%)=#ffa01c; 1100 hsl(30, 100%, 34%)=#ad5700; 1200 hsl(20, 80%, 17%)=#4e2009 | DARK 100 hsl(36, 100%, 6.1%)=#1f1300; 200 hsl(35, 100%, 7.6%)=#271700; 300 hsl(32, 100%, 10.2%)=#341c00; 400 hsl(32, 100%, 12.4%)=#3f2200; 500 hsl(33, 100%, 14.6%)=#4a2900; 600 hsl(35, 100%, 17.1%)=#573300; 700 hsl(35, 91%, 21.6%)=#693f05; 800 hsl(36, 100%, 25.5%)=#824e00; 900 hsl(39, 100%, 57%)=#ffb224; 1000 hsl(43, 100%, 64%)=#ffcb47; 1100 hsl(39, 90%, 49.8%)=#f1a10d; 1200 hsl(39, 97%, 93.2%)=#fef3dd",
+"source": "packages/config/css/colors.css@86c813ec:18-29,225-236",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-048",
+"facet": "color",
+"element": "Radix blue 100-1200 (--color-blue-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(206, 100%, 99.2%)=#fbfdff; 200 hsl(210, 100%, 98%)=#f5faff; 300 hsl(209, 100%, 96.5%)=#edf6ff; 400 hsl(210, 98.8%, 94%)=#e1f0ff; 500 hsl(209, 95%, 90.1%)=#cee7fe; 600 hsl(209, 81.2%, 84.5%)=#b7d9f8; 700 hsl(208, 77.5%, 76.9%)=#96c7f2; 800 hsl(206, 81.9%, 65.3%)=#5eb0ef; 900 hsl(206, 100%, 50%)=#0091ff; 1000 hsl(208, 100%, 47.3%)=#0081f1; 1100 hsl(211, 100%, 43.2%)=#006adc; 1200 hsl(211, 100%, 15%)=#00254d | DARK 100 hsl(212, 35%, 9.2%)=#0f1720; 200 hsl(216, 50%, 11.8%)=#0f1b2d; 300 hsl(214, 59.4%, 15.3%)=#10243e; 400 hsl(214, 65.8%, 17.9%)=#102a4c; 500 hsl(213, 71.2%, 20.2%)=#0f3058; 600 hsl(212, 77.4%, 23.1%)=#0d3868; 700 hsl(211, 85.1%, 27.4%)=#0a4481; 800 hsl(211, 89.7%, 34.1%)=#0954a5; 900 hsl(206, 100%, 50%)=#0091ff; 1000 hsl(209, 100%, 60.6%)=#369eff; 1100 hsl(210, 100%, 66.1%)=#52a9ff; 1200 hsl(206, 98%, 95.8%)=#eaf6ff",
+"source": "packages/config/css/colors.css@86c813ec:30-41,237-248",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-049",
+"facet": "color",
+"element": "Radix crimson 100-1200 (--color-crimson-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(332, 100%, 99.4%)=#fffcfd; 200 hsl(330, 100%, 98.4%)=#fff7fb; 300 hsl(331, 85.6%, 96.6%)=#feeff6; 400 hsl(331, 78.1%, 94.2%)=#fce5f0; 500 hsl(332, 72.1%, 91.1%)=#f9d8e7; 600 hsl(333, 67%, 86.7%)=#f4c6db; 700 hsl(335, 63.5%, 80.4%)=#edadc8; 800 hsl(336, 62.3%, 72.9%)=#e58fb1; 900 hsl(336, 80%, 57.8%)=#e93d82; 1000 hsl(336, 73.7%, 53.5%)=#e03177; 1100 hsl(336, 75%, 47.2%)=#d31e66; 1200 hsl(340, 65%, 14.5%)=#3d0d1d | DARK 100 hsl(335, 20%, 9.6%)=#1d1418; 200 hsl(335, 32.2%, 11.6%)=#27141c; 300 hsl(335, 42.5%, 16.5%)=#3c1827; 400 hsl(335, 47.2%, 19.3%)=#481a2d; 500 hsl(335, 50.9%, 21.8%)=#541b33; 600 hsl(335, 55.7%, 25.3%)=#641d3b; 700 hsl(336, 62.9%, 30.8%)=#801d45; 800 hsl(336, 74.9%, 39%)=#ae1955; 900 hsl(336, 80%, 57.8%)=#e93d82; 1000 hsl(339, 84.1%, 62.6%)=#f04f88; 1100 hsl(341, 90%, 67.3%)=#f76190; 1200 hsl(332, 87%, 96%)=#feecf4",
+"source": "packages/config/css/colors.css@86c813ec:42-53,249-260",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-050",
+"facet": "color",
+"element": "Radix gold 100-1200 (--color-gold-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(50, 20%, 99.1%)=#fdfdfc; 200 hsl(47, 52.9%, 96.7%)=#fbf9f2; 300 hsl(46, 38.2%, 93.7%)=#f5f2e9; 400 hsl(44, 32.7%, 90.1%)=#eeeadd; 500 hsl(43, 29.9%, 85.7%)=#e5dfd0; 600 hsl(41, 28.3%, 79.8%)=#dad1bd; 700 hsl(39, 27.6%, 71.9%)=#cbbda4; 800 hsl(36, 27.2%, 61.8%)=#b8a383; 900 hsl(36, 20%, 49.5%)=#978365; 1000 hsl(36, 19.8%, 45.7%)=#8c795d; 1100 hsl(36, 20%, 39%)=#776750; 1200 hsl(36, 16%, 20%)=#3b352b | DARK 100 hsl(44, 9%, 8.3%)=#171613; 200 hsl(43, 14.3%, 9.6%)=#1c1a15; 300 hsl(42, 15.5%, 13%)=#26231c; 400 hsl(41, 16.4%, 15.6%)=#2e2a21; 500 hsl(41, 16.9%, 17.8%)=#353026; 600 hsl(40, 17.6%, 20.8%)=#3e382c; 700 hsl(38, 18.5%, 26.4%)=#504737; 800 hsl(36, 19.6%, 35.1%)=#6b5d48; 900 hsl(36, 20%, 49.5%)=#978365; 1000 hsl(36, 22.3%, 54.5%)=#a59071; 1100 hsl(35, 30%, 64%)=#bfa888; 1200 hsl(49, 52%, 93.8%)=#f7f4e7",
+"source": "packages/config/css/colors.css@86c813ec:54-65,261-272",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-051",
+"facet": "color",
+"element": "Radix gray 100-1200 (--color-gray-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(0, 0%, 99%)=#fcfcfc; 200 hsl(0, 0%, 97.3%)=#f8f8f8; 300 hsl(0, 0%, 95.1%)=#f3f3f3; 400 hsl(0, 0%, 93%)=#ededed; 500 hsl(0, 0%, 90.9%)=#e8e8e8; 600 hsl(0, 0%, 88.7%)=#e2e2e2; 700 hsl(0, 0%, 85.8%)=#dbdbdb; 800 hsl(0, 0%, 78%)=#c7c7c7; 900 hsl(0, 0%, 56.1%)=#8f8f8f; 1000 hsl(0, 0%, 52.3%)=#858585; 1100 hsl(0, 0%, 43.5%)=#6f6f6f; 1200 hsl(0, 0%, 9%)=#171717 | DARK 100 hsl(0, 0%, 8.5%)=#161616; 200 hsl(0, 0%, 11%)=#1c1c1c; 300 hsl(0, 0%, 13.6%)=#232323; 400 hsl(0, 0%, 15.8%)=#282828; 500 hsl(0, 0%, 17.9%)=#2e2e2e; 600 hsl(0, 0%, 20.5%)=#343434; 700 hsl(0, 0%, 24.3%)=#3e3e3e; 800 hsl(0, 0%, 31.2%)=#505050; 900 hsl(0, 0%, 43.9%)=#707070; 1000 hsl(0, 0%, 49.4%)=#7e7e7e; 1100 hsl(0, 0%, 62.8%)=#a0a0a0; 1200 hsl(0, 0%, 93%)=#ededed",
+"source": "packages/config/css/colors.css@86c813ec:66-77,273-284",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-052",
+"facet": "color",
+"element": "Radix green 100-1200 (--color-green-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(136, 50%, 98.9%)=#fbfefc; 200 hsl(138, 62.5%, 96.9%)=#f2fcf5; 300 hsl(139, 55.2%, 94.5%)=#e9f9ee; 400 hsl(140, 48.7%, 91%)=#ddf3e4; 500 hsl(141, 43.7%, 86%)=#ccebd7; 600 hsl(143, 40.3%, 79%)=#b4dfc4; 700 hsl(146, 38.5%, 69%)=#92ceac; 800 hsl(151, 40.2%, 54.1%)=#5bb98c; 900 hsl(151, 55%, 41.5%)=#30a46c; 1000 hsl(152, 57.5%, 37.6%)=#299764; 1100 hsl(153, 67%, 28.5%)=#18794e; 1200 hsl(155, 40%, 14%)=#153226 | DARK 100 hsl(146, 30%, 7.4%)=#0d1912; 200 hsl(155, 44.2%, 8.4%)=#0c1f17; 300 hsl(155, 46.7%, 10.9%)=#0f291e; 400 hsl(154, 48.4%, 12.9%)=#113123; 500 hsl(154, 49.7%, 14.9%)=#133929; 600 hsl(154, 50.9%, 17.6%)=#164430; 700 hsl(153, 51.8%, 21.8%)=#1b543a; 800 hsl(151, 51.7%, 28.4%)=#236e4a; 900 hsl(151, 55%, 41.5%)=#30a46c; 1000 hsl(151, 49.3%, 46.5%)=#3cb179; 1100 hsl(151, 50%, 53.2%)=#4cc38a; 1200 hsl(137, 72%, 94%)=#e5fbeb",
+"source": "packages/config/css/colors.css@86c813ec:78-89,285-296",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-053",
+"facet": "color",
+"element": "Radix indigo 100-1200 (--color-indigo-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(225, 60%, 99.4%)=#fdfdfe; 200 hsl(223, 100%, 98.6%)=#f8faff; 300 hsl(223, 98.4%, 97.1%)=#f0f4ff; 400 hsl(223, 92.9%, 95%)=#e6edfe; 500 hsl(224, 87.1%, 92%)=#d9e2fc; 600 hsl(224, 81.9%, 87.8%)=#c6d4f9; 700 hsl(225, 77.4%, 82.1%)=#aec0f5; 800 hsl(226, 75.4%, 74.5%)=#8da4ef; 900 hsl(226, 70%, 55.5%)=#3e63dd; 1000 hsl(226, 58.6%, 51.3%)=#3a5ccc; 1100 hsl(226, 55%, 45%)=#3451b2; 1200 hsl(226, 62%, 17%)=#101d46 | DARK 100 hsl(229, 24%, 10%)=#131620; 200 hsl(230, 36.4%, 12.9%)=#15192d; 300 hsl(228, 43.3%, 17.5%)=#192140; 400 hsl(227, 47.2%, 21%)=#1c274f; 500 hsl(227, 50%, 24.1%)=#1f2c5c; 600 hsl(226, 52.9%, 28.2%)=#22346e; 700 hsl(226, 56%, 34.5%)=#273e89; 800 hsl(226, 58.2%, 44.1%)=#2f4eb2; 900 hsl(226, 70%, 55.5%)=#3e63dd; 1000 hsl(227, 75.2%, 61.6%)=#5373e7; 1100 hsl(228, 100%, 75.9%)=#849dff; 1200 hsl(226, 83%, 96.3%)=#eef1fd",
+"source": "packages/config/css/colors.css@86c813ec:90-101,297-308",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-054",
+"facet": "color",
+"element": "Radix orange 100-1200 (--color-orange-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(24, 70%, 99%)=#fefcfb; 200 hsl(24, 83.3%, 97.6%)=#fef8f4; 300 hsl(24, 100%, 95.3%)=#fff1e7; 400 hsl(25, 100%, 92.2%)=#ffe8d7; 500 hsl(25, 100%, 88.2%)=#ffdcc3; 600 hsl(25, 100%, 82.8%)=#ffcca7; 700 hsl(24, 100%, 75.3%)=#ffb381; 800 hsl(24, 94.5%, 64.3%)=#fa934e; 900 hsl(24, 94%, 50%)=#f76808; 1000 hsl(24, 100%, 46.5%)=#ed5f00; 1100 hsl(24, 100%, 37%)=#bd4b00; 1200 hsl(15, 60%, 17%)=#451e11 | DARK 100 hsl(30, 70%, 7.2%)=#1f1206; 200 hsl(28, 100%, 8.4%)=#2b1400; 300 hsl(26, 91.1%, 11.6%)=#391a03; 400 hsl(25, 88.3%, 14.1%)=#441f04; 500 hsl(24, 87.6%, 16.6%)=#4f2305; 600 hsl(24, 88.6%, 19.8%)=#5f2a06; 700 hsl(24, 92.4%, 24%)=#763205; 800 hsl(25, 100%, 29%)=#943e00; 900 hsl(24, 94%, 50%)=#f76808; 1000 hsl(24, 100%, 58.5%)=#ff802b; 1100 hsl(24, 100%, 62.2%)=#ff8b3e; 1200 hsl(24, 97%, 93.2%)=#feeadd",
+"source": "packages/config/css/colors.css@86c813ec:102-113,309-320",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-055",
+"facet": "color",
+"element": "Radix pink 100-1200 (--color-pink-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(322, 100%, 99.4%)=#fffcfe; 200 hsl(323, 100%, 98.4%)=#fff7fc; 300 hsl(323, 86.3%, 96.5%)=#feeef8; 400 hsl(323, 78.7%, 94.2%)=#fce5f3; 500 hsl(323, 72.2%, 91.1%)=#f9d8ec; 600 hsl(323, 66.3%, 86.6%)=#f3c6e2; 700 hsl(323, 62%, 80.1%)=#ecadd4; 800 hsl(323, 60.3%, 72.4%)=#e38ec3; 900 hsl(322, 65%, 54.5%)=#d6409f; 1000 hsl(322, 63.9%, 50.7%)=#d23197; 1100 hsl(322, 75%, 46%)=#cd1d8d; 1200 hsl(320, 70%, 13.5%)=#3b0a2a | DARK 100 hsl(318, 25%, 9.6%)=#1f121b; 200 hsl(319, 32.2%, 11.6%)=#271421; 300 hsl(319, 41%, 16%)=#3a182f; 400 hsl(320, 45.4%, 18.7%)=#451a37; 500 hsl(320, 49%, 21.1%)=#501b3f; 600 hsl(321, 53.6%, 24.4%)=#601d48; 700 hsl(321, 61.1%, 29.7%)=#7a1d5a; 800 hsl(322, 74.9%, 37.5%)=#a71873; 900 hsl(322, 65%, 54.5%)=#d6409f; 1000 hsl(323, 72.8%, 59.2%)=#e34ba9; 1100 hsl(325, 90%, 66.4%)=#f65cb6; 1200 hsl(322, 90%, 95.8%)=#feebf7",
+"source": "packages/config/css/colors.css@86c813ec:114-125,321-332",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-056",
+"facet": "color",
+"element": "Radix purple 100-1200 (--color-purple-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(280, 65%, 99.4%)=#fefcfe; 200 hsl(276, 100%, 99%)=#fdfaff; 300 hsl(276, 83.1%, 97%)=#f9f1fe; 400 hsl(275, 76.4%, 94.7%)=#f3e7fc; 500 hsl(275, 70.8%, 91.8%)=#eddbf9; 600 hsl(274, 65.4%, 87.8%)=#e3ccf4; 700 hsl(273, 61%, 81.7%)=#d3b4ed; 800 hsl(272, 60%, 73.5%)=#be93e4; 900 hsl(272, 51%, 54%)=#8e4ec6; 1000 hsl(272, 46.8%, 50.3%)=#8445bc; 1100 hsl(272, 50%, 45.8%)=#793aaf; 1200 hsl(272, 66%, 16%)=#2b0e44 | DARK 100 hsl(284, 20%, 9.6%)=#1b141d; 200 hsl(283, 30%, 11.8%)=#221527; 300 hsl(281, 37.5%, 16.5%)=#301a3a; 400 hsl(280, 41.2%, 20%)=#3a1e48; 500 hsl(279, 43.8%, 23.3%)=#432155; 600 hsl(277, 46.4%, 27.5%)=#4e2667; 700 hsl(275, 49.3%, 34.6%)=#5f2d84; 800 hsl(272, 52.1%, 45.9%)=#7938b2; 900 hsl(272, 51%, 54%)=#8e4ec6; 1000 hsl(273, 57.3%, 59.1%)=#9d5bd2; 1100 hsl(275, 80%, 71%)=#bf7af0; 1200 hsl(279, 75%, 95.7%)=#f7ecfc",
+"source": "packages/config/css/colors.css@86c813ec:126-137,333-344",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-057",
+"facet": "color",
+"element": "Radix red 100-1200 (--color-red-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(359, 100%, 99.4%)=#fffcfc; 200 hsl(359, 100%, 98.6%)=#fff8f8; 300 hsl(360, 100%, 96.8%)=#ffefef; 400 hsl(360, 97.9%, 94.8%)=#ffe5e5; 500 hsl(360, 90.2%, 91.9%)=#fdd8d8; 600 hsl(360, 81.7%, 87.8%)=#f9c6c6; 700 hsl(359, 74.2%, 81.7%)=#f3aeaf; 800 hsl(359, 69.5%, 74.3%)=#eb9091; 900 hsl(358, 75%, 59%)=#e5484d; 1000 hsl(358, 69.4%, 55.2%)=#dc3d43; 1100 hsl(358, 65%, 48.7%)=#cd2b31; 1200 hsl(354, 50%, 14.6%)=#381316 | DARK 100 hsl(353, 23%, 9.8%)=#1f1315; 200 hsl(357, 34.4%, 12%)=#291415; 300 hsl(356, 43.4%, 16.4%)=#3c181a; 400 hsl(356, 47.6%, 19.2%)=#481a1d; 500 hsl(356, 51.1%, 21.9%)=#541b1f; 600 hsl(356, 55.2%, 25.9%)=#671e22; 700 hsl(357, 60.2%, 31.8%)=#822025; 800 hsl(358, 65%, 40.4%)=#aa2429; 900 hsl(358, 75%, 59%)=#e5484d; 1000 hsl(358, 85.3%, 64%)=#f2555a; 1100 hsl(358, 100%, 69.5%)=#ff6369; 1200 hsl(351, 89%, 96%)=#feecee",
+"source": "packages/config/css/colors.css@86c813ec:138-149,345-356",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-058",
+"facet": "color",
+"element": "Radix slate 100-1200 (--color-slate-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(206, 30%, 98.8%)=#fbfcfd; 200 hsl(210, 16.7%, 97.6%)=#f8f9fa; 300 hsl(209, 13.3%, 95.3%)=#f1f3f5; 400 hsl(209, 12.2%, 93.2%)=#eceef0; 500 hsl(208, 11.7%, 91.1%)=#e6e8eb; 600 hsl(208, 11.3%, 88.9%)=#dfe3e6; 700 hsl(207, 11.1%, 85.9%)=#d7dbdf; 800 hsl(205, 10.7%, 78%)=#c1c8cd; 900 hsl(206, 6%, 56.1%)=#889096; 1000 hsl(206, 5.8%, 52.3%)=#7e868c; 1100 hsl(206, 6%, 43.5%)=#687076; 1200 hsl(206, 24%, 9%)=#11181c | DARK 100 hsl(200, 7%, 8.8%)=#151718; 200 hsl(195, 7.1%, 11%)=#1a1d1e; 300 hsl(197, 6.8%, 13.6%)=#202425; 400 hsl(198, 6.6%, 15.8%)=#26292b; 500 hsl(199, 6.4%, 17.9%)=#2b2f31; 600 hsl(201, 6.2%, 20.5%)=#313538; 700 hsl(203, 6%, 24.3%)=#3a3f42; 800 hsl(207, 5.6%, 31.6%)=#4c5155; 900 hsl(206, 6%, 43.9%)=#697177; 1000 hsl(206, 5.2%, 49.5%)=#787f85; 1100 hsl(206, 6%, 63%)=#9ba1a6; 1200 hsl(210, 6%, 93%)=#ecedee",
+"source": "packages/config/css/colors.css@86c813ec:150-161,357-368",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-059",
+"facet": "color",
+"element": "Radix tomato 100-1200 (--color-tomato-*)",
+"claim": "Light on :root, dark on [data-theme*='dark']. Tomato 900 (#e54d2e) equals --destructive-default.",
+"value": "LIGHT 100 hsl(10, 100%, 99.4%)=#fffcfc; 200 hsl(8, 100%, 98.4%)=#fff8f7; 300 hsl(8, 100%, 96.6%)=#fff0ee; 400 hsl(8, 100%, 94.3%)=#ffe6e2; 500 hsl(8, 92.8%, 91%)=#fdd8d3; 600 hsl(9, 84.7%, 86.3%)=#fac7be; 700 hsl(10, 77.3%, 79.5%)=#f3b0a2; 800 hsl(10, 71.6%, 71%)=#ea9280; 900 hsl(10, 78%, 54%)=#e54d2e; 1000 hsl(10, 71.5%, 50%)=#db4324; 1100 hsl(10, 82%, 43.5%)=#ca3214; 1200 hsl(10, 50%, 13.5%)=#341711 | DARK 100 hsl(10, 23%, 9.4%)=#1d1412; 200 hsl(9, 44.8%, 11.4%)=#2a1410; 300 hsl(8, 52%, 15.3%)=#3b1813; 400 hsl(7, 56.3%, 18%)=#481a14; 500 hsl(7, 60.1%, 20.6%)=#541c15; 600 hsl(8, 64.8%, 24%)=#652016; 700 hsl(8, 71.2%, 29.1%)=#7f2315; 800 hsl(10, 80.2%, 35.7%)=#a42a12; 900 hsl(10, 78%, 54%)=#e54d2e; 1000 hsl(10, 81.7%, 59%)=#ec5e41; 1100 hsl(10, 85%, 62.8%)=#f16a50; 1200 hsl(10, 89%, 96%)=#feefec",
+"source": "packages/config/css/colors.css@86c813ec:162-173,369-380",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-060",
+"facet": "color",
+"element": "Radix violet 100-1200 (--color-violet-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(255, 65%, 99.4%)=#fdfcfe; 200 hsl(252, 100%, 99%)=#fbfaff; 300 hsl(252, 96.9%, 97.4%)=#f5f2ff; 400 hsl(252, 91.5%, 95.5%)=#ede9fe; 500 hsl(252, 85.1%, 93%)=#e4defc; 600 hsl(252, 77.8%, 89.4%)=#d7cff9; 700 hsl(252, 71%, 83.7%)=#c4b8f3; 800 hsl(252, 68.6%, 76.3%)=#aa99ec; 900 hsl(252, 56%, 57.5%)=#6e56cf; 1000 hsl(251, 48.1%, 53.5%)=#644fc1; 1100 hsl(250, 43%, 48%)=#5746af; 1200 hsl(254, 60%, 18.5%)=#20134b | DARK 100 hsl(250, 20%, 10.2%)=#17151f; 200 hsl(255, 30.3%, 12.9%)=#1c172b; 300 hsl(253, 37%, 18.4%)=#251e40; 400 hsl(252, 40.1%, 22.5%)=#2c2250; 500 hsl(252, 42.2%, 26.2%)=#32275f; 600 hsl(251, 44.3%, 31.1%)=#392c72; 700 hsl(250, 46.8%, 38.9%)=#443592; 800 hsl(250, 51.8%, 51.2%)=#5842c3; 900 hsl(252, 56%, 57.5%)=#6e56cf; 1000 hsl(251, 63.2%, 63.2%)=#7c66dc; 1100 hsl(250, 95%, 76.8%)=#9e8cfc; 1200 hsl(252, 87%, 96.4%)=#f1eefe",
+"source": "packages/config/css/colors.css@86c813ec:174-185,381-392",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-061",
+"facet": "color",
+"element": "Radix yellow 100-1200 (--color-yellow-*)",
+"claim": "Light on :root, dark on [data-theme*='dark'].",
+"value": "LIGHT 100 hsl(60, 54%, 98.5%)=#fdfdf9; 200 hsl(52, 100%, 95.5%)=#fffce8; 300 hsl(55, 100%, 90.9%)=#fffbd1; 400 hsl(54, 100%, 86.6%)=#fff8bb; 500 hsl(52, 97.9%, 82%)=#fef2a4; 600 hsl(50, 89.4%, 76.1%)=#f9e68c; 700 hsl(47, 80.4%, 68%)=#efd36c; 800 hsl(48, 100%, 46.1%)=#ebbc00; 900 hsl(53, 92%, 50%)=#f5d90a; 1000 hsl(50, 100%, 48.5%)=#f7ce00; 1100 hsl(42, 100%, 29%)=#946800; 1200 hsl(40, 55%, 13.5%)=#35290f | DARK 100 hsl(45, 100%, 5.5%)=#1c1500; 200 hsl(46, 100%, 6.7%)=#221a00; 300 hsl(45, 100%, 8.7%)=#2c2100; 400 hsl(45, 100%, 10.4%)=#352800; 500 hsl(47, 100%, 12.1%)=#3e3000; 600 hsl(49, 100%, 14.3%)=#493c00; 700 hsl(49, 90.3%, 18.4%)=#594a05; 800 hsl(50, 100%, 22%)=#705e00; 900 hsl(53, 92%, 50%)=#f5d90a; 1000 hsl(54, 100%, 68%)=#ffef5c; 1100 hsl(48, 100%, 47%)=#f0c000; 1200 hsl(53, 100%, 91%)=#fffad1",
+"source": "packages/config/css/colors.css@86c813ec:186-197,393-404",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-062",
+"facet": "color",
+"element": "Radix palette provenance and naming",
+"claim": "colors.css is hand-edited from @radix-ui/colors light/dark hue scales plus a curated brand scale; unset-tw-colors.css first resets Tailwind's built-in colours of the same names. color-usage.mdx says the palette is @radix-ui/colors v0.1.9 except Brand and Scale, 'exposed via --colors-{name}{1..12}'; that naming matches no file at the pin (colors.css uses --color-{name}-{100..1200}).",
+"value": "--color-{amber|blue|crimson|gold|gray|green|indigo|orange|pink|purple|red|slate|tomato|violet|yellow|scale|brand}-{100..1200}",
+"source": "packages/config/css/colors.css@86c813ec:1-17,224; packages/config/unset-tw-colors.css@86c813ec:1-22; apps/design-system/content/docs/color-usage.mdx@86c813ec:73-80",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-063",
+"facet": "color",
+"element": "global.css Figma-exported palette (--colors-*, --variables-colors-brand-*)",
+"claim": "Solid values as written are 'Hdeg S% L%' triples. Nothing outside global.css consumes --colors-* or --variables-colors-*: no CSS, TS or TSX in the sparse checkout references them. The only other mention of a --colors- name is color-usage.mdx:75's pattern --colors-{name}{1..12}, which matches none of global.css's names (--colors-gray-dark-100 and so on).",
+"value": "gray-dark 100..1200: #161616 #1c1c1c #232323 #282828 #2e2e2e #343434 #3e3e3e #505050 #707070 #7e7e7e #a0a0a0 #ededed | gray-light: #fcfcfc #f8f8f8 #f3f3f3 #ededed #e8e8e8 #e2e2e2 #dbdbdb #c7c7c7 #8f8f8f #858585 #6f6f6f #171717 | slate-dark: #151718 #1a1d1e #202425 #26292b #2b2f31 #313538 #3a3f42 #4c5155 #697177 #787f85 #9ba1a6 #ecedee | slate-light: #fbfcfd #f8f9fa #f1f3f5 #eceef0 #e6e8eb #dfe3e6 #d7dbdf #c1c8cd #889096 #7e868c #687076 #11181c | gray-dark-alpha (white): #00000000 #ffffff08 #ffffff0f #ffffff14 #ffffff1a #ffffff21 #ffffff2b #ffffff40 #ffffff63 #ffffff73 #ffffff96 #ffffffeb | gray-light-alpha (black): #00000003 #00000008 #0000000d #00000012 #00000017 #0000001c #00000024 #00000038 #00000070 #0000007a #0000008f #000000e8 | slate-dark-alpha: #00000000 #d5feff08 #d6fbfc0f #e2f0fd14 #dff3fd1c #dfeffe24 #e0f3ff2e #e5f2fe42 #e1f1ff69 #e7f3ff78 #eff7ff9e #fdfeffed | slate-light-alpha: #05448205 #05294d08 #0025490d #021c3714 #0217351a #01213921 #001a3329 #011e323d #00111e78 #00101b82 #000e1896 #00080ced | brand-primary 153.1deg 60.2% 52.7% = #3ecf8e; brand-accent 152.9deg 56.1% 46.5% = #34b97d",
+"source": "packages/ui/build/css/source/global.css@86c813ec:1-101; apps/design-system/content/docs/color-usage.mdx@86c813ec:75",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "A grep for '--colors-' outside global.css returns only apps/design-system/content/docs/color-usage.mdx:75. Greps for 'variables-colors' and for 'colors-(gray|slate|black|white)|brand-primary|brand-accent' return nothing outside global.css. The original claim said no reference exists at all."
+},
+{
+"id": "B-064",
+"facet": "color",
+"element": "Studio sidebar tokens (--sidebar-*)",
+"claim": "Defined in Studio's globals.css (identically for :root and dark) and consumed by theme.css --color-sidebar*; not defined anywhere in packages/config.",
+"value": "--sidebar-background var(--background-dash-sidebar) (= background); --sidebar-foreground & --sidebar-primary var(--foreground-default); --sidebar-primary-foreground var(--warning); --sidebar-accent var(--background-selection) (= accent); --sidebar-accent-foreground var(--foreground-default); --sidebar-border var(--border-default); --sidebar-ring var(--ring)",
+"source": "apps/studio/styles/globals.css@86c813ec:151-158,174-181; packages/config/css/theme.css@86c813ec:286-293",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-065",
+"facet": "color",
+"element": "Studio chart tokens (--chart-*)",
+"claim": "Formats are mixed: chart-1, warning, destructive, success are complete colours; chart-2..5 and chart-blue are bare HSL triples.",
+"value": "light: --chart-1 hsl(var(--brand-default)) = #3fcf8e; --chart-2 173 58% 39% = #2a9d90; --chart-3 197 37% 24% = #274754; --chart-4 43 74% 66% = #e8c468; --chart-5 27 87% 67% = #f4a462; --chart-blue 217 91% 60% = #3c83f6; --chart-warning hsl(var(--warning-500)) = #f3ba63; --chart-warning-muted hsl(var(--warning-400)) = #ffe3a2; --chart-destructive hsl(var(--destructive-default)) = #e54d2e; --chart-success color-mix(in oklch, var(--foreground-muted) 50%, white) = #b1b1b1 | dark: chart-1 = #3ecf8e; 2 160 60% 45% = #2eb88a; 3 30 80% 55% = #e88c30; 4 280 65% 60% = #af57db; 5 340 75% 55% = #e23670; blue 217 91% 65% = #5593f7; warning hsl(var(--warning-default)) = #db8e00; warning-muted hsl(var(--warning-500)) = #693f05; destructive = #e54d2e; success color-mix(in oklch, var(--foreground-muted) 55%, var(--background)) = #575958",
+"source": "apps/studio/styles/globals.css@86c813ec:140-150,162-173",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-066",
+"facet": "color",
+"element": "Studio legacy typography / table / panel colour aliases",
+"claim": "Studio keeps named aliases (each defined identically for -light and -dark).",
+"value": "typography-body = foreground-light; body-secondary = foreground-lighter; body-strong = foreground-default; body-faded = foreground-muted; table-body = background-default; table-header & table-footer = background-surface-100; table-border = border-default; panel-body/header/footer = background-surface-100; panel-border = border-default; panel-border-interior & panel-border-hover = border-muted",
+"source": "apps/studio/styles/globals.css@86c813ec:17-46",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-067",
+"facet": "color",
+"element": "Studio data grid (react-data-grid) colours",
+"claim": "Cell, row and header styling (grid.css:13-192) is token-based except the selected-cell ring, a hard-coded green #24b47e. The ring is drawn only while the grid has focus; grid.css:42-45 removes it otherwise. The rest of grid.css still has literal colours:\n- the checkbox reset's color #2563eb, background #fff and border #6b7280, overridden by the later @apply text-foreground border-strong bg-control (:241-250);\n- the checked and indeterminate glyphs, SVG data URIs filled hsl(0, 0%, 100%) on bg-foreground, switched to hsl(0, 0%, 0%) only under [data-theme='dark'];\n- the segmented control's hover:text-white.",
+"value": "cell: text-grid (13px), text-foreground, border-secondary right+bottom, padding-inline 0.5rem; .rdg: font-size 14px, bg-dash-canvas; header cells bg-dash-canvas + border-default bottom (dark: last frozen column border-r-strong); rows bg-dash-sidebar, hover bg-200, selected bg-200; selected cell inset 0 0 0 1px #24b47e; dirty cell bg hsl(var(--warning-300) / 0.75), text hsl(var(--warning-600)); added row hsl(var(--brand-200) / 0.3), hover / 0.5, text brand-link, inset 2px brand-default bar; deleted row hsl(var(--destructive-300) / 0.3), hover / 0.5, line-through + text destructive-default, inset 2px bar",
+"source": "apps/studio/styles/grid.css@86c813ec:13-98,126-192,204-256,266",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "grid.css:221-223 hold #2563eb, #fff and #6b7280. :227-230 and :232-235 put white glyphs on bg-foreground; :236-238 and :254-256 swap them for black under [data-theme='dark']. :266 has hover:text-white. The original claim said the grid's only hard-coded colour is the selected-cell ring."
+},
+{
+"id": "B-068",
+"facet": "color",
+"element": "classic-dark theme ([data-theme='classic-dark'], .classic-dark)",
+"claim": "A third, greener dark theme. Studio imports it (globals.css:2); ThemeProvider lists it as 'Classic Dark' with the comment 'Deep Dark Supabase dark'. It sets only hue/chroma/surface/foreground-lightness/levels, so --contrast, --elevation-step, --field-alpha and status lightness fall back to :root; brand-link equals brand-default; the secondary scale is white; warning steps differ from dark.",
+"value": "inputs: --chroma 0.014; --surface 0.205; --foreground-lightness 0.97; levels 0.72 / 0.52 | computed: background oklch(0.205 0.007 159) #151816; foreground oklch(0.97 0.0077 159) #f1f7f3; card #1c1f1d; popover #1f2321; secondary #232724; muted-foreground #acb1ae; tertiary-foreground #7d827f; border over bg #252927; input over bg #333634; control-hover over bg #535654; muted/accent/tertiary alpha 0.04/0.06/0.08 | brand-link = default 153.1deg 60.2% 52.7% #3ecf8e; brand-600 153deg 59.5% 70% #85e0b7; 500 153.5deg 61.8% 21.6% #15593b; 400 153.3deg 65.2% 13.5% #0c3925; 300 153.8deg 69.6% 9% #072719; 200 152.5deg 75% 6.3% #041c11; warning-default 38.9deg 100% 57.1% #ffb224; warning-600 38.9deg 89.8% 49.8% #f1a10d; warning-500..300 as dark; warning-200 36.8deg 100% 6.1% #1f1300; destructive as dark",
+"source": "packages/ui/build/css/themes/classic-dark.css@86c813ec:1-40; apps/studio/styles/globals.css@86c813ec:2; packages/ui/src/components/ThemeProvider/singleThemes.ts@86c813ec:10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-069",
+"facet": "color",
+"element": "faux-classic-dark theme",
+"claim": "Same selector as classic-dark. Comment: it 'intentionally follows the standard dark theme' and 'exists for apps that expose a classic-dark selector but only ship light/dark imagery'. Its code-block and stepped scales are byte-identical to dark.css, but its OKLCH inputs differ, so its neutrals do not match dark. No file in the sparse checkout imports it.",
+"value": "inputs --chroma 0.018; --surface 0.16; --foreground-lightness 0.985; levels 0.72 / 0.52 | computed background #0a0e0c, foreground #f5fcf8, card #111613, muted-foreground #aab1ad, tertiary-foreground #787f7b (dark.css: #131413, #edefee, #181a19, #bcbdbc, #989a99)",
+"source": "packages/ui/build/css/themes/faux-classic-dark.css@86c813ec:1-44; packages/ui/build/css/themes/dark.css@86c813ec:1-44",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-070",
+"facet": "color",
+"element": "Theme names in docs vs code",
+"claim": "theming.mdx lists themes in development: Light, Dark (Classic dark), Deep dark, plus System (follows OS light/dark). singleThemes.ts lists System, Dark ('Classic Supabase dark'), Light, Classic Dark ('Deep Dark Supabase dark'). So the doc's 'Classic dark' is code's 'dark' and the doc's 'Deep dark' is code's 'classic-dark'. No default theme is set anywhere in the checkout.",
+"value": "light | dark | classic-dark | system",
+"source": "apps/design-system/content/docs/theming.mdx@86c813ec:6-16; packages/ui/src/components/ThemeProvider/singleThemes.ts@86c813ec:6-11",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-071",
+"facet": "color",
+"element": "Why theming uses CSS properties",
+"claim": "Supabase uses Tailwind classes backed by CSS properties so themes can be updated from one place without changing hundreds of files, and so custom or additional themes can be offered later.",
+"value": "one place to retheme",
+"source": "apps/design-system/content/docs/theming.mdx@86c813ec:24-30; apps/design-system/content/docs/tailwind-classes.mdx@86c813ec:6-10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-072",
+"facet": "color",
+"element": "dark: variant",
+"claim": "Any theme whose name contains 'dark' (dark, classic-dark) activates dark: utilities and the dark Radix palette; :where() keeps specificity at 0. Replaces v3's darkMode ['class', '[data-theme*=\"dark\"]'].",
+"value": "@custom-variant dark (&:where([data-theme*='dark'] *, [data-theme*='dark']))",
+"source": "packages/config/css/variants.css@86c813ec:7-12; packages/config/css/colors.css@86c813ec:224",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "B-073",
+"facet": "typography",
+"element": "--font-sans token",
+"claim": "Defined in @theme inline; reads a runtime --font-sans first, then falls back. No @font-face for Circular or custom-font exists in the checkout.",
+"value": "var(--font-sans, Circular, custom-font, Helvetica Neue, Helvetica, Arial, sans-serif)",
+"source": "packages/config/css/theme.css@86c813ec:360-368",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-074",
+"facet": "typography",
+"element": "--font-mono token",
+"claim": "Mono stack; Studio provides --font-source-code-pro.",
+"value": "var(--font-source-code-pro, Source Code Pro, Office Code Pro, Menlo, monospace)",
+"source": "packages/config/css/theme.css@86c813ec:369",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-075",
+"facet": "typography",
+"element": "Studio font families",
+"claim": "Studio body is Inter, headings Manrope, mono Source Code Pro, all vendored as woff2 (no Google Fonts CDN at runtime, for self-hosted/offline studio); the Next build uses next/font with the same variable names (fonts/index.ts, not in the checkout).",
+"value": "--font-sans: 'Inter', system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif; --font-heading: 'Manrope', system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif; --font-source-code-pro: 'Source Code Pro', 'Office Code Pro', Menlo, monospace | weights Inter 100-900 (+italic), Manrope 200-800 (no italic), Source Code Pro 200-900 (+italic); font-display swap",
+"source": "apps/studio/styles/fonts.css@86c813ec:1-84",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "B-076",
+"facet": "typography",
+"element": "Heading font (font-heading)",
+"claim": "Headings use Manrope when --font-heading is set, else the sans stack.",
+"value": "--font-heading: var(--font-heading, var(--font-sans)); h1-h6 { @apply font-heading } (@layer base)",
+"source": "apps/studio/styles/globals.css@86c813ec:10-12,211-220",
+"scope": "platform-agnostic",
+"status": "confirmed"
+}
+],
+"missed": [
+{
+"id": "B-M1-001",
+"facet": "color",
+"element": "Translucent tokens over the menu plate (--secondary = bg-overlay) and the sheet plate (--popover), computed",
+"claim": "Floating menus paint on bg-overlay, which is --secondary: DropdownMenu, Select content, Popover, HoverCard, ContextMenu, Menubar and Command. Their item hover/focus fill is bg-overlay-hover, bg-selection or bg-accent, all of which are --accent. So a menu item's hover colour is --accent composited over --secondary, not over the page.\nOther plates:\n- Sheet content: bg-popover.\n- Dialog and AlertDialog content: bg-dash-sidebar (--background).\n- Tooltip: bg-alternative (--background).\n- Card: bg-surface-100 (--card).\nIn light, --popover and --secondary clamp to #ffffff like --card, so every composite on them equals the 'over card' value. Computed as in B-001: unrounded channels, source-over in gamma sRGB.",
+"value": "light (popover = secondary = #ffffff): muted #f8f8f8; accent #f5f5f5; tertiary #f2f2f2; field #fbfbfb; control-raised #ffffff; border #ebebeb; input / border-strong / border-control #dadada; border-overlay #dbdbdb; border-stronger #d0d0d0; border-control-hover #b4b4b4; ring #99e4c1 | dark over --popover #1b1d1c: muted #222423; accent #262726; tertiary #292a2a; field #181918; control-raised #202121; border #2b2c2c; input #383938; border-overlay #373938; border-stronger #404140; border-control-hover #565757; ring #327e5a | dark over --secondary #1e201f: muted #252626; accent #282a29; tertiary #2c2d2c; field #1b1c1b; control-raised #232424; border #2e2f2e; input #3a3b3b; border-overlay #3a3b3a; border-stronger #424443; border-control-hover #585a59; ring #337f5c | ring over --card: light #99e4c1, dark #317d59",
+"source": "computed from packages/ui/build/css/source/semantic.css@86c813ec:156-158,172-176,185,194,218-220,252-266, packages/ui/build/css/source/compat.css@86c813ec:26-27,33-34,37-38,45-55 and packages/ui/build/css/themes/light.css, dark.css@86c813ec; plates: packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:51,70,87; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:110,159; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:24; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:30,49,65; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:41,77,96; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:18,154; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:63; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:72; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:127; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:10",
+"scope": "platform-agnostic",
+"notes": "Composites taken from the 8-bit hex can differ by one unit (B-001). Classic-dark values are in B-M1-002.",
+"status": "missed"
+},
+{
+"id": "B-M1-002",
+"facet": "color",
+"element": "classic-dark: the tokens B-068 leaves out (computed), and Studio rules that skip it",
+"claim": "classic-dark sets no status lightness, --contrast, --elevation-step or --field-alpha. As a result:\n- Its status colours equal dark's, because both use the :root anchors.\n- Its elevation step is the derived (0.97 - 0.205) x 0.04 = 0.0306.\n- Its --field-alpha stays at the :root 0.015. dark.css:12 says that value 'disappears on dark plates' and raises it to 0.12, but only for dark, so a classic-dark field barely differs from its plate.\n- Its --foreground-contrast (chroma x 0.55) is one unit off its --background (chroma x 0.5).\nStudio rules keyed to [data-theme='dark'] (exact match) do not apply to data-theme='classic-dark':\n- its --chart-* come from the :root block;\n- the frozen-column border-r-strong is missing;\n- Monaco keeps the bg-dash-sidebar background instead of surface-100;\n- a checked grid checkbox keeps its white glyph on bg-foreground, which is #f1f7f3 here, so the tick all but vanishes.",
+"value": "warning #f2af48; destructive #fa8880; info #9b8ff0; warning-/destructive-/info-foreground #080503 / #090504 / #060509; primary #45cd8e; primary-foreground #151816; foreground-contrast #141816 | field black @0.015 = #00000004 (over bg #141816, over card #1b1f1d) | control-raised white @0.026 = #ffffff07 (over bg #1b1e1c, over card #212523) | muted / accent / tertiary over bg #1d211f / #222623 / #262a28, over card #242826 / #282c2a / #2d302e, over secondary #2b2f2d / #2f3331 / #333735 | over card: border #2c2f2d, input #393c3a, border-overlay #383c3a, border-stronger #414542, border-control-hover #585b59, ring #327f5b | over secondary #232724: border #323634, input #3f4240, border-control-hover #5d615e",
+"source": "computed from packages/ui/build/css/themes/classic-dark.css@86c813ec:1-9 and packages/ui/build/css/source/semantic.css@86c813ec:23-31,46-57,75-91,139-142,145-266; packages/ui/build/css/themes/dark.css@86c813ec:12-13; apps/studio/styles/globals.css@86c813ec:140-150,162-173; apps/studio/styles/grid.css@86c813ec:144-147,227-238,254-256; apps/studio/styles/monaco.css@86c813ec:18-28",
+"scope": "platform-agnostic",
+"notes": "The Studio skips follow from selector matching. The checkout does not show whether Studio also adds a .dark class for classic-dark; if it did, dark.css would apply as well.",
+"status": "missed"
+},
+{
+"id": "B-M1-003",
+"facet": "color",
+"element": "Chart colours (ui-patterns Chart docs, Studio charts)",
+"claim": "Single-series charts take their colour from the brand steps, not from Radix hues. The ui-patterns Chart docs default a line or bar to hsl(var(--brand-default)), with hsl(var(--brand-500)) on hover.\nStudio's ChartHandler palette:\n- GREEN_1 brand-default, GREEN_2 brand-500;\n- RED_1 destructive-default, RED_2 destructive-500;\n- ticks, axes and grid: --background-overlay-hover (= --accent);\n- reference lines and their text: --foreground-muted.\nStatus series use brand-default for ok/healthy, var(--chart-warning) for warnings and destructive-default for errors.\nMulti-series composed/stacked charts cycle eight hard-coded line colours with eight matching fills, swapped by theme. StackedBarChart instead builds lighter/base/darker triples from Radix steps 800/900/1000 (slate 1000/1100/1200), in the default order brand, slate, blue, yellow, indigo.\nStudio's --chart-* overrides sit under [data-theme='dark'], .dark only.",
+"value": "line/bar default #3fcf8e light / #3ecf8e dark, hover brand-500 #16b674 / #006239 | GREEN_1 brand-default; GREEN_2 brand-500; RED_1 destructive-default #e54d2e; RED_2 destructive-500 #f3b0a2 / #7f2315; TICK & AXIS var(--background-overlay-hover); REFERENCE_LINE(_TEXT) var(--foreground-muted) #696969 / #989a99 | status: ok brand-default; warning var(--chart-warning) #f3ba63 / #db8e00; success (Unified Logs) var(--chart-success) #b1b1b1 / #575958; error destructive-default | stacked lines light #3ECF8E #DA760B #097c4f #EDC35E #65BCD9 #0063E8 #DB8DF9 #B616A6, fills #9FE8C7 #FFB885 #4BA67A #F6D99F #B2DCEC #80B1F4 #EDC9FC #DB8BD3 | dark lines #3ECF8E #A3FFC2 #DA760B #EDD35E #65BCD9 #0063E8 #DB8DF9 #B616A6, fills #2A5C3F #1F3D2A #5C3D0A #5C5230 #2A3D45 #001F3D #4A3D5C #3D1F3A | stack scales --color-{c}-800 / -900 / -1000 (slate 1000 / 1100 / 1200)",
+"source": "apps/design-system/content/docs/ui-patterns/charts.mdx@86c813ec:211-212,264-265; apps/studio/components/ui/Charts/Charts.constants.ts@86c813ec:4-67,69-99; apps/studio/components/ui/Charts/ComposedChart.tsx@86c813ec:341-355,528-541; apps/studio/components/interfaces/Functions/EdgeFunctionOverview/EdgeFunctionOverview.utils.ts@86c813ec:83-95; apps/studio/components/interfaces/UnifiedLogs/UnifiedLogs.tsx@86c813ec:75-88; apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.constants.ts@86c813ec:20-24; apps/studio/styles/globals.css@86c813ec:140-150,162-173",
+"scope": "platform-agnostic",
+"notes": "Hex values of the token references come from B-038, B-040, B-019 and B-065. The stacked palettes are literal hex in the source, not tokens.",
+"status": "missed"
+},
+{
+"id": "B-M1-004",
+"facet": "color",
+"element": "Code syntax colours (ui-patterns CodeBlock, Studio Monaco, Studio .Code)",
+"claim": "ui-patterns CodeBlock highlights with hljs using monokaiCustomTheme(isDark), where dark means the theme name contains 'dark'. Container:\n- bg-surface-100 (--card), p-4, rounded-md;\n- 13px text at line-height 1.4; large is 18px at 1.5;\n- title bar text-sm, py-2 px-4, bg-surface-100, border-default.\nLine numbers are #828282 at 12px (14 large), min-width 44px, 4px side padding and 12px right margin. A highlighted line takes --background-selection (= --accent), with an optional 1px left border in --foreground-default.\nStudio's SQL editor defines a Monaco theme 'supabase' on base vs-dark / vs. monaco.css then forces the editor background to the theme surface:\n- --background-dash-sidebar by default;\n- --background-surface-100 under [data-theme='dark'];\n- --background-surface-300 for .monaco-editor-alt.\nStudio's legacy .Code (Prism) styles:\n- keywords and constants: text-blue-900;\n- strings, numbers and booleans: text-brand;\n- plain text, punctuation and operators: text-foreground-light;\n- imports, functions and comments: text-foreground-lighter.",
+"value": "hljs base #ddd dark / #444 light; tag, keyword, selector-tag, literal, name, strong #569cd6; code #66d9ef; class title gray; attribute, symbol, regexp, link #bf79db; string hsl(var(--brand-link)) = #0a844e light / #00c573 dark; title, section, type, built_in, builtin-name, variable, bullet, subst, emphasis, addition, template-tag, template-variable, selector-attr, selector-pseudo #3ECF8E; comment #999 dark / #888 light; quote, deletion, meta #75715e | Monaco 'supabase': foreground #d4d4d4 / #444444; string.sql #24b47e; comment #666666; predefined.sql #D4D4D4 / #444444; editor background #1f1f1f / #f0f0f0 (overridden by monaco.css) | Prism .Code: blue-900 = #0091ff; brand #3fcf8e / #3ecf8e",
+"source": "packages/ui-patterns/src/CodeBlock/CodeBlock.utils.ts@86c813ec:1-114; packages/ui-patterns/src/CodeBlock/CodeBlock.tsx@86c813ec:129-131,193,210-220,224-232,242-250; apps/studio/components/interfaces/App/MonacoThemeProvider.tsx@86c813ec:5-24; apps/studio/styles/monaco.css@86c813ec:8-28; apps/studio/styles/code.css@86c813ec:19-71",
+"scope": "platform-agnostic",
+"notes": "Relevant to the ETL inspector's code/console text. blue-900 hex is from B-048, brand-link from B-038.",
+"status": "missed"
+},
+{
+"id": "B-M1-005",
+"facet": "typography",
+"element": "Letter-spacing values in the components",
+"claim": "No letter-spacing token exists, but the atoms set letter-spacing themselves:\n- Badge (uppercase, 9px, font-medium): tracking-[0.07em];\n- ComputeBadge and Studio's HighAvailabilityBadge and ConstraintToken (11px, mono uppercase): tracking-[0.06em];\n- KeyboardShortcut pill (11px): tracking-[-0.025em];\n- shortcut hints in Command, ContextMenu, DropdownMenu and Menubar: text-xs tracking-widest;\n- mono uppercase section labels: tracking-widest (CollapsibleCardSection) or tracking-wide (InnerSideMenu);\n- Select group label: text-xs mono uppercase tracking-wider;\n- heading-title and text-code-inline: tracking-tight; heading-meta: tracking-wider.\nThe bracketed em values are Supabase's own. The named tracking-* steps are Tailwind defaults, not in the checkout. Tally over the checkout's .ts/.tsx/.css/.mdx: tracking-tight 36, tracking-tighter 25, tracking-wide 18, tracking-wider 17, tracking-widest 13, tracking-normal 4.",
+"value": "Badge 0.07em (9px uppercase); compute / high-availability / constraint badges 0.06em (11px); KeyboardShortcut -0.025em (11px); menu shortcut hints tracking-widest; section labels tracking-widest / tracking-wide",
+"source": "packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:7; packages/ui-patterns/src/ComputeBadge/index.tsx@86c813ec:25; apps/studio/components/interfaces/ProjectHome/HighAvailabilityBadge.tsx@86c813ec:19; apps/studio/components/interfaces/Database/Tables/ConstraintToken.tsx@86c813ec:12; packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:59; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:166; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:166; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:186; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:197; packages/ui-patterns/src/CollapsibleCardSection.tsx@86c813ec:18; packages/ui-patterns/src/InnerSideMenu/index.tsx@86c813ec:36,60; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:141; packages/config/typography.css@86c813ec:3,23,50",
+"scope": "platform-agnostic",
+"notes": "Overturns the silent topic on letter-spacing. Other bracketed values: CountdownWidget 0.05rem / 0.1rem, ProjectCard badge 0.07em.",
+"status": "missed"
+},
+{
+"id": "B-M1-006",
+"facet": "typography",
+"element": "Line-height values stated in the checkout",
+"claim": "There is no line-height token, but these line-heights are stated:\n- CodeBlock: 13px text at line-height 1.4 (large 18px at 1.5);\n- ComputeBadge, HighAvailabilityBadge and ConstraintToken: 11px at leading-[1.1];\n- leading-none: Badge (9px), KeyboardShortcut pill (11px), Label (text-sm) and DialogTitle (text-base);\n- Field: content and label leading-snug, description leading-normal;\n- Breadcrumb: leading-5;\n- Studio .form-group: leading-5 at font-size 15px;\n- Studio legacy .billing-input-fixed: leading-tight;\n- Studio's code copy button: 12px;\n- grid header: line-height var(--header-row-height); cells: inherit;\n- Studio's Markdown preview (vendored github-markdown-css): body 16px / 1.5, headings 1.25, pre 1.45.\nThe named leading-* steps are Tailwind defaults, not in the checkout. Studio's --text-* overrides (globals.css:56-67) set sizes only and declare no --text-*--line-height.",
+"value": "CodeBlock 13px/1.4 (18px/1.5); 11px badges 1.1; leading-none on Badge, KeyboardShortcut, Label, DialogTitle; .form-group leading-5 at 15px; markdown preview 1.5 / 1.25 / 1.45",
+"source": "packages/ui-patterns/src/CodeBlock/CodeBlock.tsx@86c813ec:217-220; packages/ui-patterns/src/ComputeBadge/index.tsx@86c813ec:25; apps/studio/components/interfaces/ProjectHome/HighAvailabilityBadge.tsx@86c813ec:19; apps/studio/components/interfaces/Database/Tables/ConstraintToken.tsx@86c813ec:12; packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:7; packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:59; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:175; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:96,107,122,135; packages/ui/src/components/shadcn/ui/breadcrumb.tsx@86c813ec:34; apps/studio/styles/ui.css@86c813ec:23-28; apps/studio/styles/globals.css@86c813ec:56-67,297; apps/studio/styles/code.css@86c813ec:106; apps/studio/styles/grid.css@86c813ec:22,132; apps/studio/styles/markdown-preview.css@86c813ec:2,126,400,883",
+"scope": "platform-agnostic",
+"notes": "Overturns the silent topic on line-height. markdown-preview.css is credited to sindresorhus/github-markdown-css at its line 2, so it is vendored, not Supabase's own scale.",
+"status": "missed"
+},
+{
+"id": "B-M1-007",
+"facet": "radius",
+"element": "Radius numbers stated in the checkout beyond --radius-panel and the focus-inset fallback",
+"claim": "Supabase has no radius doc page and no radius scale of its own. Components use Tailwind's named radii; most used in packages/ui/src: rounded-md 46, rounded-full 19, rounded-xs 18, rounded-sm 9, rounded 8, rounded-lg 6. Their values are not in the checkout.\nBesides --radius-panel 6px and focus-inset's var(--radius-md, 0.375rem), the checkout states these radius numbers:\n- chart legend and tooltip colour swatches: rounded-[2px];\n- prose: bullet bars and ordered-list counters 0.25rem, images 4px, iframes and inline code var(--radius-lg);\n- Studio legacy code blocks: 4px (header 4px 4px 0 0, body 0 0 4px 4px);\n- Studio .thin-scrollbars track and thumb: 5px;\n- unreferenced Figma tokens: --borderradius-xs 2px, sm 4px, tableheader 4px, lg 8px, xl 16px.\nInputGroup's kbd uses rounded-[calc(var(--radius)-5px)], but no CSS in the checkout defines --radius.",
+"value": "2px chart swatches; prose 0.25rem and 4px; Studio code blocks 4px; scrollbars 5px; Figma 2 / 4 / 4 / 8 / 16px (unused); plus 6px panel and 0.375rem focus-inset fallback",
+"source": "packages/ui/src/components/shadcn/ui/chart.tsx@86c813ec:195,284; packages/ui-patterns/src/Chart/charts/chart-line.tsx@86c813ec:248; packages/config/typography.config.js@86c813ec:76,97,110,115,125; apps/studio/styles/code.css@86c813ec:117,121,128; apps/studio/styles/ui.css@86c813ec:386-396; packages/ui/build/css/source/global.css@86c813ec:114-118; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:82; packages/config/css/theme.css@86c813ec:372; packages/config/css/utilities.css@86c813ec:206",
+"scope": "platform-agnostic",
+"notes": "Overturns the silent topic on radius. The rounded-* tally was counted by me with grep over packages/ui/src/**/*.tsx.",
+"status": "missed"
+},
+{
+"id": "B-M1-008",
+"facet": "color",
+"element": "Default appearance",
+"claim": "semantic.css states that dark is the app's default appearance: 'Root defaults mirror the dark theme (the app's default appearance)'. An element with no theme selector therefore resolves to the dark-like :root values: background #0d110e, foreground #eaf0ec (B-006).\nNothing in the sparse checkout configures a default theme:\n- there is no defaultTheme;\n- packages/ui/src/components/ThemeProvider holds only singleThemes.ts, which lists System first.\nCode that needs to know the mode tests the theme name for 'dark' (resolvedTheme.includes('dark'), getTheme), so classic-dark counts as dark. Studio's stacked-chart palette starts on its light colours until the theme is known.",
+"value": "default appearance = dark (stated in a comment, not configured in the checkout)",
+"source": "packages/ui/build/css/source/semantic.css@86c813ec:23-25; packages/ui/src/components/ThemeProvider/singleThemes.ts@86c813ec:6-11; packages/ui-patterns/src/CodeBlock/CodeBlock.tsx@86c813ec:129-131; apps/studio/components/interfaces/App/MonacoThemeProvider.tsx@86c813ec:5-6,30-41; apps/studio/components/ui/Charts/Charts.constants.ts@86c813ec:60-67",
+"scope": "platform-agnostic",
+"notes": "Overturns the silent topic on the default theme. The :root values do not equal dark.css (B-006), so the comment and the numbers disagree.",
+"status": "missed"
+},
+{
+"id": "B-M1-009",
+"facet": "typography",
+"element": "Arabic / RTL text",
+"claim": "No font stack in the checkout names an Arabic-capable face. --font-sans, --font-heading and --font-mono list Inter, Manrope, Source Code Pro, Circular, custom-font, Helvetica Neue, Helvetica, Arial, Office Code Pro and Menlo, with system-ui second in Studio's stacks. Studio's Manrope @font-face covers only the Latin and Latin Extended unicode ranges. The foundation CSS has one RTL rule: shimmer reverses its animation under [dir='rtl']. Nothing in the docs or CSS addresses Arabic type.",
+"value": "no Arabic face; Manrope subset Latin + Latin-ext only; one RTL rule (shimmer direction)",
+"source": "packages/config/css/theme.css@86c813ec:360-369; apps/studio/styles/fonts.css@86c813ec:39-61,80-84; packages/config/css/utilities.css@86c813ec:134-136",
+"scope": "platform-agnostic",
+"notes": "A gap for an Arabic-language product. Grep for arabic|noto|rtl over the checkout's CSS and MDX finds only utilities.css:134 and the vendored markdown-preview.css.",
+"status": "missed"
+}
+],
+"refuted": [],
+"silent": [
+"Font families: no design-system .mdx mentions Inter, Manrope, Circular or Source Code Pro.",
+"Spacing: no doc page and no --spacing override; only --spacing-content 21px and --spacing-card.",
+"Shadows/elevation in the docs: no --shadow-* tokens anywhere.",
+"z-index: no scale or tokens, in docs or CSS.",
+"Breakpoints in the docs: the only custom one is --breakpoint-xs 480px, in CSS.",
+"Border widths in the docs: the Figma borderwidth tokens are unreferenced.",
+"Disabled-state opacity in the docs: it appears only in component code.",
+"accessibility.mdx: no colour-contrast ratios, no minimum tap-target size in px ('Large tap targets' has no number), nothing on reduced motion or focus-ring contrast.",
+"icons.mdx: no per-context icon sizes, and no stroke width for Lucide icons; the 24 / 1.5 defaults are for custom icons only.",
+"Info colour: no stepped scale (no info-200..600).",
+"Docs: nothing on what classic-dark and faux-classic-dark are for; only file comments and the theme list.",
+"Tailwind v4 default theme values: not vendored in the sparse checkout."
+],
+"silent_overturned": [
+"Default theme: no defaultTheme anywhere in the checkout.",
+"Letter-spacing: no values; only the Tailwind utility names tracking-tight and tracking-wider.",
+"Line-height: no tokens or rules in the docs or CSS.",
+"Radius: no doc page; the only numbers are --radius-panel 6px and the --radius-md fallback 0.375rem."
+],
+"open_questions": [
+"Tailwind v4 default theme values are not in the sparse checkout (no node_modules; tailwindcss is 'catalog:' and pnpm-workspace.yaml is absent). Fetch them from the exact tailwindcss version: --spacing base, the radius scale (xs/sm/lg/xl), shadow-xs/sm/md/lg/xl, the sm/md/lg/xl/2xl breakpoints, the text-xs size, every --text-*--line-height, tracking-tight/wider and the px meaning of ring-2/ring-offset-2.",
+"Light mode: card, popover and secondary compute to L > 1 and clamp to #ffffff, so surface-100, surface-300, overlay and dialog are all white. Is that intended, given light.css's 'headroom to brighten toward white' comment?",
+"Which theme is Studio's default? No defaultTheme exists in the checkout. semantic.css says root defaults 'mirror the dark theme', but the values differ from dark.css.",
+"faux-classic-dark says it 'intentionally follows the standard dark theme', yet its OKLCH inputs differ from dark.css. Which file is authoritative for the doc's 'Deep dark'?",
+"Studio uses bg-info-200 and border-info-400 (CreateBranchModal.tsx:456), but no info-200/400 tokens exist. Do those classes render nothing at the pin?",
+"Docs that no longer match the files at the pin: tailwind-classes.mdx 'alternative (inverted)'; 'border-strong: Hover, Focus' (now the resting control border); the bg-surface shorthand (not generated); brand 'button' (no token); the 'hsl(--background-default) / var(--tw-bg-opacity)' opacity mechanism; the Figma -> packages/ui/internals/tokens pipeline. Also color-usage.mdx '--colors-{name}{1..12}', typography.mdx 'apps/studio/styles/typography.scss', and theming.mdx theme names vs singleThemes.ts.",
+"Studio's input.is-invalid uses focus-visible:ring-destructive, against accessibility.mdx's rule that variants never change the focus colour. Which wins?",
+"Where are Circular and custom-font (in --font-sans) defined? No @font-face for them in the checkout; perhaps the www/docs apps.",
+"Are --sidebar-* tokens defined for apps other than Studio? Only Studio's globals.css defines them.",
+"The per-token descriptions rendered by <Colors definition=...>, <ColorPalette>, <Icons> and <ThemeSettings> on color-usage.mdx, icons.mdx and theming.mdx are not readable: those component sources are not in the sparse checkout.",
+"For a non-CSS renderer: translucent tokens (muted, accent, tertiary, field, control-raised, every border, ring) depend on the plate beneath. This report gives composites over --background and --card only; other plates need their own compositing."
+],
+"counts": {
+"slice": 76,
+"confirmed": 71,
+"corrected": 5,
+"refuted": 0,
+"missed": 9
+}
+}

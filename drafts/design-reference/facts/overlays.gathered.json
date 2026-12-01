@@ -1,0 +1,2294 @@
+{
+ "summary": "Group D2 covers Supabase's overlay, feedback and display components at pin 86c813ec. Sources read: packages/ui (shadcn atoms on Radix, cmdk, vaul and sonner), packages/ui-patterns, the Studio helpers that are in the checkout, and the design-system docs. Main findings for a desktop add-in:\n\n(1) There are four surface families. Modal dialogs use the app background (bg-dash-sidebar, which is --background) over a scrim of black at 40% with a 4px blur. Floating overlays (popover, menus, command, toasts) use bg-overlay with border-overlay. Tooltips use bg-alternative. Sheets and SidePanel use bg-popover.\n\n(2) The docs define a ladder of modals. Alert Dialog is for critical confirmations that fit in one paragraph: it cannot be dismissed by clicking outside, its footer is Cancel then the action, and an async action blocks dismissal until it settles. Confirmation Modal is for confirmations that need more context and has two equal-width buttons. Text Confirm Dialog makes the user type an exact string for highly destructive actions. Dialog is for bespoke, dismissible flows. Sheet is for long forms and opens from the right. A dirty form keeps every way of dismissing it, and each one routes through a discard AlertDialog ('Keep editing' / 'Discard changes').\n\n(3) The docs also define a ladder of feedback. Field errors appear next to the field. Submission failures appear inline near the actions. A blocked surface gets an Admonition or ErrorDisplay. Toasts are only for non-blocking feedback or for confirming an operation whose surface has gone; they last 4000 ms and have a close button.\n\n(4) There are two kinds of empty state. The presentational kind is a dashed box with an active-language title, and any repeated button uses the default style. The informational and zero-results kind looks like the populated view: a table shows one row with dimmed headers. A missing route gets a centred Admonition.\n\n(5) Table has one density: a 40px header and 16px cell padding, so a single-line row is about 52px. Actions go in the last column, with extra actions in an overflow menu.\n\nEvery rule in modality, empty-states, tables, navigation and layout is a separate fact. Pixel values use Tailwind v4 defaults because the tailwindcss package is not in the checkout. The pixel sizes of Button, focus return, toast position and width, and guidance on table density are honest gaps.",
+ "facts": [
+  {
+   "id": "D2-001",
+   "facet": "Metrics basis",
+   "element": "Tailwind scale used for every px conversion",
+   "claim": "Supabase's Tailwind v4 entry imports the stock 'tailwindcss' theme and adds only --breakpoint-xs 480px, --width-listbox 320px, --radius-panel 6px, --spacing-content 21px and --spacing-card; it does not redefine --spacing, --radius-*, --container-* or --text-*. All px figures in this group therefore use Tailwind v4 defaults: 1 spacing unit = 0.25rem = 4px; rounded-xs 2px, rounded-sm and rounded 4px, rounded-md 6px, rounded-lg 8px, rounded-xl 12px; max-w-xs 320, sm 384, md 448, lg 512, xl 576, 2xl 672, 3xl 768, 4xl 896, 5xl 1024, 6xl 1152, 7xl 1280px; text-xs 12, text-sm 14, text-base 16, text-lg 18, text-xl 20px; breakpoints sm 640, md 768, lg 1024, xl 1280px; backdrop-blur-xs 4px.",
+   "source": "packages/config/tailwind.config.css@86c813ec:1-7; packages/config/css/theme.css@86c813ec:359-377; packages/ui/build/css/source/global.css@86c813ec:1,102-107",
+   "value": "1 unit = 4px",
+   "scope": "web-specific",
+   "notes": "The tailwindcss and tw-animate-css packages are not in the sparse checkout, so the default numbers are Tailwind's published defaults, not read from a Supabase file. global.css's --spacing-xs..xl (4-64px) sit in :root, not @theme, so they do not change utilities."
+  },
+  {
+   "id": "D2-002",
+   "facet": "Metrics basis",
+   "element": "--card-padding-x / p-card",
+   "claim": "Card-family paddings use px-(--card-padding-x) or p-card; --card-padding-x = var(--padding-x-sm) = 1rem and --spacing-card = var(--card-padding-x), so both are 16px. --card-padding-x-md (1.5rem, 24px) exists but no component in this group uses it.",
+   "source": "packages/ui/build/css/source/global.css@86c813ec:129-132; packages/config/css/theme.css@86c813ec:374; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:23,49,60",
+   "value": "16px",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-003",
+   "facet": "Metrics basis",
+   "element": "hit-area-N utility",
+   "claim": "hit-area-N enlarges the pointer target by N spacing units on every side through an absolutely positioned ::before, without changing layout: hit-area-6 = 24px (Dialog and Sheet close buttons), hit-area-2 = 8px (table action buttons; two adjacent hit-area-2 buttons need at least gap-x-2 so the areas meet but do not overlap).",
+   "source": "packages/config/tailwind-plugins/hit-area.css@86c813ec:31-50; apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:118",
+   "value": "hit-area-6 = 24px; hit-area-2 = 8px",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-004",
+   "facet": "Metrics basis",
+   "element": "focus-ring / focus-inset",
+   "claim": "Overlay close buttons, tab triggers and tab panels use the shared focus-ring utility: outline-hidden plus focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background (2px ring with a 2px offset, keyboard focus only). Dense rows use focus-inset instead: a 2px solid outline in var(--ring) with a -2px offset.",
+   "source": "packages/config/css/utilities.css@86c813ec:196-208; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:117; packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:29,42",
+   "value": "2px ring + 2px offset",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-005",
+   "facet": "Overlay surface tokens",
+   "element": "floating overlay surface",
+   "claim": "Non-modal floating overlays share one surface: bg-overlay with border-overlay for PopoverContent, DropdownMenuContent/SubContent and Sonner toasts. Command uses bg-overlay. ContextMenuContent and HoverCardContent use bg-overlay with the default border colour. Item hover/focus inside them is bg-overlay-hover (DropdownMenu, Command) or bg-selection (ContextMenu).",
+   "source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87,105; packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:42; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:18,154; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:65,83; packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:24",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-006",
+   "facet": "Overlay surface tokens",
+   "element": "dialog background vs overlay background",
+   "claim": "The color-usage rule: bg-overlay is the background for overlays, but Dialogs must use the same app background colour as the site. In code, Dialog and AlertDialog content use bg-dash-sidebar, which resolves to --background-dash-sidebar = var(--background).",
+   "source": "apps/design-system/content/docs/color-usage.mdx@86c813ec:58-61; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:73; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:127; packages/config/css/theme.css@86c813ec:318; packages/ui/build/css/source/compat.css@86c813ec:38",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-007",
+   "facet": "Overlay surface tokens",
+   "element": "utility to variable chain",
+   "claim": "bg-overlay → --background-overlay-default → var(--secondary); bg-overlay-hover → var(--accent); border-overlay → --border-overlay = oklch(from var(--foreground) l calc(c*0.5) h / calc(4% + 34% * var(--contrast-border))); bg-popover → --popover (oklch elevation-2 step of --background); bg-alternative → var(--background); bg-surface-100 → var(--card); bg-surface-200 → var(--muted); bg-surface-300 → var(--secondary); bg-200 → var(--card); bg-selection and bg-control → var(--accent); bg-muted → var(--muted); text-foreground-light → var(--muted-foreground); text-foreground-lighter → var(--tertiary-foreground); text-foreground-muted → var(--foreground-muted); a border with no colour class → var(--border-default, currentColor) → var(--border).",
+   "source": "packages/config/css/theme.css@86c813ec:14,22,41-43,300-318,326,341; packages/ui/build/css/source/compat.css@86c813ec:23-48; packages/ui/build/css/source/semantic.css@86c813ec:158; apps/studio/styles/globals.css@86c813ec:184-191",
+   "scope": "platform-agnostic",
+   "notes": "The compat.css entries are legacy aliases onto the semantic OKLCH tokens; hex values per theme belong to another group."
+  },
+  {
+   "id": "D2-008",
+   "facet": "Overlay surface tokens",
+   "element": "modal scrims",
+   "claim": "Scrims differ per component: Dialog and AlertDialog use bg-black/40 + backdrop-blur-xs (4px); Sheet uses bg-alternative/90 + backdrop-blur-xs; SidePanel uses bg-alternative at opacity-75 with no blur; Drawer uses bg-black/50 with no blur.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:55; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:112; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:53; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:149; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32",
+   "value": "Dialog: black 40% + 4px blur",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-009",
+   "facet": "Dialog",
+   "element": "source and parts",
+   "claim": "packages/ui/src/components/shadcn/ui/dialog.tsx is a styled wrapper over radix-ui Dialog with parts Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogSection, DialogSectionSeparator, DialogFooter and DialogClose. The docs describe it as a general-purpose modal for non-critical flows, forms and custom interactions.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:5,233-245; apps/design-system/content/docs/components/dialog.mdx@86c813ec:2-3",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-010",
+   "facet": "Dialog",
+   "element": "DialogContent size variants",
+   "claim": "size = tiny | small | medium | large | xlarge | xxlarge | xxxlarge, default medium. tiny sm:max-w-xs (320px), small sm:max-w-sm (384px) and medium sm:max-w-lg (512px) apply from 640px. large md:max-w-xl (576px), xlarge md:max-w-3xl (768px), xxlarge md:max-w-6xl (1152px) and xxxlarge md:max-w-7xl (1280px) apply from 768px. Every size is w-full max-w-screen, so below its breakpoint the dialog spans the viewport.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:65-91",
+   "value": "default medium = 512px",
+   "scope": "platform-agnostic",
+   "notes": "Between 640 and 767px, large through xxxlarge have no max-width (only sm:w-full)."
+  },
+  {
+   "id": "D2-011",
+   "facet": "Dialog",
+   "element": "DialogContent surface",
+   "claim": "relative z-50 w-full max-w-screen, 1px border, shadow-md (shadow-xs in dark), sm:rounded-lg (8px radius from 640px, square corners below), background bg-dash-sidebar.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:67-73",
+   "value": "8px radius, 1px border",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-012",
+   "facet": "Dialog",
+   "element": "DialogOverlay and scrolling",
+   "claim": "The overlay is fixed inset-0 z-50, bg-black/40 with backdrop-blur-xs, laid out as grid place-items-center with overflow-y-auto and py-8 (32px). DialogContent renders inside the overlay, so a dialog taller than the viewport scrolls with the overlay. The dialog itself sets no max-height.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:48-62,106-127",
+   "value": "32px vertical gutter",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-013",
+   "facet": "Dialog",
+   "element": "centered prop",
+   "claim": "centered defaults to true. With centered={false} the overlay becomes a top-anchored flex column: pb-8 (32px), top padding sm:pt-12 (48px), md:pt-20 (80px), lg:pt-32 (128px), xl:pt-40 (160px), and px-5 (20px) at the sides. The docs say to pass centered={false} on DialogContent.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:57,99,103; apps/design-system/content/docs/components/dialog.mdx@86c813ec:72-74",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-014",
+   "facet": "Dialog",
+   "element": "anatomy and order",
+   "claim": "Order inside DialogContent: DialogHeader (DialogTitle, then DialogDescription) → DialogSectionSeparator → one or more DialogSection → DialogFooter. The close X is appended after the children and positioned absolutely at the top right. The docs demo footer holds a single primary 'Save changes' button and no Cancel.",
+   "source": "apps/design-system/registry/default/example/dialog-demo.tsx@86c813ec:22-40; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:113-124",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-015",
+   "facet": "Dialog",
+   "element": "padding variant of Header/Section/Footer",
+   "claim": "DialogHeader, DialogSection and DialogFooter share padding = small (default) | medium. small = py-4 px-4 md:px-5 (16px vertical; 16px horizontal, 20px from 768px). medium = py-6 px-4 md:px-7 (24px vertical; 16px horizontal, 28px from 768px).",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:11-27,141,158,217",
+   "value": "small 16px / 16→20px",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-016",
+   "facet": "Dialog",
+   "element": "DialogHeader, DialogTitle, DialogDescription",
+   "claim": "DialogHeader: flex flex-col gap-1.5 (6px), text centred below 640px and left-aligned from 640px. DialogTitle: text-base (16px) leading-none font-normal with max-w-[calc(100%-1rem)] to leave room for the close button. DialogDescription: text-sm (14px) text-foreground-lighter.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:140,174-175,187",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-017",
+   "facet": "Dialog",
+   "element": "DialogFooter",
+   "claim": "DialogFooter has border-t. Below 640px it is flex-col-reverse (buttons stacked, last child on top). From 640px it is sm:flex-row sm:justify-end sm:space-x-2: a right-aligned row with 8px between buttons.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:149-166",
+   "value": "8px gap",
+   "scope": "platform-agnostic",
+   "notes": "With the documented Cancel-then-primary order, the primary sits rightmost in a row and on top when stacked."
+  },
+  {
+   "id": "D2-018",
+   "facet": "Dialog",
+   "element": "DialogSection and DialogSectionSeparator",
+   "claim": "DialogSection is the padding variant plus overflow-hidden. DialogSectionSeparator is w-full h-px bg-border: a 1px full-bleed rule in --color-border.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:210-229",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-019",
+   "facet": "Dialog",
+   "element": "close control",
+   "claim": "Built-in close: absolute right-3.5 top-3.5 (14px from the corner), p-0.5 (2px), rounded-xs (2px), lucide X at 16px, opacity-20 rising to opacity-100 on hover (transition-opacity), focus-ring, hit-area-6, sr-only text 'Close'. In the open state it adds bg-accent and text-foreground-muted. hideClose removes it.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:97,114-124",
+   "value": "16px icon, 14px inset, 20% idle opacity",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-020",
+   "facet": "Dialog",
+   "element": "DialogClose for custom close buttons",
+   "claim": "DialogClose applies opacity-70 hover:opacity-100 focus-ring. The docs example wraps a Button variant='default' in DialogClose asChild, inside a DialogFooter with sm:justify-start.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:193-207; apps/design-system/registry/default/example/dialog-close-button.tsx@86c813ec:44-50",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-021",
+   "facet": "Dialog",
+   "element": "enter/exit classes",
+   "claim": "Content on open: animate-in zoom-in-95 slide-in-from-left-[0%] slide-in-from-top-[0%]. Content on close: animate-out zoom-out-95 slide-out-to-left-[0%] slide-out-to-top-[0%]. Overlay: data-closed:animate-overlay-hide only; it has no enter class.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:56,68-71; packages/config/css/animations.css@86c813ec:22; packages/config/tailwind.config.css@86c813ec:7",
+   "scope": "web-specific",
+   "notes": "The animate-in, zoom and slide classes come from tw-animate-css. Timing belongs to another group."
+  },
+  {
+   "id": "D2-022",
+   "facet": "Dialog",
+   "element": "dismissal",
+   "claim": "Dialog is designed to be safely dismissible and does not force a decision: it closes on an outside click or Escape, which suits workflows where cancelling is expected and low-risk. The component passes no Escape or outside-click overrides.",
+   "source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:13-15; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:93-112",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-023",
+   "facet": "Dialog",
+   "element": "trigger tabIndex",
+   "claim": "DialogTrigger computes an explicit tabIndex from its tabIndex and disabled props via getExplicitTabIndex (the helper's source is not in the checkout). The accessibility doc lists Dialog, Sheet, Alert Dialog, Popover, Dropdown Menu, Accordion and Collapsible triggers as having this explicit tabIndex default built in.",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:31-40; apps/design-system/content/docs/accessibility.mdx@86c813ec:24,84",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-024",
+   "facet": "Dialog",
+   "element": "when to use",
+   "claim": "Use Dialog for non-critical interactions where dismissal has no serious consequences: forms, pickers, multi-step flows, non-urgent information. Design for cancellation, keep the content scoped to a single task or flow, and compose freely. If the dialog's main purpose is confirming a risky action, use a confirmation pattern instead.",
+   "source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:13,17,59-64",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-025",
+   "facet": "Dialog",
+   "element": "dirty form guard",
+   "claim": "Keep form dialogs dismissible, but intercept close attempts when the form is dirty and show a discard-confirmation dialog. In Studio this is DiscardChangesConfirmationDialog via useConfirmOnClose.",
+   "source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:61",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-026",
+   "facet": "Dialog",
+   "element": "routing to confirmation components",
+   "claim": "For confirmations and warnings use an existing component: Alert Dialog for critical confirmations that need an explicit decision, Confirmation Modal when extra context is needed, Text Confirm Dialog for highly destructive actions that need typed intent.",
+   "source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:19-25",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-027",
+   "facet": "Dialog",
+   "element": "opening a dialog from a menu",
+   "claim": "To open a Dialog from a ContextMenu or DropdownMenu item, wrap the whole menu in the Dialog and put DialogTrigger asChild around the menu item (Radix issue 1836).",
+   "source": "apps/design-system/content/docs/components/dialog.mdx@86c813ec:89-117",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-028",
+   "facet": "AlertDialog",
+   "element": "source and parts",
+   "claim": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx wraps radix-ui AlertDialog and adds Supabase's async-action extension: a context that tracks loading actions. Parts: AlertDialog, Trigger, Content, Header, Title, Description, Body, Footer, Action, Cancel. The docs call it a modal for critical confirmations and acknowledgements that need an explicit decision.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:4,11-76,388-399; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:2-3",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-029",
+   "facet": "AlertDialog",
+   "element": "size variants",
+   "claim": "The same seven sizes and classes as Dialog (tiny 320px through xxxlarge 1280px), but the default is small: sm:max-w-sm, 384px.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:122-145",
+   "value": "default 384px",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-030",
+   "facet": "AlertDialog",
+   "element": "placement and surface",
+   "claim": "The portal wraps the content in fixed inset-0 z-50 flex items-end justify-center sm:items-center, so the dialog sits at the bottom edge below 640px and is centred from 640px. The overlay matches Dialog's (bg-black/40, backdrop-blur-xs, py-8). Content: border, shadow-md (shadow-xs in dark), sm:rounded-lg, bg-dash-sidebar.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:96-128",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-031",
+   "facet": "AlertDialog",
+   "element": "header, title and description metrics",
+   "claim": "AlertDialogHeader is flex flex-col text-left with no padding of its own. AlertDialogTitle is its own row: text-base (16px) text-foreground, border-b, px-5 (20px), py-3 (12px). AlertDialogDescription: text-sm (14px) text-foreground-light, px-5 (20px), pt-3.5 (14px), pb-4 (16px), commented as optical alignment.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:196-198,226-253",
+   "value": "title 20/12px; description 20px sides, 14px top, 16px bottom",
+   "scope": "platform-agnostic",
+   "notes": "The rule under the title is a difference from Dialog, whose header has no rule unless a DialogSectionSeparator is added."
+  },
+  {
+   "id": "D2-032",
+   "facet": "AlertDialog",
+   "element": "footer and body",
+   "claim": "AlertDialogFooter: border-t, py-3 (12px), px-5 (20px); flex-col-reverse below 640px, and sm:flex-row sm:justify-end sm:space-x-2 (8px) from 640px. The footer drops its border-t when the AlertDialogBody before it contains a role=alert child. AlertDialogBody makes direct role=alert children full-bleed (mb-0, rounded-none, border-x-0); the code comment says full-width alerts own the separator above the footer.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:201-224",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-033",
+   "facet": "AlertDialog",
+   "element": "no close control",
+   "claim": "AlertDialogContent renders no close X. hideClose appears in its props type but nothing renders a close button. The only ways out are Cancel, Action or Escape.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:147-193; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:98",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-034",
+   "facet": "AlertDialog",
+   "element": "action order and button styles",
+   "claim": "The footer order is AlertDialogCancel first, AlertDialogAction second, so the action is rightmost in a row and on top when stacked. Cancel is Button variant default, size tiny, with mt-2 (8px) below 640px. Action defaults to variant primary and renders a Button whose default size is tiny (buttonVariants size tiny when asChild). Demos use variant='danger' for deletes and variant='warning' for overwriting actions.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:88-91; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:285,338,351-358,376-379; packages/ui/src/components/Button/Button.tsx@86c813ec:192-193; apps/design-system/registry/default/example/alert-dialog-destructive.tsx@86c813ec:30-33; apps/design-system/registry/default/example/alert-dialog-warning.tsx@86c813ec:29-30",
+   "scope": "platform-agnostic",
+   "notes": "The pixel height of size tiny comes from SIZE_VARIANTS in packages/ui/src/lib/constants, which is not in the sparse checkout."
+  },
+  {
+   "id": "D2-035",
+   "facet": "AlertDialog",
+   "element": "async actions",
+   "claim": "If AlertDialogAction's onClick returns a Promise, the default close is prevented and the action shows a loading state. While the Promise is pending, Cancel is disabled, Escape and focus-outside are prevented, and close requests are ignored. When it resolves the dialog closes (forced); when it rejects the dialog stays open so the error can be shown in place. A parent can also force loading through the loading prop, which disables both buttons.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:51-62,177-184,298-331,381; packages/ui/src/components/shadcn/ui/alert-dialog.test.tsx@86c813ec:67-134; apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:102-105,120-123",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-036",
+   "facet": "AlertDialog",
+   "element": "dismissal",
+   "claim": "Unlike Dialog, Alert Dialog cannot be dismissed by clicking outside. The user must confirm, cancel or press Escape, which prevents accidental dismissal of critical warnings or destructive actions.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:96-100",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-037",
+   "facet": "AlertDialog",
+   "element": "enter/exit classes",
+   "claim": "Content uses data-open:animate-overlay-show and data-closed:animate-overlay-hide. The overlay uses data-closed:animate-overlay-hide.",
+   "source": "packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:113,125; packages/config/css/animations.css@86c813ec:21-22",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-038",
+   "facet": "AlertDialog",
+   "element": "when to use",
+   "claim": "Use Alert Dialog for deleting data, irreversible changes, or acknowledging important warnings where dismissing without a decision would be unsafe. It is the preferred starting point for critical confirmations that fit in a short, focused message. Reserve it for destructive or irreversible actions and for warnings that need explicit acknowledgement.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:13-18,110",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-039",
+   "facet": "AlertDialog",
+   "element": "content limits",
+   "claim": "AlertDialogDescription is a single paragraph: no lists, multiple paragraphs or complex layouts. If the decision needs detailed explanation, callouts, several paragraphs or form inputs, use Confirmation Modal or Dialog instead.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:109,114",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-040",
+   "facet": "AlertDialog",
+   "element": "cancel, discard and acknowledge uses",
+   "claim": "Always include AlertDialogCancel so users can back out, in addition to Escape. A short discard confirmation after a dirty-form dismissal attempt (backdrop, Escape or Cancel) is a valid use; Studio has DiscardChangesConfirmationDialog for it. A close-only acknowledgement uses a single AlertDialogCancel labelled 'Close'.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:111-112; apps/design-system/registry/default/example/alert-dialog-close-only.tsx@86c813ec:27-29",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-041",
+   "facet": "AlertDialog",
+   "element": "inline error inside the dialog",
+   "claim": "When an async action can fail, show inline feedback inside AlertDialogBody, for example an Admonition of type destructive, so spacing stays consistent. Catch the error to set the message, then rethrow it so the dialog resets its loading state and stays open.",
+   "source": "apps/design-system/content/docs/components/alert-dialog.mdx@86c813ec:113,127-130; apps/design-system/registry/default/example/alert-dialog-async-error.tsx@86c813ec:25-58",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-042",
+   "facet": "AlertDialog",
+   "element": "Studio DiscardChangesConfirmationDialog",
+   "claim": "Studio's discard dialog is an AlertDialog of size tiny (320px) with these defaults: title 'Unsaved changes'; description 'You have unsaved changes. Are you sure you want to discard them?'; Cancel 'Keep editing'; Action variant danger 'Discard changes'.",
+   "source": "apps/studio/components/ui-patterns/Dialogs/DiscardChangesConfirmationDialog.tsx@86c813ec:25-79",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-043",
+   "facet": "ConfirmationModal",
+   "element": "source and props",
+   "claim": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx is built on Dialog. Props and defaults: visible; title; description; size (default small, 384px); variant default | destructive | warning (default default); confirmLabel ('Submit'); confirmLabelLoading; cancelLabel ('Cancel'); loading; disabled; alert {base, title, description}; onConfirm; onCancel. onAdditionalAction with additionalActionLabel replaces the first footer button while onCancel still handles dismissal.",
+   "source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:21-69; packages/ui-patterns/src/Dialogs/ConfirmationModal.test.tsx@86c813ec:8; apps/design-system/content/docs/fragments/confirmation-modal.mdx@86c813ec:70-80",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-044",
+   "facet": "ConfirmationModal",
+   "element": "anatomy and metrics",
+   "claim": "DialogContent p-0 with pb-5 (20px at the bottom) → DialogHeader with border-b and padding small (16px; 20px at the sides from 768px), holding the title and an optional description → optional full-bleed Admonition (type = variant; border-x-0 rounded-none -mt-px) → optional children in a DialogSection (small) followed by a DialogSectionSeparator → action row flex gap-2 (8px), px-5 (20px), pt-5 (20px). The Dialog close X stays.",
+   "source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:109-163",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-045",
+   "facet": "ConfirmationModal",
+   "element": "actions",
+   "claim": "Two equal-width (block) buttons of size medium. Left: Cancel or the additional action, variant default, disabled while loading. Right: Confirm, variant danger for destructive, warning for warning, primary otherwise; type submit; spinner while loading; label switches to confirmLabelLoading; text truncates.",
+   "source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:138-162",
+   "scope": "platform-agnostic",
+   "notes": "AlertDialog's footer is compact, right-aligned and ruled with border-t; this footer has no rule and full-width buttons."
+  },
+  {
+   "id": "D2-046",
+   "facet": "ConfirmationModal",
+   "element": "dismissal while loading",
+   "claim": "While loading, an outside pointer-down and Escape are prevented and close requests are ignored. Otherwise any close calls onCancel. Clicking Confirm sets loading to true automatically unless the parent controls loading; loading resets when the modal reopens.",
+   "source": "packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:73-107,114-115; packages/ui-patterns/src/Dialogs/ConfirmationModal.test.tsx@86c813ec:29",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-047",
+   "facet": "ConfirmationModal",
+   "element": "when to use",
+   "claim": "Use it for moderate complexity: confirmations that need extra body content (explanatory copy, several paragraphs, callouts, small form elements) but not typed intent. Do not use it as the default critical confirmation (prefer Alert Dialog). Do not use it for dirty-form dismissal: use DiscardChangesConfirmationDialog with useConfirmOnClose, wired directly. Do not use it for irreversible or high-risk actions. Include only the context the decision needs; if it grows into a full flow, use a custom Dialog. Labels must describe the outcome of each choice.",
+   "source": "apps/design-system/content/docs/fragments/confirmation-modal.mdx@86c813ec:11-18,63-68",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-048",
+   "facet": "TextConfirmDialog",
+   "element": "source and props",
+   "claim": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx (docs name: Text Confirm Dialog) is built on Dialog. Props and defaults: size (small); variant default | destructive | warning; title; confirmString (matched exactly, trimmed); confirmPlaceholder; confirmLabel ('Submit'); cancelLabel ('Cancel'); blockDeleteButton (true, which means no Cancel button); errorMessage ('Value entered does not match'); enableCopy (false); alert; text (legacy); loading.",
+   "source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:34-88; apps/design-system/content/docs/fragments/text-confirm-dialog.mdx@86c813ec:54-59",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-049",
+   "facet": "TextConfirmDialog",
+   "element": "anatomy and metrics",
+   "claim": "Header with border-b and padding small, title only → optional full-bleed Admonition → optional children section plus separator → legacy text section (p-5, text-sm text-foreground-light) → form with px-5 (20px), pt-3 (12px), flex-col gap-y-3 (12px). The form holds the label 'Type <confirmString> to confirm.' (the string in text-foreground; with enableCopy it becomes a small copy button that shows a check for 2 s), an Input with the placeholder, an optional FormDescription and a FormMessage, followed by the button row (flex gap-2).",
+   "source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:125-218",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-050",
+   "facet": "TextConfirmDialog",
+   "element": "confirm button and validation",
+   "claim": "Confirm is a block Button of size medium, variant danger, warning or primary to match variant, type submit. It stays disabled until the typed value equals confirmString (a zod literal on the trimmed input, re-validated on every change) and while loading. Cancel (block, medium, variant default) renders only when blockDeleteButton=false. The form resets whenever confirmString changes.",
+   "source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:94-123,219-248; apps/design-system/registry/default/example/text-confirm-dialog-with-cancel-button.tsx@86c813ec:34-36",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-051",
+   "facet": "TextConfirmDialog",
+   "element": "dismissal",
+   "claim": "Any open-change while visible (close X, Escape, outside click) calls onCancel. Unlike ConfirmationModal, there is no guard while loading.",
+   "source": "packages/ui-patterns/src/Dialogs/TextConfirmModal.tsx@86c813ec:135-144",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-052",
+   "facet": "TextConfirmDialog",
+   "element": "when to use",
+   "claim": "Text Confirm Dialog is a deliberate speed bump for highly destructive, irreversible operations, such as deleting buckets, projects or other critical resources, where intent beyond a click is required. The confirm action stays disabled until the input matches. For non-destructive or less critical confirmations, use Alert Dialog or Confirmation Modal.",
+   "source": "apps/design-system/content/docs/fragments/text-confirm-dialog.mdx@86c813ec:7-11; apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:46",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-053",
+   "facet": "Sheet",
+   "element": "source and parts",
+   "claim": "packages/ui/src/components/shadcn/ui/sheet.tsx wraps radix-ui Dialog as a side panel. Parts: Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetSection, SheetFooter, SheetClose. The docs say it extends Dialog to show content that complements the main screen.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:5,242-252; apps/design-system/content/docs/components/sheet.mdx@86c813ec:2-3",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-054",
+   "facet": "Sheet",
+   "element": "side variants",
+   "claim": "side = top | right | bottom | left, default right. Each side adds only the border on its inner edge: top border-b, bottom border-t, left border-r, right border-l. Top and bottom sheets are w-full inset-x-0; left and right sheets are h-full inset-y-0.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:67-76,154-157",
+   "value": "default right",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-055",
+   "facet": "Sheet",
+   "element": "size variants",
+   "claim": "size = content | default | sm | lg | xl | xxl | full, default 'default'. Left/right: content max-w-screen; default lg:w-1/3; sm lg:w-1/4; lg lg:w-1/2; xl lg:w-4/6; xxl w-5/6; full w-screen. Top/bottom: content max-h-screen; default h-1/3; sm h-1/4; lg h-1/2; xl h-5/6; full h-screen; xxl has no class. The docs also size sheets with classes, for example w-[400px] sm:w-[540px].",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:77-158; apps/design-system/content/docs/components/sheet.mdx@86c813ec:113-130",
+   "scope": "platform-agnostic",
+   "notes": "For left/right sheets, the default, sm, lg and xl widths only apply from 1024px; below that the variant sets no width."
+  },
+  {
+   "id": "D2-056",
+   "facet": "Sheet",
+   "element": "surface",
+   "claim": "SheetContent: fixed z-50 scale-100 gap-4 (16px) bg-popover opacity-100 shadow-lg. The demos override it to flex flex-col gap-0 with a scrollable middle (overflow-auto grow) between header and footer.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:62-65; apps/design-system/registry/default/example/sheet-demo.tsx@86c813ec:22-49",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-057",
+   "facet": "Sheet",
+   "element": "overlay",
+   "claim": "SheetOverlay: fixed inset-0 z-50 bg-alternative/90 backdrop-blur-xs (4px), transition-all duration-100, fade-in when opening and animate-out fade-out when closing. hasOverlay (default true) can remove it.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:47-59,165,171-173",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-058",
+   "facet": "Sheet",
+   "element": "header, title, section and footer metrics",
+   "claim": "SheetHeader: px-5 py-4 (20px/16px), border-b, bg-popover, text centred below 640px and left-aligned from 640px. SheetTitle: text-lg (18px) text-foreground. SheetDescription: text-sm text-foreground-light. SheetSection: px-5 py-4 (20px/16px). SheetFooter: px-5 py-3 (20px/12px), border-t, w-full, flex-col-reverse below 640px and sm:flex-row sm:justify-end from 640px, gap-2 (8px).",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:197-240",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-059",
+   "facet": "Sheet",
+   "element": "close control",
+   "claim": "showClose (default true) renders the close button: absolute right-4 top-4 (16px inset), rounded-xs, X 16px (h-4 w-4), opacity-70 rising to opacity-100 on hover, focus-ring, hit-area-6, bg-secondary in the open state, sr-only text 'Close'.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:164,171,181-191",
+   "value": "16px icon, 16px inset, 70% idle opacity",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-060",
+   "facet": "Sheet",
+   "element": "enter/exit classes",
+   "claim": "Open: data-[state=open]:animate-in slide-in-from-{side}. Close: data-[state=closed]:animate-out slide-out-to-{side}. Both states carry duration-300 classes.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:64,70-75",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-061",
+   "facet": "Sheet",
+   "element": "focus on open",
+   "claim": "SheetContent leaves tabIndex undefined. When the sheet opens, focus goes to its first interactive child. The sheet element itself is not focusable unless a tabIndex is passed, and removing a focused child does not move focus to the sheet container.",
+   "source": "packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:177; packages/ui/src/components/shadcn/ui/sheet.test.tsx@86c813ec:20-57",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-062",
+   "facet": "Sheet",
+   "element": "modal and non-modal",
+   "claim": "Sheet is modal by default and blocks the underlying page. With modal={false} it does not block the content behind it but still overlaps it. To make the underlying content resize instead, use the Sidebar component or a custom panel (Studio examples: AIAssistant, EditorPanel, AdvisorPanel, LayoutSidebarProvider).",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:74; apps/design-system/content/docs/components/sheet.mdx@86c813ec:97-111; apps/design-system/registry/default/example/sheet-nonmodal.tsx@86c813ec:15",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-063",
+   "facet": "Sheet",
+   "element": "usage guidance",
+   "claim": "Use sheets for side panels: forms with several fields, settings panels, detailed editors. They work well on desktop; on mobile consider full-screen or bottom-sheet variants. Use SheetHeader and SheetTitle for context, SheetSection to group related fields and SheetFooter for actions. Keep the default right side unless there is a strong reason not to.",
+   "source": "apps/design-system/content/docs/components/sheet.mdx@86c813ec:15-27,132-138",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-064",
+   "facet": "Sheet",
+   "element": "footer actions in the demos",
+   "claim": "In the dirty-form demo the footer reads Cancel (variant default, routed through confirmOnClose) then Save changes (primary, disabled until the form is dirty). The basic demo has a single primary Save changes button inside SheetClose.",
+   "source": "apps/design-system/registry/default/example/sheet-confirm-on-close-demo.tsx@86c813ec:212-219; apps/design-system/registry/default/example/sheet-demo.tsx@86c813ec:45-49",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-065",
+   "facet": "Sheet",
+   "element": "forms inside sheets",
+   "claim": "Forms in side panels (Sheets) use FormItemLayout with layout='horizontal' on wider panels and layout='vertical' on panels of size sm or smaller.",
+   "source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:19-21,49-52",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-066",
+   "facet": "Drawer",
+   "element": "source, anatomy and metrics (brief)",
+   "claim": "drawer.tsx wraps vaul. Overlay: bg-black/50 with fade-in-0 and fade-out-0. Content: bg-background. Top and bottom drawers: max-h-[80vh], rounded-b-lg or rounded-t-lg (8px), mb-24 or mt-24 (96px gap to the far edge). Left and right drawers: w-3/4 and sm:max-w-sm (384px). Bottom drawers show a grab handle (bg-muted, h-2, w-[100px], rounded-full, mt-4). Header: flex-col gap-0.5 p-4 (16px), centred for top and bottom drawers, md:gap-1.5 md:text-left. Footer: mt-auto flex-col gap-2 p-4. Title: text-foreground font-semibold. Description: text-muted-foreground text-sm.",
+   "source": "packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:4,24-111",
+   "scope": "web-specific",
+   "notes": "Drawer keeps shadcn's stock classes (font-semibold, text-muted-foreground, bg-background), unlike Dialog and Sheet."
+  },
+  {
+   "id": "D2-067",
+   "facet": "Drawer",
+   "element": "guidance",
+   "claim": "For a responsive dialog, combine Dialog and Drawer: Dialog on desktop, Drawer on mobile. The usage example stacks Submit first, then Cancel (outline) inside DrawerClose. The docs give no other guidance.",
+   "source": "apps/design-system/content/docs/components/drawer.mdx@86c813ec:79-84,91-93",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-068",
+   "facet": "Popover",
+   "element": "source and purpose",
+   "claim": "popover.tsx wraps radix-ui Popover (Popover, PopoverTrigger, PopoverAnchor, PopoverContent, PopoverSeparator) and always renders in a portal. The docs only say it shows rich content in a portal, opened by a button.",
+   "source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:3,10-66; apps/design-system/content/docs/components/popover.mdx@86c813ec:3",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-069",
+   "facet": "Popover",
+   "element": "PopoverContent metrics and colours",
+   "claim": "z-50 w-72 (288px), rounded-md (6px), border border-overlay, bg-overlay, p-4 (16px), text-popover-foreground, shadow-md, outline-hidden. Defaults: align='center' and sideOffset=4 (a 4px gap to the trigger). sameWidthAsTrigger replaces the width with var(--radix-popover-trigger-width).",
+   "source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:31-50; packages/ui/src/components/shadcn/ui/popover.module.css@86c813ec:1-3",
+   "value": "288px wide, 16px padding, 6px radius, 4px offset",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-070",
+   "facet": "Popover",
+   "element": "enter classes and separator",
+   "claim": "Enter: animate-in plus slide-in-from-top-2, right-2, left-2 or bottom-2 depending on data-side (it comes from the trigger side). There are no exit classes. PopoverSeparator is w-full h-px bg-border-overlay.",
+   "source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49,59-64",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-071",
+   "facet": "Popover",
+   "element": "focus and dismissal",
+   "claim": "PopoverTrigger uses the explicit tabIndex helper. PopoverContent passes no Escape, outside-click or focus overrides, so Radix defaults apply, and the docs say nothing about dismissal or focus.",
+   "source": "packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:12-27,37-56",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-072",
+   "facet": "Popover",
+   "element": "used as a base",
+   "claim": "Combobox is Popover plus Command. Date Picker is Popover plus Button plus Calendar. A responsive combobox uses Popover on desktop and Drawer on mobile.",
+   "source": "apps/design-system/content/docs/components/combobox.mdx@86c813ec:13,127; apps/design-system/content/docs/components/date-picker.mdx@86c813ec:13",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-073",
+   "facet": "HoverCard",
+   "element": "source, metrics, motion classes and purpose (brief)",
+   "claim": "hover-card.tsx wraps radix-ui HoverCard. HoverCardContent: z-50 w-64 (256px), rounded-md, border in the default colour, bg-overlay, p-4 (16px), text-popover-foreground, shadow-md; align center, sideOffset 4. animate='zoom-in' (default) applies animate-in zoom-in-[99%]; animate='slide-in' applies animate-in fade-in-50 plus slide-in-from-*-1. The docs say it lets sighted users preview the content behind a link.",
+   "source": "packages/ui/src/components/shadcn/ui/hover-card.tsx@86c813ec:12-34; apps/design-system/content/docs/components/hover-card.mdx@86c813ec:3",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-074",
+   "facet": "Tooltip",
+   "element": "source and purpose",
+   "claim": "tooltip.tsx wraps radix-ui Tooltip (TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipPortal). The docs describe a popup with information about an element, shown when the element gets keyboard focus or mouse hover. The usage example wraps Tooltip in TooltipProvider.",
+   "source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:8-45; apps/design-system/content/docs/components/tooltip.mdx@86c813ec:3,59-67",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-075",
+   "facet": "Tooltip",
+   "element": "TooltipContent metrics and colours",
+   "claim": "z-50 overflow-hidden, rounded-md (6px), border, bg-alternative, px-3 py-1.5 (12px/6px), text-xs (12px), text-foreground, shadow-md; sideOffset 4.",
+   "source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:26,34-37",
+   "value": "12px/6px padding, 12px text, 6px radius",
+   "scope": "platform-agnostic",
+   "notes": "Tooltips use bg-alternative (the app background), not the bg-overlay of popovers and menus."
+  },
+  {
+   "id": "D2-076",
+   "facet": "Tooltip",
+   "element": "enter classes and portal",
+   "claim": "Enter: animate-in fade-in-50 plus slide-in-from-*-1 (4px) from the trigger side. There are no exit classes. The tooltip always renders in a portal because tooltips had been rendering behind other elements (shadcn issue 129).",
+   "source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:27-39",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-077",
+   "facet": "Tooltip",
+   "element": "copy rules",
+   "claim": "Tooltip and help text explain why, not what: describe the effect (for example, what enabling a toggle does) rather than naming the control. Keep it to one sentence at most.",
+   "source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:108-124",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-078",
+   "facet": "Tooltip",
+   "element": "InfoTooltip and practice",
+   "claim": "InfoTooltip (packages/ui-patterns/src/info-tooltip.tsx) has an icon-only trigger: type=button, a 16px info glyph in fill-foreground-muted that turns fill-foreground-lighter while open, and an sr-only label that defaults to 'More information'. In practice tooltip width is capped with max-w-xs (320px) in MetricCardLabel. SidePanel wraps a disabled confirm button in a span so its tooltip (side='bottom') still shows.",
+   "source": "packages/ui-patterns/src/info-tooltip.tsx@86c813ec:23-38; packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:158-165; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:104-119",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-079",
+   "facet": "DropdownMenu",
+   "element": "source and modal default",
+   "claim": "dropdown-menu.tsx wraps radix-ui DropdownMenu and makes modal={false} the wrapper's default value. Radix's modal mode is off unless a caller passes modal.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:4,10-15",
+   "value": "modal=false",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-080",
+   "facet": "DropdownMenu",
+   "element": "DropdownMenuContent",
+   "claim": "z-50, min-w-32 (128px), w-64 (256px default width), overflow-hidden, rounded-md (6px), border border-overlay, bg-overlay, p-1 (4px), text-foreground-light, shadow-md, sideOffset 4. DropdownMenuSubContent is the same but uses shadow-lg and has no w-64.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:63-94",
+   "value": "256px wide, 4px padding",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-081",
+   "facet": "DropdownMenu",
+   "element": "DropdownMenuItem",
+   "claim": "relative flex items-center, rounded-xs (2px), px-2 py-1.5 (8px/6px), text-xs (12px), cursor-default, select-none. Focus: bg-overlay-hover and text-foreground (base text is the content's text-foreground-light). Disabled: pointer-events-none opacity-50. inset adds pl-8 (32px) to line up with checkbox and radio items.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:96-112",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-082",
+   "facet": "DropdownMenu",
+   "element": "checkbox and radio items, label, separator, shortcut, sub-trigger",
+   "claim": "CheckboxItem and RadioItem: py-1.5 pl-8 pr-2, with a 14px indicator box at left-2 (Check 16px; Circle 8px, filled). Label: px-2 py-1.5 text-xs text-foreground-lighter. Separator: -mx-1 my-1 h-px bg-border-overlay (full-bleed, 4px above and below). Shortcut: ml-auto text-xs tracking-widest opacity-60. SubTrigger: pl-2 pr-1 py-1.5 text-xs, bg-overlay-hover on focus or open, trailing ChevronRight 12px in text-foreground-lighter.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:42-61,114-188",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-083",
+   "facet": "DropdownMenu",
+   "element": "enter/exit classes",
+   "claim": "Open: animate-in fade-in-0 zoom-in-95. Closed: animate-out fade-out-0 zoom-out-95. Plus slide-in-from-top-2, right-2, left-2 or bottom-2 depending on side.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-084",
+   "facet": "DropdownMenu",
+   "element": "anatomy in the demo",
+   "claim": "The demo menu runs: DropdownMenuLabel → Separator → groups of items, each item being a 16px icon with mr-2 (8px), the label and a right-aligned shortcut → separators between groups → a disabled item → 'Log out' last, after a separator.",
+   "source": "apps/design-system/registry/default/example/dropdown-menu-demo.tsx@86c813ec:39-117",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-085",
+   "facet": "DropdownMenu",
+   "element": "docs and overflow-menu use",
+   "claim": "The docs describe a menu of actions or functions opened by a button, with checkbox and radio-group examples. Other docs send secondary actions to an overflow DropdownMenu: table rows keep one primary button plus overflow, and Admonitions put related-but-distinct actions there. The table example uses an EllipsisVertical Button (w-7) with DropdownMenuContent side='bottom' align='end' w-40 (160px).",
+   "source": "apps/design-system/content/docs/components/dropdown-menu.mdx@86c813ec:3,81-89; apps/design-system/content/docs/components/table.mdx@86c813ec:201; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:51; apps/design-system/registry/default/example/table-actions.tsx@86c813ec:60-79",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-086",
+   "facet": "ContextMenu",
+   "element": "source and differences from DropdownMenu (brief)",
+   "claim": "context-menu.tsx wraps radix-ui ContextMenu. Content: z-50 min-w-32, rounded-md, border in the default colour (not border-overlay), bg-overlay, p-1, text-foreground-light, shadow-md, same fade, zoom and slide classes. Items: cursor-pointer rounded-xs px-2 py-1.5 text-xs with focus:bg-selection (DropdownMenu uses bg-overlay-hover). Label: text-foreground-light. Separator: bg-border. Shortcut: text-muted-foreground. The docs reuse DropdownMenu's description; the usage example's trigger reads 'Right click'.",
+   "source": "packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:30,49,65,83,145,157,166; apps/design-system/content/docs/components/context-menu.mdx@86c813ec:3,66",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-087",
+   "facet": "Command",
+   "element": "cmdk atoms (brief)",
+   "claim": "command.tsx wraps cmdk. Root: rounded-md bg-overlay text-foreground-light. CommandInput row: border-b px-4 (16px); search icon 16px at 50% opacity (showSearchIcon default true); input h-9 (36px), text-sm, placeholder in text-muted; optional 14px reset X (showResetIcon default false) visible only when there is a value. CommandList: max-h-full overflow-y-auto. CommandGroup: p-1, heading px-2 py-1.5 text-xs font-mono uppercase tracking-wider text-foreground-muted. CommandItem: rounded-xs px-2 py-1.5 text-xs, selected bg-overlay-hover, disabled opacity-50. CommandEmpty: py-6 (24px) text-center text-xs. CommandSeparator: -mx-1 h-px bg-border-overlay. CommandShortcut: ml-auto text-xs tracking-widest text-foreground-muted.",
+   "source": "packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:3,11-171",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-088",
+   "facet": "Command",
+   "element": "CommandDialog",
+   "claim": "CommandDialog is Dialog plus DialogContent (overflow-hidden p-0 shadow-lg) with roomier cmdk sizing: input h-12 (48px), items px-2 py-3 (12px vertical), item and input icons 20px. The docs say to use CommandDialog to show the command menu in a dialog, and note that Command can also serve as a combobox.",
+   "source": "packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:28-38; apps/design-system/content/docs/components/command.mdx@86c813ec:99-103,136-138",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-089",
+   "facet": "Command",
+   "element": "CommandMenu pattern (ui-patterns)",
+   "claim": "ui-patterns CommandMenu renders a Dialog with hideClose and forceMount. Its size comes from state, default 'large' (md:max-w-xl, 576px), with md:max-h-[500px]. On mobile it is a bottom sheet (rounded-t-lg, h-[85dvh], mt-[15vh]) that slides up from the bottom; from md it uses zoom-in-95 and zoom-out-95. A visually hidden DialogTitle 'Command menu' and description 'Type a command or search' label it.",
+   "source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:254-291; packages/ui-patterns/src/CommandMenu/internal/state/viewState.ts@86c813ec:10",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-090",
+   "facet": "Command",
+   "element": "CommandMenu Escape and focus",
+   "claim": "Escape works in layers: first it clears the query, then it pops a sub-page, and only then it closes the menu. An outside interaction closes it. Auto-focus on open is suppressed on mobile.",
+   "source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:261-266",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-091",
+   "facet": "Command",
+   "element": "CommandMenu trigger and docs",
+   "claim": "CommandMenuTriggerInput: h-[30px], rounded-md, border-strong, text-foreground-lighter; hover adds bg-popover and border-control-hover; 16px search icon; placeholder 'Search...' in text-xs text-foreground-muted; a KeyboardShortcut for Meta+K shown from md. The docs describe a central command menu that acts as a control centre with searchable actions; the demo uses cmd-j so it does not clash with the site's own cmd-k.",
+   "source": "packages/ui-patterns/src/CommandMenu/api/CommandMenu.tsx@86c813ec:172-218; apps/design-system/content/docs/components/commandmenu.mdx@86c813ec:3,7",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-092",
+   "facet": "Tabs",
+   "element": "TabsList, TabsTrigger, TabsContent",
+   "claim": "TabsList: flex items-center border-b. TabsTrigger: inline-flex, whitespace-nowrap, py-1.5 (6px), text-sm (14px), a 2px bottom border (border-b-2) that is transparent when inactive. Inactive text is text-foreground-lighter, hover text-foreground. Active: text-foreground, border-foreground, shadow-xs. Disabled: opacity-50. focus-ring. No horizontal padding or gap is set; the demo lays the list out as grid-cols-2. TabsContent: mt-4 (16px) and focus-ring. There are no motion classes.",
+   "source": "packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:10-44; apps/design-system/registry/default/example/tabs-demo.tsx@86c813ec:20",
+   "value": "2px underline indicator",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-093",
+   "facet": "Tabs",
+   "element": "docs",
+   "claim": "tabs.mdx gives only a description (layered tab panels shown one at a time) and usage; it has no guidance on when to use tabs. The navigation guidance separately says that activating a NavMenu item should change the URL.",
+   "source": "apps/design-system/content/docs/components/tabs.mdx@86c813ec:3,53-68; apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:12",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-094",
+   "facet": "Accordion",
+   "element": "parts and metrics",
+   "claim": "AccordionItem: border-b. AccordionTrigger, inside a flex header: flex flex-1, gap-2 (8px), items-center justify-between, py-4 (16px), text-left, font-medium, hover:underline, cursor-pointer, explicit tabIndex. Its trailing ChevronDown (16px) rotates 180° when open (transition-transform duration-200, no transition under reduced motion); hideIcon removes it. AccordionContent: overflow-hidden text-sm with data-[state=closed]:animate-accordion-up and data-[state=open]:animate-accordion-down (motion-reduce:animate-none); inner padding pb-4 (16px) pt-0.",
+   "source": "packages/ui/src/components/shadcn/ui/accordion.tsx@86c813ec:12-77; packages/config/css/animations.css@86c813ec:55-56",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-095",
+   "facet": "Accordion",
+   "element": "docs",
+   "claim": "The docs describe a vertical stack of headings that each reveal a section of content. Usage example: type='single' collapsible. There is no further guidance.",
+   "source": "apps/design-system/content/docs/components/accordion.mdx@86c813ec:3,133",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-096",
+   "facet": "Collapsible",
+   "element": "primitive and guidance",
+   "claim": "collapsible.tsx re-exports radix-ui Collapsible without styling; the trigger gets the explicit tabIndex helper. The docs call it a low-level primitive for revealing and hiding related content when the trigger or content needs custom composition: generic disclosure for rows, sections, menus, tool details and custom layouts. When the disclosure is an alert-styled callout, use Collapsible Alert instead. To animate, add data-closed:animate-collapsible-up data-open:animate-collapsible-down to CollapsibleContent.",
+   "source": "packages/ui/src/components/shadcn/ui/collapsible.tsx@86c813ec:8-29; apps/design-system/content/docs/components/collapsible.mdx@86c813ec:7-9,43-51",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-097",
+   "facet": "CollapsibleAlert",
+   "element": "anatomy and metrics",
+   "claim": "packages/ui-patterns/src/collapsible-alert.tsx is an Alert-styled container (alertVariants; variant default | destructive | warning, default 'default') with tighter p-3 (12px). Header row: flex items-center justify-between gap-2 (8px), with the trigger text in font-medium on the left and a toggle on the right (Button variant outline, size tiny, w-[26px] px-0, aria-label 'Toggle', ChevronDown that rotates 180° when open). CollapsibleContent: pt-3 (12px). defaultOpen is supported.",
+   "source": "packages/ui-patterns/src/collapsible-alert.tsx@86c813ec:14-50",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-098",
+   "facet": "CollapsibleAlert",
+   "element": "guidance",
+   "claim": "Use it when the callout must stay visible while optional detail expands; it owns the alert styling, padding, trigger treatment and toggle button. Use Collapsible for disclosure that is not an alert, Admonition for product callouts that do not expand, and the Alert primitive only for bespoke compositions.",
+   "source": "apps/design-system/content/docs/fragments/collapsible-alert.mdx@86c813ec:7-11,35-37",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-099",
+   "facet": "CollapsibleCardSection",
+   "element": "anatomy and metrics",
+   "claim": "Trigger: font-mono, uppercase, tracking-widest, text-xs, gap-1 (4px), text-foreground-lighter/75, turning text-foreground-light on hover and when open; trailing ChevronRight 16px with strokeWidth 1 that rotates 90° when open. Content: pt-2 (8px), pb-px, overflow-y clip, collapsible-up/down animation classes. An optional description (text-xs text-foreground-lighter, mb-6 = 24px) sits above the children. defaultOpen defaults to false.",
+   "source": "packages/ui-patterns/src/CollapsibleCardSection.tsx@86c813ec:11-36",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-100",
+   "facet": "CollapsibleCardSection",
+   "element": "guidance",
+   "claim": "Use it to progressively disclose optional or advanced fields inside a card or panel form; the mono-uppercase trigger blends with card section headings. Add a description only when the content needs context that the title alone does not give.",
+   "source": "apps/design-system/content/docs/fragments/collapsible-card-section.mdx@86c813ec:3,7,21-23",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-101",
+   "facet": "Badge",
+   "element": "base metrics",
+   "claim": "badge.tsx: inline-flex items-center justify-center, gap-1 (4px), rounded-full, whitespace-nowrap, uppercase, tracking-[0.07em], text-[9px], leading-none, px-[5.5px] py-[3px]. The class string contains both font-normal and font-medium. It renders as a div with forwardRef so tooltips can attach.",
+   "source": "packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:6-7,29-38",
+   "value": "9px text, 5.5×3px padding, fully rounded",
+   "scope": "platform-agnostic",
+   "notes": "Which weight wins depends on cn/tailwind-merge, whose source is not in the checkout; tailwind-merge normally keeps the later class (font-medium)."
+  },
+  {
+   "id": "D2-102",
+   "facet": "Badge",
+   "element": "variants",
+   "claim": "variant = default | warning | success | destructive | secondary, default 'default'. default: bg-surface-75, text-foreground-light, border-strong. warning: bg-warning/10, text-warning-600, border-warning-500. success: bg-brand/10, text-brand-600, border-brand-500. destructive: bg-destructive/10, text-destructive, border-border-destructive. secondary: bg-secondary/50, hover:bg-secondary/80, border-transparent, text-secondary-foreground (the code comment says secondary is invisible).",
+   "source": "packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:8-22",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-103",
+   "facet": "Badge",
+   "element": "usage rules",
+   "claim": "A Badge adds contextual metadata, such as surrounding state or product category, whose purpose is self-evident from context. Do not change its style (text case, roundedness); use or create another component for things like compute size and status. Keep the text to one or two words. Badges are designed to stand out, so use them sparingly. Secondary is a content-only variant, like Button's text variant.",
+   "source": "apps/design-system/content/docs/components/badge.mdx@86c813ec:3,7,21-25,35",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-104",
+   "facet": "Alert",
+   "element": "container and icon slot",
+   "claim": "alertVariants: relative w-full, text-sm, rounded-lg (8px), border, p-4 (16px). A leading svg child is placed absolutely at left-4 top-4 (16px), sized 23×23px with p-1 (4px) and rounded-sm (4px); the siblings after it get pl-10 (40px). The root has role='alert' and data-slot='alert'.",
+   "source": "packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec:6-12,30-41",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-105",
+   "facet": "Alert",
+   "element": "variants and colours",
+   "claim": "variant = default | destructive | warning, default 'default'. default: bg-surface-200/25, border-default, text-foreground; icon tile text-background on bg-foreground. destructive: bg-destructive-200, border-destructive-400, text-foreground; icon text-destructive-200 on bg-destructive-600. warning: bg-warning-200, border-warning-400, text-foreground; icon text-warning-200 on bg-warning-600. There is no success or info variant.",
+   "source": "packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec:13-27",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-106",
+   "facet": "Alert",
+   "element": "title and description",
+   "claim": "AlertTitle: a p with mb-0.5 (2px) and font-medium. AlertDescription: text-sm, text-foreground-light, font-normal, mb-0.5, with 2px between paragraphs; the code comment says this keeps Studio density where shadcn uses mb-4. Bare strings and numbers are wrapped in a p.",
+   "source": "packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec:44-82",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-107",
+   "facet": "Alert",
+   "element": "when to use",
+   "claim": "Alert is the low-level primitive underneath Admonition. Use Admonition for product callouts unless you need composition its API does not support, such as bespoke icons, custom internal layouts or wrappers that need alertVariants. Use Collapsible Alert for expandable callouts and Collapsible for disclosure that is not an alert.",
+   "source": "apps/design-system/content/docs/components/alert.mdx@86c813ec:10-14,34-40",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-108",
+   "facet": "Admonition",
+   "element": "types, variant mapping and labels",
+   "claim": "packages/ui-patterns/src/Admonition: type = note | caution | danger | deprecation | default | destructive | success | warning, default note. Mapping to Alert variants: note, default and success → default; caution, deprecation and warning → warning; danger and destructive → destructive. aria-label by type: note Note, caution Caution, danger Danger, deprecation Deprecated, default Note, warning Warning, destructive Danger, success Success.",
+   "source": "packages/ui-patterns/src/Admonition/Admonition.types.ts@86c813ec:3-11; packages/ui-patterns/src/Admonition/Admonition.constants.ts@86c813ec:3-23; packages/ui-patterns/src/Admonition/Admonition.tsx@86c813ec:23,37-44",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-109",
+   "facet": "Admonition",
+   "element": "layout and spacing",
+   "claim": "layout = vertical (default) | horizontal | responsive. The icon and body sit in flex items-start gap-3 (12px). horizontal: the body is a row, items-center justify-between, gap-x-6 (24px), lg:gap-x-8 (32px). responsive: the root becomes a container-query context, a column below the @md container width and a row above it. actions: a flex row with gap-2 (8px); mt-3 (12px) and items-start in vertical, items-center in horizontal. Body paragraphs are mb-1.5 (6px), lists my-1.5, list items my-0.5.",
+   "source": "packages/ui-patterns/src/Admonition/Admonition.tsx@86c813ec:10-11,28,45-70,98-108; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:77",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-110",
+   "facet": "Admonition",
+   "element": "icon badge",
+   "claim": "The default icon is a 23×23px tile with p-1 (4px) and rounded-sm (4px). Colours: default text-background on bg-foreground-muted; success text-white (dark: text-brand-link) on bg-brand (dark: bg-brand-500/50); warning text-warning-200 on bg-warning-600; destructive text-destructive-200 on bg-destructive-600. Glyphs: info circle for note and default, check circle for success, triangle for warning, caution, deprecation, danger and destructive. showIcon=false hides the icon and the icon prop replaces it.",
+   "source": "packages/ui-patterns/src/Admonition/AdmonitionIcons.tsx@86c813ec:15-27,74-93; packages/ui-patterns/src/Admonition/Admonition.tsx@86c813ec:56",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-111",
+   "facet": "Admonition",
+   "element": "success styling",
+   "claim": "type success keeps the Alert default variant but overrides its colours: bg-brand-400/15 (dark: bg-brand/10) and border-brand-400 (dark: border-brand-500).",
+   "source": "packages/ui-patterns/src/Admonition/Admonition.tsx@86c813ec:48-51",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-112",
+   "facet": "Admonition",
+   "element": "purpose and title rules",
+   "claim": "Admonition is the standard product callout for situations that need the user's attention. Use it instead of Alert unless you need custom composition; if in doubt, use Admonition. The title is optional: short callouts near a heading or form label can be description-only. Avoid title-only Admonitions in new code; a title needs a description or children.",
+   "source": "apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:7,16,20-22,93-95",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-113",
+   "facet": "Admonition",
+   "element": "buttons inside",
+   "claim": "Colour a button by the Admonition's context, not its type. A warning Admonition with an encouraged action uses a default button; a destructive Admonition with a destructive action uses danger. Only ever use the primary (green) button on a default Admonition, and rarely even then.",
+   "source": "apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:38-47; apps/design-system/registry/default/example/admonition-button.tsx@86c813ec:7-21",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-114",
+   "facet": "Admonition",
+   "element": "multiple actions",
+   "claim": "When a callout offers alternative ways to reach the same goal, use a split button instead of several buttons; for related but distinct actions, use an overflow menu. In responsive Admonitions, wrap the split pair in flex w-full @lg:w-auto, give the primary flex-1 @lg:flex-none, and keep the chevron shrink-0.",
+   "source": "apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:49-59",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-115",
+   "facet": "Admonition",
+   "element": "success and sandwiched usage",
+   "claim": "Use type success for positive, completed states that need no corrective action. Inside a Card or Dialog, an Admonition can sit full-bleed between pieces of content with its borders and radii removed (mb-0 rounded-none border-x-0). Depending on context, reset the borders on the Admonition rather than on the surrounding elements.",
+   "source": "apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:102-104,118-127; apps/design-system/registry/default/example/admonition-sandwiched.tsx@86c813ec:10-16",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-116",
+   "facet": "Admonition",
+   "element": "error wrappers",
+   "claim": "AlertError and NoPermission wrap the warning Admonition with reusable text. AlertError bundles consistent error handling and support contact: type warning, layout responsive, a 'Contact support' button, and a default description that asks the user to refresh and contact support if the issue persists.",
+   "source": "apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:86-91; apps/studio/components/ui/AlertError.tsx@86c813ec:24-45,53-57,83-112",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-117",
+   "facet": "Sonner",
+   "element": "source and defaults",
+   "claim": "sonner.tsx exports SonnerToaster, a wrapper around sonner's Toaster: unstyled toasts with Supabase classNames; duration SONNER_DEFAULT_DURATION = 4000 ms; closeButton true. Icons: warning → StatusIcon warning, error → StatusIcon destructive, info → StatusIcon default; success keeps Sonner's own icon. className is 'toaster group pointer-events-auto' (needed so toasts work above Radix modals) and fontFamily is inherited.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:9-26,66-67",
+   "value": "4000ms",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-118",
+   "facet": "Sonner",
+   "element": "toast metrics and colours",
+   "claim": "Toast: w-full, rounded-md (6px), py-3 px-5 (12px/20px), flex items-start, gap-2 (8px), font-normal, text-sm; bg-overlay, text-foreground, border border-overlay, shadow-lg. Icon: mt-0.5. Title: font-normal. Description: text-xs text-foreground-lighter, hidden (opacity-0) while the stack is collapsed, except on the front toast.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:29-47",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-119",
+   "facet": "Sonner",
+   "element": "type variants",
+   "claim": "Warning toasts: bg-warning-200 with border-warning-500. Error toasts: bg-destructive-200 with border-destructive-500. The success override is commented out, so success toasts use the neutral overlay surface.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:50-54",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-120",
+   "facet": "Sonner",
+   "element": "buttons and close control",
+   "claim": "actionButton: Button primary tiny. cancelButton: Button default tiny. Close button: absolute right-2 top-2 (8px), size-6 (24px), rounded-md, text-foreground-light; invisible (opacity-0) until the toast is hovered or the button has keyboard focus; hover gives text-foreground on bg-surface-200; focus-ring.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:48-62",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-121",
+   "facet": "Sonner",
+   "element": "width, position and stacking",
+   "claim": "The wrapper sets no width or position. A code comment mentions a 420px width for the progress toast, but no width class is applied in this file, and no Toaster mount is in the checkout. The docs list the position values top-left, top-right, bottom-left, bottom-right, top-center and bottom-center, and an expand boolean; the Position paragraph wrongly repeats the visibleToasts sentence.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner.tsx@86c813ec:21-23; apps/design-system/content/docs/components/sonner.mdx@86c813ec:76-102",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-122",
+   "facet": "Sonner",
+   "element": "when to use",
+   "claim": "Use a toast for short-lived, non-blocking feedback, or to confirm an operation after the surface it started from has closed or navigated away.",
+   "source": "apps/design-system/content/docs/components/sonner.mdx@86c813ec:61-64",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-123",
+   "facet": "Sonner",
+   "element": "never the only feedback for",
+   "claim": "A toast must not be the only feedback for: field validation (use FormMessage or FieldError beside the field); a failed submission that leaves the form or interstitial on screen (show a role='alert' message in destructive text near the actions); or a blocking or materially changed page state (use an inline component such as Admonition or ErrorDisplay).",
+   "source": "apps/design-system/content/docs/components/sonner.mdx@86c813ec:66-72",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-124",
+   "facet": "Sonner",
+   "element": "error copy",
+   "claim": "Keep toast error copy specific, and include the next step when it is not obvious.",
+   "source": "apps/design-system/content/docs/components/sonner.mdx@86c813ec:74",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-125",
+   "facet": "Sonner",
+   "element": "feedback scope in other docs",
+   "claim": "The forms and connect-interstitials docs repeat the same scope ladder. A field that must change → FormMessage or FieldError beside it. A failed submission or action → inline: simple destructive text below the actions, optionally after a subtle divider, with the selections left visible for a retry. A whole surface blocked or materially changed → Admonition. A toast only for non-blocking feedback or a completed action whose surface has gone. Clear stale feedback when the user retries, and replace passive footer copy with the error rather than stacking both.",
+   "source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:60; apps/design-system/content/docs/ui-patterns/connect-interstitials.mdx@86c813ec:208-232",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-126",
+   "facet": "Sonner",
+   "element": "available toast types",
+   "claim": "The types demo shows toast(), toast.message with a description, toast.success, toast.info, toast.warning, toast.error, a toast with an action button, toast.loading, toast.promise (with loading, success and error messages) and custom JSX content.",
+   "source": "apps/design-system/registry/default/example/sonner-types.tsx@86c813ec:10-93",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-127",
+   "facet": "SonnerProgress",
+   "element": "anatomy and metrics",
+   "claim": "sonner-progress.tsx is meant to be passed to toast.loading with { id, closeButton: false }. Layout: a row with flex gap-3 (12px) holding a 16px spinning Loader2 (text-foreground-muted) and a column with gap-2 (8px). The column's top line has the message (text-sm text-foreground) and the percentage (text-sm font-mono text-foreground-light, whole number, optional prefix); then a full-width Progress; then a bottom line with the description (text-xs text-foreground-lighter, default 'Please do not close the browser') and an optional action on the right.",
+   "source": "packages/ui/src/components/shadcn/ui/sonner-progress.tsx@86c813ec:5-46",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-128",
+   "facet": "SonnerProgress",
+   "element": "completion",
+   "claim": "The upload example keeps updating the same toast id while loading. On completion it swaps the spinner for a Check (strokeWidth 4), shows 'Upload complete' and calls toast.success with a duration of 2000 ms.",
+   "source": "apps/design-system/registry/default/example/sonner-upload.tsx@86c813ec:34-75",
+   "value": "2000ms",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-129",
+   "facet": "Progress",
+   "element": "bar",
+   "claim": "progress.tsx wraps radix-ui Progress. Track: relative h-1 (4px) w-full overflow-hidden rounded-full bg-surface-300. Indicator: h-full w-full bg-foreground, translated by -(100 − value)% with transition-all. It is determinate only; there is no indeterminate styling. The docs give only a description.",
+   "source": "packages/ui/src/components/shadcn/ui/progress.tsx@86c813ec:8-23; apps/design-system/content/docs/components/progress.mdx@86c813ec:3",
+   "value": "4px tall",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-130",
+   "facet": "Skeleton",
+   "element": "atom",
+   "claim": "skeleton.tsx is a div with animate-pulse, rounded-md (6px) and bg-muted; the consumer sets the size. Examples: text lines h-4 at w-[250px] and w-[200px] with space-y-2; an avatar h-12 w-12 rounded-full; a card block h-[125px] w-[250px] rounded-xl. The docs say to use it as a placeholder while content loads.",
+   "source": "packages/ui/src/components/shadcn/ui/skeleton.tsx@86c813ec:3-5; apps/design-system/content/docs/components/skeleton.mdx@86c813ec:3; apps/design-system/registry/default/example/skeleton-demo.tsx@86c813ec:5-10; apps/design-system/registry/default/example/skeleton-card.tsx@86c813ec:5-10",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-131",
+   "facet": "Skeleton",
+   "element": "sized to the content it replaces",
+   "claim": "While loading, MetricCard replaces each element with a Skeleton of that element's size: value w-32 h-7 (128×28px), differential w-16 h-5 (64×20px), sparkline w-full h-[56px] rounded-none.",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:176-178,196-198,252-254",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-132",
+   "facet": "ShimmeringLoader",
+   "element": "bar and animation",
+   "claim": "packages/ui-patterns/src/ShimmeringLoader renders a div with 'shimmering-loader rounded-sm py-3' (4px radius, 24px tall). Bars are staggered by delayIndex × animationDelay (default 150 ms) with backwards fill. The gradient runs var(--border-default) → var(--background-surface-200) in light, or var(--border-control) under a .dark ancestor → var(--border-default); it is 1000px wide and moved by the 'shimmer' keyframes, 2 s linear infinite.",
+   "source": "packages/ui-patterns/src/ShimmeringLoader/index.tsx@86c813ec:11-26; packages/ui-patterns/src/ShimmeringLoader/index.css@86c813ec:1-31",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-133",
+   "facet": "ShimmeringLoader",
+   "element": "composites",
+   "claim": "GenericSkeletonLoader: three bars (full width, w-3/4, w-1/2) with space-y-2 (8px). GenericTableLoader: a Card with a Table using the given headers and numRows rows (default 3), each row a single full-span cell holding a ShimmeringLoader.",
+   "source": "packages/ui-patterns/src/ShimmeringLoader/index.tsx@86c813ec:28-71",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-134",
+   "facet": "ShimmeringLoader",
+   "element": "documentation status of loaders",
+   "claim": "No components/*.mdx or fragments/*.mdx page documents ShimmeringLoader, Loading, LoadingLine, LogoLoader or StatusIcon, so only the code defines how they are used.",
+   "source": "apps/design-system/content/docs/components@86c813ec (directory listing); apps/design-system/content/docs/fragments@86c813ec (directory listing)",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-135",
+   "facet": "Loading",
+   "element": "spinner overlay wrapper",
+   "claim": "Loading.tsx wraps its children. When active, the wrapper drops to opacity-40 and a Loader2 spinner (size-5 = 20px, text-foreground-lighter, animate-spin) is centred over it (absolute inset-0 m-auto). The children wrapper has transition-opacity duration-300; isFullHeight adds h-full.",
+   "source": "packages/ui/src/components/Loading/Loading.tsx@86c813ec:6-33",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-136",
+   "facet": "LoadingLine",
+   "element": "indeterminate line",
+   "claim": "LoadingLine.tsx is a 1px track (w-full h-px bg-border, overflow-hidden) with an 80px highlight span. The highlight uses the gradient utilities line-loading-bg-light (light theme: transparent → rgba(33,33,33,0.65) → transparent) and dark:line-loading-bg (transparent → rgba(255,255,255,0.65) → transparent). It is animated with animate-line-loading-slower while loading and fades to opacity-0 when idle.",
+   "source": "packages/ui/src/components/LoadingLine/LoadingLine.tsx@86c813ec:3-17; packages/config/css/utilities.css@86c813ec:16-36; packages/config/css/animations.css@86c813ec:45",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-137",
+   "facet": "LogoLoader",
+   "element": "brand loader",
+   "claim": "LogoLoader.tsx centres a 60×62 outline of the Supabase logo, stroked in hsl(var(--brand-default)) at 2px and animated by the CSS-module 'dash' keyframes (stroke-dasharray 30 220).",
+   "source": "packages/ui/src/components/LogoLoader/LogoLoader.tsx@86c813ec:3-23; packages/ui/src/components/LogoLoader/loading-anim.module.css@86c813ec:1-13",
+   "scope": "platform-agnostic",
+   "notes": "It draws Supabase's brand mark; another product reusing the pattern needs its own mark."
+  },
+  {
+   "id": "D2-138",
+   "facet": "StatusIcon",
+   "element": "variants and glyphs",
+   "claim": "StatusIcon.tsx: variant = success | warning | destructive | default (default 'default'). success → CheckIcon (a check stroke); warning → WarningIcon (exclamation in a circle); destructive → CriticalIcon (exclamation in a triangle); default → InfoIcon (i in a circle). EyeIcon and EyeOffIcon are also exported.",
+   "source": "packages/ui/src/components/StatusIcon.tsx@86c813ec:9-27,29-133,195",
+   "scope": "platform-agnostic",
+   "notes": "Admonition uses a triangle for both warning and destructive; StatusIcon keeps the triangle for destructive only."
+  },
+  {
+   "id": "D2-139",
+   "facet": "StatusIcon",
+   "element": "metrics and colours",
+   "claim": "With a background (the default), each icon is a w-4 h-4 (16px) tile with p-0.5 (2px) and rounded-sm (4px): Info text-background on bg-foreground-lighter; Critical text-destructive-200 on bg-destructive-600; Warning text-warning-200 on bg-warning-600; Check text-background on bg-foreground. With hideBackground, each is a bare 12px (w-3 h-3) glyph in text-foreground-lighter, text-destructive-600, text-warning or text-success-600 respectively.",
+   "source": "packages/ui/src/components/StatusIcon.tsx@86c813ec:39-44,65-70,91-96,118-123",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-140",
+   "facet": "StatusIcon",
+   "element": "missing success colour token",
+   "claim": "text-success-600 (the success check with hideBackground) has no matching token. No 'success' colour is defined in packages/config/css, packages/ui/build/css or apps/studio/styles, apart from a chart variable and markdown-preview variables.",
+   "source": "packages/ui/src/components/StatusIcon.tsx@86c813ec:121; packages/config/css/theme.css@86c813ec:9-78; apps/studio/styles/globals.css@86c813ec:150",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-141",
+   "facet": "SuccessCheck",
+   "element": "metrics and colours",
+   "claim": "SuccessCheck.tsx: a span, inline-flex, size-5 (20px), rounded-full, border border-brand, bg-brand, holding a lucide Check at 12px with strokeWidth 3 in text-white (dark: text-black).",
+   "source": "packages/ui/src/components/SuccessCheck.tsx@86c813ec:5-14",
+   "value": "20px circle, 12px check",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-142",
+   "facet": "SuccessCheck",
+   "element": "guidance",
+   "claim": "Use it for two things. A selected state: the chosen item in a list of cards, with the check placed absolutely in the item's trailing corner (example item: border-brand, bg-brand-200/20, pr-10). Completion progress: finished steps get the check, unfinished steps get a plain 20px circle (border-foreground for the current step; border-muted with bg-overlay-hover for later ones). Labels are text-foreground ending in '…' for the current step, text-foreground-light ending in 'complete' for finished steps, and text-foreground-lighter for pending steps.",
+   "source": "apps/design-system/content/docs/components/success-check.mdx@86c813ec:7-31; apps/design-system/registry/default/example/success-check-selected.tsx@86c813ec:23-33; apps/design-system/registry/default/example/success-check-progress.tsx@86c813ec:16-34",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-143",
+   "facet": "EmptyStatePresentational",
+   "element": "anatomy and metrics",
+   "claim": "index.tsx renders an aside: border border-dashed, w-full, bg-surface-100, rounded-lg (8px), px-4 py-10 (16px/40px), flex-col items-center, gap-y-3 (12px). Order: icon (default lucide SquarePlus, 24px, strokeWidth 1.5, text-foreground-muted) → title as an h3 → description (text-sm text-foreground-light, max-w-[640px]); text is centred with text-balance → children (the actions).",
+   "source": "packages/ui-patterns/src/EmptyStatePresentational/index.tsx@86c813ec:52-106",
+   "scope": "platform-agnostic",
+   "notes": "In Studio the h3 gets heading-subSection (text-base, 16px) from packages/config/typography.css@86c813ec:63-65."
+  },
+  {
+   "id": "D2-144",
+   "facet": "EmptyStatePresentational",
+   "element": "copy and icon rules",
+   "claim": "Write all text in active language: the title prompts an action and the description explains why it is worth doing ('Create a vector bucket', not 'No vector buckets found'). Icons can come from lucide or the icons package; with no icon it falls back to SquarePlus.",
+   "source": "apps/design-system/content/docs/fragments/empty-state-presentational.mdx@86c813ec:14-20; apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:27",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-145",
+   "facet": "EmptyStatePresentational",
+   "element": "repeated actions",
+   "claim": "It is fine to repeat inside the empty state a button that also exists outside it. Deciding placement by polling the list length causes layout shift, and a consistent outside entry point teaches a pattern that outlives the empty state. Repeated buttons use type default so the original primary stays the only primary on screen. In the demo the header has 'Add provider' as primary and the empty state repeats it as default, both size tiny with a 14px plus icon.",
+   "source": "apps/design-system/content/docs/fragments/empty-state-presentational.mdx@86c813ec:26-35; apps/design-system/registry/default/example/empty-state-presentational-buttons.tsx@86c813ec:22-34",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-146",
+   "facet": "ErrorDisplay",
+   "element": "anatomy and metrics",
+   "claim": "ErrorDisplay.tsx is a Card (rounded-lg, border-default). Header row: p-3 (12px), gap-2.5 (10px), a rounded-md icon tile with p-1 (4px) holding a 12px warning triangle, and an h3 title in text-sm text-foreground. Error band: px-4 py-3 (16px/12px) with border-y, holding a pre in text-xs font-mono that wraps and scrolls past max-h-32 (128px). Then optional children (troubleshooting). Footer: px-3 py-2 (12px/8px), border-t, with a 16px HelpCircle, 'Need help?' in text-sm text-foreground-light, then the support link.",
+   "source": "packages/ui-patterns/src/ErrorDisplay/ErrorDisplay.tsx@86c813ec:45-85",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-147",
+   "facet": "ErrorDisplay",
+   "element": "colours",
+   "claim": "Errors use the warning palette, not destructive. Icon tile: text-background on bg-warning. Band: bg-warning-200 with border-warning-500. Message: text-warning-600. Footer: border-default. Link: text-foreground, underlined, turning text-foreground-light on hover.",
+   "source": "packages/ui-patterns/src/ErrorDisplay/ErrorDisplay.tsx@86c813ec:54-84",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-148",
+   "facet": "ErrorDisplay",
+   "element": "behaviour and accessibility",
+   "claim": "role='alert' with aria-labelledby pointing at the title. onRender fires once on mount, for telemetry. The support link is always shown, opens in a new tab, defaults to the label 'Contact support', and builds its URL from typed supportFormParams.",
+   "source": "packages/ui-patterns/src/ErrorDisplay/ErrorDisplay.tsx@86c813ec:12-17,25,35-52,70-83; packages/ui-patterns/src/ErrorDisplay/ErrorDisplay.types.ts@86c813ec:27-38",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-149",
+   "facet": "ErrorDisplay",
+   "element": "guidance",
+   "claim": "Use ErrorDisplay as the base for any inline error state in the dashboard. For known error patterns, wire ErrorMatcher on top to inject troubleshooting steps. Pass the troubleshooting content, typically a TroubleshootingAccordion, as children; it renders between the message and the support footer.",
+   "source": "apps/design-system/content/docs/fragments/error-display.mdx@86c813ec:7-11,29-33",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-150",
+   "facet": "Card",
+   "element": "parts and metrics",
+   "claim": "card.tsx. Card: overflow-hidden, rounded-lg (8px), border, bg-surface-100, text-card-foreground, shadow-xs. CardHeader: flex-col, space-y-1.5 (6px), py-4 (16px), horizontal padding 16px (--card-padding-x), border-b. CardTitle: an h3 in text-xs (12px) font-mono uppercase. CardDescription: text-sm text-foreground-lighter. CardContent: py-4, 16px horizontal, border-b except on the last child. CardFooter: flex items-center, py-4, 16px horizontal.",
+   "source": "packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:5-65",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-151",
+   "facet": "Card",
+   "element": "guidance",
+   "claim": "card.mdx only describes a card with header, content and footer. Other docs: a Table is usually presented inside a Card; forms group their sections in Cards, with CardContent and CardFooter for actions; an Admonition can be sandwiched full-bleed inside a Card.",
+   "source": "apps/design-system/content/docs/components/card.mdx@86c813ec:3; apps/design-system/content/docs/components/table.mdx@86c813ec:9; apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:56; apps/design-system/content/docs/fragments/admonition.mdx@86c813ec:120",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-152",
+   "facet": "MetricCard",
+   "element": "anatomy and metrics",
+   "claim": "packages/ui-patterns/src/MetricCard. A Card with group-hover:bg-surface-200. MetricCardHeader: p-card (16px), pb-0, a row with justify-between and gap-2. MetricCardContent: p-card, pt-0, flex-1, items-start, gap-1 (4px), orientation vertical (default) or horizontal. MetricCardIcon: text-foreground-light. MetricCardLabel: a CardTitle (text-xs mono uppercase) in text-foreground-light, with an optional 14px HelpCircle tooltip (max-w-xs). MetricCardValue: font-normal, text-xl (20px), tabular-nums. MetricCardSparkline: w-full h-16 (64px), a step area chart in the brand colour with a 1.5px stroke and a fading gradient.",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:46-186,249-285",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-153",
+   "facet": "MetricCard",
+   "element": "states",
+   "claim": "isLoading replaces the value, differential and sparkline with Skeletons. MetricCardDifferential is tabular-nums text-sm: text-brand when positive, text-destructive when negative, text-foreground-light by default.",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:27-44,172-218",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-154",
+   "facet": "MetricCard",
+   "element": "link affordance",
+   "claim": "With href or linkTooltip, the header shows a chevron Button: variant text, size tiny, ChevronRight 14px, absolute right-3 (12px), text-foreground-lighter turning text-foreground on card hover, sr-only label 'More information', optional tooltip. Omit href when the whole card is already a link, because nested anchors are invalid.",
+   "source": "packages/ui-patterns/src/MetricCard/index.tsx@86c813ec:63-111",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-155",
+   "facet": "MetricCard",
+   "element": "docs",
+   "claim": "The docs describe a card that shows standout metrics at a glance, with examples for minimal, minimal horizontal, and with icon, link and tooltip. There is no further guidance.",
+   "source": "apps/design-system/content/docs/fragments/metric-card.mdx@86c813ec:3-21",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-156",
+   "facet": "Table",
+   "element": "sources",
+   "claim": "The atom is packages/ui/src/components/shadcn/ui/table.tsx: Table (inside a ShadowScrollArea), TableHeader, TableBody, TableFooter, TableRow, TableHead, TableHeadSort, TableCell, TableCaption. The ui-patterns Table folder holds only TanStackTableHeadSort and its test. Data Table and Data Grid are pattern compositions, not components.",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:12-25,178-188; packages/ui-patterns/src/Table/TanStackTableHeadSort.tsx@86c813ec:1-53; apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:34",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-157",
+   "facet": "Table",
+   "element": "cell and header metrics",
+   "claim": "table: w-full, caption-bottom, text-sm (14px). TableHead: h-10 (40px), px-4 (16px), text-left, align-middle, heading-meta (text-xs 12px, font-mono, uppercase, tracking-wider, font-medium), whitespace-nowrap, text-foreground-lighter; checkbox cells get pr-0. TableCell: p-4 (16px on every side), align-middle. TableCaption: border-t, p-4, text-sm, text-foreground-muted.",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:18,72-75,155,165-174; packages/config/typography.css@86c813ec:22-24",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-158",
+   "facet": "Table",
+   "element": "row structure and colours",
+   "claim": "Header rows: bg-200 with border-b. Body rows: border-b (none on the last row), hover:bg-surface-200, bg-muted when selected (data-state=selected). Footer: border-t, font-medium. Head and cell colours have transition-colors, so the empty-state dimming animates.",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:31,39,47,56,72-74,155",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-159",
+   "facet": "Table",
+   "element": "density",
+   "claim": "Table has one density; there is no size or density variant. A single-line body row is 16 + 20 (the line height of text-sm) + 16 = 52px, plus a 1px border; the header row is 40px. Other densities in the checkout: tokens --datatable-rowheight 28px and --datatable-headericon 16px; the Data Grid example with rowHeight 44 and headerRowHeight 36; TreeView rows of 28px. The docs give no guidance on density.",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:72,155; packages/ui/build/css/source/global.css@86c813ec:133-134; apps/design-system/registry/default/example/data-grid-empty-state.tsx@86c813ec:25-26; packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:28",
+   "value": "52px body row, 40px header",
+   "scope": "platform-agnostic",
+   "notes": "The 52px figure is derived using Tailwind v4's default text-sm line height (20px)."
+  },
+  {
+   "id": "D2-160",
+   "facet": "Table",
+   "element": "sorting",
+   "claim": "TableHeadSort is a full-width button in heading-meta with gap-1 (4px) and a 12px icon box. It shows ArrowUp when ascending, ArrowDown when descending, and ChevronsUpDown when unsorted (opacity 80% on small screens, 40% from md, 80% on hover, hidden on the active column). currentSort has the form 'column:order'. TanStackTableHeadSort adapts it and cycles unsorted → ascending → descending → cleared; non-sortable columns render as plain content. Prefer the adapter in TanStack tables.",
+   "source": "packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:82-146; packages/ui-patterns/src/Table/TanStackTableHeadSort.tsx@86c813ec:17-52; packages/ui-patterns/src/Table/TanStackTableHeadSort.test.tsx@86c813ec:95-117; apps/design-system/content/docs/components/table.mdx@86c813ec:115-162",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-161",
+   "facet": "Table",
+   "element": "layout rules",
+   "claim": "Columns take the width of their content unless a width is specified. Set specific widths to control layout shift or to align several tables vertically. TableHead never wraps (whitespace-nowrap). TableCell needs any custom width set explicitly, because both wrapping and truncated text are legitimate. The ShadowScrollArea wrapper scrolls horizontally when the content is wider than the viewport.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:55-61",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-162",
+   "facet": "Table",
+   "element": "caption and footer",
+   "claim": "Table Caption describes the table's purpose, holds a single text node, and must be the first child of Table (before Table Body) wherever it appears visually. Table Footer groups the final rows for summaries, totals or footnotes; it is a sibling of Table Body and takes the same kinds of children.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:80-90; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:165-172",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-163",
+   "facet": "Table",
+   "element": "empty state",
+   "claim": "In an empty table, dim the TableHead text (text-foreground-muted) and show one full-span row with a primary line (text-sm text-foreground, for example 'No results found') and a secondary line (text-sm text-foreground-lighter). Suppress the row's hover with [&>td]:hover:bg-inherit. Keep the zero-results presentation consistent across the app.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:94-113; apps/design-system/registry/default/example/empty-state-zero-items-table.tsx@86c813ec:9-21",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-164",
+   "facet": "Table",
+   "element": "row icons",
+   "claim": "An icon column gets a w-1 TableHead with an sr-only label (for example 'Icon'). Icons are 16px in text-foreground-muted. Remove the icon cells while loading or when showing zero results.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:164-191",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-165",
+   "facet": "Table",
+   "element": "actions",
+   "claim": "Put actions in the last column, so users read the data left to right before reaching the controls. Compact action buttons get hit-area-2 (an 8px larger target), and adjacent actions keep at least gap-x-2 (8px). When a row has several actions, show one primary action as a button and put the rest in an overflow menu.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:193-203; apps/design-system/registry/default/example/table-actions.tsx@86c813ec:56-79",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-166",
+   "facet": "Table",
+   "element": "cross-links",
+   "claim": "Link to related resources from cells with text-link-table-cell: truncated, pointer cursor, underline offset 4, decoration-foreground-muted/50 turning decoration-foreground-lighter/80 on hover, 100 ms colour transition. When cells contain cross-links, do not make the whole row interactive; keep a dedicated action column.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:205-211; packages/config/typography.css@86c813ec:44-46",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-167",
+   "facet": "Table",
+   "element": "row-level navigation",
+   "claim": "The whole row may be clickable when navigation is its sole or primary action; in that case add no other actions. Requirements: the row is keyboard focusable; Enter and Space activate it; it shows a focus-inset indicator; modifier keys and middle-click open in a new tab (createNavigationHandler); events from inside the row do not bubble up.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:213-227; apps/design-system/content/docs/accessibility.mdx@86c813ec:84-101",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-168",
+   "facet": "Table",
+   "element": "row navigation with actions",
+   "claim": "If row navigation must coexist with actions, put all secondary actions in an overflow menu, keep a ChevronRight showing that the row navigates, and stop propagation on action clicks.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:229-235",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-169",
+   "facet": "Table",
+   "element": "related patterns",
+   "claim": "Use Table for simple, static data with a fixed number of rows. Use Data Table when you need built-in sorting, filtering and pagination.",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:237-241",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-170",
+   "facet": "Separator",
+   "element": "atom and other separators",
+   "claim": "separator.tsx wraps radix-ui Separator with decorative=true and horizontal orientation by default: shrink-0 bg-border-muted, h-px w-full (vertical: h-full w-px). Separators inside overlays differ: DialogSectionSeparator h-px bg-border; PopoverSeparator h-px bg-border-overlay; DropdownMenuSeparator -mx-1 my-1 h-px bg-border-overlay; CommandSeparator -mx-1 h-px bg-border-overlay; ContextMenuSeparator -mx-1 my-1 h-px bg-border; SidePanel.Separator h-px my-2 bg-border. The docs say it separates content visually or semantically.",
+   "source": "packages/ui/src/components/shadcn/ui/separator.tsx@86c813ec:8-24; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:228; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:61; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:179; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:141; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:157; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:176-178; apps/design-system/content/docs/components/separator.mdx@86c813ec:3",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-171",
+   "facet": "KeyboardShortcut",
+   "element": "platform labels",
+   "claim": "KeyboardShortcut.tsx maps logical key names: Meta → '⌘' on Mac and 'Ctrl' elsewhere; Alt → '⌥' or 'Alt'; Shift → '⇧'; Enter → '↵'; ArrowUp/Down/Left/Right → '↑' '↓' '←' '→'; Esc and Escape → 'Esc'; Tab → 'Tab'. Single-character keys are uppercased. Keys are joined without spaces when every label is one character (e.g. '⌘↑') and with spaces otherwise (e.g. 'Ctrl ↑'). Mac is detected from userAgent and platform.",
+   "source": "packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:3-47; packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.test.tsx@86c813ec:27-47",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-172",
+   "facet": "KeyboardShortcut",
+   "element": "variants and metrics",
+   "claim": "variant = pill (default) | inline. pill: inline-flex items-center, text-[11px], leading-none, tracking-[-0.025em], text-foreground-light, bg-surface-200/50 (dark: bg-surface-100/50), rounded (4px), px-[5px] py-[3px], border border-border-muted. inline: items-baseline, text-[11px], leading-[inherit], text-foreground/40.",
+   "source": "packages/ui/src/components/KeyboardShortcut/KeyboardShortcut.tsx@86c813ec:49-66",
+   "value": "11px text, 5×3px padding, 4px radius",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-173",
+   "facet": "KeyboardShortcut",
+   "element": "usage rules",
+   "claim": "Use it for button accessories, menu shortcuts, tooltips and helper copy. Never put it inside button label text; render it in a right-side accessory slot such as iconRight. Use pill for menus, tooltips and standalone chips; use inline when it shares a line with text or sits in a button accessory slot.",
+   "source": "apps/design-system/content/docs/components/keyboard-shortcut.mdx@86c813ec:9-11,44-60",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-174",
+   "facet": "TreeView",
+   "element": "source",
+   "claim": "TreeView.tsx re-exports react-accessible-treeview as TreeView (with flattenTree) and adds a styled TreeViewItem, TreeViewFolderIcon and SQL_ICON. The docs describe a tree view built from the Accordion's functionality.",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:14-19,336-343; apps/design-system/content/docs/components/tree-view.mdx@86c813ec:3",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-175",
+   "facet": "TreeView",
+   "element": "row metrics and states",
+   "claim": "Rows are h-[28px] (28px), flex items-center, gap-3 (12px), text-sm, text-foreground-light, cursor-pointer, with hover bg-control. Selected: text-foreground on !bg-selection, plus a 2px (w-0.5) bg-foreground bar on the left edge. isOpened: bg-control. isPreview: bg-control with text-foreground. Rows with actions get pr-2 (8px) and justify-between; actions are hidden while editing. A title attribute shows the name and description.",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:25-45,189-205,223,272",
+   "value": "28px rows",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-176",
+   "facet": "TreeView",
+   "element": "indentation and guide lines",
+   "claim": "paddingLeft = xPadding (default 16px) + (level − 1) × levelPadding (default 38) ÷ 2, which is 19px per level. Each ancestor level draws a 1px vertical guide (w-px bg-border-strong) at xPadding + i × 19 + 7px.",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:88-96,206-221",
+   "value": "16px base + 19px per level",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-177",
+   "facet": "TreeView",
+   "element": "icons",
+   "claim": "Branches show a ChevronRight (14px, strokeWidth 1.5, text-foreground-muted, rotating 90° when expanded with duration-200) followed by FolderOpen or FolderClosed (16px); while loading, the chevron becomes a spinning 14px Loader2. Leaves show the given icon or the default SQL_ICON (w-5 h-5, fill-foreground-muted). Selected and expanded rows raise the icon colour to foreground-light or foreground. The name is truncate text-sm.",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:21-22,225-270",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-178",
+   "facet": "TreeView",
+   "element": "inline editing",
+   "claim": "isEditing replaces the name with an Input (h-7 = 28px, px-2 py-1, text-sm). Focus is applied after 200 ms, and the text up to the last dot is selected 50 ms later. A blur within 400 ms of entering edit mode is ignored. Enter commits (blur → onEditSubmit); Escape restores and submits the original name; other keys do not bubble up to the tree.",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:114-176,274-297",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-179",
+   "facet": "TreeView",
+   "element": "docs",
+   "claim": "Directories come from children nodes in the data. In the inline-editing example, right-click rename sets isEditing. Multi-select uses multiSelect, togglableSelect and clickAction='EXCLUSIVE_SELECT'.",
+   "source": "apps/design-system/content/docs/components/tree-view.mdx@86c813ec:65-121",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-180",
+   "facet": "SidePanel",
+   "element": "source and sizes",
+   "claim": "SidePanel.tsx is a separate side panel built on radix-ui Dialog. size = medium | large | xlarge | xxlarge | xxxlarge | xxxxlarge, default medium, mapping to max-w-md 448px, max-w-2xl 672px, max-w-3xl 768px, max-w-4xl 896px, max-w-5xl 1024px and max-w-6xl 1152px; every size is w-screen h-full. align is right (default) or left.",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:4,25-71,81-83",
+   "value": "default 448px",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-181",
+   "facet": "SidePanel",
+   "element": "surface and overlay",
+   "claim": "Content: z-50, bg-popover, flex flex-col, fixed inset-y-0, h-full (lg:h-screen), border-l, shadow-xl. Overlay: fixed and full-screen, z-50, bg-alternative at opacity-75, with data-open:animate-fade-in-overlay-bg and data-closed:animate-fade-out-overlay-bg.",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:46,149",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-182",
+   "facet": "SidePanel",
+   "element": "anatomy",
+   "claim": "Header, rendered when header is passed: flex items-center, py-4, px-4 (16px) rising to sm:px-6 (24px from 640px), bg-popover, border-b, height var(--header-height), which is 3rem (48px) in Studio. Body: relative flex-1 overflow-y-auto. SidePanel.Content wraps body content in px-4 sm:px-6. SidePanel.Separator is a 1px bg-border rule with my-2 (8px).",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:163-169,176-190; apps/studio/styles/globals.css@86c813ec:159",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-183",
+   "facet": "SidePanel",
+   "element": "footer",
+   "claim": "Default footer: flex justify-end, gap-2 (8px), p-4 (16px), bg-overlay, border-t. It holds Cancel (variant default, disabled while loading, cancelText default 'Cancel') then Confirm (Button with its default primary variant, type submit, disabled when disabled or loading, spinner while loading, confirmText default 'Confirm'). When tooltip is set, Confirm is wrapped in a tooltip shown below it. hideFooter removes the footer and customFooter replaces it.",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:84-122",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-184",
+   "facet": "SidePanel",
+   "element": "dismissal and focus props",
+   "claim": "When the panel is controlled (visible), any Radix close request (Escape, outside click) calls onCancel. Clicks inside the toast region (#toast) do not count as outside. onOpenAutoFocus, onCloseAutoFocus, onEscapeKeyDown and onPointerDownOutside are passed through. There is no built-in close X.",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:13-23,124-171",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-185",
+   "facet": "SidePanel",
+   "element": "enter/exit classes",
+   "claim": "Right-aligned: data-open:animate-panel-slide-right-out and data-closed:animate-panel-slide-right-in. Left-aligned: data-open:animate-panel-slide-left-out and data-closed:animate-panel-slide-left-in. These are the names as coded; the '-out' keyframes are the entering ones.",
+   "source": "packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:57-68; packages/config/css/animations.css@86c813ec:36-42,212-229",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-186",
+   "facet": "SidePanel",
+   "element": "documentation status",
+   "claim": "No components/*.mdx page documents SidePanel. The modality guidance names Sheet as the side-panel component, and form-item-layout mentions <SidePanel/> and <Sheet/> together.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:62-76; apps/design-system/content/docs/fragments/form-item-layout.mdx@86c813ec:58; apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:21",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-187",
+   "facet": "Copy (cross-reference)",
+   "element": "confirmation dialogs",
+   "claim": "Confirmation copy states the consequences clearly, naming the action and whether it can be undone, instead of a bare 'Are you sure?'. It uses active voice: the action is the subject, as in 'Deleting this project will remove all data'.",
+   "source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:193-209",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-188",
+   "facet": "Copy (cross-reference)",
+   "element": "loading labels",
+   "claim": "Loading text describes what is happening and repeats the action's verb ('Deleting project...' for Delete project, 'Saving changes...' for Save changes), never 'Please wait...', 'Processing...' or 'Loading...'. ConfirmationModal's confirmLabelLoading prop serves this pattern.",
+   "source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:174-191; packages/ui-patterns/src/Dialogs/ConfirmationModal.tsx@86c813ec:28,161",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-189",
+   "facet": "Copy (cross-reference)",
+   "element": "empty, error and success copy",
+   "claim": "Empty states say what is missing, then how to add it, and include the action. Errors say what went wrong, then how to fix it; they are specific and avoid blame or apology. Success messages confirm what happened (for example 'API key revoked') rather than a bare 'Success!'.",
+   "source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:64-98,156-172",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-190",
+   "facet": "Modality (rules)",
+   "element": "definition",
+   "claim": "Modal elements interrupt the user's current task to ask for input, a decision or focused attention. They sit at the top of the visual stack and, by default, make everything beneath them inactive.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:6",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-191",
+   "facet": "Modality (rules)",
+   "element": "frequency",
+   "claim": "Because modal elements are highly interruptive, use them sparingly.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:8",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-192",
+   "facet": "Modality (rules)",
+   "element": "typical uses",
+   "claim": "Typical uses are: requiring confirmation from the user; requiring an ephemeral form submission before an action can complete; alerting or slowing the user down before a destructive action.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:10-12",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-193",
+   "facet": "Modality (rules)",
+   "element": "two forms",
+   "claim": "Modality takes two main forms: Dialogs and Sheets.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:14-17",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-194",
+   "facet": "Modality (rules)",
+   "element": "dialog vs sheet",
+   "claim": "General rule: use dialogs for short, focused tasks and sheets for longer forms or more detailed views.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-195",
+   "facet": "Modality (rules)",
+   "element": "what a dialog is",
+   "claim": "Dialogs are centred overlays used for short, focused tasks.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:23",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-196",
+   "facet": "Modality (rules)",
+   "element": "Reiterative",
+   "claim": "The dialog header and the confirmation button text must match the action and follow on from the entry point that opened the dialog.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:25",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-197",
+   "facet": "Modality (rules)",
+   "element": "Simple",
+   "claim": "No layered elements such as subtitles or admonitions unless necessary; put all the focus on the actions that get the user out of the dialog.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:26",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-198",
+   "facet": "Modality (rules)",
+   "element": "Accessible",
+   "claim": "Always provide clear labels and descriptions through semantic HTML and the correct ARIA attributes, and make sure keyboard navigation works.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:27",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-199",
+   "facet": "Modality (rules)",
+   "element": "Alert Dialog choice",
+   "claim": "Alert Dialog is the preferred starting point for critical confirmations that can be explained in one short paragraph. It confirms or acknowledges a critical action with a clear decision.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:33,40",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-200",
+   "facet": "Modality (rules)",
+   "element": "Text Confirm Dialog choice",
+   "claim": "Text Confirm Dialog requires a typed response before the action enables: the user types an exact confirmation string, a deliberate speed bump for highly destructive actions. The confirm action stays disabled until the input matches.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:34,46",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-201",
+   "facet": "Modality (rules)",
+   "element": "Confirmation Modal choice",
+   "claim": "Confirmation Modal is a convenience wrapper with a more flexible body, for confirmations that need more than one paragraph: extra context, callouts or simple form elements.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:35,52",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-202",
+   "facet": "Modality (rules)",
+   "element": "Dialog choice",
+   "claim": "Dialog is the general-purpose modal for bespoke flows such as forms, pickers and non-critical interactions where dismissal is acceptable.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:36,58",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-203",
+   "facet": "Modality (rules)",
+   "element": "what a sheet is",
+   "claim": "Sheets are dialogs presented as side panels. Use them for content larger than a few fields, or when a centred dialog would feel cramped.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:64",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-204",
+   "facet": "Modality (rules)",
+   "element": "sheet uses",
+   "claim": "Use sheets for multi-field forms, editors, settings panels and detailed views.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:66",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-205",
+   "facet": "Modality (rules)",
+   "element": "sheet side",
+   "claim": "Prefer the default: sheets slide in from the right unless there is a strong reason to use another side.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:67",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-206",
+   "facet": "Modality (rules)",
+   "element": "sheet structure",
+   "claim": "Group sheet content into header, sections and footer so the user can scan and act quickly.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:68",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-207",
+   "facet": "Modality (rules)",
+   "element": "sheet modality",
+   "claim": "Sheet is modal by default and blocks interaction with the underlying page.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:74",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-208",
+   "facet": "Modality (rules)",
+   "element": "dirty form: keep dismissal affordances",
+   "claim": "When a dialog or sheet contains a form, keep every normal way of dismissing it enabled: backdrop click, the Escape key, the close icon and the footer Cancel button.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:80-82",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-209",
+   "facet": "Modality (rules)",
+   "element": "dirty form: decision flow",
+   "claim": "When the user tries to close: if the form is clean, close immediately; if it is dirty, show a discard-confirmation dialog, in which 'Keep editing' returns to the form and 'Discard changes' closes the dialog and resets the form.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:84-90",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-210",
+   "facet": "Modality (rules)",
+   "element": "dirty form: intercept",
+   "claim": "Intercept close attempts from onOpenChange.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:94",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-211",
+   "facet": "Modality (rules)",
+   "element": "dirty form: Cancel routing",
+   "claim": "Route the footer Cancel button through the same close guard.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:95",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-212",
+   "facet": "Modality (rules)",
+   "element": "dirty form: separate dialog",
+   "claim": "When the form is dirty, render a separate discard-confirmation dialog.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:96",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-213",
+   "facet": "Modality (rules)",
+   "element": "dirty form: button naming",
+   "claim": "Keep Cancel non-destructive. Label one-click destructive exits 'Discard' or 'Discard changes'.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:97",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-214",
+   "facet": "Modality (rules)",
+   "element": "dirty form: scope of the guard",
+   "claim": "Guard only controlled close attempts; do not try to block route changes or arbitrary unmounts.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:98",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-215",
+   "facet": "Modality (rules)",
+   "element": "dirty form: route-driven dismissal",
+   "claim": "If dismissal is driven by a route change or tied to page unload, use a navigation guard that reuses the same discard-confirmation UI, instead of extending the dialog or sheet close guard.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:99",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-216",
+   "facet": "Modality (rules)",
+   "element": "Studio implementation",
+   "claim": "In Studio code, prefer DiscardChangesConfirmationDialog with useConfirmOnClose({ checkIsDirty, onClose }): pass handleOpenChange to the Sheet or Dialog's onOpenChange, confirmOnClose to the Cancel button (variant default), and modalProps to the discard dialog rendered inside the Sheet.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:101-125",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-217",
+   "facet": "Modality (rules)",
+   "element": "form state reading",
+   "claim": "Always destructure react-hook-form's formState values (for example isDirty); otherwise they will not update.",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:107-110",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-218",
+   "facet": "Modality (rules)",
+   "element": "generic implementation",
+   "claim": "Outside Studio, where the Studio helpers are unavailable, recreate the same behaviour with AlertDialog and keep the same API shape: confirmOnClose, handleOpenChange, modalProps (see the sheet-confirm-on-close demo).",
+   "source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:127-132",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-219",
+   "facet": "Empty states (rules)",
+   "element": "definition",
+   "claim": "Empty states convey that there is nothing to list, perform or display on the current page, and ideally give the user a clear action to take.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:6",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-220",
+   "facet": "Empty states (rules)",
+   "element": "two no-data cases",
+   "claim": "When there is no data, the empty state is one of two kinds: the initial state (no data to begin with) or zero results (no data after a search or filter).",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:12-15",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-221",
+   "facet": "Empty states (rules)",
+   "element": "initial state presentation",
+   "claim": "How the initial state is presented depends on the list's context and the kind of data it holds. Pay attention to the path to the empty state and to any layout shift along the way.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:17-19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-222",
+   "facet": "Empty states (rules)",
+   "element": "presentational initial state",
+   "claim": "When the user may be meeting a feature for the first time and would benefit from light education or onboarding, use Empty State Presentational and emphasise an action they can take.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:21-23",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-223",
+   "facet": "Empty states (rules)",
+   "element": "active language",
+   "claim": "Use active language in presentational empty states: an imperative create-something title rather than a 'No … found' statement. The 'No … found' wording suits table-based presentations.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:27",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-224",
+   "facet": "Empty states (rules)",
+   "element": "informational initial state",
+   "claim": "For data-heavy lists, or lists that gain nothing from extra information, show the initial state in the same presentation the list has when it holds data, as in the zero-results case.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:29-33",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-225",
+   "facet": "Empty states (rules)",
+   "element": "after a loading state",
+   "claim": "An empty state will usually appear after a loading state; plan for layout shift and button placement during and after that transition.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:35",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-226",
+   "facet": "Empty states (rules)",
+   "element": "zero results match the data state",
+   "claim": "A data-heavy presentation with zero results should broadly match its look when it has data, so the transition between the two states is seamless.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:37-39",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-227",
+   "facet": "Empty states (rules)",
+   "element": "table with zero results",
+   "claim": "A Table with zero results shows a single row. Dulling the TableHead text colour and removing the TableCell hover state further signal that there is no usable data.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:41-45",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-228",
+   "facet": "Empty states (rules)",
+   "element": "Studio pre-built zero-result components",
+   "claim": "Studio has two pre-built components for these cases: No Filter Results and No Search Results. NoSearchResults shows 'No results found', a line saying the search for the given string returned nothing, and an optional 'Reset filter' default button. It is boxed (bg-surface-100, px-4 md:px-6 py-4, rounded-md, border) unless it sits inside a table cell.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:47-50; apps/studio/components/ui/NoSearchResults.tsx@86c813ec:12-40",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-229",
+   "facet": "Empty states (rules)",
+   "element": "Data Grid and Data Table zero results",
+   "claim": "Data Grid and Data Table patterns usually fill the container's full height and width. With zero results they show a more prominent empty state with a clear title, a description and a supporting illustration; the example centres an icon, title and description over the grid.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:52-58; apps/design-system/registry/default/example/data-grid-empty-state.tsx@86c813ec:37-48",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-230",
+   "facet": "Empty states (rules)",
+   "element": "missing route",
+   "claim": "When the user lands on a dynamic route that does not exist (such as a missing bucket or table), show a centred Admonition. The example uses type default, max-w-md, the title 'Unable to find bucket' and a 'Head back' button in the default style.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:60-64; apps/design-system/registry/default/example/empty-state-missing-route.tsx@86c813ec:9-26",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-231",
+   "facet": "Empty states (rules)",
+   "element": "component for presentational states",
+   "claim": "For presentational empty states (initial states with value propositions and actions), use Empty State Presentational from ui-patterns; it gives a consistent structure for icon, title, description and action buttons.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:66-68",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-232",
+   "facet": "Empty states (rules)",
+   "element": "other scenarios",
+   "claim": "For other empty-state scenarios, such as zero results and missing routes, custom components may still be appropriate, because each placement's context and needs differ.",
+   "source": "apps/design-system/content/docs/ui-patterns/empty-states.mdx@86c813ec:70",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-233",
+   "facet": "Tables (rules)",
+   "element": "purpose",
+   "claim": "Tables present structured data in rows and columns in a scannable way, so users can compare values, spot patterns and act on specific items.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:6",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-234",
+   "facet": "Tables (rules)",
+   "element": "choice factors",
+   "claim": "Choose the table pattern by the complexity of the data, the interactivity required, the amount of data and the context within the page layout.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:8",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-235",
+   "facet": "Tables (rules)",
+   "element": "three patterns",
+   "claim": "There are three patterns. Table is low-level and presentational. Data Table builds on Table and TanStack Table for rich browsing (sorting, filtering, pagination). Data Grid is a separate grid for highly interactive, spreadsheet-like surfaces and very large datasets.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:12-16",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-236",
+   "facet": "Tables (rules)",
+   "element": "when to use Table",
+   "claim": "Use Table when you need a simple, static display and no filtering or complex behaviour.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:18-21",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-237",
+   "facet": "Tables (rules)",
+   "element": "when to use Data Table",
+   "claim": "Use Data Table when you need sorting, pagination, filtering, search or row actions, with TanStack-powered behaviour and table semantics.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:23-26",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-238",
+   "facet": "Tables (rules)",
+   "element": "when to use Data Grid",
+   "claim": "Use Data Grid when you need virtualization now, column resizing, or spreadsheet-like editing.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:28-32",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-239",
+   "facet": "Tables (rules)",
+   "element": "pattern components",
+   "claim": "Data Table and Data Grid are pattern components, composed from primitives and built per use case; neither is available as a standalone component.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:34",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-240",
+   "facet": "Tables (rules)",
+   "element": "Table scope",
+   "claim": "Table is a presentational wrapper around the HTML <table>, for a fixed, known number of rows of mostly read-only data where sorting, filtering and search are not needed or can be basic.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:36-44",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-241",
+   "facet": "Tables (rules)",
+   "element": "Data Table scope",
+   "claim": "Data Table adds TanStack column definitions and row models to Table. Use it for large datasets that need pagination, for complex sort, filter or search, and when row selection is required.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:46-54",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-242",
+   "facet": "Tables (rules)",
+   "element": "Data Table limits",
+   "claim": "Data Table does not yet support virtualization, resizable columns or advanced editors; these are planned as part of the consolidation with Data Grid.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:56",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-243",
+   "facet": "Tables (rules)",
+   "element": "Data Table composition",
+   "claim": "Data Table's composition depends heavily on the use case, so there is no shared design-system component. Follow shadcn's Data Table documentation, whose patterns map closely to Supabase's internal approach.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:58-62",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-244",
+   "facet": "Tables (rules)",
+   "element": "Data Grid scope",
+   "claim": "Data Grid is based on React Data Grid and was adopted for Studio's Table Editor, Query Performance and other high-interaction surfaces. Use it only when you need virtualization, column resizing or complex cell editing; otherwise Data Table is simpler and more flexible.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:64-70",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-245",
+   "facet": "Tables (rules)",
+   "element": "future direction",
+   "claim": "Data Table and Data Grid overlap significantly. The likely direction is a single TanStack-based Data Table with virtualization, resizable columns, plug-in cell editors, shared filtering and sorting utilities, shared UI patterns (horizontal and vertical filter bars, date pickers, side panels) and accessible, semantic table markup.",
+   "source": "apps/design-system/content/docs/ui-patterns/tables.mdx@86c813ec:72-83",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-246",
+   "facet": "Navigation (rules)",
+   "element": "context",
+   "claim": "Supabase's navigation is necessarily complex, because it covers several products and levels of hierarchy; the page introduces the general patterns, best practices and components.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:6",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-247",
+   "facet": "Navigation (rules)",
+   "element": "Nav Menu",
+   "claim": "Nav Menu is a horizontal list of related views within a consistent PageLayout context, which gives clearer page-level organisation. Activating a NavMenu item should change the URL.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:10-12",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-248",
+   "facet": "Navigation (rules)",
+   "element": "Skip To Content",
+   "claim": "Skip To Content is a keyboard-accessible skip link for apps with a persistent header and sidebar. It stays hidden until focused with Tab, then slides into view so users can jump past the navigation to the main landmark.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:14-16",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-249",
+   "facet": "Navigation (rules)",
+   "element": "page title order",
+   "claim": "Browser page titles run most specific first: Entity | Section | Surface | Project | Org | Supabase, for example 'users | Table Editor | My Project | My Org | Supabase'.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:18-27",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-250",
+   "facet": "Navigation (rules)",
+   "element": "Studio title formatter",
+   "claim": "In Studio, use the shared title formatter in apps/studio/lib/page-title.ts.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:31",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-251",
+   "facet": "Navigation (rules)",
+   "element": "Studio layouts and title prop",
+   "claim": "Prefer ProjectLayout for project-scoped pages, and use a wrapper layout's explicit title prop when it exposes one.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:32-33",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-252",
+   "facet": "Navigation (rules)",
+   "element": "Studio title segments",
+   "claim": "Use browserTitle.section when rendering ProjectLayout directly, and browserTitle.entity for the most specific resource (table, function, query) when one is available.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:34-35",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-253",
+   "facet": "Navigation (rules)",
+   "element": "surface segment source",
+   "claim": "Treat product as the single source of truth for the project-level surface segment of the title.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:36",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-254",
+   "facet": "Navigation (rules)",
+   "element": "no ad hoc titles",
+   "claim": "Do not assemble document.title ad hoc in individual pages or layouts.",
+   "source": "apps/design-system/content/docs/ui-patterns/navigation.mdx@86c813ec:37",
+   "scope": "web-specific"
+  },
+  {
+   "id": "D2-255",
+   "facet": "Layout (rules)",
+   "element": "page building blocks",
+   "claim": "Build every Studio page from PageContainer, optional page chrome (PageBreadcrumbs, PageNav), PageHeader when a title block is needed, and PageSection. These components handle width, spacing and content structure so pages feel consistent.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:6",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-256",
+   "facet": "Layout (rules)",
+   "element": "Rule 1: breadcrumbs first",
+   "claim": "Every page starts with a bordered breadcrumb row (PageBreadcrumbs) at the top, placed as a sibling above PageHeader or the page content, not inside PageHeader.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:12-14",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-257",
+   "facet": "Layout (rules)",
+   "element": "Rule 2: sub navigation below breadcrumbs",
+   "claim": "When a page has tabs or section links, place PageNav directly under the breadcrumb row, aligned top left, also as a sibling and not inside PageHeader.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:15-17,72",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-258",
+   "facet": "Layout (rules)",
+   "element": "Rule 3: compact parent pages",
+   "claim": "A parent page with sub navigation stays compact and omits PageHeader (no title or description); the breadcrumbs name the parent, and each child route renders its own PageHeader with meta.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:18-22",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-259",
+   "facet": "Layout (rules)",
+   "element": "Rule 4: width by content",
+   "claim": "Pick the width by the content, not by the page type. In code, PageContainer sizes are small max-w-[768px], default max-w-[1200px], large max-w-[1600px] and full max-w-none, all mx-auto with px-6, rising to xl:px-10 (24px, then 40px).",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:23; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:9-19",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-260",
+   "facet": "Layout (rules)",
+   "element": "width small",
+   "claim": "Use the small width for settings, forms and focused configuration, including child pages under a settings parent.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:27",
+   "value": "768px max",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-261",
+   "facet": "Layout (rules)",
+   "element": "width default",
+   "claim": "Use the default width for lists, tables and detail pages that stay readable without the full viewport width.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:28",
+   "value": "1200px max",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-262",
+   "facet": "Layout (rules)",
+   "element": "width full",
+   "claim": "Use the full width for dense horizontal content: logs, code, editors, charts, or tables that need the viewport.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:29",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-263",
+   "facet": "Layout (rules)",
+   "element": "mixed widths",
+   "claim": "A route can mix widths across its child pages, for example a full-width parent with a small settings tab and a full-width logs tab.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:31",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-264",
+   "facet": "Layout (rules)",
+   "element": "Rule 5: optional header meta",
+   "claim": "Add PageHeader with PageHeaderMeta (icon, title, description, aside) only when that context helps the user. Skip it when the work area is self-explanatory, for example logs with filters and a table.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:33-36",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-265",
+   "facet": "Layout (rules)",
+   "element": "Rule 6: actions where the user looks",
+   "claim": "Put actions where the user is already looking; the placement table that follows decides where.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:37-39",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-266",
+   "facet": "Layout (rules)",
+   "element": "actions: parent with sub navigation",
+   "claim": "On a parent page with sub navigation, actions go in PageBreadcrumbsActions on the breadcrumb row.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:43",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-267",
+   "facet": "Layout (rules)",
+   "element": "actions: child page with meta and no filter row",
+   "claim": "On a child page with PageHeaderMeta and no filter row, actions go in PageHeaderAside.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:44",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-268",
+   "facet": "Layout (rules)",
+   "element": "actions: table or list with a filter row",
+   "claim": "For a table or list with a filter or search row, actions go on the right side of that row, not in the header aside.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:45",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-269",
+   "facet": "Layout (rules)",
+   "element": "actions: simple list",
+   "claim": "For a simple list with no filter row, actions go in PageHeaderAside or PageSectionAside.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:46",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-270",
+   "facet": "Layout (rules)",
+   "element": "actions: compact chrome",
+   "claim": "With compact chrome and no meta (for example logs), actions go on the breadcrumb row or in in-page controls such as a filter bar or toolbar.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:47",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-271",
+   "facet": "Layout (rules)",
+   "element": "Rule 7: section titles",
+   "claim": "When a page has no PageHeader title and its content is split into several PageSections, label each section with PageSectionTitle and PageSectionDescription.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:49-52",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-272",
+   "facet": "Layout (rules)",
+   "element": "Settings pattern",
+   "claim": "Settings pages are single-column configuration. Use size='small' or size='default' for both header and container, and group fields with PageSection. Sub navigation sits below the breadcrumbs.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:58-72",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-273",
+   "facet": "Layout (rules)",
+   "element": "List pattern",
+   "claim": "List pages show collections of objects (tables, triggers, functions). Default to size='default', and use full when the columns need the width. With filters, actions align with the filter row; without filters, actions go in PageHeaderAside.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:84-106",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-274",
+   "facet": "Layout (rules)",
+   "element": "Detail pattern",
+   "claim": "Detail pages split dense content into sections. Use size='default', and PageSection with orientation='horizontal' where a summary sits beside the content.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:108-110",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-275",
+   "facet": "Layout (rules)",
+   "element": "Full-width pattern",
+   "claim": "Logs, code, editors and other dense views use size='full'. Keep the top compact: breadcrumbs, optional breadcrumb-row actions, then sub navigation if needed. Omit PageHeader when there is no title block. Page-level actions live on the breadcrumb row or in the content (filter bar, toolbar).",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:122-124",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-276",
+   "facet": "Layout (rules)",
+   "element": "parent with mixed child widths",
+   "claim": "Some parents are full width because one child needs it. The parent's chrome stays compact (breadcrumbs, actions, sub navigation), and each child picks its own container width: overview charts full, settings small, logs and code full without extra outer padding.",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:136-138",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "D2-277",
+   "facet": "Layout (rules)",
+   "element": "layout component set",
+   "claim": "The layout components are: Page Breadcrumbs (a full-width breadcrumb row), Page Nav (a full-width sub-navigation row), Page Container (max width and padding: small, default, full and others), Page Header (an optional title block with meta, icon and aside) and Page Section (titled content blocks with section-level actions).",
+   "source": "apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:150-156",
+   "scope": "platform-agnostic"
+  }
+ ],
+ "silent": [
+  "Focus return to the trigger after closing Dialog, AlertDialog, Sheet, Popover or the menus: not in the code (no onCloseAutoFocus handling; SidePanel only passes the prop through) and not in the docs. Behaviour is Radix's default, which is not in the checkout.",
+  "When to choose Popover vs HoverCard vs Tooltip vs DropdownMenu: the docs give one-line descriptions only.",
+  "Hover and open delays for Tooltip and HoverCard: not set in the wrappers and not documented.",
+  "Table density: no density variants and no guidance; the only densities are implicit (TableCell p-4, a 28px datatable token, Data Grid example sizes).",
+  "Toast position, on-screen width, maximum number visible and stacking defaults: not set by SonnerToaster; no Toaster mount in the checkout.",
+  "Maximum dialog height and how long content should scroll: no guidance (the code scrolls the overlay).",
+  "Default-button or Enter-to-confirm behaviour in dialogs: not documented.",
+  "Nesting or stacking several modals (beyond the discard dialog rendered next to a Sheet): no rule.",
+  "Tabs usage guidance (tabs vs NavMenu or PageNav): none beyond 'NavMenu items change the URL'.",
+  "Drawer guidance beyond 'Dialog on desktop, Drawer on mobile'.",
+  "An indeterminate Progress state: not designed.",
+  "Docs pages for SidePanel, ShimmeringLoader, Loading, LoadingLine, LogoLoader and StatusIcon: absent.",
+  "Pixel heights and paddings of Button sizes tiny and medium used in dialog and sheet footers: SIZE_VARIANTS (packages/ui/src/lib/constants) is not in the sparse checkout.",
+  "Tailwind default theme values and tw-animate-css class definitions: the packages are not in the checkout, so px conversions rely on Tailwind v4 defaults."
+ ],
+ "open_questions": [
+  "Does Studio mount SonnerToaster with a position or the 420px width mentioned in the sonner.tsx comment? The mount is not in the checkout.",
+  "What colour is intended for StatusIcon's hideBackground success check? text-success-600 has no matching token.",
+  "Badge weight: the class string has both font-normal and font-medium. The result depends on cn/tailwind-merge, whose source is not in the checkout; font-medium is expected.",
+  "Is SidePanel being phased out in favour of Sheet? SidePanel is undocumented, and the docs name Sheet as the side-panel component.",
+  "ShimmeringLoader's dark gradient depends on a .dark ancestor class, while Tailwind's dark variant uses [data-theme*='dark']. Is .dark actually set in Studio?",
+  "Exact behaviour of getExplicitTabIndex (the tabIndex for disabled triggers): the helper source is not in the checkout.",
+  "Sheet left/right sizes default, sm, lg and xl set no width below 1024px. Is shrink-to-content intended on narrow viewports? This matters for narrow desktop task panes."
+ ]
+}
