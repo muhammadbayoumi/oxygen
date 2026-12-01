@@ -1,0 +1,851 @@
+{
+ "_what": "Every colour role of the first version, light and dark, as the design reference verified it (drafts/design-reference/facts/, ids B-009 to B-040). Each row describes itself: the formula's line and the inputs' lines in Supabase at the pin, and the method. The fact id is a label, never the proof.",
+ "rows": [
+  {
+   "role": "background",
+   "theme": "light",
+   "hex": "#fdfdfd",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:145",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-009"
+  },
+  {
+   "role": "foreground",
+   "theme": "light",
+   "hex": "#030303",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-010"
+  },
+  {
+   "role": "foreground-contrast",
+   "theme": "light",
+   "hex": "#fdfdfd",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:154",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-011"
+  },
+  {
+   "role": "card",
+   "theme": "light",
+   "hex": "#ffffff",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:156",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-012"
+  },
+  {
+   "role": "popover",
+   "theme": "light",
+   "hex": "#ffffff",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:158",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-013"
+  },
+  {
+   "role": "secondary",
+   "theme": "light",
+   "hex": "#ffffff",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:172",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-014"
+  },
+  {
+   "role": "muted",
+   "theme": "light",
+   "hex": "#03030307",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:185",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-015"
+  },
+  {
+   "role": "accent",
+   "theme": "light",
+   "hex": "#0303030a",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:194",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-016"
+  },
+  {
+   "role": "tertiary",
+   "theme": "light",
+   "hex": "#0303030e",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:176",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-017"
+  },
+  {
+   "role": "muted-foreground",
+   "theme": "light",
+   "hex": "#464646",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:190",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-018"
+  },
+  {
+   "role": "tertiary-foreground",
+   "theme": "light",
+   "hex": "#696969",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:181",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-019"
+  },
+  {
+   "role": "primary",
+   "theme": "light",
+   "hex": "#45cd8e",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:167",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-020"
+  },
+  {
+   "role": "primary-foreground",
+   "theme": "light",
+   "hex": "#030303",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:168",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-021"
+  },
+  {
+   "role": "field",
+   "theme": "light",
+   "hex": "#00000004",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:219",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-022"
+  },
+  {
+   "role": "control-raised",
+   "theme": "light",
+   "hex": "#ffffff04",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:220",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-023"
+  },
+  {
+   "role": "warning",
+   "theme": "light",
+   "hex": "#ca8a10",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:223",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-025"
+  },
+  {
+   "role": "destructive",
+   "theme": "light",
+   "hex": "#ab413e",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:224",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-026"
+  },
+  {
+   "role": "info",
+   "theme": "light",
+   "hex": "#6c5eba",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:241",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-027"
+  },
+  {
+   "role": "warning-foreground",
+   "theme": "light",
+   "hex": "#080503",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:235",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "destructive-foreground",
+   "theme": "light",
+   "hex": "#fff9f8",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:238",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "info-foreground",
+   "theme": "light",
+   "hex": "#fbfbff",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:242",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "border-destructive",
+   "theme": "light",
+   "hex": "#ab413e4d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:247",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-warning",
+   "theme": "light",
+   "hex": "#ca8a104d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:248",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-info",
+   "theme": "light",
+   "hex": "#6c5eba4d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:249",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-brand",
+   "theme": "light",
+   "hex": "#45cd8e4d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:250",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border",
+   "theme": "light",
+   "hex": "#03030315",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:252",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-030"
+  },
+  {
+   "role": "input",
+   "theme": "light",
+   "hex": "#03030325",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:255",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-031"
+  },
+  {
+   "role": "border-control-hover",
+   "theme": "light",
+   "hex": "#0303034c",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:263",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-034"
+  },
+  {
+   "role": "ring",
+   "theme": "light",
+   "hex": "#45cd8e8c",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:266",
+   "inputs": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:1-60 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-035"
+  },
+  {
+   "role": "brand-link",
+   "theme": "light",
+   "hex": "#0a844e",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-default",
+   "theme": "light",
+   "hex": "#3fcf8e",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:42",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-600",
+   "theme": "light",
+   "hex": "#097c4f",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-500",
+   "theme": "light",
+   "hex": "#16b674",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:44",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-400",
+   "theme": "light",
+   "hex": "#72e3ad",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:45",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-300",
+   "theme": "light",
+   "hex": "#a9f1ca",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:46",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-200",
+   "theme": "light",
+   "hex": "#d3f8e4",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:47",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "warning-600",
+   "theme": "light",
+   "hex": "#dc7b18",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:49",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-500",
+   "theme": "light",
+   "hex": "#f3ba63",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:50",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-400",
+   "theme": "light",
+   "hex": "#ffe3a2",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:51",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-300",
+   "theme": "light",
+   "hex": "#fff4d5",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:52",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-200",
+   "theme": "light",
+   "hex": "#fefbf5",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:53",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "destructive-default",
+   "theme": "light",
+   "hex": "#e54d2e",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:54",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-600",
+   "theme": "light",
+   "hex": "#ca3214",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:55",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-500",
+   "theme": "light",
+   "hex": "#f3b0a2",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:56",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-400",
+   "theme": "light",
+   "hex": "#fdd8d3",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:57",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-300",
+   "theme": "light",
+   "hex": "#fff0ee",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:58",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-200",
+   "theme": "light",
+   "hex": "#fffcfc",
+   "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:59",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "background",
+   "theme": "dark",
+   "hex": "#131413",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:145",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-009"
+  },
+  {
+   "role": "foreground",
+   "theme": "dark",
+   "hex": "#edefee",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-010"
+  },
+  {
+   "role": "foreground-contrast",
+   "theme": "dark",
+   "hex": "#131413",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:154",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-011"
+  },
+  {
+   "role": "card",
+   "theme": "dark",
+   "hex": "#181a19",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:156",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-012"
+  },
+  {
+   "role": "popover",
+   "theme": "dark",
+   "hex": "#1b1d1c",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:158",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-013"
+  },
+  {
+   "role": "secondary",
+   "theme": "dark",
+   "hex": "#1e201f",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:172",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-014"
+  },
+  {
+   "role": "muted",
+   "theme": "dark",
+   "hex": "#edefee08",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:185",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-015"
+  },
+  {
+   "role": "accent",
+   "theme": "dark",
+   "hex": "#edefee0d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:194",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-016"
+  },
+  {
+   "role": "tertiary",
+   "theme": "dark",
+   "hex": "#edefee11",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:176",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-017"
+  },
+  {
+   "role": "muted-foreground",
+   "theme": "dark",
+   "hex": "#bcbdbc",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:190",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-018"
+  },
+  {
+   "role": "tertiary-foreground",
+   "theme": "dark",
+   "hex": "#989a99",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:181",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-019"
+  },
+  {
+   "role": "primary",
+   "theme": "dark",
+   "hex": "#45cd8e",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:167",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-020"
+  },
+  {
+   "role": "primary-foreground",
+   "theme": "dark",
+   "hex": "#131413",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:168",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-021"
+  },
+  {
+   "role": "field",
+   "theme": "dark",
+   "hex": "#0000001f",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:219",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-022"
+  },
+  {
+   "role": "control-raised",
+   "theme": "dark",
+   "hex": "#ffffff05",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:220",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-023"
+  },
+  {
+   "role": "warning",
+   "theme": "dark",
+   "hex": "#f2af48",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:223",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-025"
+  },
+  {
+   "role": "destructive",
+   "theme": "dark",
+   "hex": "#fa8880",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:224",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-026"
+  },
+  {
+   "role": "info",
+   "theme": "dark",
+   "hex": "#9b8ff0",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:241",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-027"
+  },
+  {
+   "role": "warning-foreground",
+   "theme": "dark",
+   "hex": "#080503",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:235",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "destructive-foreground",
+   "theme": "dark",
+   "hex": "#090504",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:238",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "info-foreground",
+   "theme": "dark",
+   "hex": "#060509",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:242",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-028"
+  },
+  {
+   "role": "border-destructive",
+   "theme": "dark",
+   "hex": "#fa88804d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:247",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-warning",
+   "theme": "dark",
+   "hex": "#f2af484d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:248",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-info",
+   "theme": "dark",
+   "hex": "#9b8ff04d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:249",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border-brand",
+   "theme": "dark",
+   "hex": "#45cd8e4d",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:250",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-029"
+  },
+  {
+   "role": "border",
+   "theme": "dark",
+   "hex": "#eeefee13",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:252",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-030"
+  },
+  {
+   "role": "input",
+   "theme": "dark",
+   "hex": "#eeefee22",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:255",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-031"
+  },
+  {
+   "role": "border-control-hover",
+   "theme": "dark",
+   "hex": "#eeefee47",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:263",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-034"
+  },
+  {
+   "role": "ring",
+   "theme": "dark",
+   "hex": "#45cd8e8c",
+   "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:266",
+   "inputs": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:1-44 over the :root defaults of supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:10-267",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-035"
+  },
+  {
+   "role": "brand-link",
+   "theme": "dark",
+   "hex": "#00c573",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:25",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-default",
+   "theme": "dark",
+   "hex": "#3ecf8e",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:26",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-600",
+   "theme": "dark",
+   "hex": "#85e0ba",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-500",
+   "theme": "dark",
+   "hex": "#006239",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:28",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-400",
+   "theme": "dark",
+   "hex": "#00311d",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:29",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-300",
+   "theme": "dark",
+   "hex": "#002918",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:30",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "brand-200",
+   "theme": "dark",
+   "hex": "#000a07",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:31",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-038"
+  },
+  {
+   "role": "warning-600",
+   "theme": "dark",
+   "hex": "#db8e00",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:33",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-500",
+   "theme": "dark",
+   "hex": "#693f05",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:34",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-400",
+   "theme": "dark",
+   "hex": "#4a2900",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:35",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-300",
+   "theme": "dark",
+   "hex": "#341c00",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:36",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "warning-200",
+   "theme": "dark",
+   "hex": "#291900",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:37",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-039"
+  },
+  {
+   "role": "destructive-default",
+   "theme": "dark",
+   "hex": "#e54d2e",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:38",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-600",
+   "theme": "dark",
+   "hex": "#f16a50",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:39",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-500",
+   "theme": "dark",
+   "hex": "#7f2315",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:40",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-400",
+   "theme": "dark",
+   "hex": "#541c15",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:41",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-300",
+   "theme": "dark",
+   "hex": "#3b1813",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:42",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  },
+  {
+   "role": "destructive-200",
+   "theme": "dark",
+   "hex": "#1d1412",
+   "formula": "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:43",
+   "inputs": "the HSL literal at the formula's line",
+   "method": "B-001: OKLCH with L clamped to [0, 1] and C to at least 0; OKLab to linear sRGB with Ottosson's matrices; out-of-gamut channels clipped; gamma-encoded; times 255; rounded half up. HSL through the standard HSL-to-RGB conversion, times 255, rounded half up. Alpha as round_half_up(alpha * 255), appended as a fourth byte when the colour is translucent.",
+   "fact": "B-040"
+  }
+ ]
+}
