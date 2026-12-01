@@ -1,0 +1,281 @@
+{
+ "summary": "Checked all 86 motion facts (C-001 to C-086) at their cited lines in the checkout at 86c813ec. 68 are confirmed, 18 corrected, none refuted. All five computed bezier progress values (overlay, slide/panel, zoomable-image, AnimatedCounter, LogoLoader) match my own Python solve, and every token value, duration, keyframe and census either matches or is corrected. Corrections: C-001 (animations.css holds all tokens and keyframes but not all shared motion: the shimmer utility is in utilities.css, the prose link transition in typography.config.js); C-019 (Studio's DotPing overrides the ping duration to 1.5s inline); C-020 (void-animation-out keyframes omitted); C-023 (the CSS keyword ease-out in tokens is not the Tailwind ease-out utility on Button, NavigationMenu, SkipToContent, GlassPanel and Row, whose curve is Tailwind's and not in the checkout); C-027 (bare transition is 12, not 14, because two matches were comments; transition-none is 3); C-028 (flash-code 1s / 2s missing from the ladder); C-031 (only some Button variants repeat their hover look when open; primary and outline differ); C-032 (InputGroup draws its ring with has-[] ring-2, not focus-ring); C-034 (Switch thumb travels 12 / 14 / 19px, from 1 / 1 / 3px to 13 / 15 / 22px); C-038 (InnerSideMenu chevron uses transition-all); C-040 (TableRow has no transition, only head and cell); C-048 (Studio tooltip delays: the 100 is from a test, and the Sidebar uses 0 collapsed / 1000 expanded); C-058 (the AssistantChat spinner renders at 28px, not 22px); C-061 (only the LoadingLine highlight fades, the track stays); C-063 (the census counts tests for one loader and not another); C-067 (the FilterBar loading icon swaps instantly, not a cross-fade); C-072 (Studio's reduced-motion handling uses seven kinds of mechanism, not five); C-086 (springs in RowSelectionHeader and FeatureBanner omitted). 15 missed facts added, mostly Studio patterns a WinForms port can copy: the ShimmerLine indeterminate bar, stagger offsets, LoadingDots, data-change motion (SqlToRest layoutId in packages; row insert and remove, tab reorder and toolbar drag in Studio), a fourth bezier (0.4, 0, 0.2, 1), computed spring damping ratios and settle times, DotPing, the stepped progress of Studio's upgrade screen and the registry's success-check-progress example (both relevant to a first-run setup screen), the streaming caret, a hover marquee, AnimatedCounter's fixed width, chart animation durations, and the hex values of the motion colours, which agree with ScrapeX/design/tokens.css. Three silent topics are overturned: stagger, data-change motion and indeterminate progress. The other nine still hold: the docs say nothing about timing, easing or reduced motion; the spinner and toast motion live in Tailwind and sonner, outside the checkout; there are no route transitions; AnimatedCounter is undocumented and unused.",
+ "corrected": [
+  {
+   "id": "C-001",
+   "claim": "All 26 shared --animate-* tokens (inside @theme; each generates an animate-{name} utility) and all 23 @keyframes blocks live in one file, packages/config/css/animations.css, which the shared Tailwind entry imports after colors.css and theme.css. Not all shared motion is in that file: the shimmer text utility that runs tw-shimmer, with its 0.5s text-fill transition and its prefers-reduced-motion fallback, is in utilities.css; the prose link transition ('all 0.18s ease') is in typography.config.js; and the two transform-origin tokens are in theme.css.",
+   "value": "26 tokens / 23 keyframes",
+   "source": "packages/config/css/animations.css@86c813ec:12-307; packages/config/tailwind.config.css@86c813ec:27-29; packages/config/css/utilities.css@86c813ec:96-182; packages/config/typography.config.js@86c813ec:129; packages/config/css/theme.css@86c813ec:375-376",
+   "evidence": "animations.css has 26 --animate-* lines (13-59) and 23 @keyframes (62-307), so the counts hold. But utilities.css:118-119 declares 'animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite' and 'transition: -webkit-text-fill-color 0.5s ease', utilities.css:176-182 holds the reduced-motion rule, and typography.config.js:129 sets 'transition: all 0.18s ease', so 'all shared motion lives in one file' is not true."
+  },
+  {
+   "id": "C-019",
+   "claim": "Four Tailwind built-in animations are used but defined nowhere in the checkout: animate-spin (149 occurrences), animate-pulse (16), animate-ping (5, Studio status dots) and animate-bounce (1, the pending-answer block cursor in Docs AI). Their keyframes, durations and curves are Tailwind defaults that are not present at the pin, with one call-site exception: Studio's DotPing sets animationDuration 1.5s and animationDelay 1s inline on its animate-ping halo. The only spin keyframes in the checkout belong to GraphiQL's .graphiql-spin, 0.8s linear infinite.",
+   "value": "not defined in checkout; DotPing ping 1.5s inline; .graphiql-spin 0.8s linear infinite",
+   "source": "packages/ui/src/components/shadcn/ui/skeleton.tsx@86c813ec:4; packages/ui-patterns/src/CommandMenu/prepackaged/DocsAi/DocsAiPage.tsx@86c813ec:238-240; apps/studio/styles/graphiql-base.css@86c813ec:257-268; apps/studio/components/ui/DotPing.tsx@86c813ec:14-22",
+   "evidence": "The counts (149 / 16 / 5 / 1) and the absence of spin, pulse, ping and bounce definitions hold. But DotPing.tsx:19-22 sets style={{ animationDelay: '1s', animationDuration: '1.5s' }} on its animate-ping span, so not every use runs on Tailwind's default duration; the other four ping sites (RoleRow.tsx:143, MapView.tsx:180, PreviewFilterPanel.tsx:199, WorkerStatePill.tsx:21) set none."
+  },
+  {
+   "id": "C-020",
+   "claim": "The remaining keyframes: ShimmeringLoader's 'shimmer' (identical to Studio's 'shimmer'); LogoLoader's 'dash' (a CSS module); Studio reactflow 'dash' for the map path, 8s linear infinite; Stripe 'fade' (opacity 0→1, scale3D 0.95→1), run at 150ms ease-out with a 50ms delay and fill forwards for error messages, and at 200ms ease-out for results and .Form panels; Stripe 'void-animation-out' (opacity 1 at 0% and at 100%, a no-op that nothing runs). 'logsShimmer' is defined, but the logs loader (.logs-shimmering-loader, the class behind Studio's ShimmerLine) runs 'shimmer 1.5s infinite linear' instead. 'typewriter' and 'blink-caret' have no token. Studio's cold-load shell reveals its help text with 'studio-shell-help-reveal 0.3s ease-out 7s forwards'.",
+   "source": "packages/ui-patterns/src/ShimmeringLoader/index.css@86c813ec:24-31; packages/ui/src/components/LogoLoader/loading-anim.module.css@86c813ec:6-13; apps/studio/styles/reactflow.css@86c813ec:18-26; apps/studio/styles/stripe.css@86c813ec:3-19; apps/studio/styles/stripe.css@86c813ec:40-42; apps/studio/styles/stripe.css@86c813ec:53; apps/studio/styles/ui.css@86c813ec:8; apps/studio/styles/react-data-grid-logs.css@86c813ec:103-123; apps/studio/components/ui/ShimmerLine.tsx@86c813ec:5; apps/studio/styles/globals.css@86c813ec:421-431; apps/studio/components/interfaces/App/ShellFallback.tsx@86c813ec:15-25",
+   "evidence": "A grep for @keyframes over apps/ and packages/ also finds stripe.css:14 '@keyframes void-animation-out { 0%, to { opacity: 1 } }', which the gathered list of 'remaining keyframes' leaves out; no file references void-animation-out."
+  },
+  {
+   "id": "C-023",
+   "claim": "ease-out appears in two different forms that a port must not merge into one curve. (1) The CSS keyword ease-out inside the animation shorthand of the shared tokens: accordion-down/up 0.15s, collapsible-down/up 0.1s and dropdownFadeIn/Out 0.1s. (2) The Tailwind utility class ease-out on transitions: Button's 'ease-out duration-200 transition-colors', the NavigationMenu viewport's data-[state=open]:ease-out with duration-100, SkipToContent's 'transition-transform duration-200 ease-out', GlassPanel's header image (duration-700) and Row's track (duration-300). The class takes its curve from Tailwind's own theme; the checkout defines no --ease-* variable to override it, so that curve cannot be read at the pin and need not equal the CSS keyword.",
+   "value": "CSS keyword ease-out (tokens) vs Tailwind ease-out utility class (transitions)",
+   "source": "packages/config/css/animations.css@86c813ec:48-59; packages/ui/src/components/Button/Button.tsx@86c813ec:20-23; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:93; packages/ui-patterns/src/SkipToContent/SkipToContent.tsx@86c813ec:25; packages/ui-patterns/src/GlassPanel/index.tsx@86c813ec:117-118; packages/ui-patterns/src/Row/index.tsx@86c813ec:182",
+   "evidence": "animations.css:48-59 write ease-out as a keyword inside the --animate-* values, while Button.tsx:20, navigation-menu.tsx:93, SkipToContent.tsx:25, GlassPanel/index.tsx:118 and Row/index.tsx:182 use the ease-out utility class. A grep for '--ease-' over apps/ and packages/ returns nothing. The gathered claim presents both as one 'plain ease-out' curve."
+  },
+  {
+   "id": "C-027",
+   "claim": "Explicit duration-* classes: 200ms ×14 (the most common), 300 ×7, 100 ×6, 400 ×4, 150 ×2, 500 ×2, and one each of 0, 75, 700 and 1000. Transition types: transition-colors ×60 (dominant), transition-all ×27, transition-opacity ×14, transition-transform ×12, bare transition ×12, transition-none ×3, plus 5 arbitrary property lists.",
+   "value": "200ms most frequent; transition-colors dominant",
+   "source": "packages/ui/src/components@86c813ec (token census, comments stripped); packages/ui-patterns/src@86c813ec (token census, comments stripped); packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:166; packages/ui/src/components/radio-group-stacked.tsx@86c813ec:56; packages/ui-patterns/src/LogsBarChart/index.tsx@86c813ec:135",
+   "evidence": "Recounted over *.ts/*.tsx in packages/ui/src/components and packages/ui-patterns/src, tests and stories excluded. The duration counts and the colors/all/opacity/transform counts match. Two of the gathered 14 bare 'transition' matches are comments (form.tsx:166 '// Smooth transition' and radio-group-stacked.tsx:56 'avoid bare `transition`'), leaving 12 real classes; transition-none has a third use, 'transition-none!' at LogsBarChart/index.tsx:135, besides accordion.tsx:48 and :67."
+  },
+  {
+   "id": "C-028",
+   "claim": "The named animations sit on a short ladder: 100ms (collapsible, both dropdown sets), 150ms (accordion), 200ms enter / 250ms exit (panels), 300ms (fade, overlay, slide, overlay-bg), the one-shot flash-code at 1s and flash-code-slow at 2s (fill forwards), then infinite loops at 1.8s and 2.3s (line loading). No named animation sits between 300ms and 1s.",
+   "value": "100 / 150 / 200-250 / 300ms; one-shot 1s / 2s; loops 1.8-2.3s",
+   "source": "packages/config/css/animations.css@86c813ec:13-59",
+   "evidence": "animations.css:52-53 define '--animate-flash-code: flash-code 1s forwards' and '--animate-flash-code-slow: flash-code 2s forwards', two named animations the gathered ladder leaves out."
+  },
+  {
+   "id": "C-031",
+   "claim": "Button transitions color only: its base classes are 'ease-out duration-200 transition-colors', and there is no press, scale or translate motion. Variants change background, border and text on hover. On data-[state=open] (when the button triggers a menu), default, dashed, link and text repeat their hover look exactly; secondary, danger and warning repeat the hover border and background but not the hover text colour; primary and outline have their own open look: primary opens to bg-brand-400/80 (dark bg-brand-500/80) where hover is bg-brand/80 (dark bg-brand/50) with a brand-600 border (dark brand), and outline opens to border-stronger where hover is border-foreground-muted. The overlay.container variant carries transition-opacity.",
+   "value": "transition-colors 200ms ease-out",
+   "source": "packages/ui/src/components/Button/Button.tsx@86c813ec:14-26; packages/ui/src/components/Button/Button.tsx@86c813ec:28-95; packages/ui/src/components/Button/Button.tsx@86c813ec:103-106",
+   "evidence": "Button.tsx:32-36 primary: hover bg-brand/80 dark:bg-brand/50 and hover border-brand-600 dark:border-brand, but open bg-brand-400/80 dark:bg-brand-500/80. :54-55 outline: hover border-foreground-muted, open border-stronger. :47-49 secondary's hover text-background/80 and :84-86 / :92-94 danger and warning's hover:text-hi-contrast are not repeated on open. So 'repeat the hover look on data-[state=open]' holds only for some variants."
+  },
+  {
+   "id": "C-032",
+   "claim": "Text inputs and triggers share 'transition-colors duration-200' on border and background: Input, Textarea, TextArea, Select trigger, InputGroup and the multi-select trigger. Focus does not animate beyond colour. The focus ring comes from the focus-ring utility on all of them except InputGroup, which cannot use it (the utility targets the element's own :focus-visible) and instead draws ring-2 ring-ring ring-offset-2 ring-offset-background through has-[[data-slot=input-group-control]:focus-visible]; InputGroup's class list also carries transition-[color,box-shadow] (see C-075).",
+   "value": "transition-colors 200ms",
+   "source": "packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:15; packages/ui/src/components/shadcn/ui/textarea.tsx@86c813ec:12; packages/ui/src/components/shadcn/ui/text-area.tsx@86c813ec:17; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:50; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:47-48; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:58-60; packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:316-318",
+   "evidence": "input-group.tsx:58-59 comment: 'Parent listens via :has() — cannot use the focus-ring utility (that utility targets :focus-visible on the element itself)', and :60 draws the ring with has-[...:focus-visible]:ring-2 classes. The gathered claim says the ring comes from focus-ring on all six."
+  },
+  {
+   "id": "C-034",
+   "claim": "The Switch root uses transition-colors (bg-brand when checked, bg-control when unchecked). The thumb uses transition-transform and moves between two translate-x positions: small 1px → 13px, medium 1px → 15px, large 3px → 22px, so it travels 12px, 14px or 19px. Neither element sets a duration or curve, so Tailwind's defaults apply, and they are not in the checkout.",
+   "value": "thumb unchecked 1 / 1 / 3px → checked 13 / 15 / 22px (travel 12 / 14 / 19px)",
+   "source": "packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:25-36",
+   "evidence": "switch.tsx:31 and :33 set data-[state=unchecked]:translate-x-px (1px) and :35 data-[state=unchecked]:translate-x-[3px], against data-[state=checked]:translate-x-[13px] / [15px] / [22px]. The gathered 'slides by 13 / 15 / 22px' gives the checked positions, not the travel."
+  },
+  {
+   "id": "C-038",
+   "claim": "Disclosure chevrons rotate 180° or 90°. Most use 'transition-transform duration-200' (Accordion, TreeView rotate-90, collapsible-alert, McpUrlBuilder dropdown); the NavigationMenu trigger uses bare 'transition duration-200'. CollapsibleCardSection (rotate-90) and SqlToRest use bare transition with no duration, and InnerSideMenu's group chevron (rotate-90) uses transition-all with no duration.",
+   "value": "rotate-180 / rotate-90, 200ms",
+   "source": "packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:236-237; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:57; packages/ui-patterns/src/collapsible-alert.tsx@86c813ec:39-41; packages/ui-patterns/src/McpUrlBuilder/components/ClientSelectDropdown.tsx@86c813ec:92; packages/ui-patterns/src/CollapsibleCardSection.tsx@86c813ec:23; packages/ui-patterns/src/InnerSideMenu/index.tsx@86c813ec:65; packages/ui-patterns/src/SqlToRest/sql-to-rest.tsx@86c813ec:465",
+   "evidence": "InnerSideMenu/index.tsx:65 reads 'transition-all text-foreground-muted group-data-[state=open]:rotate-90', not bare transition. sql-to-rest.tsx:465 is 'transition data-open-parent:rotate-0 data-closed-parent:rotate-180'."
+  },
+  {
+   "id": "C-040",
+   "claim": "List and menu rows change background and text with transition-colors and nothing else: DropdownMenu item, checkbox and radio rows, TreeView row, Table head and cell, Menu pills, RadioGroup, Toggle, Slider thumb, ScrollArea, Breadcrumb link, FormLabel, Resizable separator and MetricCard. TableRow itself has no transition: its hover:bg-surface-200 and selected bg-muted switch instantly (the head's transition-colors is commented as being for dimming its text when an empty state shows). Select items have no transition at all.",
+   "source": "packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:105; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:121; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:144; packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:28; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:56; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:72-74; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:155; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/slider.tsx@86c813ec:44; packages/ui/src/components/Menu/Menu.tsx@86c813ec:61; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:159",
+   "evidence": "table.tsx:56 TableRow is 'border-b group data-[state=selected]:bg-muted hover:bg-surface-200' with no transition class. transition-colors sits on TableHead (:74, under the comment 'Transition text color when NoSearchResults or NoFilterResults empty state is shown') and TableCell (:155). The gathered claim names the Table row."
+  },
+  {
+   "id": "C-048",
+   "claim": "Tooltip animates on enter only: animate-in fade-in-50 plus a 1-unit side-aware slide, with no exit classes. The wrapper sets no delay; each use sets its own. In packages, the sidebar TooltipProvider and the InnerSideMenu Tooltip use delayDuration 0. In Studio product code the values are 1000 (five literal uses: the grid select column, the Storage menu twice, the product menu twice), 800 (the composed-chart TooltipProvider), and the main Sidebar's shortcut tooltip, which is 0 while the sidebar is collapsed and 1000 while it is expanded. The value 100 appears only in a test.",
+   "value": "enter-only fade from 50% + 1-unit slide; Studio delays 1000 / 800 / 0 or 1000",
+   "source": "packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:12-14; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:124; packages/ui-patterns/src/InnerSideMenu/index.tsx@86c813ec:226; apps/studio/components/interfaces/Sidebar.tsx@86c813ec:183; apps/studio/components/interfaces/Sidebar.tsx@86c813ec:226; apps/studio/components/ui/Charts/ComposedChart.utils.tsx@86c813ec:416; apps/studio/components/ui/Shortcut.test.tsx@86c813ec:136",
+   "evidence": "delayDuration in apps/studio/components: 1000 at grid/components/grid/SelectColumn.tsx:133, interfaces/Storage/StorageMenuV2.tsx:90 and :110, ui/ProductMenu/ProductMenuItem.tsx:79 and :94; 800 at ui/Charts/ComposedChart.utils.tsx:416; interfaces/Sidebar.tsx:183 'const shortcutPopoverDelay = sidebarState === 'collapsed' ? 0 : 1000', used at :226; 100 only in ui/Shortcut.test.tsx:136. The gathered list counts the test value and misses the Sidebar's 0 / 1000."
+  },
+  {
+   "id": "C-058",
+   "claim": "The spinner is lucide-react Loader2 with Tailwind's animate-spin everywhere in packages/ui and ui-patterns: Button loading, the Loading wrapper, SonnerProgress, TreeView branch loading, Chart, Docs search, InnerSideMenu and the AssistantChat form. Studio also uses Loader2 overwhelmingly (99 single-line matches), plus a few Loader (15), RefreshCw (6) and LoaderCircle (5). The spin speed is Tailwind's default, which is not defined in the checkout. Rendered sizes: 14px (TreeView, Docs search, InnerSideMenu), 16px (SonnerProgress), 20px (Chart; Loading, whose size-5 class overrides size={24}) and 28px in the AssistantChat form, whose w-7 h-7 classes override size={22}, so the gathered note's 22px is the attribute, not the rendered size. Button spinners take the button's icon size (14px at the default tiny size).",
+   "value": "Loader2 + animate-spin; 14 / 16 / 20 / 28px",
+   "source": "packages/ui/src/components/Button/Button.tsx@86c813ec:124-134; packages/ui/src/components/Button/Button.tsx@86c813ec:165-168; packages/ui/src/components/Loading/Loading.tsx@86c813ec:27-30; packages/ui/src/components/shadcn/ui/sonner-progress.tsx@86c813ec:30; packages/ui/src/components/TreeView/TreeView.tsx@86c813ec:229; packages/ui-patterns/src/Chart/index.tsx@86c813ec:400; packages/ui-patterns/src/InnerSideMenu/index.tsx@86c813ec:197-202; packages/ui-patterns/src/CommandMenu/prepackaged/DocsSearch/DocsSearchPage.tsx@86c813ec:297; packages/ui-patterns/src/AssistantChat/AssistantChatForm.tsx@86c813ec:92",
+   "evidence": "AssistantChatForm.tsx:92 is '<Loader2 size={22} className=\"animate-spin w-7 h-7 text-muted\" strokeWidth={1} />'. The CSS width and height from w-7 / h-7 (7 × Tailwind's default 0.25rem spacing, which theme.css does not override, = 28px) win over the SVG's width and height attributes, exactly as size-5 does in Loading.tsx:28-29, which the gatherer did resolve to 20px."
+  },
+  {
+   "id": "C-061",
+   "claim": "LoadingLine is a 1px indeterminate bar: an always-visible 1px bg-border track (full width, overflow hidden) with a highlight span (w-[80px], resized by the keyframes between 80px and 240px) running animate-line-loading-slower (2.3s infinite) while loading. The highlight's centre is white at 0.65 in dark mode and rgba(33,33,33,0.65) in light mode. Only the highlight fades when loading toggles (opacity-100 ↔ opacity-0 with transition-all and no duration class); the track never fades, and the animation class is removed when loading is false.",
+   "value": "1px track; 80→240px highlight; 2.3s infinite",
+   "source": "packages/ui/src/components/LoadingLine/LoadingLine.tsx@86c813ec:3-17; packages/config/css/utilities.css@86c813ec:16-36; packages/config/css/animations.css@86c813ec:234-253",
+   "evidence": "LoadingLine.tsx:5 track 'relative overflow-hidden w-full h-px bg-border m-auto' has no opacity class; the opacity toggle and transition-all are on the inner span (:8-12). The gathered claim says the bar fades."
+  },
+  {
+   "id": "C-063",
+   "claim": "ShimmeringLoader is Studio's main loading placeholder. Files under apps/studio/components that reference it: 219 (218 outside tests; the 219th only vi.mocks it), against Skeleton 28 importing files (29 counting a JSDoc-only mention), LoadingLine 9 and LogoLoader 5 (4 outside tests; one test mocks it). Loader2 appears in 88 files. The docs prescribe ShimmeringLoader for loading states inside connect-interstitial cards.",
+   "value": "219 (218 outside tests) vs 28 files",
+   "source": "apps/studio/components@86c813ec (grep -lw census); apps/studio/components/layouts/ProjectLayout/index.test.tsx@86c813ec:105; apps/studio/components/ui/DataTable/primitives/Sortable.tsx@86c813ec:118; apps/design-system/content/docs/ui-patterns/connect-interstitials.mdx@86c813ec:246-248",
+   "evidence": "grep -rlw over apps/studio/components: ShimmeringLoader 219 files, one of them a test that only vi.mocks it; LogoLoader 5 files, one of them layouts/ProjectLayout/index.test.tsx:105 (a mock). The gathered '219' counts the test file and the gathered '4' does not, so the two numbers use different rules. Skeleton 28 holds for importing files; Sortable.tsx:118 mentions it in a comment only."
+  },
+  {
+   "id": "C-067",
+   "claim": "FilterBar signals work in progress in two ways. Its filter area pulses with framer-motion while isLoading: opacity 1 ↔ 0.5, duration 1s, repeat Infinity, repeatType reverse, easeInOut. When a loadingIcon prop is passed, the search icon fades out (transition-opacity duration-300 ease-in-out) and the loadingIcon is rendered on top of it with no transition, so this is a fade-out under an instant swap, not a cross-fade. The docs describe isLoading as dimming the bar while work is in progress.",
+   "value": "opacity 1↔0.5, 1s easeInOut, reverse loop; search icon fade-out 300ms",
+   "source": "packages/ui-patterns/src/FilterBar/FilterBar.tsx@86c813ec:73-93; apps/design-system/content/docs/fragments/filter-bar.mdx@86c813ec:96",
+   "evidence": "FilterBar.tsx:81-83 renders the loadingIcon inside 'absolute inset-0 flex items-center justify-center' with no opacity or transition class; only the search icon wrapper (:73-77) transitions."
+  },
+  {
+   "id": "C-072",
+   "claim": "Studio product code honours reduced motion more widely than the packages. Its mechanisms: (1) framer's useReducedMotion giving { duration: 0 } (BannerStack; the AssistantChat streaming caret, which also holds at opacity 1); (2) motion-reduce:animate-none on spinners (NotebookRunRenderer, whose test asserts the class; SSLConfiguration) and on an animate-in fade (SteppedFlow); (3) motion-reduce:transition-none on the access-token EndpointRow hover marquee; (4) motion-safe:animate-spin, motion-safe:animate-pulse and motion-safe:transition-all (infrastructure views, EdgeVisual, ServerLightGrid dots); (5) JavaScript gates that skip an animation entirely: ServerLightGrid returns before starting its blink timers when matchMedia('(prefers-reduced-motion: reduce)') matches, and the replication diagram's Edges drops its inline 'dashdraw 0.5s linear infinite' when useReducedMotion from 'common' is true; (6) smooth scroll falling back to instant or auto (navigateToSection, NewScopedTokenForm); (7) a CSS media query that stops animated React Flow edges.",
+   "source": "apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:14; apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:24; apps/studio/components/ui/AIAssistantPanel/AssistantChat.tsx@86c813ec:546-550; apps/studio/components/ui/AIAssistantPanel/NotebookRunRenderer.tsx@86c813ec:92; apps/studio/components/ui/SteppedFlow/SteppedFlow.tsx@86c813ec:109; apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/EndpointRow.tsx@86c813ec:78; apps/studio/components/interfaces/Settings/Infrastructure/InfrastructureConfiguration/InstanceConfiguration.tsx@86c813ec:172; apps/studio/components/interfaces/ProjectHome/ServerLightGrid.tsx@86c813ec:28; apps/studio/components/interfaces/ProjectHome/ServerLightGrid.tsx@86c813ec:56; apps/studio/components/interfaces/Database/Replication/ReplicationDiagram/Edges.tsx@86c813ec:37; apps/studio/components/interfaces/Database/Replication/ReplicationDiagram/Edges.tsx@86c813ec:85-88; apps/studio/components/interfaces/ProjectAPIDocs/Content/Content.utils.ts@86c813ec:3-7; apps/studio/components/interfaces/Account/AccessTokens/Scoped/Form/NewScopedTokenForm.tsx@86c813ec:89-105; apps/studio/styles/reactflow.css@86c813ec:12-16",
+   "evidence": "The gathered claim counts five mechanisms, but EndpointRow.tsx:78 uses motion-reduce:transition-none, ServerLightGrid.tsx:56 returns early on matchMedia, and ReplicationDiagram/Edges.tsx:85-88 sets 'animation: visual.shouldAnimate && !prefersReducedMotion ? 'dashdraw 0.5s linear infinite' : undefined'; none of these fits the five listed. The dashdraw keyframes are not defined anywhere in the checkout."
+  },
+  {
+   "id": "C-086",
+   "claim": "Springs appear only in Studio app code, never in the packages (AnimatedCounter's \"type: 'spring'\" is commented out). BannerStack uses { type: 'spring', stiffness: 300, damping: 30 } with no mass: the front banner enters from opacity 0, scale 0.99, y 8px; up to two peeking cards sit 8px apart and 6% narrower per depth; hover lifts the stack 8px and fans the extra banners out (scale 0.98 → 1, y 8px → 0, 40ms apart); reduced motion sets duration 0. Other springs: the grid save bar (enters from y 16px), the grid header actions (from x 20px) and the Unified Logs row-selection bar (height 0 → 36px) at stiffness 420 / damping 30 / mass 0.4; APIKeyRow at 500 / 50 / mass 1 (table-row insert and remove); FeatureBanner at 500 / 30 / mass 1 (enters from y 6px); BillingChangeBadge at 800 / 40 with duration 0.3 and no mass. Only BannerStack checks reduced motion.",
+   "value": "stiffness 300-800, damping 30-50, mass 0.4 / 1 / unset",
+   "source": "apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:6-9; apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:24-75; apps/studio/components/grid/components/footer/operations/SaveQueueActionBar.tsx@86c813ec:45-54; apps/studio/components/grid/components/header/Header.tsx@86c813ec:106-115; apps/studio/components/interfaces/UnifiedLogs/RowSelectionHeader.tsx@86c813ec:67-76; apps/studio/components/interfaces/APIKeys/APIKeyRow.tsx@86c813ec:38-48; apps/studio/components/ui/FeatureBanner.tsx@86c813ec:56-64; apps/studio/components/interfaces/DiskManagement/ui/BillingChangeBadge.tsx@86c813ec:27-31; packages/ui/src/components/AnimatedCounter/AnimatedCounter.tsx@86c813ec:127",
+   "evidence": "A grep for type: 'spring' in apps/studio/components also finds interfaces/UnifiedLogs/RowSelectionHeader.tsx:72-75 (420 / 30 / mass 0.4) and ui/FeatureBanner.tsx:60-63 (500 / 30 / mass 1), which the gathered list of other springs omits; neither file uses useReducedMotion."
+  }
+ ],
+ "refuted": [],
+ "missed": [
+  {
+   "id": "C-M001",
+   "facet": "loading-motion",
+   "element": "ShimmerLine (Studio indeterminate line)",
+   "claim": "Studio has a second indeterminate bar besides LoadingLine. ShimmerLine renders, only while active, a full-width 2px bar (w-full h-0.5) with the class logs-shimmering-loader, which runs 'shimmer 1.5s infinite linear' (background-position -1000px → 1000px) over a 3000px-wide gradient: --background-default at 0% → hsl(--brand-default) at 25% → hsl(--brand-300) at 35% → --background-default at 45% → --background-surface-100 at 75%. When inactive it renders nothing, with no fade. It is used between a Monitor tile and a Server tile on the 'Connecting to project' screen, in the logs previewer, in the Realtime inspector's messages table and in the Vercel/GitHub project linker.",
+   "value": "2px bar; shimmer 1.5s linear infinite; 3000px gradient; brand-default #3ECF8E dark / #3FCF8E light; brand-300 #002918 dark / #A9F1CA light",
+   "source": "apps/studio/components/ui/ShimmerLine.tsx@86c813ec:3-7; apps/studio/styles/react-data-grid-logs.css@86c813ec:103-114; apps/studio/styles/globals.css@86c813ec:71-78; apps/studio/components/layouts/ProjectLayout/ConnectingState.tsx@86c813ec:67-81; apps/studio/components/interfaces/Settings/Logs/LogsPreviewer.tsx@86c813ec:354; apps/studio/components/interfaces/Realtime/Inspector/MessagesTable.tsx@86c813ec:159; apps/studio/components/interfaces/Integrations/VercelGithub/ProjectLinker.tsx@86c813ec:134; packages/ui/build/css/themes/dark.css@86c813ec:26; packages/ui/build/css/themes/dark.css@86c813ec:30; packages/ui/build/css/themes/light.css@86c813ec:42; packages/ui/build/css/themes/light.css@86c813ec:46",
+   "scope": "platform-agnostic",
+   "notes": "h-0.5 = 2px assumes Tailwind's default --spacing (0.25rem), which theme.css does not override. Hex values computed in Python from the HSL triplets (dark 153.1deg 60.2% 52.7% and 155.1deg 100% 8%; light 152.9deg 60% 52.9% and 147.5deg 72% 80.4%); they match ScrapeX/design/tokens.css:145, :195, :567 and :589. Studio also imports classic-dark.css, whose brand-300 (153.8deg 69.6% 9%) is #072719. --background-default and --background-surface-100 are OKLCH-derived semantic tokens (foundations group). The ConnectingState tiles are 48px rounded-md bordered boxes with 30px icons at strokeWidth 1.5."
+  },
+  {
+   "id": "C-M002",
+   "facet": "duration",
+   "element": "stagger offsets in Studio",
+   "claim": "Beyond ShimmeringLoader's delayIndex × 150ms, Studio app code staggers in six places, each with its own offset: BannerStack fans its extra banners out on hover with delay index × 0.04s (40ms) on its spring; RecentItems fades each item in over 0.15s with delay index × 0.012s (12ms); the AI assistant's onboarding suggestions rise from y 5px and fade in over 0.3s with delay index × 0.05s (50ms); the cron schedule preview pulses its five '*' with delay i × 0.15s; LoadingDots pulses its three dots with delay i × 0.2s; ComputeBadgeWrapper offsets its two chevron-up arrows by 0.3s (animationDelay 0s and 0.3s). No doc gives stagger guidance.",
+   "value": "40 / 12 / 50 / 150 / 200 / 300ms per item",
+   "source": "apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:61-75; apps/studio/components/layouts/Tabs/RecentItems.tsx@86c813ec:72-78; apps/studio/components/ui/AIAssistantPanel/AIOnboarding.tsx@86c813ec:62-67; apps/studio/components/interfaces/Integrations/CronJobs/CreateCronJobSheet/CronJobScheduleSection.tsx@86c813ec:200-210; apps/studio/components/interfaces/Integrations/CronJobs/CreateCronJobSheet/CronJobScheduleSection.tsx@86c813ec:219-233; apps/studio/components/ui/ComputeBadgeWrapper.tsx@86c813ec:26-35; packages/ui-patterns/src/ShimmeringLoader/index.tsx@86c813ec:12-20",
+   "scope": "platform-agnostic",
+   "notes": "Overturns the silent topic that ShimmeringLoader's delayIndex is the only stagger mechanism. The docs stay silent on stagger: apps/design-system/content/docs contains no 'stagger', and its only 'delay' is the carousel autoplay example (carousel.mdx:265)."
+  },
+  {
+   "id": "C-M003",
+   "facet": "loading-motion",
+   "element": "LoadingDots and the cron '*' pulse (Studio)",
+   "claim": "Studio's text-based working indicators: LoadingDots renders three '.' characters, each fading opacity 0 → 1 over 0.5s with repeat Infinity and repeatType reverse, delayed i × 0.2s; the cron schedule preview renders five '*' in a flex row with gap-2 (8px), each fading opacity 0.3 → 1 over 0.6s in the same reverse loop, delayed i × 0.15s. No easing is set, so framer's default applies (not in the checkout), and neither checks reduced motion.",
+   "value": "dots 0.5s reverse loop, 200ms apart; asterisks 0.6s from 30% opacity, 150ms apart",
+   "source": "apps/studio/components/interfaces/Integrations/CronJobs/CreateCronJobSheet/CronJobScheduleSection.tsx@86c813ec:198-239",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "C-M004",
+   "facet": "animation",
+   "element": "SqlToRest line layout animation (packages)",
+   "claim": "The one package-level data-change motion: SqlToRest's syntax-highlighter renderer wraps every code line in a framer-motion m.div whose key and layoutId are the line's text, inside LazyMotion with the domMax feature bundle, so when the generated output changes, lines whose text survives animate to their new position instead of jumping. No transition is set, so framer's default layout transition applies (not in the checkout), and nothing checks reduced motion.",
+   "source": "packages/ui-patterns/src/SqlToRest/syntax-highlighter/transform-renderer.tsx@86c813ec:1; packages/ui-patterns/src/SqlToRest/syntax-highlighter/transform-renderer.tsx@86c813ec:6; packages/ui-patterns/src/SqlToRest/syntax-highlighter/transform-renderer.tsx@86c813ec:58-66; packages/ui-patterns/src/SqlToRest/syntax-highlighter/transform-renderer.tsx@86c813ec:109-116; packages/ui-patterns/src/SqlToRest/syntax-highlighter/framer-features.ts@86c813ec:1-3",
+   "scope": "web-specific",
+   "notes": "Overturns the silent topic that no data-change motion exists in the packages."
+  },
+  {
+   "id": "C-M005",
+   "facet": "animation",
+   "element": "row insert/remove and reorder motion (Studio)",
+   "claim": "Studio animates list data changes in several places. APIKeyRow: a motion TableRow with layout that enters from opacity 0 / height 0 to opacity 1 / height auto and leaves the same way, on a spring of stiffness 500, damping 50, mass 1. The JWT signing-key row: layout plus opacity 0 → 1 and height 0 → auto over 0.2s. The Unified Logs row-selection bar: grows from height 0 to 36px with opacity on a 420 / 30 / mass 0.4 spring. RecentItems: layout on its empty state and a staggered fade per item. Editor tabs: dnd-kit drag reorder with a framer layoutId per tab and a 0.045s layout transition; the dragged tab drops to opacity 0 in place while a drag preview shows at opacity 0.7 (h-10, shadow-lg, a 1px foreground-muted line on top). The floating mobile toolbar follows the pointer with 'transform 0ms' and settles with 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1)'. 16 Studio files import @dnd-kit (grid column and sort reordering, enum values, table-editor columns, editor tabs, home report sections, the explorer notebook, DataTable Sortable, SortableSection).",
+   "value": "row height 0↔auto + opacity; spring 500/50/1; 0.2s; 0.045s tab layout; 300ms toolbar settle",
+   "source": "apps/studio/components/interfaces/APIKeys/APIKeyRow.tsx@86c813ec:34-49; apps/studio/components/interfaces/JwtSecrets/jwt-secret-keys-table/signing-key-row.tsx@86c813ec:55-64; apps/studio/components/interfaces/UnifiedLogs/RowSelectionHeader.tsx@86c813ec:65-79; apps/studio/components/layouts/Tabs/RecentItems.tsx@86c813ec:56-58; apps/studio/components/layouts/Tabs/SortableTab.tsx@86c813ec:76-82; apps/studio/components/layouts/Tabs/TabPreview.tsx@86c813ec:14-22; apps/studio/components/layouts/Navigation/FloatingMobileToolbar/FloatingMobileToolbar.utils.ts@86c813ec:71-73",
+   "scope": "platform-agnostic",
+   "notes": "Studio app code, not the design-system packages. Overturns, with C-M004, the silent topic on data-change motion. None of these sites checks reduced motion."
+  },
+  {
+   "id": "C-M006",
+   "facet": "easing",
+   "element": "cubic-bezier(0.4, 0, 0.2, 1) — Studio floating toolbar",
+   "claim": "A fourth bespoke curve exists in Studio app code only: the floating mobile toolbar uses 'transform 0ms, z-index 0s' while it is dragged and settles into its snapped position with 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1), z-index 0s'. Computed progress: 2.6% at 10% of the duration, 24% at 25%, 78% at 50%, 96% at 75%, 99.4% at 90%.",
+   "value": "300ms cubic-bezier(0.4, 0, 0.2, 1); 0ms while dragging",
+   "source": "apps/studio/components/layouts/Navigation/FloatingMobileToolbar/FloatingMobileToolbar.utils.ts@86c813ec:71-78",
+   "scope": "platform-agnostic",
+   "notes": "Progress computed in Python by solving the bezier's x(t). It is the only cubic-bezier written in a .ts or .tsx file of the checkout."
+  },
+  {
+   "id": "C-M007",
+   "facet": "easing",
+   "element": "Studio spring parameters for a port (computed)",
+   "claim": "Spring behaviour computed from the coded stiffness k, damping c and mass m (natural frequency √(k/m), damping ratio c / (2√(km)), unit step settling within 1%): BannerStack 300 / 30 with no mass set: ratio 0.87, 0.4% overshoot, settles in about 270ms if mass is 1. Grid save bar, grid header and row-selection bar 420 / 30 / 0.4: ratio 1.16, no overshoot, about 270ms. APIKeyRow 500 / 50 / 1: ratio 1.12, no overshoot, about 370ms. FeatureBanner 500 / 30 / 1: ratio 0.67, 5.8% overshoot, about 290ms. BillingChangeBadge 800 / 40 with no mass set (it also passes duration 0.3): ratio 0.71, 4.3% overshoot, about 230ms if mass is 1.",
+   "value": "damping ratio 0.67-1.16; settle ~230-370ms",
+   "source": "apps/studio/components/ui/BannerStack/BannerStack.tsx@86c813ec:9; apps/studio/components/grid/components/footer/operations/SaveQueueActionBar.tsx@86c813ec:49-54; apps/studio/components/grid/components/header/Header.tsx@86c813ec:110-115; apps/studio/components/interfaces/UnifiedLogs/RowSelectionHeader.tsx@86c813ec:71-76; apps/studio/components/interfaces/APIKeys/APIKeyRow.tsx@86c813ec:43-48; apps/studio/components/ui/FeatureBanner.tsx@86c813ec:59-64; apps/studio/components/interfaces/DiskManagement/ui/BillingChangeBadge.tsx@86c813ec:31",
+   "scope": "platform-agnostic",
+   "notes": "Computed in Python by integrating the spring numerically; not stated in the checkout. Where the code sets no mass, mass 1 is an assumption (framer-motion's default is outside the checkout), and how framer combines duration 0.3 with stiffness and damping is also outside it."
+  },
+  {
+   "id": "C-M008",
+   "facet": "loading-motion",
+   "element": "DotPing (Studio live-status dot)",
+   "claim": "DotPing is a 10px box (w-2.5 h-2.5) holding a centred 8px solid dot (w-2 h-2, rounded-full; bg-brand, bg-selection or bg-warning for primary, default or warning) under a 10px halo of the same colour at 20% that runs Tailwind's animate-ping with inline animationDuration 1.5s and animationDelay 1s; animate={false} drops the halo animation. The ping's duration is therefore set in Studio code even though the ping keyframes are Tailwind's and not in the checkout.",
+   "value": "8px dot; 10px halo at 20%; ping 1.5s, delay 1s",
+   "source": "apps/studio/components/ui/DotPing.tsx@86c813ec:8-31",
+   "scope": "platform-agnostic",
+   "notes": "px values assume Tailwind's default --spacing (0.25rem), which theme.css does not override."
+  },
+  {
+   "id": "C-M009",
+   "facet": "loading-motion",
+   "element": "UpgradingState stepped progress (Studio)",
+   "claim": "Studio's project-upgrade screen is a stepped progress list for a long-running operation. Header: a lucide Circle icon at size 50 (strokeWidth 1.5, text-foreground-lighter) with a 20px Settings gear (strokeWidth 2) spinning in its centre. Each step row (space-x-4, 16px) shows: current step — a 20px spinning Loader (strokeWidth 2, text-foreground-light) and its in-progress text in text-foreground; completed — SuccessCheck and its completed text in text-foreground-light; pending — a 20px bordered circle on bg-overlay-hover and its initial text in text-foreground-lighter; labels are text-sm. The rows sit in a bordered box (py-3 px-4, rounded-sm) clipped to max-height 110px, or 500px when expanded with the Maximize2 / Minimize2 toggle (14px, top-3 right-3); while collapsed the list is translated up by 28px (one 20px row plus the 8px space-y-2 gap) per stage beyond stage 2, capped at 5 rows (−140px), so the current step stays in view. Both the box and the list carry transition-all with no duration class.",
+   "value": "20px step icons; 28px row pitch; collapsed 110px / expanded 500px; list shift −28px per stage, max −140px",
+   "source": "apps/studio/components/layouts/ProjectLayout/UpgradingState/index.tsx@86c813ec:128-227; packages/ui/src/components/SuccessCheck.tsx@86c813ec:5-14",
+   "scope": "platform-agnostic",
+   "notes": "Studio app code. transition-all without a duration class takes Tailwind's default duration, which is not in the checkout."
+  },
+  {
+   "id": "C-M010",
+   "facet": "loading-motion",
+   "element": "success-check-progress example (design-system registry)",
+   "claim": "The design system's own step-progress example: three steps in a column with gap-3 (12px) between rows and gap-3 between icon and label. A completed step shows SuccessCheck (a 20px rounded-full span, border-brand and bg-brand, a 12px Check at strokeWidth 3, text-white, dark:text-black) with the label '{step} complete' in text-foreground-light. The current step shows a 20px rounded-full ring in border-foreground with the label '{step}…' in text-foreground. A pending step shows a 20px rounded-full circle with border-muted on bg-overlay-hover and the bare label in text-foreground-lighter. Labels are text-sm. Nothing animates.",
+   "value": "20px markers; 12px gaps; labels 'X complete' / 'X…' / 'X'",
+   "source": "apps/design-system/registry/default/example/success-check-progress.tsx@86c813ec:3-40; packages/ui/src/components/SuccessCheck.tsx@86c813ec:5-14",
+   "scope": "platform-agnostic",
+   "notes": "Studio's upgrade screen (C-M009) uses the same three states but replaces the current-step ring with a spinning Loader."
+  },
+  {
+   "id": "C-M011",
+   "facet": "loading-motion",
+   "element": "AssistantChat streaming caret (Studio)",
+   "claim": "While the assistant is responding, Studio shows a 6×16px block (w-1.5 h-4, bg-foreground-lighter, mt-4) that blinks opacity [1, 0] over 1s, repeat Infinity, linear; under reduced motion it holds at opacity 1 with duration 0.",
+   "value": "6×16px; opacity 1→0, 1s linear, infinite",
+   "source": "apps/studio/components/ui/AIAssistantPanel/AssistantChat.tsx@86c813ec:103; apps/studio/components/ui/AIAssistantPanel/AssistantChat.tsx@86c813ec:544-553",
+   "scope": "platform-agnostic",
+   "notes": "px values assume Tailwind's default --spacing. Compare the Docs AI pending cursor, which uses animate-bounce instead (C-019)."
+  },
+  {
+   "id": "C-M012",
+   "facet": "transition",
+   "element": "EndpointRow hover marquee (Studio)",
+   "claim": "Overflowing text scrolls into view on hover in the access-token endpoint list: the mono text-xs span has 'transition-transform ease-linear duration-1000 delay-400' and, on group hover, translates by min(0px, 100cqi − 102%), so only text wider than its container moves, by just enough to show its end with a 2% margin. The container always carries a right-edge mask (linear-gradient black until 100% − 2rem, then transparent). Reduced motion removes the transition (motion-reduce:transition-none).",
+   "value": "1000ms linear after a 400ms delay; mask fade over the last 2rem",
+   "source": "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/EndpointRow.tsx@86c813ec:62-84",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "C-M013",
+   "facet": "animation",
+   "element": "AnimatedCounter layout stability",
+   "claim": "AnimatedCounter keeps its width steady while it counts: the span uses tabular-nums, and the running value is left-padded with zeros to the target's digit count (with thousands separators re-inserted), while percentages show one decimal, zero-padded to the target's length, followed by '%'.",
+   "source": "packages/ui/src/components/AnimatedCounter/AnimatedCounter.tsx@86c813ec:85-116; packages/ui/src/components/AnimatedCounter/AnimatedCounter.tsx@86c813ec:135",
+   "scope": "platform-agnostic"
+  },
+  {
+   "id": "C-M014",
+   "facet": "loading-motion",
+   "element": "colours inside the motion tokens and loaders",
+   "claim": "The colours in the motion layer resolve as follows. flash-code's rgba(63, 207, 142, 0.1) is #3FCF8E, exactly the light-theme --brand-default (152.9deg 60% 52.9%), at 10% alpha (#ECFAF4 over white). LogoLoader's stroke hsl(var(--brand-default)) is #3ECF8E in dark and classic-dark (153.1deg 60.2% 52.7%) and #3FCF8E in light. LoadingLine's light-mode highlight rgba(33, 33, 33, 0.65) is #212121 at 65%.",
+   "value": "#3FCF8E @10% (flash-code); #3ECF8E dark / #3FCF8E light (LogoLoader); #212121 @65% (LoadingLine light)",
+   "source": "packages/config/css/animations.css@86c813ec:255-262; packages/ui/src/components/LogoLoader/LogoLoader.tsx@86c813ec:16; packages/ui/build/css/themes/dark.css@86c813ec:26; packages/ui/build/css/themes/classic-dark.css@86c813ec:22; packages/ui/build/css/themes/light.css@86c813ec:42; packages/config/css/utilities.css@86c813ec:28-36",
+   "scope": "platform-agnostic",
+   "notes": "Hex computed in Python from the RGB values and HSL triplets. ScrapeX/design/tokens.css agrees: #3fcf8e as light brand-default (:145) and #3ecf8e as dark (:567)."
+  },
+  {
+   "id": "C-M015",
+   "facet": "animation",
+   "element": "chart motion (Recharts)",
+   "claim": "Charts set their own motion through Recharts props. Studio's BarChart and StackedBarChart grow their bars over animationDuration 300 (ms; bars capped at maxBarSize 48), and ComposedChart animates its areas over 375. The DataTable TimelineChart bars and the CountdownTimerRadial bars switch animation off (isAnimationActive false), and the package LogsBarChart gives its tooltip animationDuration 0. Recharts' default easing and the durations of charts that set nothing are library defaults, not in the checkout.",
+   "value": "bars 300ms; areas 375ms; timeline and countdown none; LogsBarChart tooltip 0ms",
+   "source": "apps/studio/components/ui/Charts/BarChart.tsx@86c813ec:195-199; apps/studio/components/ui/Charts/StackedBarChart.tsx@86c813ec:161-169; apps/studio/components/ui/Charts/ComposedChart.tsx@86c813ec:580-589; apps/studio/components/ui/DataTable/TimelineChart.tsx@86c813ec:168-179; apps/studio/components/ui/CountdownTimer/CountdownTimerRadial.tsx@86c813ec:38; apps/studio/components/ui/CountdownTimer/CountdownTimerRadial.tsx@86c813ec:51; packages/ui-patterns/src/LogsBarChart/index.tsx@86c813ec:112-113",
+   "scope": "platform-agnostic",
+   "notes": "Recharts props take milliseconds. None of these sites checks reduced motion."
+  }
+ ],
+ "silent_overturned": [
+  "Stagger guidance: ShimmeringLoader's delayIndex is the only stagger mechanism, and it is undocumented.",
+  "Data change motion such as table row insert or remove, list reorder or drag and drop: none in the packages or docs.",
+  "Indeterminate Progress: Progress is determinate only. LoadingLine is the only indeterminate bar, and its use is undocumented."
+ ]
+}

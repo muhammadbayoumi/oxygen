@@ -1,0 +1,152 @@
+{
+ "summary": "Slice 2 (B-077..B-151, 75 facts) re-read line by line at 86c813ec: 68 confirmed, 7 corrected, 0 refuted, 9 missed. Every hex and WCAG ratio was recomputed from semantic.css, compat.css and the theme files (OKLCH to sRGB with Ottosson's matrices and clipping, HSL via colorsys, round half up, gamma-sRGB compositing) and all match the gathered values. ScrapeX/design/tokens.css agrees everywhere except the dark focus composite: ScrapeX ships #2f7a57, the gatherer #2e7a57. The Supabase expression oklch(from var(--primary) l c h / 55%) over the dark --background gives R = 46.36, so #2e7a57 (3.55:1) stands; ScrapeX's value comes from blending already-rounded 8-bit channels at an exact 0.55 alpha (46.5 rounds up). Corrections: B-082 (text-link sets foreground-light, it does not inherit it), B-086 (article headings set only top and bottom margins), B-087 (line-height and letter-spacing literals go well beyond the 'only' lists; Badge carries tracking-[0.07em]; Studio's size overrides keep Tailwind's paired line-heights), B-114 (the NavigationMenu viewport is not z-50; button.mdx states z-10 rules), B-127 (862 files import lucide-react, not 856), B-145 (two 'consider' suggestions were stated as rules), B-149 (Studio reactflow.css and the shadcn Accordion also handle reduced motion; accessibility.mdx does have a motion rule). Missed facts add what a WinForms build needs: the 4px spacing step as evidenced inside the checkout, tap-target enlargement figures, the full opacity ladder, Button's undefined font-regular, glyph sizes inside primitives, the contrast of every border tier, every radius number, Sidebar widths, and Studio grid controls that drop focus. Three silent entries are overturned because the checkout does hold values: line-height and letter-spacing (now in corrected B-087) and radius (now B-M2-007). Tailwind's default theme numbers (radius scale, shadows, text-xs, leading/tracking, ring widths) remain absent from the checkout.",
+ "corrected": [
+  {
+   "id": "B-082",
+   "claim": "text-link sets the light text tier explicitly (text-foreground-light; the link colour is not inherited from the parent), underlines it with an inherited decoration colour at underline-offset-4, and turns text and underline to foreground on hover with transition-colors. text-link-table-cell truncates, with a faint underline (foreground-muted at 50%) that becomes foreground-lighter at 80% on hover, transition-colors duration-100. (Prose links are the ones that inherit: typography.config.js a { color: inherit }.)",
+   "value": "text-link: text-foreground-light underline underline-offset-4 decoration-inherit hover:decoration-foreground transition-colors hover:text-foreground | text-link-table-cell: truncate cursor-pointer underline underline-offset-4 decoration-foreground-muted/50 hover:decoration-foreground-lighter/80 transition-colors duration-100",
+   "source": "packages/config/typography.css@86c813ec:39-46; packages/config/typography.config.js@86c813ec:127-143",
+   "evidence": "typography.css:41 applies text-foreground-light directly, so 'inherit the light text tier' misdescribes it; only the underline colour is inherited (decoration-inherit). The inheriting link is the prose a rule (typography.config.js:133-134, 'inherit body color'). Value re-read and unchanged."
+  },
+  {
+   "id": "B-086",
+   "claim": "Long-form content uses the light text tier for body, default for headings, and normal heading weight.",
+   "value": "body/lead/bold/counters/quotes var(--foreground-light) (prose links too; prose-docs links inherit); headings & code var(--foreground-default); bullets & pre-code var(--foreground-muted); captions var(--border-strong); hr/quote/th borders surface-300; pre-bg surface-200; h1-h6 weight 400 (prose-docs h1-h5); h4 1.15em; h5 colour scale-1200; article h2-h6 margin-top 2em and margin-bottom 1em (side margins not set); p 400; strong 500; code 400, padding 0.2rem 0.4rem, bg surface-200, 1px solid surface-300, radius var(--radius-lg); a colour inherit, underline 1px, offset 2px, padding-bottom 2px, weight 400, transition all 0.18s ease, hover foreground-default; ul markers 0.5rem x 0.125rem bars at top 0.75rem / left -1rem, radius 0.25rem, border-strong; ol counters 1.2rem boxes, 12px, radius 0.25rem, surface-100 + 1px border-default, foreground-muted; img 1px border-muted radius 4px; figcaption Office Code Pro foreground-muted; toc links 0.8rem foreground-light (nested foreground-lighter), hover foreground-default",
+   "source": "packages/config/typography.config.js@86c813ec:16-230",
+   "evidence": "typography.config.js:54-57 sets only marginTop '2em' and marginBottom '1em' on article h2-h6; the gathered shorthand 'margin 2em 0 1em' would also zero the side margins, which the source does not do. Added the caption colour (:33), the prose-docs link and heading differences (:204, :228), and the bar/counter radius and link padding (:76, :97, :130). Every other value re-read and confirmed."
+  },
+  {
+   "id": "B-087",
+   "claim": "No line-height or letter-spacing tokens exist anywhere in the checkout (no --leading-*, --tracking-* or --text-*--line-height), and no design-system doc mentions either. So Studio's --text-* overrides (B-077) change sizes only: each step keeps Tailwind's default paired line-height, which is not vendored. Literal values do exist. Line-height: Studio .form-group leading-5 and .billing-input-fixed leading-tight; grid header line-height var(--header-row-height), grid cells inherit; shadcn primitives use leading-none (Badge, Label, Dialog title, Chart tooltip row), leading-snug (Field content, label, title), leading-normal (Field description, Form label) and leading-5 (Breadcrumb item); plain CSS line-heights in packages/config/code-hike.css (19px, 1.2rem, 1.4em, 24px) and in Studio's code.css, markdown-preview.css and stripe.css. Letter-spacing: tracking-tight (heading-title, text-code-inline), tracking-wider (heading-meta, Select label, Command group heading), tracking-widest (keyboard-shortcut hints in DropdownMenu, ContextMenu, Menubar, Command), one literal tracking-[0.07em] on Badge (text-[9px] uppercase font-medium leading-none), and letter-spacing: 0 in code-hike.css. The numbers behind the leading-* and tracking-* utility names are Tailwind defaults, not vendored.",
+   "value": "no tokens, no doc rule | literals: Badge tracking-[0.07em]; code-hike line-height 19px / 1.2rem / 1.4em / 24px and letter-spacing 0 | utilities leading-none / -snug / -normal / -tight / -5 and tracking-tight / -wider / -widest resolve to Tailwind defaults (not in checkout)",
+   "source": "packages/config/typography.css@86c813ec:2-24,50; apps/studio/styles/ui.css@86c813ec:24; apps/studio/styles/globals.css@86c813ec:55-68,297; apps/studio/styles/grid.css@86c813ec:22,130-133; packages/config/code-hike.css@86c813ec:109-111,188-189,250,292; packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:7; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:175; packages/ui/src/components/shadcn/ui/chart.tsx@86c813ec:215; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:96,107,122,135; packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:107; packages/ui/src/components/shadcn/ui/breadcrumb.tsx@86c813ec:34; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:141; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:126,166; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:186; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:166; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:197",
+   "evidence": "The gathered 'only literal uses' and 'tracking appears only as' lists are wrong: globals.css:297 has leading-tight; code-hike.css, code.css:106, markdown-preview.css and stripe.css:69 declare line-heights; packages/ui/src/components/shadcn/ui alone has leading-none x4, leading-snug x3, leading-normal x2, leading-5 x1 and tracking-widest x4, tracking-wider x2, tracking-[0.07em] x1. grep for --leading, --tracking and --text-*--line-height finds nothing, and grep of apps/design-system/content/docs for line-height/leading-/letter-spacing/tracking- finds nothing."
+  },
+  {
+   "id": "B-114",
+   "claim": "No z-index tokens or scale exist in the checkout. Every portalled floating layer sits at z-50; the NavigationMenu viewport is not portalled: it is an absolutely positioned panel under its root, stacked by the root's z-10. Local stacking uses small numbers. The docs have no scale but do state one z-index rule: in a split button the primary half takes hover:z-10 and both halves focus-visible:z-10, so the shared 1px border and the focus ring stack above the neighbour.",
+   "value": "z-50: Dialog overlay & content, AlertDialog, Sheet portal/overlay/content, Drawer overlay & content, Popover, DropdownMenu (+sub), ContextMenu, HoverCard, Menubar, Select content, Tooltip | z-20: Sidebar rail, Calendar focus-within | z-10: Sidebar container, NavigationMenu root, Resizable handle, active InputOTP slot | z-5: Calendar | z-1: NavigationMenu indicator | NavigationMenu viewport: no z-index of its own (inside root z-10) | docs: split button hover:z-10, focus-visible:z-10",
+   "source": "packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:56,67; packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec:98,113,124; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:27,53,63; packages/ui/src/components/shadcn/ui/drawer.tsx@86c813ec:32,51; packages/ui/src/components/shadcn/ui/popover.tsx@86c813ec:49; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:70,87; packages/ui/src/components/shadcn/ui/tooltip.tsx@86c813ec:35; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:110; packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:236,300; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:54,62,74; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:23,110; packages/ui/src/components/shadcn/ui/resizable.tsx@86c813ec:107; packages/ui/src/components/shadcn/ui/input-otp.tsx@86c813ec:42; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:86-96; apps/design-system/content/docs/components/button.mdx@86c813ec:132-136",
+   "evidence": "navigation-menu.tsx:89-93: the viewport is 'absolute left-0 top-full' with shadow-lg and no z-50, inside the root's 'relative z-10' (:23), so 'every floating layer sits at z-50' is too broad. button.mdx:134 and :136 prescribe hover:z-10 and focus-visible:z-10, so the docs are not silent on z-index. Every z-* in shadcn/ui re-listed and matches the gathered list."
+  },
+  {
+   "id": "B-127",
+   "claim": "Counted by me with grep over apps/studio/components, packages/ui/src and packages/ui-patterns/src in the sparse checkout.",
+   "value": "strokeWidth={1.5} 438, {2} 145, {1} 97, {3} 17; size={14} 623, {16} 283, {12} 245, {15} 53, {18} 43, {20} 37, {24} 15; 862 files import lucide-react (856 .tsx + 6 .ts), 43 import 'icons'",
+   "source": "computed (grep) over apps/studio/components, packages/ui/src, packages/ui-patterns/src @86c813ec",
+   "evidence": "grep -rlE \"from ['\\\"]lucide-react['\\\"]\" over apps/studio/components, packages/ui/src and packages/ui-patterns/src lists 862 files; 856 is the count when only .tsx files are searched. The prop counts (occurrences) were re-run and match exactly."
+  },
+  {
+   "id": "B-145",
+   "claim": "All interactive page elements should be reachable by keyboard: add tabIndex={0} to all buttons, links and non-text inputs, ideally at the component level, and consider tying tabIndex to the component's disabled state where applicable. Chromium and Firefox tab by default; Safari needs Option held with Tab unless macOS Keyboard navigation is on (which makes links non-tabbable). Anything you can do with a mouse should be replicable by keyboard; consider ctrl/meta support for opening in a new tab; interactive rows activate on Enter and Space (preventDefault) in onKeyDown.",
+   "value": "tabIndex={0}; Enter/Space activation; suggestions: tabIndex tied to disabled, ctrl/meta new-tab support",
+   "source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:22-28,86-109",
+   "evidence": "accessibility.mdx:24 says 'Consider tying the state of tabIndex to the disabled state of a component, if applicable' and :107 'Consider also affordances like ctrl and meta key support ... Anything that you can do with a mouse input should be replicable by keyboard'. The gathered claim turned both suggestions into requirements ('tie it', 'must')."
+  },
+  {
+   "id": "B-149",
+   "claim": "In the foundation CSS (packages/config and packages/ui/build) the shimmer rule is the only prefers-reduced-motion handling. Elsewhere in the checkout: Studio's reactflow.css stops animated React Flow edges under reduced motion, and the shadcn Accordion uses motion-reduce:transition-none / motion-reduce:duration-0 / motion-reduce:animate-none. accessibility.mdx says nothing about reduced motion; its only motion rule is not to animate the focus indicator (prefer transition-colors).",
+   "value": "@media (prefers-reduced-motion: reduce) { .shimmer { animation: none; background-image: none; -webkit-text-fill-color: currentColor } } | Studio reactflow.css: .react-flow__edge.animated path { animation: none } | Accordion: motion-reduce:transition-none motion-reduce:duration-0, motion-reduce:animate-none",
+   "source": "packages/config/css/utilities.css@86c813ec:176-182; apps/studio/styles/reactflow.css@86c813ec:12-16; packages/ui/src/components/shadcn/ui/accordion.tsx@86c813ec:48,67,69; apps/design-system/content/docs/accessibility.mdx@86c813ec:78",
+   "evidence": "grep for prefers-reduced-motion and motion-reduce: utilities.css:176 is the only hit under packages/config and packages/ui/build, but apps/studio/styles/reactflow.css:12 and accordion.tsx:48,67,69 also handle reduced motion. accessibility.mdx:78 ('Do not animate the focus indicator') is a motion rule, so 'does not mention motion' is too strong; it is silent on reduced motion only."
+  }
+ ],
+ "refuted": [],
+ "missed": [
+  {
+   "id": "B-M2-001",
+   "facet": "spacing",
+   "element": "Spacing step (one Tailwind spacing unit)",
+   "claim": "The checkout never declares --spacing, but three statements inside it fix the step: global.css comments equate --padding-x-sm 1rem with px-4 and --padding-x-md 1.5rem with px-6, and table.mdx says hit-area-2 enlarges a tap target by 8px on each side (hit-area-N insets by --spacing(N)). All three give one step = 0.25rem = 4px at a 16px root (no root font-size override exists in the checkout's CSS), so a spacing or sizing class N resolves to N x 4px.",
+   "value": "1 step = 0.25rem = 4px: p-1 4px, p-2 8px, p-3 12px, p-4 16px, p-6 24px, gap-x-2 8px, h-7 28px, h-10 40px; fractional steps scale the same (py-1.5 6px, h-3.5 14px)",
+   "source": "packages/ui/build/css/source/global.css@86c813ec:129-130; apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-40",
+   "scope": "platform-agnostic",
+   "notes": "Inference from in-checkout equivalences; Tailwind's default theme is still not vendored (B-088). Arbitrary values such as px-[5.5px] or h-[34px] are literal px."
+  },
+  {
+   "id": "B-M2-002",
+   "facet": "usage-rule",
+   "element": "Tap-target enlargement (hit-area) figures",
+   "claim": "table.mdx: compact controls in table action cells get hit-area-2, enlarging the tap target by 8px on each side without changing layout; adjacent actions keep at least gap-x-2 so their hit areas meet at the midpoint without overlapping. The Dialog close button (X size 16, p-0.5) and the Sheet close button (X h-4 w-4) both carry hit-area-6, an invisible 24px extension on every side. These are the only tap-target figures in the checkout; accessibility.mdx's 'Large tap targets' gives no number.",
+   "value": "action cells +8px per side (hit-area-2), neighbours at least 8px apart (gap-x-2); Dialog and Sheet close +24px per side (hit-area-6)",
+   "source": "apps/design-system/content/docs/components/table.mdx@86c813ec:197; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:115-121; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:182-188; packages/config/tailwind-plugins/hit-area.css@86c813ec:31-50; apps/design-system/content/docs/accessibility.mdx@86c813ec:10",
+   "scope": "platform-agnostic",
+   "notes": "24px follows from hit-area-6 at the 4px step (B-M2-001). For WinForms: hit-test a rectangle inflated by 8px (24px for close glyphs) without moving the drawn control."
+  },
+  {
+   "id": "B-M2-003",
+   "facet": "opacity",
+   "element": "Opacity levels used by the shadcn primitives",
+   "claim": "disabled:opacity-50 is the norm (shadcn Button, Checkbox, Switch, Toggle, Tabs trigger, Slider, RadioGroup item, TextArea, Command input, NavigationMenu trigger; menu and select items via data-disabled:opacity-50). Other fixed levels: a Label beside a disabled peer drops to 70%; Calendar month-nav buttons rest at 50%, go to 100% on hover and stay at 25% when aria-disabled, and outside or disabled days are 50%; the Dialog corner close button rests at 20%, DialogClose and the Sheet close at 70%, all 100% on hover; DropdownMenuShortcut text is 60%; the Command search icon 50%; the Table sort icon 80% (40% from md), 80% on header hover.",
+   "value": "50 disabled | 70 label of a disabled peer, DialogClose / Sheet close at rest | 25 Calendar nav when disabled | 20 Dialog corner close at rest | 60 menu shortcut | 80 / 40 Table sort icon | hover -> 100",
+   "source": "packages/ui/src/components/shadcn/ui/button.tsx@86c813ec:11; packages/ui/src/components/shadcn/ui/checkbox.tsx@86c813ec:24; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec:29; packages/ui/src/components/shadcn/ui/slider.tsx@86c813ec:44; packages/ui/src/components/shadcn/ui/radio-group.tsx@86c813ec:31; packages/ui/src/components/shadcn/ui/text-area.tsx@86c813ec:17; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:61,65; packages/ui/src/components/shadcn/ui/navigation-menu.tsx@86c813ec:47; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:83,99,122; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:105,121,144,186; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:114,130,153; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:159; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:10; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:53-55,61-63,92-95; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:117,200; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:184; packages/ui/src/components/shadcn/ui/table.tsx@86c813ec:124-125",
+   "scope": "platform-agnostic",
+   "notes": "Complements B-117 (Button, Select trigger, Textarea, Input). The opacity applies to the whole control, text and border included."
+  },
+  {
+   "id": "B-M2-004",
+   "facet": "typography",
+   "element": "Button text weight (font-regular)",
+   "claim": "Button's base classes include font-regular, but no --font-weight-regular is defined anywhere in the checkout; the only font-weight token is Studio's --font-weight-normal: 450. Unless Tailwind's own default theme supplies a 'regular' weight (not vendored), the class emits nothing and Button text inherits the surrounding weight, which in Studio is the root's 450.",
+   "value": "font-regular: no token in the checkout; effective Studio Button weight 450 (inherited)",
+   "source": "packages/ui/src/components/Button/Button.tsx@86c813ec:13-26; apps/studio/styles/globals.css@86c813ec:68,194-205",
+   "scope": "platform-agnostic",
+   "notes": "Inference; confirm against the --font-weight-* list of the pinned tailwindcss version (the gathered open question on Tailwind defaults)."
+  },
+  {
+   "id": "B-M2-005",
+   "facet": "icon",
+   "element": "Glyph sizes inside the shadcn primitives",
+   "claim": "Primitives size their glyphs with classes rather than size props: the chevrons (Select trigger and scroll buttons, ContextMenu and Menubar sub-menu triggers, Calendar nav), the Check item indicators and the Command search icon are h-4 w-4; checkbox and radio boxes are h-4 w-4; menu item indicator slots are h-3.5 w-3.5; the Dialog close X is size={16} and the Sheet close X h-4 w-4. At the 4px step that is 16px glyphs in 14px or 16px slots. The Select chevron is strokeWidth 1.5 in text-foreground-lighter.",
+   "value": "glyphs 16px (h-4 w-4 / size 16); indicator slots 14px (h-3.5 w-3.5); checkbox and radio 16px; Select chevron stroke 1.5, foreground-lighter",
+   "source": "packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:62,80,97,164-165; packages/ui/src/components/shadcn/ui/context-menu.tsx@86c813ec:37,105-107; packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec:127-129; packages/ui/src/components/shadcn/ui/menubar.tsx@86c813ec:65,136-138; packages/ui/src/components/shadcn/ui/calendar.tsx@86c813ec:117,121; packages/ui/src/components/shadcn/ui/command.tsx@86c813ec:61; packages/ui/src/components/shadcn/ui/checkbox.tsx@86c813ec:20; packages/ui/src/components/shadcn/ui/radio-group.tsx@86c813ec:31; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:121; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:188",
+   "scope": "platform-agnostic",
+   "notes": "Complements B-123 and B-127 (doc examples and app-wide counts, where size 14 dominates app code)."
+  },
+  {
+   "id": "B-M2-006",
+   "facet": "border",
+   "element": "Non-text contrast of the border tiers (computed)",
+   "claim": "WCAG ratio of each border tier composited over its plate, measured against that plate. No tier reaches 3:1 and no source states a target: resting borders sit near 1.2:1, control borders near 1.4:1, and the hover/focus control border (border-control-hover) near 2.1:1 in light and 2.3:1 in dark.",
+   "value": "light vs #fdfdfd: border 1.19, input/strong 1.39, overlay 1.39, stronger 1.55, control-hover 2.06 (on card #ffffff: 1.19, 1.40, 1.38, 1.54, 2.07) | dark vs #131413: 1.20, 1.43, 1.42, 1.62, 2.32 (on card #181a19: 1.21, 1.44, 1.44, 1.65, 2.34)",
+   "source": "computed from packages/ui/build/css/source/semantic.css@86c813ec:252-265 and packages/ui/build/css/source/compat.css@86c813ec:45-53 with packages/ui/build/css/themes/light.css@86c813ec:4-16 and packages/ui/build/css/themes/dark.css@86c813ec:4-9",
+   "scope": "platform-agnostic",
+   "notes": "Composites as in B-030..B-034. ScrapeX/design/tokens.css:120,133,560 records the same figures (stronger 1.542:1 on card; control-hover 2.073:1 light, 2.338:1 dark)."
+  },
+  {
+   "id": "B-M2-007",
+   "facet": "radius",
+   "element": "Every radius number in the checkout",
+   "claim": "No design-system doc page covers radius. Tailwind's radius scale (rounded-xs, -sm, -md, -lg, -xl, ...) is not defined in the checkout; its only stated value is the --radius-md fallback 0.375rem (6px) in focus-inset. The other radius numbers present: --radius-panel 6px (rounded-panel), used nowhere in the sparse checkout; the unreferenced Figma --borderradius-* tokens (xs 2px, sm 4px, lg 8px, xl 16px, tableheader 4px); prose literals (images 4px; list bars and ordered-list counters 0.25rem; code and iframes var(--radius-lg)); rounded-[2px] on chart legend and tooltip swatches; and InputGroup's rounded-[calc(var(--radius)-5px)], whose --radius is defined nowhere. Chart examples in the docs pass radius={4} to bars.",
+   "value": "md fallback 0.375rem (6px) | panel 6px (unused) | Figma 2 / 4 / 8 / 16 / 4px (unreferenced) | prose 4px, 0.25rem | chart swatches 2px | var(--radius) undefined",
+   "source": "packages/config/css/utilities.css@86c813ec:206; packages/config/css/theme.css@86c813ec:372; packages/ui/build/css/source/global.css@86c813ec:114-118; packages/config/typography.config.js@86c813ec:76,97,110,115,125; packages/ui/src/components/shadcn/ui/chart.tsx@86c813ec:195,284; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:82; apps/design-system/content/docs/components/chart.mdx@86c813ec:154-155",
+   "scope": "platform-agnostic",
+   "notes": "Replaces the gathered silent entry on radius, whose 'the only numbers are --radius-panel 6px and the --radius-md fallback' is contradicted by B-096 and the prose literals. grep finds no rounded-panel use under packages/ or apps/, and no --radius declaration."
+  },
+  {
+   "id": "B-M2-008",
+   "facet": "spacing",
+   "element": "Sidebar widths (shadcn Sidebar)",
+   "claim": "The Sidebar primitive sets --sidebar-width to 13rem when expanded and 18rem in the mobile sheet, and --sidebar-width-icon to 3rem when collapsed to icons; the floating and inset variants add --spacing(4) to the icon width (plus 2px on the container). Width changes animate over 100ms, linear.",
+   "value": "13rem (208px) expanded; 18rem (288px) mobile; 3rem (48px) icon rail, +16px for floating/inset; width transition 100ms linear",
+   "source": "packages/ui/src/components/shadcn/ui/sidebar.tsx@86c813ec:20-22,128-129,196,224-242",
+   "scope": "platform-agnostic",
+   "notes": "px at a 16px root and the 4px step (B-M2-001)."
+  },
+  {
+   "id": "B-M2-009",
+   "facet": "focus",
+   "element": "Studio data-grid controls that drop the focus indicator",
+   "claim": "Studio's grid styles remove focus indication with no replacement: grid checkboxes get focus:ring-0 focus:outline-hidden, the header checkbox's focus box-shadow is none, and the segmented-control buttons get focus:outline-hidden (only focus:z-10). That contradicts accessibility.mdx's rule never to use outline-none / outline-hidden without a ring or outline replacement. Like Studio's input.is-invalid ring colour (B-111), it departs from the documented focus rules.",
+   "value": ".sb-grid [type=checkbox]: focus:ring-0 focus:outline-hidden; .rdg-header-row checkbox :focus box-shadow none; .rdg__segmented-control__button: focus:outline-hidden focus:z-10",
+   "source": "apps/studio/styles/grid.css@86c813ec:158-160,241-250,262-270; apps/design-system/content/docs/accessibility.mdx@86c813ec:76",
+   "scope": "web-specific",
+   "notes": "The conflict is between two sources at the pin; the docs rule is the documented standard."
+  }
+ ],
+ "silent_overturned": [
+  "Line-height: no tokens or rules in the docs or CSS.",
+  "Letter-spacing: no values; only the Tailwind utility names tracking-tight and tracking-wider.",
+  "Radius: no doc page; the only numbers are --radius-panel 6px and the --radius-md fallback 0.375rem."
+ ]
+}

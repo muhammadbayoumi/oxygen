@@ -1,0 +1,954 @@
+{
+"slice": [
+79,
+158
+],
+"gathered_summary": "Group D1: Supabase's action and input components and form anatomy at supabase/supabase@86c813ec, read from the sparse checkout. Covered: Button (Button/Button.tsx plus the internal shadcn/ui/button.tsx), ButtonGroup, Input, InputGroup, Textarea/TextArea/ExpandingTextArea, Select, Combobox (docs only), Checkbox, Switch, RadioGroup/RadioGroupCard/RadioGroupStacked, Slider, Toggle/ToggleGroup, Label, Field, Form, FormItemLayout, Data Input, the Key/Value and Single Value field arrays, MultiSelect, InfoTooltip, and every rule in ui-patterns/forms.mdx. I also used the copywriting, modality, sonner, layout and accessibility rules that forms depend on.\n\nThe main gap is packages/ui/src/lib/constants.ts (SIZE_VARIANTS, SIZE_VARIANTS_DEFAULT, SIZE). Git lists it at the pin, but it is outside the sparse cone and this partial clone (blob:none) does not hold its content. So the per-size height, padding and font of Button, Input and Select trigger can't be read. I did not fetch it, so the checkout stays untouched.\n\nThree things in the checkout point to the same 26/34/38/42/50px scale: the Toggle test says its 26px and 34px sizes match form controls, MultiSelect defines its own 26-50px scale, and the field-array remove buttons are fixed at 34px. ScrapeX's earlier record says the same: tiny = text-xs px-2.5 py-1 h-[26px], small = text-base md:text-sm leading-4 px-3 py-2 h-[34px]. I report that record as a ScrapeX fact, not a Supabase one.\n\nTailwind's default theme file is not in the checkout either. These values are confirmed inside it:\n- the 4px spacing step (global.css comments, ExpandingTextArea comment)\n- rounded-md = 6px (the focus-inset fallback)\n- Studio's text sizes: text-sm 13px, text-base 15px, normal weight 450\n\nPatterns across the components:\n- There is no pressed (active) state anywhere.\n- Error styling exists only on the text fields: Input, Textarea, InputGroup.\n- There is no required-field marker; Studio marks optional fields with labelOptional instead.\n- border-control and border-strong are the same token (--input), and so are foreground-lighter and foreground-muted.\n- Reading the code suggests FormItemLayout breaks the label/description wiring when it is given no name or id; I have not run it to confirm.\n\nforms.mdx says nothing about validation timing, error wording, Cancel/Submit order, widths or required markers. For those I report what the examples and the related docs show.\n\nRead-only commands only: git rev-parse, config --list, sparse-checkout list, ls-tree and cat-file -e (with lazy fetch disabled), plus one status --porcelain. The status came back clean and .git/index kept its earlier timestamp. No files were written.",
+"verifier_summary": "Slice 2 of Supabase actions, inputs and forms (D1-080 to D1-158, 79 facts) checked against the checkout at 86c813ec. Every cited file was opened at the cited lines, and all of them still match. Tailwind v4 is the engine. Neither the config nor Studio overrides --spacing or the root font size, so classes resolve to px at 0.25rem per step on a 16px root. Studio sets text-sm to 13px and text-base to 15px; it does not override text-xs, which stays at Tailwind's 12px. Every px value in the slice recomputes correctly. Radii, line heights, container widths and breakpoints are Tailwind defaults and are marked as such where used. No fact in this slice carries a hex colour, so there was nothing to compare with ScrapeX/design/tokens.css. Result: 68 confirmed, 11 corrected, 0 refuted. The corrections fix: the RadioGroupLargeItem dot (8px foreground fill inside a 1px surface-300 band); the RadioGroupStacked label hover, which never fires because :enabled cannot match a <label>; Label dimming, which works only after a disabled Checkbox or Switch carrying peer; labelOptional placement, which shares the label row only in the vertical layout; Data Input's showCopyOnHover, whose unnamed group-hover misses the named group/input-group; MultiSelect deletableBadge, which is on by default; MultiSelect keyboard (Escape always refocuses the trigger, and no key ever sets an active badge); MultiSelect modes (the search field is optional in combobox mode); the page-form card divider (the last field keeps its border-b above the CardFooter); the example error messages (four patterns, and two messages contradict their bounds); and the field captions (three were missing). The 14 added facts cover what a WinForms port needs: Studio usage counts (FormItemLayout 551 uses and its layout split, with the Field family unused; radio variants; ToggleGroup always type=single; Toggle unused), RadioGroupStacked radius and padding, the MultiSelect drop-up rule, strings and chip look, InfoTooltip placement and widths, the side-panel example skipping the dirty-form guard, the label type size in FormItemLayout, field-array icon sizes, page-form boolean and action rows, Data Input end-addon spacing, and disabled-reason tooltips. That last one overturns the silent topic on explaining disabled controls.",
+"facts": [
+{
+"id": "D1-080",
+"facet": "RadioGroup",
+"element": "Large item",
+"claim": "RadioGroupLargeItem, in the same file, is a 192px-wide card (w-48): p-2 (8px), gap-2, rounded-md, border-strong, bg-surface-200, shadow-xs, transition-colors. Hover and focus-visible: border-control-hover; hover also bg-surface-300. Checked: bg-selection with border-control-hover. The indicator (shown unless showIndicator is false) is a 12px ring (w-3 h-3, mt-0.5 = 2px) in border-stronger, turning border-control-hover on hover, focus-visible or checked. When checked, a 10px dot sits 1px inside the ring (left-px top-px): a bg-foreground disc with a 1px border-background-surface-300 border, so the foreground fill is 8px across, set off from the ring by a 1px surface-300 band. The label is a <label> in text-xs text-light, turning text-foreground on hover or checked. Children (an image, say) render above the indicator row; the image prop is accepted but never rendered.",
+"source": "packages/ui/src/components/shadcn/ui/radio-group.tsx@86c813ec:44-117",
+"value": "card 192px wide; ring 12px; dot 10px box with an 8px foreground fill",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "radio-group.tsx@86c813ec:76-86 gives the checked dot w-[10px] h-[10px] at left-px top-px with border border-background-surface-300 and data-[state=checked]:bg-foreground. With Tailwind preflight's border-box sizing the visible foreground disc is 8px inside a 1px surface-300 band; the gathered claim reduced this to a 10px bg-foreground dot. Line 53 destructures image and never uses it; line 72 renders children above the indicator row."
+},
+{
+"id": "D1-081",
+"facet": "RadioGroup",
+"element": "Keyboard",
+"claim": "Docs: a radio group behaves as a single control. Tab focuses only the first item, and the next Tab leaves the group. Arrow keys (up, down, left, right) move between options. Space activates an option; Enter is a secondary way.",
+"source": "apps/design-system/content/docs/accessibility.mdx@86c813ec:111-115",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-082",
+"facet": "RadioGroup",
+"element": "Docs",
+"claim": "Docs: a set of radio buttons where at most one can be checked. The usage example pairs each item with a Label (space-x-2 = 8px); there is also a form example. No guidance on when to use it.",
+"source": "apps/design-system/content/docs/components/radio-group.mdx@86c813ec:3,53-77; apps/design-system/registry/default/example/radio-group-demo.tsx@86c813ec:5-17",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-083",
+"facet": "RadioGroupCard",
+"element": "Files, geometry and colours",
+"claim": "File: packages/ui/src/components/radio-group-card.tsx. The root is a grid with gap-2.\n- Item: a 192px-wide card (w-48), flex-col gap-2, p-2 (8px), rounded-md, 1px border (--border in Studio), bg-overlay. Hover and focus-visible: border-control-hover, raised to z-1. Checked: border-control-hover. The item has outline-hidden; the keyboard ring is drawn on its indicator.\n- Indicator: a 16px circle whose border turns control-hover when checked, focused or hovered, with ring-2 ring-ring offset-2 on keyboard focus and a 10px dot. Disabled: opacity-50.\n- Label: text-xs text-light, turning text-foreground on hover or checked. Optional children (an image, say) sit above the label row.",
+"source": "packages/ui/src/components/radio-group-card.tsx@86c813ec:9-95",
+"value": "192px wide; p 8px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-084",
+"facet": "RadioGroupCard",
+"element": "Docs",
+"claim": "Docs: the same description as RadioGroup. Usage: RadioGroupCard with RadioGroupCardItem (value, id, label). Examples: with children, form. No guidance on when to use it. The demo lays the cards in a wrapping row with gap-3 (12px).",
+"source": "apps/design-system/content/docs/components/radio-group-card.mdx@86c813ec:3,14-36; apps/design-system/registry/default/example/radio-group-card-demo.tsx@86c813ec:5-9",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-085",
+"facet": "RadioGroupStacked",
+"element": "Files and geometry",
+"claim": "File: packages/ui/src/components/radio-group-stacked.tsx. The root is a full-width column with -space-y-px, so rows share their 1px borders. Each item is full width with a 1px border, bg-overlay/50 and shadow-xs; the first row is rounded-t-lg and the last rounded-b-lg. Inside, gap-3 (12px), px-[21px], py-3 (12px). The indicator is a 16px circle with a 10px dot. Label and description stack with gap-0.25 (1px).",
+"source": "packages/ui/src/components/radio-group-stacked.tsx@86c813ec:16,40-80",
+"value": "px 21px; py 12px; gap 12px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-086",
+"facet": "RadioGroupStacked",
+"element": "Colours per state",
+"claim": "Enabled hover: bg-surface-300 with border-control-hover. Checked: bg-surface-300 with border-control-hover. Hovered, focus-visible and checked rows are all raised to z-1. Focus-visible: focus-ring on the row plus border-control-hover, and ring-2 ring-ring ring-offset-2 on the indicator as well. Disabled: opacity-50 and cursor-not-allowed. Label: text-sm text-light, turning text-foreground when checked. The code also gives the label enabled:group-hover:text-foreground, but the label is a Radix Label (a <label> element), which never matches :enabled, so in practice hover does not change the label colour; the evident intent is hover or checked. Description: text-sm text-foreground-lighter, with balanced line wrapping. Only colours transition; a code comment says this keeps the focus ring from animating.",
+"source": "packages/ui/src/components/radio-group-stacked.tsx@86c813ec:43-58,64-73,81-98",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "radio-group-stacked.tsx@86c813ec:89 writes enabled:group-hover:text-foreground on the Label (line 81). :enabled matches only form controls (button, input, select, textarea, fieldset, option), never a <label>, so only group-data-[state=checked]:text-foreground on the same line can apply. The row itself is the Radix Item button, so its enabled:hover classes (line 49) do work. Line 53 raises hovered and focus-visible rows to z-1 as well as checked ones."
+},
+{
+"id": "D1-087",
+"facet": "RadioGroupStacked",
+"element": "Docs and use",
+"claim": "Docs: usage with value, id and label (description optional), plus a form example. It is the radio control the Studio forms pattern uses, with a label and description per option.",
+"source": "apps/design-system/content/docs/components/radio-group-stacked.mdx@86c813ec:14-32; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:649-660",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-088",
+"facet": "Slider",
+"element": "Files, geometry and colours",
+"claim": "File: packages/ui/src/components/shadcn/ui/slider.tsx (Radix Slider). Track: full width, h-1 (4px), rounded-full, bg-surface-300 (= --secondary). Filled range: bg-foreground-muted. Thumb: a 20x20 circle (h-5 w-5) in bg-foreground with a 2px border-background-surface-100 border (= --card); focus-ring; disabled opacity-50. One thumb per value, so two for a range. Defaults: min 0, max 100.",
+"source": "packages/ui/src/components/shadcn/ui/slider.tsx@86c813ec:8-46",
+"value": "track 4px; thumb 20px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-089",
+"facet": "Slider",
+"element": "Docs",
+"claim": "Docs: an input for picking a value within a range. Examples: a single value and a min/max range, both at w-[60%]. No guidance on when to use it and no keyboard notes.",
+"source": "apps/design-system/content/docs/components/slider.mdx@86c813ec:3,53-67; apps/design-system/registry/default/example/slider-minMax-range.tsx@86c813ec:9-16",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-090",
+"facet": "Toggle",
+"element": "Files, variants and colours",
+"claim": "File: packages/ui/src/components/shadcn/ui/toggle.tsx (Radix Toggle). Variants (default 'default'):\n- default: transparent, text-foreground-light, hover bg-muted\n- outline: transparent with a 1px border-control border, hover bg-accent with text-accent-foreground\nOn (data-state=on or aria-checked): bg-accent with text-foreground. Focus-visible: focus-ring. Disabled: opacity-50 and pointer-events-none. Base: text-sm font-medium, rounded-md, py-1 (4px).",
+"source": "packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:9-17",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-091",
+"facet": "Toggle",
+"element": "Sizes",
+"claim": "Sizes (default 'default'), all keeping py-1:\n- tiny: h-[26px] px-2.5 text-xs (26px, 10px, 12px)\n- sm: h-[34px] px-2.5 (34px, 10px, text-sm)\n- default: h-10 px-3 (40px, 12px)\n- lg: h-11 px-5 (44px, 20px)\nThe test asserts tiny = 26px and sm = 34px as matching the form controls.",
+"source": "packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:18-28; packages/ui/src/components/shadcn/ui/toggle.test.tsx@86c813ec:7-14",
+"value": "26 / 34 / 40 / 44 px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-092",
+"facet": "Toggle",
+"element": "Anatomy and docs",
+"claim": "Docs: a two-state button, on or off. The examples are icon-only (a 16px icon with an aria-label) or icon plus text (icon with mr-2 = 8px), plus outline, small, large and disabled. tabIndex defaults to 0. No guidance on when to use it and no keyboard notes.",
+"source": "apps/design-system/content/docs/components/toggle.mdx@86c813ec:3,63-87; apps/design-system/registry/default/example/toggle-demo.tsx@86c813ec:6-8; apps/design-system/registry/default/example/toggle-with-text.tsx@86c813ec:6-9; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:39",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-093",
+"facet": "ToggleGroup",
+"element": "Files and anatomy",
+"claim": "File: packages/ui/src/components/shadcn/ui/toggle-group.tsx. A flex row, centred, gap-1 (4px) between items. A variant or size set on the group reaches every item through context; the item's own prop is the fallback. type is single or multiple. Docs: a set of two-state buttons; examples default, outline, single, small, large, disabled. No guidance on when to use it and no keyboard notes.",
+"source": "packages/ui/src/components/shadcn/ui/toggle-group.tsx@86c813ec:10-53; apps/design-system/content/docs/components/toggle-group.mdx@86c813ec:3,53-91",
+"value": "gap 4px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-094",
+"facet": "Label",
+"element": "Files and style",
+"claim": "File: packages/ui/src/components/shadcn/ui/label.tsx (Radix Label). text-sm and leading-none, with no colour of its own: it inherits, because its 'text' class matches no utility in the checkout. The only .text rule, in Studio's ui.css, is scoped to the API docs table-editor intro and sets a width. The label dims (cursor-not-allowed, opacity-70) through peer-disabled, which fires only when a preceding sibling carrying the peer class is disabled. Only Checkbox and Switch carry peer, and in the examples they sit before their label. A Label above an Input, Select or Textarea, or after a RadioGroupItem, never dims.",
+"source": "packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:9-11; packages/ui/src/components/shadcn/ui/checkbox.tsx@86c813ec:20; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:10; apps/studio/styles/ui.css@86c813ec:223-232",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "label.tsx@86c813ec:10 uses peer-disabled:, which needs an earlier sibling marked peer. Only checkbox.tsx:20 and switch.tsx:10 include peer; input.tsx, select.tsx, textarea.tsx and radio-group.tsx do not. The gathered 'when the paired control is disabled' therefore holds only for a Checkbox or Switch placed before the label."
+},
+{
+"id": "D1-095",
+"facet": "Label",
+"element": "Docs guidance",
+"claim": "The docs warn against using this Label inside a Form; use FormLabel with Form components instead. Usage: a Label with htmlFor set to the control's id.",
+"source": "apps/design-system/content/docs/components/label.mdx@86c813ec:3,15-31; apps/design-system/content/docs/components/form.mdx@86c813ec:57-60",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-096",
+"facet": "Field",
+"element": "Files and spacing",
+"claim": "File: packages/ui/src/components/shadcn/ui/field.tsx. Spacing:\n- FieldSet: flex-col gap-6 (24px), or gap-3 (12px) when it directly holds a checkbox or radio group\n- FieldLegend: mb-3 (12px), font-medium; text-base for the legend variant, text-sm for the label variant\n- FieldGroup: flex-col gap-7 (28px); nested groups gap-4 (16px)\n- Field: gap-3 (12px)\n- FieldContent: flex-col gap-1.5 (6px), leading-snug",
+"source": "packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:8-100",
+"value": "24 / 12 / 28 / 16 / 12 / 6 px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-097",
+"facet": "Field",
+"element": "Orientation",
+"claim": "Field orientation:\n- vertical (default): label, control and help text stacked, children full width\n- horizontal: one row, items centred, the label grows; with FieldContent the items align to the top and a checkbox or radio gets a 1px top margin\n- responsive: a column that becomes a row at the @md width of the enclosing FieldGroup",
+"source": "packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:55-90; apps/design-system/content/docs/components/field.mdx@86c813ec:153-157",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-098",
+"facet": "Field",
+"element": "Label, description, separator and error",
+"claim": "FieldLabel: a Label with flex, w-fit, gap-2, leading-snug, and opacity-50 when the Field is disabled. FieldTitle: text-sm font-medium leading-snug. FieldDescription: text-muted-foreground, text-sm, font-normal, leading-normal; links are underlined and turn text-primary on hover. FieldSeparator: a 20px row with a centred rule and optional inline text. FieldError: role=alert, text-destructive text-sm; several errors render as a bulleted list (ml-4, gap-1).",
+"source": "packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:102-217",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-099",
+"facet": "Field",
+"element": "Validation",
+"claim": "Docs: set data-invalid on Field to put the whole block in the error state (its text turns text-destructive). Set aria-invalid on the input for assistive technology. Render FieldError straight after the control or inside FieldContent. The error-text examples are imperative next steps.",
+"source": "apps/design-system/content/docs/components/field.mdx@86c813ec:76,164-176; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:55",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-100",
+"facet": "Field",
+"element": "Anatomy and choice card",
+"claim": "Docs anatomy: Field contains FieldLabel, the control, an optional FieldDescription and FieldError. FieldContent groups label and description, and is needed only when there is a description. FieldGroup wraps related fields; FieldSet with FieldLegend groups them semantically. Wrapping a Field inside a FieldLabel makes a selectable choice card for radio, checkbox or switch: rounded-md with a border, p-4 inside, and bg-primary/5 with border-primary when checked.",
+"source": "apps/design-system/content/docs/components/field.mdx@86c813ec:86-101,141-145; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:107-109",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-101",
+"facet": "Field",
+"element": "Accessibility",
+"claim": "Docs: FieldSet and FieldLegend group related controls for keyboard and assistive-technology users. Field renders role=group so nested controls inherit their labels. Use FieldSeparator sparingly.",
+"source": "apps/design-system/content/docs/components/field.mdx@86c813ec:178-182; packages/ui/src/components/shadcn/ui/field.tsx@86c813ec:83",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D1-102",
+"facet": "Form",
+"element": "Files and anatomy",
+"claim": "File: packages/ui/src/components/shadcn/ui/form.tsx. Form is react-hook-form's FormProvider. FormField is a Controller inside a name context. FormItem is a div that creates an id. The anatomy is FormItem containing FormLabel, FormControl (wrapping the control), FormDescription and FormMessage. Docs: do not use the plain Label inside Form components.",
+"source": "packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:22-89; apps/design-system/content/docs/components/form.mdx@86c813ec:36-60",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D1-103",
+"facet": "Form",
+"element": "FormLabel",
+"claim": "FormLabel: text-sm, text-foreground-light, leading-normal, transition-colors. When the field has an error it is forced to text-destructive. htmlFor points to the control's id. enableSelection renders a plain label so its text can be selected.",
+"source": "packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:91-114",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-104",
+"facet": "Form",
+"element": "FormControl",
+"claim": "FormControl, a Slot, gives the control id = formItemId, aria-describedby = the description id (plus the message id when there is an error), and aria-invalid = whether there is an error.",
+"source": "packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:116-132",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D1-105",
+"facet": "Form",
+"element": "FormDescription and FormMessage",
+"claim": "FormDescription: a div in text-sm text-foreground-light. FormMessage: text-sm text-destructive, showing the schema's error message (or its children). It animates in and out over 150ms with easeInOut, from opacity 0, 5px higher and zero height to full height.",
+"source": "packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:134-180",
+"value": "150ms easeInOut; y -5px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-106",
+"facet": "Form",
+"element": "Docs principles",
+"claim": "The docs list what a well-designed form is: semantically structured, easy to use and navigate by keyboard, accessible (ARIA attributes and proper labels), validated on both client and server, and styled consistently. The Form wrapper adds unique ids, aria attributes per state, and zod validation, with any schema library allowed.",
+"source": "apps/design-system/content/docs/components/form.mdx@86c813ec:12-34",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-107",
+"facet": "FormItemLayout",
+"element": "Files and props",
+"claim": "Files: packages/ui-patterns/src/form/FormItemLayout/FormItemLayout.tsx and packages/ui-patterns/src/form/Layout/FormLayout.tsx. FormItemLayout is FormItem plus FormLayout (isReactForm), and it renders FormLabel, FormDescription and FormMessage for one field. Props: layout (vertical, horizontal, flex, flex-row-reverse), size (tiny to xlarge), align (left or right), label, labelOptional, beforeLabel, afterLabel, description, hideMessage, isContainerResponsive. Defaults: layout vertical, size medium, align left.",
+"source": "packages/ui-patterns/src/form/FormItemLayout/FormItemLayout.tsx@86c813ec:6-17; packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:6-29,293-311",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-108",
+"facet": "FormItemLayout",
+"element": "Text size per size",
+"claim": "Container font size by size: tiny text-xs; small text-base md:text-sm leading-4; medium (the default) text-base md:text-sm; large and xlarge text-base. The description, optional, before and after text sizes come from SIZE.text, which can't be read here.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:31-39,177-217",
+"value": "medium: 15px below md, 13px from md (Studio)",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-109",
+"facet": "FormItemLayout",
+"element": "Vertical layout",
+"claim": "vertical: the label row on top (label on the left, labelOptional pushed to the right, gap-2), then the full-width control, then the error, then the description, each 8px apart (gap-2 and mt-2).",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:46,96,118-122,160-162,183,317-330,432-456",
+"value": "8px between label row, control, error and description",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-110",
+"facet": "FormItemLayout",
+"element": "Horizontal layout",
+"claim": "horizontal (side panels): stacked below md. From md it is a 12-column grid with gap-2 (8px): the label column is col-span-4 (label and optional hint, gap-2), and the control column is col-span-8, with the error and then the description under the control (mt-2). With isContainerResponsive the split follows the nearest @container (@xl) instead of the viewport.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:21-28,45-46,68-77,95,124-126,163-167,184",
+"value": "4/12 label, 8/12 control",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-111",
+"facet": "FormItemLayout",
+"element": "Flex layout",
+"claim": "flex (checkbox and switch rows): a row with gap-3 (12px). With align left the control comes first and the label column follows (order-2): label, then description, then error. align right reverses this: label first, control last, justify-between.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:48,57-62,97,106-116,236-246,385-390,423-428",
+"value": "gap 12px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-112",
+"facet": "FormItemLayout",
+"element": "flex-row-reverse layout",
+"claim": "flex-row-reverse (page forms): below md, a column with the label block above the control (gap-2). From md, a row: label and description on the left (grow, min-w-0), the control column on the right (shrink-0, md:w-1/2, xl:w-2/5, contents right-aligned with md:items-end, children full width), gap-6 (24px) between them. The error sits under the control (mt-0) and the description under the label.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:49-50,98,247-251,321-322,385-389,423-428",
+"value": "control column 50% from md, 40% from xl; gap 24px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-113",
+"facet": "FormItemLayout",
+"element": "Label styling and markers",
+"claim": "The label is a FormLabel in text-foreground (overriding FormLabel's text-foreground-light), flex gap-2 items-center, breaking long words. beforeLabel and afterLabel render inline in text-foreground-muted inside the label; afterLabel is where an InfoTooltip goes. labelOptional is a separate span in text-foreground-muted. In the vertical layout it shares the label row, pushed to the far right (justify-between); in the horizontal, flex and flex-row-reverse layouts the label container is a column, so it sits under the label. FormItemLayout, FormLabel, Field and Label have no required marker. Studio marks optional fields instead (labelOptional set to Optional, sometimes only when the field is not required), and also uses labelOptional for hints such as a field that can't be changed after creation.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:94-98,118-126,352-374,397-422; apps/studio/components/interfaces/Integrations/Wrappers/InputField.tsx@86c813ec:49; apps/studio/components/interfaces/Storage/CreateBucketModal.tsx@86c813ec:203; packages/ui-patterns/src/form/FormLayout2.tsx@86c813ec:121-128",
+"scope": "platform-agnostic",
+"notes": "Across apps/studio/components labelOptional appears 34 times in 22 files; its most common value is Optional (9).",
+"status": "corrected",
+"evidence": "FormLayout.tsx@86c813ec:96 and 118-122 make the vertical label container a row with justify-between, so labelOptional (414-422) shares the label row at the far right. For horizontal (95, 124-126), flex (97) and flex-row-reverse (98) the label container is a flex column, so labelOptional sits under the label. 'Beside the label' holds only in the vertical layout."
+},
+{
+"id": "D1-114",
+"facet": "FormItemLayout",
+"element": "Description and error styling",
+"claim": "Description: text-foreground-lighter leading-normal, overriding FormDescription's colour, with mt-2 in the vertical and horizontal layouts. Error: a FormMessage with mt-2 (mt-0 in flex-row-reverse) and transition-all 300ms. Without react-hook-form, the error prop renders a text-sm text-destructive paragraph.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:177-190,317-350",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-115",
+"facet": "FormItemLayout",
+"element": "Label and description wiring (from reading the code)",
+"claim": "FormLayout passes htmlFor={name || id} to FormLabel and id={`${id}-description`} to FormDescription. Both are spread after FormLabel's own htmlFor=formItemId and FormDescription's own id=formDescriptionId, so they win. When FormItemLayout gets no name or id, as in every forms-pattern example, the label ends up with no htmlFor, and the description's id no longer matches the control's aria-describedby.",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:334-340,397-404; packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:99-111,138-146; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:164-172",
+"scope": "web-specific",
+"notes": "Worked out from the code, not run. A port should link label, description and error to the control explicitly rather than copy this.",
+"status": "confirmed"
+},
+{
+"id": "D1-116",
+"facet": "FormItemLayout",
+"element": "Docs",
+"claim": "Docs: use FormItemLayout instead of putting together FormItem, FormLabel, FormDescription and FormMessage by hand. The control must still be wrapped in FormControl. The horizontal layout is for forms inside a SidePanel or Sheet. beforeLabel and afterLabel accept any node or string.",
+"source": "apps/design-system/content/docs/fragments/form-item-layout.mdx@86c813ec:16-44,56-58,90-108",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-117",
+"facet": "DataInput",
+"element": "Files and identity",
+"claim": "File: packages/ui-patterns/src/DataInputs/Input.tsx (docs: fragments/data-input.mdx). In code it is named Input, not DataInput, and it is separate from the basic Input. It is an InputGroup around an InputGroupInput (size small by default), with an optional icon at the start and copy, reveal or custom action buttons at the end.",
+"source": "apps/design-system/content/docs/fragments/data-input.mdx@86c813ec:3,9; packages/ui-patterns/src/DataInputs/Input.tsx@86c813ec:30-110",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-118",
+"facet": "DataInput",
+"element": "Behaviour",
+"claim": "Focusing the field selects the whole value. Copy is a tiny default-variant InputGroupButton with a Copy icon labelled Copy, which changes to Copied for 3000ms after copying. showCopyOnHover adds opacity-0 group-hover:opacity-100 transition to that button. But the InputGroup around it declares a named group (group/input-group), which a plain group-hover does not match. So hovering the field does not reveal the button unless some outer element carries the group class, and the invisible button stays focusable (read from the code, not run). Reveal shows the value as a password field with a Reveal button, and the copy button appears only after revealing. Attributes tell 1Password, LastPass, Dashlane and Bitwarden to ignore the field.",
+"source": "packages/ui-patterns/src/DataInputs/Input.tsx@86c813ec:49-65,71,75,78-81,84-107; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:47",
+"value": "Copied state lasts 3000ms",
+"scope": "platform-agnostic",
+"notes": "The password-manager attributes are web-only.",
+"status": "corrected",
+"evidence": "Input.tsx@86c813ec:94 reveals the button with the unnamed group-hover:opacity-100. The InputGroup it sits in declares the named group group/input-group (input-group.tsx@86c813ec:47), which an unnamed group-hover does not match, and Input.tsx adds no plain group class. The one Studio use (apps/studio/components/layouts/EdgeFunctionsLayout/EdgeFunctionDetailsLayout.tsx@86c813ec:299-306) sits in a portalled PopoverContent, and popover.tsx has no group class either. Read from the code, not run."
+},
+{
+"id": "D1-119",
+"facet": "DataInput",
+"element": "Docs guidance",
+"claim": "Use it for read-only values that can be copied or otherwise interacted with, since an input works for both keyboard and mouse. Sensitive values can be revealed and copied, but only one after the other, to cut the number of actions on screen; they can be edited without revealing. Consider whether revealing is needed at all, since copying alone is usually enough. A middle ground is to show a pre-masked value and copy the real one through onCopy.",
+"source": "apps/design-system/content/docs/fragments/data-input.mdx@86c813ec:11-35",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-120",
+"facet": "KeyValueFieldArray",
+"element": "Files and anatomy",
+"claim": "File: packages/ui-patterns/src/form/KeyValueFieldArray/KeyValueFieldArray.tsx. Each row has two equal text inputs (flex-1 each, size small by default) side by side with space-x-2 (8px), each with its own FormMessage below. After them comes a 34x34 icon-only remove button (default variant, tiny, Trash icon, aria-label Remove row by default). Rows are 12px apart (space-y-3) with a 4px top margin. Below the rows is a tiny default-variant add button with a Plus icon and the add label.",
+"source": "packages/ui-patterns/src/form/KeyValueFieldArray/KeyValueFieldArray.tsx@86c813ec:104-196",
+"value": "remove button 34x34; 12px between rows",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-121",
+"facet": "KeyValueFieldArray",
+"element": "Add actions",
+"claim": "With addActions the add button becomes a split button: the main half is rounded-r-none, followed by a chevron DropdownMenu trigger (rounded-l-none, px-[4px] py-[5px], -ml-px, aria-label '<addLabel> options'). Menu items can carry a description and a separator above them.",
+"source": "packages/ui-patterns/src/form/KeyValueFieldArray/KeyValueFieldArray.tsx@86c813ec:181-238",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-122",
+"facet": "KeyValueFieldArray",
+"element": "Validation",
+"claim": "The fragment only renders; validation lives in the consumer's schema. The shared helper's rules:\n- fully empty rows can stay as drafts (allowEmptyRows defaults to true)\n- a partly filled row shows an inline error on the missing cell\n- an optional duplicate-key message marks every duplicate\n- fully empty draft rows should be removed before saving",
+"source": "apps/design-system/content/docs/fragments/key-value-field-array.mdx@86c813ec:38-47; packages/ui-patterns/src/form/KeyValueFieldArray/validation.ts@86c813ec:35-121",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-123",
+"facet": "KeyValueFieldArray",
+"element": "When to use",
+"claim": "Use it for repeated text/text pairs: HTTP headers, query parameters, config entries. Use SingleValueFieldArray when each row holds one value, and build a custom row when a row mixes controls (a text input with a Select, say). Put it inside FormItemLayout to get the section's label, description and message.",
+"source": "apps/design-system/content/docs/fragments/key-value-field-array.mdx@86c813ec:18,38,71-75",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-124",
+"facet": "SingleValueFieldArray",
+"element": "Files and anatomy",
+"claim": "File: packages/ui-patterns/src/form/SingleValueFieldArray/SingleValueFieldArray.tsx. Each row has one text input (size small by default) with its FormMessage, and a 34x34 icon-only remove button (default variant, tiny, Trash icon, aria-label Remove row by default). The remove button is disabled when the row count is at or below minimumRows (default 0). The add button is default variant with a Plus icon (stroke 1.5) and the add label. Rows are 12px apart.",
+"source": "packages/ui-patterns/src/form/SingleValueFieldArray/SingleValueFieldArray.tsx@86c813ec:63-78,91,115-167",
+"value": "remove button 34x34",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-125",
+"facet": "SingleValueFieldArray",
+"element": "Paste splitting",
+"claim": "With pasteSeparator set, pasting text that splits into several values puts the first into the current row and inserts the rest as new rows below it.",
+"source": "packages/ui-patterns/src/form/SingleValueFieldArray/SingleValueFieldArray.tsx@86c813ec:96-113",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-126",
+"facet": "SingleValueFieldArray",
+"element": "When to use",
+"claim": "Use it for repeated single text values (redirect URIs, SSO domains, attribute-mapping values). Use KeyValueFieldArray for pairs, and build a custom row for mixed controls.",
+"source": "apps/design-system/content/docs/fragments/single-value-field-array.mdx@86c813ec:18,35,37-41",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-127",
+"facet": "MultiSelect",
+"element": "Files and trigger sizes",
+"claim": "File: packages/ui-patterns/src/multi-select/multi-select.tsx (docs: fragments/multi-select.mdx). MultiSelectorTrigger sizes (small by default, through context):\n- tiny: h-[26px] p-0.5 text-xs (26px, 2px, 12px)\n- small: min-h-[34px] px-3 py-1.5 text-sm (34px, 12px, 6px)\n- medium: min-h-[38px] px-4 py-2 text-sm (38px, 16px, 8px)\n- large: min-h-[42px] px-4 py-2 text-base (42px)\n- xlarge: min-h-[50px] px-6 py-3 text-base (50px, 24px, 12px)\nAbove tiny the height is a minimum, so wrapped badges make it taller. Badges are gap-1 (4px) apart.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:183,215-228,328",
+"value": "26 / 34 / 38 / 42 / 50 px",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-128",
+"facet": "MultiSelect",
+"element": "Trigger colours per state",
+"claim": "The trigger is a button with role=combobox: full width, min-w-[200px], rounded-md, 1px border-strong. Its fill is bg-control-raised while empty and bg-field once it has values. Hover and open: border-control-hover. Focus-visible: focus-ring. Disabled: opacity-50 and cursor-not-allowed. No invalid style.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:304-323",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-129",
+"facet": "MultiSelect",
+"element": "Trigger content",
+"claim": "Selected values show as badges (rounded-sm, px-1.5, bg-surface-75, dark bg-white/5). deletableBadge defaults to true, so every badge has a 12px remove X (ml-1, text-foreground-lighter, hover text-foreground-light) unless a consumer turns it off; the docs present it as an opt-in prop. badgeLimit (default 9999) caps how many badges show, adding a +N badge, or an 'N items selected' badge when the limit is below 1; 'wrap' wraps them instead. The label, acting as placeholder, shows in text-foreground-muted while empty (always, with persistLabel). A 16px ChevronsUpDown (stroke 1.5, text-foreground-lighter, ml-1.5) sits at the end unless showIcon is false.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:204-213,232-243,276,325-393; apps/design-system/content/docs/fragments/multi-select.mdx@86c813ec:70-74",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "multi-select.tsx@86c813ec:236 defaults deletableBadge to true, so the X shows unless false is passed, while multi-select.mdx@86c813ec:72 tells readers to add the prop to enable removal. The gathered claim read it as opt-in. Lines 234, 237 and 238 give the persistLabel, badgeLimit and showIcon defaults."
+},
+{
+"id": "D1-130",
+"facet": "MultiSelect",
+"element": "Dropdown and items",
+"claim": "The list opens in a popover the width of the trigger: bg-overlay, 1px border, rounded-md, shadow-md, p-0, with p-1 on the list. Its max height is 300px, cut down to the free viewport space (less an 8px gap) on whichever side the code expects it to open. Items: px-2 py-1.5, rounded-xs, text-foreground-light, turning text-foreground on bg-overlay-hover when hovered, with a 16px check box (bg-foreground when selected) and a text-sm label. When nothing matches it shows a 'no results' line; creatable lists offer a create option for the typed value, or a prompt to type a value.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:41-48,110-137,493-613",
+"value": "max list height 300px; 8px viewport gap",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-131",
+"facet": "MultiSelect",
+"element": "Keyboard",
+"claim": "Keys are handled on the MultiSelector root, so they work from the trigger or the search field. Backspace or Delete with an empty search removes the active badge, or the last badge when none is active. Escape clears the active badge if there is one, otherwise closes the list, and in both cases then moves focus to the trigger. Enter opens the list. Items and the search field are tabbable only while the list is open (tabIndex 0, otherwise -1). Nothing ever sets an active badge: activeIndex starts at -1, there is no arrow-key handling, and it is only ever reset. In practice Backspace or Delete removes the last badge, and Escape closes the list.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:93,140-168,192,441,471,588",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "multi-select.tsx@86c813ec:155-160: Escape either clears activeIndex or closes the list, then in both cases focuses button[role=combobox], so focus returns on every Escape, not only when closing. activeIndex starts at -1 (93). It is set only to -1 (156, 441) or moved inside the Backspace branch that already requires it to be set (146-149). With no arrow-key case, the active-badge paths never run."
+},
+{
+"id": "D1-132",
+"facet": "MultiSelect",
+"element": "Modes and docs",
+"claim": "Two modes, chosen per MultiSelectorTrigger by mode (default combobox). The mode prop typed on MultiSelector itself is never read and just passes through to Command. combobox: the trigger toggles the popover list, and a search field is optional: put MultiSelectorInput inside MultiSelectorContent, as the Badge Combo Box example does; the default demo has none. inline-combobox: the search input sits inside the trigger; a trigger click focuses it after 100ms instead of toggling, and focusing it opens the list. Docs examples: disabled, badge combobox, creatable, badge limit, badge limit wrap, deletable badge, inline search, inside a dialog. The docs usage snippet passes open, onOpenChange, selected and onSelectedChange, but the component actually takes values and onValuesChange and has no open prop.",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:69-89,239,262,278-300,371-384,440; apps/design-system/content/docs/fragments/multi-select.mdx@86c813ec:21-86; apps/design-system/registry/default/example/multi-select-demo.tsx@86c813ec:27-43; apps/design-system/registry/default/example/multi-select-combobox.tsx@86c813ec:15-31",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "The default demo (multi-select-demo.tsx@86c813ec:27-43) has no MultiSelectorInput. The docs add one only in the Badge Combo Box example (multi-select.mdx:44-48; multi-select-combobox.tsx:18), so combobox mode does not always include a search field. mode is read by MultiSelectorTrigger (239, 262); MultiSelector does not destructure it (79-89), so it falls through to Command. In inline mode the trigger click focuses the inline input after 100ms instead of toggling (280-293), and the input opens the list on focus (440)."
+},
+{
+"id": "D1-133",
+"facet": "InfoTooltip",
+"element": "Files and anatomy",
+"claim": "File: packages/ui-patterns/src/info-tooltip.tsx. A button-type Tooltip trigger holding a 16x16 filled info-circle icon in fill-foreground-muted, which switches to fill-foreground-lighter while open. Both resolve to --tertiary-foreground, so nothing visibly changes. It also carries an sr-only label (default More information). Content is set through TooltipContent props such as side.",
+"source": "packages/ui-patterns/src/info-tooltip.tsx@86c813ec:7-39; packages/config/css/theme.css@86c813ec:42-43; packages/ui/build/css/source/compat.css@86c813ec:18",
+"value": "16px icon",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-134",
+"facet": "InfoTooltip",
+"element": "Docs and use",
+"claim": "The docs show only the import and a side='top' example; their frontmatter links point to the Radix Avatar pages, which is a docs error. There is no guidance on when to use it. In ui-patterns it serves as a FormItemLayout afterLabel, adding a one-line hint next to a label.",
+"source": "apps/design-system/content/docs/fragments/info-tooltip.mdx@86c813ec:1-23; packages/ui-patterns/src/form/FormLayout2.tsx@86c813ec:121-128",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-135",
+"facet": "Forms",
+"element": "Rule: page layout",
+"claim": "forms.mdx: forms on settings pages sit in PageSection components with Card containers, and fields use FormItemLayout with layout flex-row-reverse for horizontal alignment.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:8-10",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-136",
+"facet": "Forms",
+"element": "Rule: side panel",
+"claim": "forms.mdx: forms in side panels (Sheets) use FormItemLayout with layout horizontal on wider panels, and layout vertical on panels of size sm or smaller; the form is wrapped in a Sheet. Right-side Sheet widths from lg: sm 1/4, default 1/3, lg 1/2, xl 4/6; xxl is 5/6 at every width.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:19-21; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:118-152",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-137",
+"facet": "Forms",
+"element": "Rule: field arrays",
+"claim": "forms.mdx: use SingleValueFieldArray for repeated single-value rows (redirect URIs) and KeyValueFieldArray for repeated text pairs (headers, parameters, config). Keep repeated-row validation in the schema or the shared helper, not in the fragment. Build a custom row for mixed controls such as an input with a Select.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:30-43",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-138",
+"facet": "Forms",
+"element": "Rule 1: always FormItemLayout",
+"claim": "forms.mdx: always use FormItemLayout rather than putting FormItem, FormLabel, FormMessage and FormDescription together by hand.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:47",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-139",
+"facet": "Forms",
+"element": "Rule 2: layout selection",
+"claim": "forms.mdx: flex-row-reverse for page layouts, horizontal for side panels with more width, vertical for side panels with limited width.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:49-52",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-140",
+"facet": "Forms",
+"element": "Rule 3: FormControl",
+"claim": "forms.mdx: always wrap form inputs in FormControl so they integrate properly with the form.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:54",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D1-141",
+"facet": "Forms",
+"element": "Rule 4: grouping",
+"claim": "forms.mdx: wrap form sections in a Card with CardContent, and put the actions in CardFooter. The page example puts every field in its own CardContent inside one Card (overflow-hidden, rounded-lg, 1px border, bg-surface-100, shadow-xs). Each CardContent has py-4 (16px), horizontal padding --card-padding-x (1rem = 16px) and a 1px border-b, dropped only when it is the Card's last child. In the page example the CardFooter comes last, so the last field keeps its border-b. That border is the only divider above the footer; the CardFooter (flex items-center, py-4, px 16px) has no border of its own. The side-panel example gives every field its own SheetSection (px-5 = 20px, py-4 = 16px), separated by full-width Separators; the form body scrolls (overflow-auto, grow) between a fixed header and footer.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:56; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:5-16,45-65; packages/ui/build/css/source/global.css@86c813ec:129-131; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:157-175,752-783; apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:151-181; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:205-207",
+"value": "field row padding 16px; the last field's border-b divides it from the footer; side-panel section 20px x 16px",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "CardContent's border-b is removed by last:border-none (card.tsx@86c813ec:49), which applies only when the CardContent is the Card's last child. In the page example the CardFooter follows the last CardContent (form-patterns-pagelayout.tsx@86c813ec:752-783), so the last field keeps its border-b as the divider above the footer. CardFooter (card.tsx:56-63) has no border. The gathered claim said the last field has none."
+},
+{
+"id": "D1-142",
+"facet": "Forms",
+"element": "Rule 5: dirty state",
+"claim": "forms.mdx: show Cancel and disable Save based on form.formState.isDirty (destructure isDirty so it stays current). In a dialog or sheet, also follow Dirty form dismissal, so Cancel, Escape and the backdrop ask before discarding changes.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:58",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-143",
+"facet": "Forms",
+"element": "Rule 6: error handling",
+"claim": "forms.mdx: match feedback to its scope. Use FormMessage or FieldError for field validation. Show submission failures inline near the form actions when the user has to retry or change something. Keep toasts for non-blocking feedback, or for completed operations whose surface is no longer visible.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:60",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-144",
+"facet": "Forms",
+"element": "Rule 7: loading",
+"claim": "forms.mdx: show loading on submit buttons with the Button's loading prop, which replaces the left icon with a spinner, disables the button and keeps the label. copywriting.mdx adds that loading text should say what is happening using the action's verb (saving changes, not a generic please wait).",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:62; packages/ui/src/components/Button/Button.tsx@86c813ec:212,257-265; apps/design-system/content/docs/copywriting.mdx@86c813ec:174-191",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-145",
+"facet": "Forms",
+"element": "Rule 8: form ids",
+"claim": "forms.mdx: when the submit button sits outside the form, give the form an id and point the button's form prop at it. The side-panel example does this for the footer's submit button.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:64; apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:144,157-161,797",
+"scope": "web-specific",
+"status": "confirmed"
+},
+{
+"id": "D1-146",
+"facet": "Forms",
+"element": "Label position",
+"claim": "forms.mdx names layouts, not label positions; the positions come from FormItemLayout:\n- page forms (flex-row-reverse): from md, label and description on the left and the control on the right; below md, label above control\n- wide side panels (horizontal): from md, label in the left 4/12 and control in the right 8/12\n- narrow side panels (vertical): label above control\n- checkbox and switch rows (flex): control to the left of its label",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:10,21,49-52; packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:45-50,68-77,95-98,163-167,247-251",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-147",
+"facet": "Forms",
+"element": "Widths",
+"claim": "forms.mdx gives no widths. In code:\n- page forms: control column md:w-1/2 and xl:w-2/5, the label takes the rest\n- side panels: 4/12 label, 8/12 control\n- controls are w-full (Input, SelectTrigger); MultiSelect has min-w-[200px]\n- settings and form pages use PageContainer size small = max-w-[768px], with px-6 and xl:px-10\n- the side-panel example uses Sheet size lg (half width from lg)",
+"source": "packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:68-77,95,163-167,247-251; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:14; packages/ui/src/components/shadcn/ui/select.tsx@86c813ec:50; packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:311; apps/design-system/content/docs/ui-patterns/layout.mdx@86c813ec:23-27; packages/ui-patterns/src/PageContainer/index.tsx@86c813ec:9-15; apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:152; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:136",
+"value": "768px page; control column 50% / 40%; 4:8 split",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-148",
+"facet": "Forms",
+"element": "Validation timing",
+"claim": "forms.mdx says nothing about when validation runs. The forms-pattern examples call useForm with only zodResolver and defaultValues (no mode), so they get react-hook-form's own default. Studio has no single convention. Explicit modes in apps/studio/components: onChange 16, onSubmit 13, onBlur 12, all 1. reValidateMode: onBlur 15, onChange 6, onSubmit 3. KeyValueFieldArray's helper leaves fully empty rows alone as drafts and flags only partly filled ones.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:45-64; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:120-140; apps/studio/components/interfaces/Account/AccessTokens/Classic/NewTokenDialog.tsx@86c813ec:69; apps/studio/components/interfaces/Account/Preferences/ChangeEmailAddress.tsx@86c813ec:55-56; apps/design-system/content/docs/fragments/key-value-field-array.mdx@86c813ec:42-47",
+"value": "no rule",
+"scope": "web-specific",
+"notes": "Counts are from a grep over apps/studio/components at the pin.",
+"status": "confirmed"
+},
+{
+"id": "D1-149",
+"facet": "Forms",
+"element": "Error wording",
+"claim": "forms.mdx has no wording rules. copywriting.mdx: say what went wrong and then how to fix it; be specific about the problem (state the minimum length rather than calling the input invalid); avoid blame or apology. sonner.mdx: keep error text specific and give the next step when it isn't obvious. The page example's schema messages follow four patterns: '<field> is required' (also 'At least one schema is required'); '<field> should be at least N' or 'must be at least N characters'; '<field> should not exceed N'; and 'Must be a valid URL'. They mix should and must. Two messages contradict their own bounds: the duration minimum of 1000 says 'at least 5ms', and its maximum of 10000 says 'not exceed 30ms'.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:64-87; apps/design-system/content/docs/components/sonner.mdx@86c813ec:74; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:59-90",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "The schema also has maximum messages ('Max connections should not exceed 10000', form-patterns-pagelayout.tsx@86c813ec:69; 'Duration should not exceed 30ms', line 87), a fourth pattern the claim missed. Both duration messages contradict their bounds: gte(1000) says 5ms (line 86) and lte(10000) says 30ms (line 87). The gathered claim counted only one."
+},
+{
+"id": "D1-150",
+"facet": "Forms",
+"element": "Submit and Cancel placement and order",
+"claim": "forms.mdx gives no order. The examples:\n- Page form: actions in the CardFooter, right-aligned (justify-end, space-x-2 = 8px). Cancel (default variant, shown only while the form is dirty, resets it) comes first; the primary submit (Save changes, disabled while clean) is on the right.\n- Side panel: a SheetFooter (border-t, px-5, py-3, gap-2) with Cancel (default variant) and then the primary submit (Create, form=formId).\nSheetFooter and DialogFooter stack in reverse on narrow screens, putting the primary on top, and become right-aligned rows from sm.",
+"source": "apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:58,64; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:773-782; apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:787-800; packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec:210-219; packages/ui/src/components/shadcn/ui/dialog.tsx@86c813ec:149-165; packages/ui/src/components/shadcn/ui/card.tsx@86c813ec:56-63",
+"value": "right-aligned; Cancel left, primary right; 8px gap",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-151",
+"facet": "Forms",
+"element": "Button labels",
+"claim": "copywriting.mdx: the primary button's text names the action (create the specific thing rather than a generic submit), and the secondary button is Cancel rather than a go-back wording. Use verbs, be specific about outcomes, and use sentence case for all UI text. The FormItemLayout demos still use a secondary button labelled Submit.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:17-36,231; apps/design-system/registry/default/example/form-item-layout-demo.tsx@86c813ec:48-50",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-152",
+"facet": "Forms",
+"element": "Toast vs inline feedback",
+"claim": "sonner.mdx: use a toast for short-lived, non-blocking feedback, or to confirm an operation after its surface has closed. Never make a toast the only feedback for:\n- field validation: use FormMessage or FieldError beside the field\n- a failed submission that leaves the form visible: show a role=alert message in destructive text near the actions\n- a blocking page state: use Admonition or ErrorDisplay",
+"source": "apps/design-system/content/docs/components/sonner.mdx@86c813ec:61-74",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-153",
+"facet": "Forms",
+"element": "Dirty form dismissal",
+"claim": "modality.mdx: in a dialog or sheet that holds a form, keep every way of closing it: backdrop, Escape, the close icon, the footer Cancel. On a close attempt, close at once if the form is clean; otherwise show a discard confirmation, where Keep editing goes back and Discard changes closes and resets. Send Cancel through the same check. Keep Cancel non-destructive, and call one-click destructive exits Discard or Discard changes.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:80-99",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-154",
+"facet": "Forms",
+"element": "Dialog vs sheet",
+"claim": "modality.mdx: dialogs for short, focused tasks; sheets (side panels, sliding in from the right by default) for longer multi-field forms, editors and settings, organised into a header, sections and a footer.",
+"source": "apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:19,62-68",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-155",
+"facet": "Forms",
+"element": "Label and description wording",
+"claim": "copywriting.mdx: labels describe the field, not the feature (a short noun phrase naming it). Descriptions state constraints, not concepts (a maximum character count, for example). Use the present tense. Tooltips explain why, in one sentence at most.",
+"source": "apps/design-system/content/docs/copywriting.mdx@86c813ec:38-62,108-124",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-156",
+"facet": "Forms",
+"element": "Example captions as usage guidance",
+"claim": "The page-form example gives each of its 18 fields a caption, and these captions are the only statement of when to use most controls:\n- text input: short single-line values\n- password input: masked entry\n- copyable input: read-only values with copy\n- number input: min/max limits\n- input with units: a unit addon\n- textarea: longer content (a second one: longer content with an addon)\n- icon upload: icons, avatars or small images, with a preview\n- file upload: drag-and-drop or select files\n- switch: boolean on/off\n- checkbox: booleans or multiple selections\n- select: one choice from a list\n- multi-select: several choices\n- radio group: one of several options\n- date picker: a calendar popover\n- field array: add/remove lists\n- key/value array: repeated pairs for headers, parameters and config entries\n- action field: buttons or links for navigation or actions",
+"source": "apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:164-757",
+"scope": "platform-agnostic",
+"status": "corrected",
+"evidence": "The page example has 18 FormItemLayouts. The gathered list left out three captions: the second Textarea ('Multi-line text input for longer content with addon', form-patterns-pagelayout.tsx@86c813ec:296-297), Icon upload ('For icons, avatars, or small images with preview', 325-326) and File Upload ('Drag-and-drop or select files for upload', 392-393)."
+},
+{
+"id": "D1-157",
+"facet": "Naming",
+"element": "Size names differ per component",
+"claim": "Size names differ between components:\n- Button, Input, FormItemLayout: SIZE_VARIANTS names (tiny, small, medium, large, xlarge)\n- Switch: small / medium / large\n- Toggle: tiny / sm / default / lg\n- InputGroupButton: tiny / small\n- shadcn Button: default / sm / lg / icon\nDefaults: Button tiny, Input small, MultiSelect small, Switch medium, Toggle default (40px), InputGroupButton tiny, FormItemLayout medium.",
+"source": "packages/ui/src/components/Button/Button.tsx@86c813ec:192; packages/ui/src/components/shadcn/ui/input.tsx@86c813ec:31; packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:183; packages/ui/src/components/shadcn/ui/switch.tsx@86c813ec:13-21; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:18-28; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:122-132; packages/ui/src/components/shadcn/ui/button.tsx@86c813ec:22-27; packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:13,303",
+"scope": "platform-agnostic",
+"status": "confirmed"
+},
+{
+"id": "D1-158",
+"facet": "Naming",
+"element": "Variant names differ",
+"claim": "The destructive and quiet variants go by different names: Button uses danger and text (the docs prefer destructive and ghost and plan to rename them), the shadcn Button uses destructive and ghost, and Toggle uses default and outline.",
+"source": "packages/ui/src/components/Button/Button.tsx@86c813ec:73-87; apps/design-system/content/docs/components/button.mdx@86c813ec:80-98; packages/ui/src/components/shadcn/ui/button.tsx@86c813ec:14-21; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:13-17",
+"scope": "platform-agnostic",
+"status": "confirmed"
+}
+],
+"missed": [
+{
+"id": "D1-M2-001",
+"facet": "FormItemLayout",
+"element": "Which form wrapper Studio uses, and with which layout",
+"claim": "FormItemLayout is the field wrapper Studio uses: 551 JSX uses in 209 files under apps/studio/components, plus 9 direct FormLayout uses in 7 files. Hand-assembled fields are a minority (54 <FormItem> and 39 <FormLabel> tags). Layouts across the 551: horizontal 165; vertical 222 (97 set explicitly, 125 by default); flex-row-reverse 125; flex 29; computed at runtime 10. size stays at the default medium in 532 and is tiny in 19. The shadcn Field family is practically unused there: no FieldSet, FieldGroup, FieldLegend, FieldLabel, FieldContent, FieldTitle, FieldSeparator or FieldError, and a single FieldDescription. The two <Field> tags in the Logs code are a local log-field component. The form-field layouts Studio actually shows are FormItemLayout's four, not Field's orientations.",
+"value": "FormItemLayout 551 uses / 209 files (horizontal 165, vertical 222, flex-row-reverse 125, flex 29); Field family 1 use",
+"source": "apps/studio/components@86c813ec (tag census); apps/studio/components/interfaces/Storage/StorageExplorer/FileExplorerHeader.tsx@86c813ec:40,116; apps/studio/components/interfaces/Settings/Logs/LogsQueryPanel.tsx@86c813ec:349; apps/studio/components/ui/Logs/LogsExplorerHeader.tsx@86c813ec:188",
+"scope": "platform-agnostic",
+"notes": "Counted over the .tsx files in apps/studio/components: tags with grep -rhoE '<Name([ >]|$)', and layout and size by parsing each FormItemLayout opening tag's top-level props (props nested inside braces ignored). Excluding test files gives the same counts.",
+"status": "missed"
+},
+{
+"id": "D1-M2-002",
+"facet": "RadioGroup",
+"element": "Which radio variant Studio uses, and where",
+"claim": "In apps/studio/components RadioGroupStacked is the main radio: 14 groups in 13 files (21 items), mostly inside sheets (create cron job, hook, wrapper, vector table; the connect sheet), each option with a label and an optional description. RadioGroupCard (5 files) serves as option tiles in side panels and sheets: compute size, log drain destination, custom domain, PITR and storage policy operations. RadioGroupLargeItem (3 files) serves the theme picker in account preferences, policy details and the IPv4 add-on panel. The plain RadioGroupItem appears in only 2 files: the AI opt-in level selector and the logs date pickers.",
+"value": "Stacked 14 / Card 5 / LargeItem 3 / Item 2",
+"source": "apps/studio/components/interfaces/Integrations/CronJobs/CreateCronJobSheet/CreateCronJobSheet.tsx@86c813ec:334; apps/studio/components/interfaces/Auth/Hooks/CreateHookSheet.tsx@86c813ec:373; apps/studio/components/interfaces/DiskManagement/fields/ComputeSizeField.tsx@86c813ec:127; apps/studio/components/interfaces/LogDrains/LogDrainDestinationSheetForm.tsx@86c813ec:500; apps/studio/components/interfaces/Settings/Addons/CustomDomainSidePanel.tsx@86c813ec:152; apps/studio/components/interfaces/Settings/Addons/PITRSidePanel.tsx@86c813ec:285; apps/studio/components/interfaces/Storage/StoragePolicies/PolicyEditor/PolicyAllowedOperation.tsx@86c813ec:23; apps/studio/components/interfaces/Account/Preferences/ThemeSettings.tsx@86c813ec:61; apps/studio/components/interfaces/Database/Policies/PolicyEditorPanel/PolicyDetailsV2.tsx@86c813ec:294; apps/studio/components/interfaces/Settings/Addons/IPv4SidePanel.tsx@86c813ec:177; apps/studio/components/interfaces/Organization/GeneralSettings/AIOptInLevelSelector.tsx@86c813ec:111; apps/studio/components/interfaces/Settings/Logs/Logs.DatePickers.tsx@86c813ec:332",
+"scope": "platform-agnostic",
+"notes": "Counts from grep -rhoE '<Name([ >]|$)' over apps/studio/components at the pin.",
+"status": "missed"
+},
+{
+"id": "D1-M2-003",
+"facet": "ToggleGroup",
+"element": "Studio usage: a single-choice segmented switch",
+"claim": "All 9 ToggleGroups in apps/studio/components (6 files) are type='single' segmented switches between views or modes: table or chart, bar or line, linear or log scale, code language, the home page view mode, and role and user impersonation (one with orientation vertical). Sizes: tiny 5, sm 2, unset (default, 40px) 2. Variants: default 5, outline 3, unset 1. The compact 26px and 34px sizes therefore dominate. The standalone Toggle is not used anywhere in apps/studio/components, and Slider has one use, the data-table filter slider.",
+"value": "9 uses, all type=single; tiny 5 / sm 2 / default 2",
+"source": "apps/studio/components/interfaces/Docs/LangSelector.tsx@86c813ec:58-61; apps/studio/components/interfaces/Explorer/QueryEditor/DisplaySettingsButton.tsx@86c813ec:115,144,232; apps/studio/components/interfaces/HomePageActions.tsx@86c813ec:136-138; apps/studio/components/interfaces/RoleImpersonationSelector/index.tsx@86c813ec:55-57; apps/studio/components/interfaces/RoleImpersonationSelector/UserImpersonationSelector.tsx@86c813ec:230,315; apps/studio/components/ui/QueryBlock/BlockViewConfiguration.tsx@86c813ec:52-54; apps/studio/components/ui/DataTable/DataTableFilters/DataTableFilterSlider.tsx@86c813ec:91; packages/ui/src/components/shadcn/ui/toggle.tsx@86c813ec:18-28",
+"scope": "platform-agnostic",
+"notes": "Props read from each ToggleGroup opening tag at the pin.",
+"status": "missed"
+},
+{
+"id": "D1-M2-004",
+"facet": "RadioGroupStacked",
+"element": "Corner radius, padding origin, label offset and stacking",
+"claim": "The outer corners are rounded-lg, which is Tailwind v4's default 0.5rem = 8px; the checkout defines no --radius-lg (theme.css adds only --radius-panel 6px). The row's px-[21px] is the same 21px as theme.css's --spacing-content token, though the class hard-codes it. The label is lifted by mt-[-0.15rem] (-2.4px) so its first line sits level with the 16px indicator. The indicator keeps min-w-4 min-h-4, so it stays 16px when the text wraps. Hovered, focus-visible and checked rows are raised to z-1, so their border-control-hover border is drawn over the 1px border the rows share through -space-y-px.",
+"value": "outer radius 8px; row padding 21px x 12px; label offset -2.4px; indicator 16px",
+"source": "packages/ui/src/components/radio-group-stacked.tsx@86c813ec:16,45,53,61,66,85; packages/config/css/theme.css@86c813ec:372-373",
+"scope": "platform-agnostic",
+"notes": "The 8px radius is Tailwind's default, not a value read from the checkout.",
+"status": "missed"
+},
+{
+"id": "D1-M2-005",
+"facet": "MultiSelect",
+"element": "Dropdown height and upward placement rule",
+"claim": "While the list is open, MultiSelector measures the trigger: space below = viewport height - trigger bottom - 8px; space above = trigger top - 8px. It expects the list to open upward only when space below < 300px and space above > space below. It sets the list's max height to min(300px, the space on that side), falling back to 300px when there is no space. It re-measures on window resize and on any scroll (capture phase) until the list closes. Placement itself is left to the Radix popover (align start, as wide as the trigger). The measurement only caps the list's height, and the list scrolls inside it.",
+"value": "max 300px; 8px viewport margin; opens up only if below < 300 and above > below",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:41-42,109-138,497-512,538-548",
+"scope": "platform-agnostic",
+"notes": "A desktop port can apply the same rule to the screen's working area.",
+"status": "missed"
+},
+{
+"id": "D1-M2-006",
+"facet": "MultiSelect",
+"element": "Built-in strings",
+"claim": "MultiSelect's built-in strings, all hard-coded English:\n- 'No results found' (text-foreground-muted) when the search matches nothing.\n- 'Type to add a value' when a creatable list has no options (p-2 py-1.5, text-xs, text-foreground-lighter). Its font-italic class matches no utility or theme key in the checkout, so the text renders upright.\n- 'Create \"<typed value>\"' as the creatable option.\n- '+N' for badges beyond badgeLimit, or 'N item selected' / 'N items selected' when the limit is below 1.\nThe trigger's label prop doubles as the empty-state placeholder and the inline search placeholder.",
+"value": "No results found; Type to add a value; Create \"...\"; +N; N items selected",
+"source": "packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:354-359,361-370,376,551-570",
+"scope": "platform-agnostic",
+"notes": "Tailwind's italic utility is named italic. No CSS file or theme key in the checkout defines font-italic (grep finds it only at multi-select.tsx:563).",
+"status": "missed"
+},
+{
+"id": "D1-M2-007",
+"facet": "MultiSelect",
+"element": "Chip (badge) look and spacing in the trigger",
+"claim": "The chips are the Badge component (default variant) with MultiSelect's overrides merged in, which leaves: text-[9px], uppercase, tracking-[0.07em], font-medium, leading-none, py-[3px] and px-1.5 (6px), rounded-sm, a 1px border-strong border, text-foreground-light, bg-surface-75 (dark themes: white at 5%), gap-1 (4px). Chosen values therefore show in 9px capitals. The 12px remove X adds ml-1, so 8px separates it from the text. Chips are 4px apart. Above tiny, the chip row is pulled left by -ml-1, so in a small trigger (12px side padding) the first chip starts 8px from the border and the placeholder label (ml-1, leading-5.5 = 22px) starts at 12px. Without badgeLimit='wrap', the chips stay on one line that scrolls sideways (overflow-x-auto, thin scrollbar).",
+"value": "chip text 9px uppercase; padding 3px x 6px; 4px between chips; 8px from text to X",
+"source": "packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec:6-24,33; packages/ui-patterns/src/multi-select/multi-select.tsx@86c813ec:219,276,325-353,361-367",
+"scope": "platform-agnostic",
+"notes": "rounded-sm is Tailwind's default 0.25rem (4px), not overridden in the checkout. The merge relies on cn (tailwind-merge) keeping the later of rounded-full/rounded-sm, px-[5.5px]/px-1.5 and font-normal/font-medium.",
+"status": "missed"
+},
+{
+"id": "D1-M2-008",
+"facet": "InfoTooltip",
+"element": "Placement and width in practice",
+"claim": "Studio has 24 InfoTooltips in 16 files. Each sits right after the text it explains, centred vertically in a flex row: gap-1 (4px) or gap-1.5 (6px) in table cells and headings, or mr-2 (8px) on the text. ui-patterns places it the same way after a Label or panel title with gap-2 (8px), and also shows it as a FormItemLayout afterLabel. Studio's single afterLabel instead holds a hand-built 14px lucide Info icon inside a Tooltip. The tooltip content is usually width-capped: max-w-sm 6 times; w-56 and max-w-64 twice each; max-w-xs, max-w-56, max-w-80, max-w-96, w-60 and max-w-[450px] once each. side is set 11 times (top 3, right 3, bottom 3, left 2). One ui-patterns hint runs to two sentences, against copywriting.mdx's one-sentence limit.",
+"value": "4-8px after the text; max-w-sm (384px) is the most common cap",
+"source": "apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown/UpcomingInvoice.tsx@86c813ec:188-190,308-310,470-472; apps/studio/components/interfaces/Organization/OAuthApps/AuthorizeRequesterDetails.tsx@86c813ec:365-367; apps/studio/components/interfaces/Organization/BillingSettings/BillingCustomerData/BillingCustomerDataForm.tsx@86c813ec:128-131; packages/ui-patterns/src/McpUrlBuilder/components/McpConfigurationOptions.tsx@86c813ec:37-41,50-55; packages/ui-patterns/src/McpUrlBuilder/McpConfigPanel.tsx@86c813ec:108-114; packages/ui-patterns/src/form/FormLayout2.tsx@86c813ec:126-128; apps/design-system/content/docs/copywriting.mdx@86c813ec:119-124",
+"scope": "platform-agnostic",
+"notes": "Counts from parsing the InfoTooltip opening tags in apps/studio/components. max-w-sm resolves to Tailwind's default --container-sm (24rem = 384px), which the checkout does not define.",
+"status": "missed"
+},
+{
+"id": "D1-M2-009",
+"facet": "Forms",
+"element": "The side-panel example skips the dirty-form guard",
+"claim": "The side-panel forms example does not follow the dirty-form rules. The Sheet gets onOpenChange={setOpen} directly, so the backdrop, Escape and the close icon dismiss it without asking. Cancel (variant default) resets the form and closes at once. Cancel is always shown, and Create is never disabled. The page example, by contrast, shows Cancel only while the form is dirty and disables Save while it is clean. modality.mdx asks for a discard confirmation on every close path, Cancel included, and forms.mdx sends dialogs and sheets to that rule. The side-panel example is therefore not a model for dismissal.",
+"value": "no close guard in the side-panel example",
+"source": "apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:151-152,787-800; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:773-782; apps/design-system/content/docs/ui-patterns/modality.mdx@86c813ec:80-99; apps/design-system/content/docs/ui-patterns/forms.mdx@86c813ec:58",
+"scope": "platform-agnostic",
+"notes": "Studio's discard dialog itself is recorded in the overlays group (D2-042).",
+"status": "missed"
+},
+{
+"id": "D1-M2-010",
+"facet": "FormItemLayout",
+"element": "Label type size and line height",
+"claim": "Inside FormItemLayout the label is always text-sm (13px in Studio) with leading-normal (1.5, so a 19.5px line) in text-foreground, whatever the size prop. FormLabel hard-codes text-sm and appends leading-normal after any className, and FormLayout's label classes set no size. The size prop changes only two things: the container's inherited font (text-xs for tiny; text-base, then text-sm from md, for small and medium; text-base for large and xlarge), and the SIZE.text classes on the description, labelOptional, beforeLabel and afterLabel, which the checkout cannot show. Used without react-hook-form, FormLayout renders the plain Label with the same text-sm and leading-normal.",
+"value": "label 13px on a 19.5px line (Studio)",
+"source": "packages/ui/src/components/shadcn/ui/form.tsx@86c813ec:97-111; packages/ui/src/components/shadcn/ui/label.tsx@86c813ec:9-11; packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:31-39,397-412; apps/studio/styles/globals.css@86c813ec:56",
+"scope": "platform-agnostic",
+"notes": "leading-normal = 1.5 is Tailwind v4's default; nothing in the checkout overrides it.",
+"status": "missed"
+},
+{
+"id": "D1-M2-011",
+"facet": "KeyValueFieldArray",
+"element": "Icon size, labels and spacing (both field arrays)",
+"claim": "In both field arrays the icons render at 14px, whatever size they are given. The remove button's Trash (size 12) and the add button's Plus sit in Button's icon container, which forces any svg in a tiny button to 14x14 ([&_svg]:h-[14px] [&_svg]:w-[14px]). SingleValueFieldArray's add button is given no size, so it also takes Button's default, tiny. The page example names the item in both labels ('Add redirect URI' / 'Remove redirect URI'; 'Add header' / 'Remove header') and puts each array in the control column of a flex-row-reverse FormItemLayout. In both arrays the add row sits 12px (space-y-3) below the rows.",
+"value": "icons 14px; 12px between the rows and the add button",
+"source": "packages/ui-patterns/src/form/KeyValueFieldArray/KeyValueFieldArray.tsx@86c813ec:125,167-176,182-196; packages/ui-patterns/src/form/SingleValueFieldArray/SingleValueFieldArray.tsx@86c813ec:75,116,141-150,156-166; packages/ui/src/components/Button/Button.tsx@86c813ec:124-134,192,216-219,258-265; apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:706-746",
+"scope": "platform-agnostic",
+"notes": "A CSS width and height on the svg override the icon's own width and height attributes.",
+"status": "missed"
+},
+{
+"id": "D1-M2-012",
+"facet": "Forms",
+"element": "Page-form rows for booleans and actions",
+"claim": "In the page example (flex-row-reverse) a Switch is itself the control. From md it sits at the right edge of the control column (items-end), with the label and description on the left; below md it sits under them, left-aligned. A group of checkboxes fills the control column as a w-full column with gap-4 (16px), each Checkbox 8px (space-x-2) left of a plain label in text-sm text-foreground-light leading-none; the rows stay left-aligned (justify-start). The action field puts two default-variant buttons in a right-aligned row with gap-2 (8px); the link-out button carries a 14px ExternalLink icon before its label. In the side panel (horizontal) the same Switch sits at the left of the 8/12 control column, with the description under it.",
+"value": "switch flush right from md; checkboxes 16px apart; buttons 8px apart",
+"source": "apps/design-system/registry/default/example/form-patterns-pagelayout.tsx@86c813ec:484-491,499-523,759-770; apps/design-system/registry/default/example/form-patterns-sidepanel.tsx@86c813ec:475-482,490-500; packages/ui-patterns/src/form/Layout/FormLayout.tsx@86c813ec:163-167,247-251,432-456",
+"scope": "platform-agnostic",
+"notes": "md is Tailwind's default 768px viewport breakpoint; theme.css adds only xs (480px).",
+"status": "missed"
+},
+{
+"id": "D1-M2-013",
+"facet": "States",
+"element": "Explaining a disabled control (code practice; the docs are silent)",
+"claim": "Studio explains a disabled action with a tooltip on the button itself. ButtonTooltip wraps Button in a Tooltip and adds pointer-events-auto, which overrides the pointer-events-none that Button's disabled state sets. It has 231 uses in 171 files of apps/studio/components, 131 of which pass disabled. The reasons read like 'You need additional permissions to create buckets' (the phrase 'You need additional permissions' appears 141 times) or a short state ('No failed tables', 'Public schema no longer exposed'). The legacy SidePanel does the same for its confirm button by wrapping it in a span that carries the tooltip (side bottom). No docs page states this as a rule.",
+"value": "231 ButtonTooltip uses, 131 with disabled",
+"source": "apps/studio/components/ui/ButtonTooltip.tsx@86c813ec:4-26; packages/ui/src/components/Button/Button.tsx@86c813ec:107-109,230; packages/ui/src/components/SidePanel/SidePanel.tsx@86c813ec:104-119",
+"scope": "platform-agnostic",
+"notes": "Counts from parsing ButtonTooltip opening tags and from grep at the pin; behaviour not run.",
+"status": "missed"
+},
+{
+"id": "D1-M2-014",
+"facet": "DataInput",
+"element": "End-addon spacing and icon size",
+"claim": "Data Input overrides the end addon to pr-1 (4px) and removes its negative right margin (has-[>button]:mr-0), so the Copy, Reveal or custom action buttons sit 4px from the field's right edge. The input keeps pr-2 (8px) before the addon. The buttons are tiny InputGroupButtons (24px tall) in the default variant. The Copy icon is given size 16 in text-foreground-muted but renders 14px in the tiny button's icon container. The Reveal button has no icon.",
+"value": "buttons 4px from the right edge; icon 14px; button 24px tall",
+"source": "packages/ui-patterns/src/DataInputs/Input.tsx@86c813ec:84-105; packages/ui/src/components/shadcn/ui/input-group.tsx@86c813ec:53,87,110,122-126; packages/ui/src/components/Button/Button.tsx@86c813ec:127,216-219",
+"scope": "platform-agnostic",
+"notes": "Relies on cn (tailwind-merge) letting the className pr-1 and has-[>button]:mr-0 replace the variant's pr-2 and has-[>button]:mr-[-0.4rem].",
+"status": "missed"
+}
+],
+"refuted": [],
+"silent": [
+"forms.mdx: when validation runs (on change, blur or submit)",
+"forms.mdx: how error messages are worded (only copywriting.mdx and sonner.mdx cover this)",
+"forms.mdx: the order and alignment of Cancel and Submit (shown only in examples)",
+"forms.mdx: numeric field or label widths",
+"forms.mdx and every component: required-field markers (none exist; Studio marks optional fields with labelOptional)",
+"a pressed (active) state for any action or input component",
+"error (invalid) styling for Select, Checkbox, Switch, the three radio groups, Slider, Toggle and MultiSelect",
+"an indeterminate Checkbox state",
+"keyboard behaviour for Select, Combobox, Checkbox, Switch, Slider, Toggle and ToggleGroup (only the tabIndex defaults are stated; radio groups and MultiSelect are the exceptions)",
+"when to choose Switch, Checkbox, Toggle, RadioGroup, Select, Combobox or MultiSelect (the docs offer only one-line descriptions and example captions)",
+"docs pages for ButtonGroup and InputGroup (neither has one; ButtonGroup is unused in the checkout)",
+"guidance for the dashed Button variant; the ghost and link guidance is the same sentence repeated",
+"sizing for icon-only buttons (the docs say support is lacking)",
+"per-size height, padding and font for Button, Input and Select (constants.ts is not in the checkout)",
+"Tailwind's default theme values: spacing beyond what the checkout evidences, text-xs, the radius scale, ring widths, breakpoints",
+"placeholder wording, character counters, input masks",
+"density or compact-mode guidance for forms"
+],
+"silent_overturned": [
+"explaining why a control is disabled (for example a tooltip on a disabled button)"
+],
+"open_questions": [
+"What does SIZE_VARIANTS / SIZE_VARIANTS_DEFAULT / SIZE in packages/ui/src/lib/constants.ts (blob 8bfe0329) contain at the pin? It decides the per-size height, padding and font of Button, Input, Select trigger and MultiSelectorInput. Reading it needs a full clone or a one-off blob fetch, which this read-only run did not do. Compare the result with ScrapeX's record (tiny = text-xs px-2.5 py-1 h-[26px]; small = text-base md:text-sm leading-4 px-3 py-2 h-[34px]; heights 26/34/38/42/50).",
+"How tall is a default Input really? The base class is h-10 (40px) and ExpandingTextArea assumes 40px, but the size variant appended after it (small; 34px per ScrapeX) would win through tailwind-merge.",
+"Which text scale should a desktop port follow: Studio's override (text-sm 13px, text-base 15px, normal weight 450) or Tailwind's defaults (14/16px)? The design-system site's own CSS is not in the checkout.",
+"Does Button's font-regular class resolve to any weight? No --font-weight-regular token exists anywhere in the checkout.",
+"Does FormItemLayout really drop the label's htmlFor and break the description's aria-describedby link when it gets no name or id (D1-115)? This is inferred from the code and needs a runtime check.",
+"Tailwind's default theme is not in the checkout, so these stay unconfirmed until checked against the tailwindcss version pinned by the pnpm catalog: text-xs, rounded-xs/sm/lg, ring-2 and ring-offset-2 widths, the md/sm/lg/xl breakpoints, the @md/@xl container widths, and animate-spin.",
+"Which theme should Xadd-in map to: light, dark or classic-dark? Studio imports classic-dark as well, and every colour token above resolves differently per theme."
+],
+"counts": {
+"slice": 79,
+"confirmed": 68,
+"corrected": 11,
+"refuted": 0,
+"missed": 14
+}
+}
