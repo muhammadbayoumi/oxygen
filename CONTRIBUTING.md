@@ -30,6 +30,9 @@ the standard library only, and the tests need pytest.
 | `python -I tools/oxygen.py intent --verify --base origin/main` | CI's check of a pull request | the pull request adds no entry, or two, or its version is not the one main's version and its kind make |
 | `python -I tools/oxygen.py release --dry-run [--notes <file>] [--github-output <file>]` | what a release of this commit would tag | an entry arrived after its version was tagged; the version is below an existing tag |
 | `python -I tools/break_guards.py` | breaks every guard on purpose in a scratch copy and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
+| `python -I tools/oxygen.py upstream-checkout supabase [--path <p>]` | checks Supabase out at the pin `systems/supabase/system.json` records, holding its study paths, into `~/.cache/oxygen/upstream/supabase-<sha12>`, for a design study to search | the pin is not a full SHA; the cache holds another commit, or a fetch that never finished |
+| `python -I tools/oxygen.py read-upstream supabase [--ref <40-hex>] [--check]` | reads the files the system lists, at the pin, into `systems/supabase/upstream/declarations.json`; `--check` writes nothing | the same, and with `--check` a stored reading that differs |
+| `python -I tools/oxygen.py derive supabase [--theme <light\|dark>]` | prints every colour Supabase derives in each theme, with the line it rests on | an expression outside the subset `tools/oxygen/css.py` evaluates; an input neither the theme nor the root declares |
 
 At 0.0.0, `release --dry-run` prints "nothing to tag" and exits 0: no 0.0.z is ever released, and the
 first release is 0.1.0, declared by the last pull request of v0.1 with `--to 0.1.0`.
@@ -47,6 +50,15 @@ number (0.1.0 to 0.2.0), a minor or a patch the last (0.1.0 to 0.1.1). The ledge
 breaking change is still named as one. 1.0.0 is declared by the pull request that adds a second
 product to `consumers/registry.json` (`decisions/0014`). From the contract onwards the kind is also
 computed from the public API's diff, and a lower declared kind is refused.
+
+## Re-pinning an upstream
+
+Only on the owner's word: "The basis moves only by a deliberate re-pin, never by following master"
+(ScrapeX@5922369cacedb284941f0eb829022a13d07cc334:docs/DESIGN-SYSTEM-SOURCES.md:20). Run
+`read-upstream supabase --ref <40-hex>`, then move the commit in `systems/supabase/system.json` and the
+`Commit` line of its `NOTICE.txt`; the goldens and the pull request then show every value that moved.
+Until ScrapeX reads Supabase through Oxygen, the cross-pin test stays red until ScrapeX holds the
+same pin, or until the owner rules the divergence in a `decisions/` file.
 
 ## A pull request's fields
 

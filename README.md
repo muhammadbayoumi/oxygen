@@ -23,12 +23,14 @@ owner merges.
 | `ledger/`, `CHANGELOG.md` | one entry per pull request, the one current version, and the changelog rendered from them |
 | `schemas/oxygen/` | the schema of every Oxygen file, in the subset of JSON Schema draft-07 the standard-library validator implements, and `index.json`, which says which schema governs which files |
 | `consumers/registry.json` | the one file that names products |
+| `systems/supabase/` | Supabase, the first system: its pin, the files read, where its root and themes are declared, its licences as read and the decisions that admitted it (`system.json`); the reading of those files at the pin, every declaration with its line (`upstream/`); and the `NOTICE.txt` that travels with its values |
+| `sources/register.json` | every outside source: where it is, its licence as the source writes it, where and when that was read, and what it governs |
 | `tools/` | `oxygen.py`, the one command line, and `break_guards.py`, which breaks every guard on purpose |
-| `tests/` | the guards, each with a floor so that an empty walk cannot pass |
+| `tests/` | the guards, each with a floor so that an empty walk cannot pass; the goldens, the design reference's verified hexes, each naming the line it rests on |
 
-Still to come for v0.1.0, in this order: Supabase at its pin (`systems/supabase/`), then the
-contract, the registers and the packs (`contract/`, `sources/`, `dist/packs/`), then the C# output
-and the bootstrap every product carries (`dist/csharp/`, `dist/tools/`). The plan is
+Still to come for v0.1.0, in this order: the contract, the registers and the packs (`contract/`,
+`dist/packs/`), then the C# output and the bootstrap every product carries (`dist/csharp/`,
+`dist/tools/`). The plan is
 `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by the owner on 2026-12-01 (`decisions/0006` to
 `decisions/0016`).
 

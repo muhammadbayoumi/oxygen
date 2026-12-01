@@ -1,0 +1,801 @@
+{
+ "_generated": "by `python -I tools/oxygen.py read-upstream supabase`; never edit by hand",
+ "system": "supabase",
+ "repository": "https://github.com/supabase/supabase.git",
+ "commit": "86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94",
+ "files": [
+  {
+   "path": "packages/ui/build/css/source/semantic.css",
+   "sha256": "f71c5bd51b93a701e0eeeb9665737641e54f3b67bd268bc59d6820e74b2e30dc",
+   "blocks": [
+    {
+     "selector": ":root",
+     "declarations": [
+      {
+       "name": "--hue",
+       "value": "159",
+       "line": 20
+      },
+      {
+       "name": "--surface-hue",
+       "value": "var(--hue)",
+       "line": 21
+      },
+      {
+       "name": "--primary-hue",
+       "value": "var(--hue)",
+       "line": 22
+      },
+      {
+       "name": "--chroma",
+       "value": "0.016",
+       "line": 24
+      },
+      {
+       "name": "--surface",
+       "value": "0.17",
+       "line": 25
+      },
+      {
+       "name": "--foreground-lightness",
+       "value": "0.95",
+       "line": 27
+      },
+      {
+       "name": "--muted-foreground-level",
+       "value": "0.8",
+       "line": 30
+      },
+      {
+       "name": "--tertiary-foreground-level",
+       "value": "0.65",
+       "line": 31
+      },
+      {
+       "name": "--contrast",
+       "value": "0.5",
+       "line": 46
+      },
+      {
+       "name": "--contrast-delta",
+       "value": "calc((var(--contrast) - 0.5) / 0.5)",
+       "line": 47
+      },
+      {
+       "name": "--contrast-up",
+       "value": "max(0, var(--contrast-delta))",
+       "line": 49
+      },
+      {
+       "name": "--contrast-down",
+       "value": "max(0, calc(var(--contrast-delta) * -1))",
+       "line": 50
+      },
+      {
+       "name": "--contrast-text-floor",
+       "value": "0.9",
+       "line": 51
+      },
+      {
+       "name": "--contrast-border-floor",
+       "value": "0.05",
+       "line": 52
+      },
+      {
+       "name": "--contrast-text",
+       "value": "calc(1 - (1 - var(--contrast-text-floor)) * var(--contrast-down))",
+       "line": 53
+      },
+      {
+       "name": "--contrast-border-linear",
+       "value": "calc( var(--contrast-border-floor) + (1 - var(--contrast-border-floor)) * var(--contrast) )",
+       "line": 54
+      },
+      {
+       "name": "--contrast-border",
+       "value": "calc(var(--contrast-border-linear) * var(--contrast-border-linear))",
+       "line": 57
+      },
+      {
+       "name": "--elevation-1",
+       "value": "1",
+       "line": 70
+      },
+      {
+       "name": "--elevation-2",
+       "value": "1.5",
+       "line": 71
+      },
+      {
+       "name": "--elevation-3",
+       "value": "2",
+       "line": 72
+      },
+      {
+       "name": "--elevation-4",
+       "value": "3",
+       "line": 73
+      },
+      {
+       "name": "--tone-span",
+       "value": "calc(var(--foreground-lightness) - var(--surface))",
+       "line": 75
+      },
+      {
+       "name": "--elevation-step",
+       "value": "calc(var(--tone-span) * 0.04)",
+       "line": 76
+      },
+      {
+       "name": "--surface-overlay-unit",
+       "value": "calc( var(--elevation-step) / max(var(--tone-span), calc(var(--tone-span) * -1)) )",
+       "line": 86
+      },
+      {
+       "name": "--muted-alpha",
+       "value": "calc(var(--surface-overlay-unit) * var(--elevation-1))",
+       "line": 89
+      },
+      {
+       "name": "--accent-alpha",
+       "value": "calc(var(--surface-overlay-unit) * var(--elevation-2))",
+       "line": 90
+      },
+      {
+       "name": "--tertiary-alpha",
+       "value": "calc(var(--surface-overlay-unit) * var(--elevation-3))",
+       "line": 91
+      },
+      {
+       "name": "--brand-hue-reference",
+       "value": "159",
+       "line": 107
+      },
+      {
+       "name": "--status-hue-pull",
+       "value": "0.15",
+       "line": 108
+      },
+      {
+       "name": "--warning-hue",
+       "value": "clamp( 65, calc(75 + (var(--primary-hue) - var(--brand-hue-reference)) * var(--status-hue-pull)), 95 )",
+       "line": 109
+      },
+      {
+       "name": "--destructive-hue",
+       "value": "clamp( 12, calc(25 + (var(--primary-hue) - var(--brand-hue-reference)) * var(--status-hue-pull)), 42 )",
+       "line": 114
+      },
+      {
+       "name": "--info-hue",
+       "value": "clamp( 272, calc(288 + (var(--primary-hue) - var(--brand-hue-reference)) * var(--status-hue-pull)), 302 )",
+       "line": 119
+      },
+      {
+       "name": "--expressive-chroma",
+       "value": "0.14",
+       "line": 139
+      },
+      {
+       "name": "--warning-lightness",
+       "value": "0.8",
+       "line": 140
+      },
+      {
+       "name": "--destructive-lightness",
+       "value": "0.75",
+       "line": 141
+      },
+      {
+       "name": "--info-lightness",
+       "value": "0.7",
+       "line": 142
+      },
+      {
+       "name": "--background",
+       "value": "oklch(var(--surface) calc(var(--chroma) * 0.5) var(--surface-hue))",
+       "line": 145
+      },
+      {
+       "name": "--foreground-chroma",
+       "value": "calc(var(--chroma) * 0.55)",
+       "line": 146
+      },
+      {
+       "name": "--foreground",
+       "value": "oklch( calc(var(--surface) + var(--tone-span) * var(--contrast-text)) var(--foreground-chroma) var(--surface-hue) )",
+       "line": 147
+      },
+      {
+       "name": "--foreground-contrast",
+       "value": "oklch(var(--surface) calc(var(--chroma) * 0.55) var(--surface-hue))",
+       "line": 154
+      },
+      {
+       "name": "--card",
+       "value": "oklch(from var(--background) calc(l + var(--elevation-step) * var(--elevation-1)) c h)",
+       "line": 156
+      },
+      {
+       "name": "--card-foreground",
+       "value": "var(--foreground)",
+       "line": 157
+      },
+      {
+       "name": "--popover",
+       "value": "oklch(from var(--background) calc(l + var(--elevation-step) * var(--elevation-2)) c h)",
+       "line": 158
+      },
+      {
+       "name": "--popover-foreground",
+       "value": "var(--foreground)",
+       "line": 159
+      },
+      {
+       "name": "--primary",
+       "value": "oklch(0.76 0.15 var(--primary-hue))",
+       "line": 167
+      },
+      {
+       "name": "--primary-foreground",
+       "value": "oklch( min(var(--surface), var(--foreground-lightness)) calc(var(--chroma) * 0.45) var(--primary-hue) )",
+       "line": 168
+      },
+      {
+       "name": "--secondary",
+       "value": "oklch( from var(--background) calc(l + var(--elevation-step) * var(--elevation-3)) c h )",
+       "line": 172
+      },
+      {
+       "name": "--secondary-foreground",
+       "value": "var(--foreground)",
+       "line": 175
+      },
+      {
+       "name": "--tertiary",
+       "value": "oklch(from var(--foreground) l c h / var(--tertiary-alpha))",
+       "line": 176
+      },
+      {
+       "name": "--tertiary-foreground-mix",
+       "value": "calc( var(--tertiary-foreground-level) + (1 - var(--tertiary-foreground-level)) * var(--contrast-up) - var(--tertiary-foreground-level) * 0.5 * var(--contrast-down) )",
+       "line": 177
+      },
+      {
+       "name": "--tertiary-foreground",
+       "value": "oklch( calc(var(--surface) + var(--tone-span) * var(--tertiary-foreground-mix)) var(--foreground-chroma) var(--surface-hue) )",
+       "line": 181
+      },
+      {
+       "name": "--muted",
+       "value": "oklch(from var(--foreground) l c h / var(--muted-alpha))",
+       "line": 185
+      },
+      {
+       "name": "--muted-foreground-mix",
+       "value": "calc( var(--muted-foreground-level) + (1 - var(--muted-foreground-level)) * var(--contrast-up) - var(--muted-foreground-level) * 0.5 * var(--contrast-down) )",
+       "line": 186
+      },
+      {
+       "name": "--muted-foreground",
+       "value": "oklch( calc(var(--surface) + var(--tone-span) * var(--muted-foreground-mix)) var(--foreground-chroma) var(--surface-hue) )",
+       "line": 190
+      },
+      {
+       "name": "--accent",
+       "value": "oklch(from var(--foreground) l c h / var(--accent-alpha))",
+       "line": 194
+      },
+      {
+       "name": "--accent-foreground",
+       "value": "var(--foreground)",
+       "line": 195
+      },
+      {
+       "name": "--field-alpha",
+       "value": "0.015",
+       "line": 218
+      },
+      {
+       "name": "--field",
+       "value": "oklch(0 0 0 / var(--field-alpha))",
+       "line": 219
+      },
+      {
+       "name": "--control-raised",
+       "value": "oklch(1 0 0 / calc(var(--muted-alpha) * 0.65))",
+       "line": 220
+      },
+      {
+       "name": "--control",
+       "value": "var(--control-raised)",
+       "line": 221
+      },
+      {
+       "name": "--warning",
+       "value": "oklch(var(--warning-lightness) var(--expressive-chroma) var(--warning-hue))",
+       "line": 223
+      },
+      {
+       "name": "--destructive",
+       "value": "oklch( var(--destructive-lightness) var(--expressive-chroma) var(--destructive-hue) )",
+       "line": 224
+      },
+      {
+       "name": "--warning-foreground",
+       "value": "oklch( from var(--warning) clamp(0.12, calc((0.62 - l) * 100), 0.99) calc(c * 0.08) h )",
+       "line": 235
+      },
+      {
+       "name": "--destructive-foreground",
+       "value": "oklch( from var(--destructive) clamp(0.12, calc((0.62 - l) * 100), 0.99) calc(c * 0.08) h )",
+       "line": 238
+      },
+      {
+       "name": "--info",
+       "value": "oklch(var(--info-lightness) var(--expressive-chroma) var(--info-hue))",
+       "line": 241
+      },
+      {
+       "name": "--info-foreground",
+       "value": "oklch( from var(--info) clamp(0.12, calc((0.62 - l) * 100), 0.99) calc(c * 0.08) h )",
+       "line": 242
+      },
+      {
+       "name": "--border-destructive",
+       "value": "oklch(from var(--destructive) l c h / 30%)",
+       "line": 247
+      },
+      {
+       "name": "--border-warning",
+       "value": "oklch(from var(--warning) l c h / 30%)",
+       "line": 248
+      },
+      {
+       "name": "--border-info",
+       "value": "oklch(from var(--info) l c h / 30%)",
+       "line": 249
+      },
+      {
+       "name": "--border-brand",
+       "value": "oklch(from var(--primary) l c h / 30%)",
+       "line": 250
+      },
+      {
+       "name": "--border",
+       "value": "oklch( from var(--foreground) l calc(c * 0.54) h / calc(2% + 20% * var(--contrast-border)) )",
+       "line": 252
+      },
+      {
+       "name": "--input",
+       "value": "oklch( from var(--foreground) l calc(c * 0.5) h / calc(3% + 38% * var(--contrast-border)) )",
+       "line": 255
+      },
+      {
+       "name": "--border-control-hover",
+       "value": "oklch( from var(--foreground) l calc(c * 0.5) h / calc(12% + 58% * var(--contrast-border)) )",
+       "line": 263
+      },
+      {
+       "name": "--ring",
+       "value": "oklch(from var(--primary) l c h / 55%)",
+       "line": 266
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "packages/ui/build/css/themes/light.css",
+   "sha256": "df06d9db36b7356ee9db176674c54b8e545bd899b42f148f9e26ea61bdb62821",
+   "blocks": [
+    {
+     "selector": "[data-theme='light'], .light",
+     "declarations": [
+      {
+       "name": "--helpers-os-appearance",
+       "value": "Light",
+       "line": 3
+      },
+      {
+       "name": "--hue",
+       "value": "159",
+       "line": 4
+      },
+      {
+       "name": "--surface-hue",
+       "value": "34",
+       "line": 5
+      },
+      {
+       "name": "--chroma",
+       "value": "0",
+       "line": 6
+      },
+      {
+       "name": "--surface",
+       "value": "0.995",
+       "line": 13
+      },
+      {
+       "name": "--elevation-step",
+       "value": "0.024",
+       "line": 14
+      },
+      {
+       "name": "--contrast",
+       "value": "0.53",
+       "line": 15
+      },
+      {
+       "name": "--foreground-lightness",
+       "value": "0.1",
+       "line": 16
+      },
+      {
+       "name": "--muted-foreground-level",
+       "value": "0.65",
+       "line": 17
+      },
+      {
+       "name": "--tertiary-foreground-level",
+       "value": "0.5",
+       "line": 18
+      },
+      {
+       "name": "--warning-lightness",
+       "value": "0.68",
+       "line": 24
+      },
+      {
+       "name": "--destructive-lightness",
+       "value": "0.52",
+       "line": 25
+      },
+      {
+       "name": "--info-lightness",
+       "value": "0.54",
+       "line": 26
+      },
+      {
+       "name": "--code-block-5",
+       "value": "14deg 80.4% 58%",
+       "line": 28
+      },
+      {
+       "name": "--code-block-4",
+       "value": "276.3deg 60% 52.9%",
+       "line": 29
+      },
+      {
+       "name": "--code-block-3",
+       "value": "83.8deg 61.6% 48%",
+       "line": 30
+      },
+      {
+       "name": "--code-block-2",
+       "value": "33.1deg 80% 52.9%",
+       "line": 31
+      },
+      {
+       "name": "--code-block-1",
+       "value": "170.6deg 43.2% 51%",
+       "line": 32
+      },
+      {
+       "name": "--code-token-string",
+       "value": "#c46a0a",
+       "line": 34
+      },
+      {
+       "name": "--code-token-string-expression",
+       "value": "#c46a0a",
+       "line": 35
+      },
+      {
+       "name": "--secondary-default",
+       "value": "247.8deg 100% 70%",
+       "line": 38
+      },
+      {
+       "name": "--secondary-400",
+       "value": "248.3deg 54.5% 25.9%",
+       "line": 39
+      },
+      {
+       "name": "--secondary-200",
+       "value": "248deg 53.6% 11%",
+       "line": 40
+      },
+      {
+       "name": "--brand-link",
+       "value": "153.4deg 86.5% 27.8%",
+       "line": 41
+      },
+      {
+       "name": "--brand-default",
+       "value": "152.9deg 60% 52.9%",
+       "line": 42
+      },
+      {
+       "name": "--brand-600",
+       "value": "156.5deg 86.5% 26.1%",
+       "line": 43
+      },
+      {
+       "name": "--brand-500",
+       "value": "155.3deg 78.4% 40%",
+       "line": 44
+      },
+      {
+       "name": "--brand-400",
+       "value": "151.3deg 66.9% 66.9%",
+       "line": 45
+      },
+      {
+       "name": "--brand-300",
+       "value": "147.5deg 72% 80.4%",
+       "line": 46
+      },
+      {
+       "name": "--brand-200",
+       "value": "147.6deg 72.5% 90%",
+       "line": 47
+      },
+      {
+       "name": "--warning-600",
+       "value": "30.3deg 80.3% 47.8%",
+       "line": 49
+      },
+      {
+       "name": "--warning-500",
+       "value": "36.3deg 85.7% 67.1%",
+       "line": 50
+      },
+      {
+       "name": "--warning-400",
+       "value": "41.9deg 100% 81.8%",
+       "line": 51
+      },
+      {
+       "name": "--warning-300",
+       "value": "44.3deg 100% 91.8%",
+       "line": 52
+      },
+      {
+       "name": "--warning-200",
+       "value": "40deg 81.8% 97.8%",
+       "line": 53
+      },
+      {
+       "name": "--destructive-default",
+       "value": "10.2deg 77.9% 53.9%",
+       "line": 54
+      },
+      {
+       "name": "--destructive-600",
+       "value": "9.9deg 82% 43.5%",
+       "line": 55
+      },
+      {
+       "name": "--destructive-500",
+       "value": "10.4deg 77.1% 79.4%",
+       "line": 56
+      },
+      {
+       "name": "--destructive-400",
+       "value": "7.1deg 91.3% 91%",
+       "line": 57
+      },
+      {
+       "name": "--destructive-300",
+       "value": "7.1deg 100% 96.7%",
+       "line": 58
+      },
+      {
+       "name": "--destructive-200",
+       "value": "0deg 100% 99.4%",
+       "line": 59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "packages/ui/build/css/themes/dark.css",
+   "sha256": "9b8193daa096766f1021b154cf3e0222322e1ed2cccc348079de5023e8c4f628",
+   "blocks": [
+    {
+     "selector": "[data-theme='dark'], .dark",
+     "declarations": [
+      {
+       "name": "--helpers-os-appearance",
+       "value": "Dark",
+       "line": 3
+      },
+      {
+       "name": "--hue",
+       "value": "159",
+       "line": 4
+      },
+      {
+       "name": "--chroma",
+       "value": "0.005",
+       "line": 5
+      },
+      {
+       "name": "--surface",
+       "value": "0.19",
+       "line": 6
+      },
+      {
+       "name": "--elevation-step",
+       "value": "0.025",
+       "line": 7
+      },
+      {
+       "name": "--contrast",
+       "value": "0.5",
+       "line": 8
+      },
+      {
+       "name": "--foreground-lightness",
+       "value": "0.95",
+       "line": 9
+      },
+      {
+       "name": "--muted-foreground-level",
+       "value": "0.8",
+       "line": 10
+      },
+      {
+       "name": "--tertiary-foreground-level",
+       "value": "0.65",
+       "line": 11
+      },
+      {
+       "name": "--field-alpha",
+       "value": "0.12",
+       "line": 13
+      },
+      {
+       "name": "--code-block-5",
+       "value": "13.8deg 89.7% 69.6%",
+       "line": 15
+      },
+      {
+       "name": "--code-block-4",
+       "value": "276.1deg 67.7% 74.5%",
+       "line": 16
+      },
+      {
+       "name": "--code-block-3",
+       "value": "83.8deg 61.7% 63.1%",
+       "line": 17
+      },
+      {
+       "name": "--code-block-2",
+       "value": "33.2deg 90.3% 75.7%",
+       "line": 18
+      },
+      {
+       "name": "--code-block-1",
+       "value": "170.8deg 43.1% 61.4%",
+       "line": 19
+      },
+      {
+       "name": "--secondary-default",
+       "value": "247.8deg 100% 70%",
+       "line": 22
+      },
+      {
+       "name": "--secondary-400",
+       "value": "248.3deg 54.5% 25.9%",
+       "line": 23
+      },
+      {
+       "name": "--secondary-200",
+       "value": "248deg 53.6% 11%",
+       "line": 24
+      },
+      {
+       "name": "--brand-link",
+       "value": "155deg 100% 38.6%",
+       "line": 25
+      },
+      {
+       "name": "--brand-default",
+       "value": "153.1deg 60.2% 52.7%",
+       "line": 26
+      },
+      {
+       "name": "--brand-600",
+       "value": "154.9deg 59.5% 70%",
+       "line": 27
+      },
+      {
+       "name": "--brand-500",
+       "value": "154.9deg 100% 19.2%",
+       "line": 28
+      },
+      {
+       "name": "--brand-400",
+       "value": "155.5deg 100% 9.6%",
+       "line": 29
+      },
+      {
+       "name": "--brand-300",
+       "value": "155.1deg 100% 8%",
+       "line": 30
+      },
+      {
+       "name": "--brand-200",
+       "value": "162deg 100% 2%",
+       "line": 31
+      },
+      {
+       "name": "--warning-default",
+       "value": "38.9deg 100% 42.9%",
+       "line": 32
+      },
+      {
+       "name": "--warning-600",
+       "value": "38.9deg 100% 42.9%",
+       "line": 33
+      },
+      {
+       "name": "--warning-500",
+       "value": "34.8deg 90.9% 21.6%",
+       "line": 34
+      },
+      {
+       "name": "--warning-400",
+       "value": "33.2deg 100% 14.5%",
+       "line": 35
+      },
+      {
+       "name": "--warning-300",
+       "value": "32.3deg 100% 10.2%",
+       "line": 36
+      },
+      {
+       "name": "--warning-200",
+       "value": "36.6deg 100% 8%",
+       "line": 37
+      },
+      {
+       "name": "--destructive-default",
+       "value": "10.2deg 77.9% 53.9%",
+       "line": 38
+      },
+      {
+       "name": "--destructive-600",
+       "value": "9.7deg 85.2% 62.9%",
+       "line": 39
+      },
+      {
+       "name": "--destructive-500",
+       "value": "7.9deg 71.6% 29%",
+       "line": 40
+      },
+      {
+       "name": "--destructive-400",
+       "value": "6.7deg 60% 20.6%",
+       "line": 41
+      },
+      {
+       "name": "--destructive-300",
+       "value": "7.5deg 51.3% 15.3%",
+       "line": 42
+      },
+      {
+       "name": "--destructive-200",
+       "value": "10.9deg 23.4% 9.2%",
+       "line": 43
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

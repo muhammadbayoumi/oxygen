@@ -1,0 +1,59 @@
+{
+  "id": "supabase",
+  "label_key": "system.supabase",
+  "status": "admitted",
+  "admitted_by": [
+    "0001-founding-direction",
+    "0006-switching-between-systems"
+  ],
+  "upstream": {
+    "repository": "https://github.com/supabase/supabase.git",
+    "commit": "86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94"
+  },
+  "reads": [
+    "packages/ui/build/css/source/semantic.css",
+    "packages/ui/build/css/themes/light.css",
+    "packages/ui/build/css/themes/dark.css"
+  ],
+  "derive": {
+    "root": {
+      "file": "packages/ui/build/css/source/semantic.css",
+      "selector": ":root"
+    },
+    "themes": {
+      "light": {
+        "file": "packages/ui/build/css/themes/light.css",
+        "selector": "[data-theme='light'], .light"
+      },
+      "dark": {
+        "file": "packages/ui/build/css/themes/dark.css",
+        "selector": "[data-theme='dark'], .dark"
+      }
+    }
+  },
+  "licences": [
+    {
+      "licence": "Apache-2.0",
+      "governs": "the repository as a whole",
+      "read_at": "LICENSE:189 (\"Copyright 2024 Supabase\") and package.json:6, at the commit"
+    },
+    {
+      "licence": "MIT",
+      "governs": "packages/ui and packages/config, which hold every file read",
+      "read_at": "packages/ui/package.json:6 and packages/config/package.json:5, at the commit; neither ships licence text"
+    }
+  ],
+  "trademark_words": [
+    "Supabase"
+  ],
+  "study_paths": [
+    "apps/design-system/content/docs",
+    "apps/design-system/registry",
+    "packages/ui/src/components",
+    "packages/ui/build/css",
+    "packages/ui-patterns/src",
+    "packages/config",
+    "apps/studio/components",
+    "apps/studio/styles"
+  ]
+}

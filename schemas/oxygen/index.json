@@ -20,6 +20,18 @@
     {
       "pattern": "schemas/oxygen/index.json",
       "schema": "schema-index.schema.json"
+    },
+    {
+      "pattern": "sources/register.json",
+      "schema": "sources-register.schema.json"
+    },
+    {
+      "pattern": "systems/*/system.json",
+      "schema": "system.schema.json"
+    },
+    {
+      "pattern": "systems/*/upstream/declarations.json",
+      "schema": "upstream-declarations.schema.json"
     }
   ]
 }

@@ -31,6 +31,13 @@ def test_lightness_above_one_clamps_to_white():
     assert color.oklch(1.019, 0, 34).hex == "#ffffff"
 
 
+def test_lightness_is_clamped_before_the_conversion_not_clipped_after():
+    """CSS clamps L itself. Clipping the channels afterwards gives another colour whenever the
+    colour has chroma, so the white of B-012, which has none, cannot tell the two apart; this
+    one can: oklch(1.05 0.1 150) is oklch(1 0.1 150), #cfffdc, never #dfffec."""
+    assert color.oklch(1.05, 0.1, 150).hex == color.oklch(1.0, 0.1, 150).hex == "#cfffdc"
+
+
 def test_an_ink_slightly_outside_srgb_is_clipped():
     """B-028: light --destructive-foreground is oklch(0.99 0.0112 25), outside sRGB."""
     assert color.oklch(0.99, 0.0112, 25).hex == "#fff9f8"
