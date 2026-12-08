@@ -136,7 +136,7 @@ ROLES = [
      "The page's content. A second action beside the main one: the page's other actions wait in its title menu (G1).",
      "Write schedule is the main action; Export DXF joins the title menu when it comes.",
      "Claude's top row (issuecomment-7491745282, -7493599090, -7491561757). StationX's design put the title and a row of actions in a header under it (design-shell 5.4); here they move up into A2.",
-     True),
+     OK),
     ("B", "Sidebar", "القائمة الجانبية",
      "Where I can go", "إلى أين أذهب",
      "B1a: entries for the whole product that are not pages, such as New and Search. "
@@ -145,14 +145,14 @@ ROLES = [
      "A page's content or actions. Settings, which open from the account menu.",
      "A group named RebarX, holding Piles and its pages; the other elements join it later.",
      "Claude's sidebar (issuecomment-7491745282, -7492255666). StationX's design: sections in groups, with counts from the checks (design-shell 5.3).",
-     True),
+     OK),
     ("C", "Main area", "المنطقة الرئيسية",
      "What I am working on, one page at a time", "ما أعمل عليه، صفحة واحدة في كل مرة",
      "The open page: its tables, fields and check results; its banners, such as a read-only file or Excel busy; its empty and loading states; and under it, the status line (E).",
      "Navigation. A second page beside the first: a view that helps goes in a side-pane tab (D).",
      "Six input tables: Settings, PileTypes, LongitudinalZones, SpiralZones, RingZones and Piles, each column's unit in its header.",
      "Claude's main area holds the conversation. StationX's design: the centre body and its blocks, such as the table editor (design-shell 5.4).",
-     True),
+     OK),
     ("D", "Side pane", "اللوحة الجانبية",
      "What helps with this page, one tab each", "ما يساعدني في هذه الصفحة، كل عرض في تبويب",
      "Tabs a product supplies, each a view beside the page; the open tab's title and own buttons (D2), and its content (D3). "
@@ -160,7 +160,7 @@ ROLES = [
      "The page's own editing, which stays in C. Background work, which goes to D5.",
      "Issues, the list of findings, where a click selects the cell an issue points to; Details; Help. Drawing waits, inactive, until it is decided.",
      "Claude's side pane (issuecomment-7492881276). StationX's design: tabs, each section naming its tab (design-shell 5.5).",
-     True),
+     OK),
     ("D5", "Activity panel", "لوحة النشاط",
      "What is running, and what it made", "ما الذي يعمل الآن، وما الذي أنتجه",
      "Background work and its results: a calculation, a write to Excel, an export, each with its progress, Cancel, and what it produced. "
@@ -168,7 +168,7 @@ ROLES = [
      "A view of the page's data: Details stays a side-pane tab.",
      "Writing the bar schedule: its progress, then the sheet it wrote.",
      "Claude's Activity panel (issuecomment-7492881276). StationX's design gave progress with Cancel to the status bar (design-shell 5.6); here its detail moves to D5, and the line keeps a few words.",
-     True),
+     OK),
     ("E", "Status line", "سطر الحالة",
      "Whether all is well, in one line under the page", "هل كل شيء على ما يرام، في سطر واحد تحت الصفحة",
      "E1: Ready, Loading, the last action's result, a few words on what is running, Waiting for Excel with Retry. "
@@ -176,14 +176,14 @@ ROLES = [
      "A long message, which goes in a banner in C or in D5.",
      "Ready, or a write's result in a few words; the count of issues.",
      "Claude's line under its message box (issuecomment-7493876517, approved). StationX's status bar items (design-shell 5.6) fold into E1, E2 and D5.",
-     True),
+     OK),
     ("F", "Settings window", "نافذة الإعدادات",
      "How I want the app, apart from any project", "كيف أريد التطبيق، بعيدًا عن أي مشروع",
      "Appearance (the look, theme, fonts, density, motion and contrast), Accessibility, Language and Window, fixed; a product's own sections, per product.",
      "A project's data, or a page's own options, which stay on the page.",
      "Nothing of its own.",
      "Claude's Settings (issuecomment-7490619724, -7493599090).",
-     True),
+     OK),
     ("G", "Menus and dialogs", "القوائم والنوافذ المنبثقة",
      "More, when asked", "المزيد عند الطلب",
      "A page's or tab's actions beyond its main one (G1); a confirmation before what cannot be undone (G2); a button's name and shortcut (G3); "
@@ -191,7 +191,7 @@ ROLES = [
      "Anything I need to see while I work, which stays in C or E.",
      "Export DXF, later, in the title menu.",
      "Claude's menus (issuecomment-7492255666, -7492881276, -7493599090).",
-     True),
+     OK),
 ]
 ROLE = {r[0]: r for r in ROLES}
 
@@ -573,7 +573,7 @@ for code, name, ar, en, arl, holds, never, ex, rests, st in ROLES:
         f'<td>{fmt(holds)}<br><span class="mute2">In RebarX\'s first version:</span> {fmt(ex)}</td>'
         f'<td>{fmt(never)}</td><td class="src">{fmt(rests)}</td></tr>')
 
-decision_notes = "".join(f'<p class="note"><em class="prop">proposed</em> <b>{e(t)}</b> {fmt(x)}</p>' for t, x in DECISIONS)
+decision_notes = "".join(f'<p class="note"><em class="apr">approved</em> <b>{e(t)}</b> {fmt(x)}</p>' for t, x in DECISIONS)
 
 compare_band = ""
 if COMPARE:
@@ -742,13 +742,13 @@ td.src{{font-size:13px;color:var(--mute)}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
 <header class="band">
 <h1>mbi-window in {n_grp} parts and {n_sub} pieces, each with a code to point at</h1>
-<p class="lead">First, the role of each part, which you asked to agree on: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
+<p class="lead">First, the role of each part, which you approved on 2026-12-08: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
 <p class="mute">Not to scale. The sizes will follow Claude's window as measured (the title bar is 44 high). Dashed circles stand for each product's own icons. Point at a piece, or at a row of a table, to light up both. The window sketch is about 1,250 wide: in a narrow pane, scroll it sideways.</p>
 {legend}
 </header>
 <section class="band" id="roles" style="padding-top:0">
 <h2>The role of each part</h2>
-<p class="mute">You asked to agree on how the window divides what it shows: what each part is for. Every role is <em class="prop">proposed</em>, waiting for your yes or no. RebarX's first version, as drafted on Xadd-in#231, is the example throughout.</p>
+<p class="mute">You asked to agree on how the window divides what it shows: what each part is for. You approved every role and the six changes on 2026-12-08, so each reads <em class="apr">approved</em>; as you said, any of them can change later. RebarX's first version, as drafted on Xadd-in#231, is the example throughout.</p>
 <div class="scroll">{roles_map}</div>
 <h2 style="margin-top:22px">When the Activity panel is open</h2>
 <div class="scroll">{roles_activity}</div>
