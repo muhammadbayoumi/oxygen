@@ -125,6 +125,186 @@ BUTTONS = [
     ("F3", "Row controls: button, switch, list, text box", "chevron-down", FIX, ON, False, "As in Claude. Its switch is 36 by 20 and blue (#257DE0) when on, the blue of the Activity panel's meter. You chose this blue for Clay's switches and meters; its dark-theme value is not measured yet."),
 ]
 
+# The role of each part, asked for on 2026-12-08: (code, name, Arabic name, role, Arabic role,
+# what goes in it, what never goes in it, RebarX's first version, what it rests on, review state)
+ROLES = [
+    ("A", "Title bar", "شريط العنوان",
+     "Getting around, this page, and the window", "التنقل، وهذه الصفحة، والنافذة",
+     "A1: the app menu, the sidebar toggle, back and forward through the pages visited, and the mode switch. "
+     "A2: the open page's title, whose {cd} opens the page's other actions (G1); one main action; Share; the Activity panel toggle. "
+     "A3: minimize, maximize, close.",
+     "The page's content. A second action beside the main one: the page's other actions wait in its title menu (G1).",
+     "Write schedule is the main action; Export DXF joins the title menu when it comes.",
+     "Claude's top row (issuecomment-7491745282, -7493599090, -7491561757). StationX's design put the title and a row of actions in a header under it (design-shell 5.4); here they move up into A2.",
+     True),
+    ("B", "Sidebar", "القائمة الجانبية",
+     "Where I can go", "إلى أين أذهب",
+     "B1a: entries for the whole product that are not pages, such as New and Search. "
+     "B1b: a group for each module, holding its pages, and a group for the tools; a page's row may show its count of errors. "
+     "B2: who is signed in, and the account menu (G4).",
+     "A page's content or actions. Settings, which open from the account menu.",
+     "A group named RebarX, holding Piles and its pages; the other elements join it later.",
+     "Claude's sidebar (issuecomment-7491745282, -7492255666). StationX's design: sections in groups, with counts from the checks (design-shell 5.3).",
+     True),
+    ("C", "Main area", "المنطقة الرئيسية",
+     "What I am working on, one page at a time", "ما أعمل عليه، صفحة واحدة في كل مرة",
+     "The open page: its tables, fields and check results; its banners, such as a read-only file or Excel busy; its empty and loading states; and under it, the status line (E).",
+     "Navigation. A second page beside the first: a view that helps goes in a side-pane tab (D).",
+     "Six input tables: Settings, PileTypes, LongitudinalZones, SpiralZones, RingZones and Piles, each column's unit in its header.",
+     "Claude's main area holds the conversation. StationX's design: the centre body and its blocks, such as the table editor (design-shell 5.4).",
+     True),
+    ("D", "Side pane", "اللوحة الجانبية",
+     "What helps with this page, one tab each", "ما يساعدني في هذه الصفحة، كل عرض في تبويب",
+     "Tabs a product supplies, each a view beside the page; the open tab's title and own buttons (D2), and its content (D3). "
+     "Each page names the tab it opens with, or none. The side pane toggle opens and closes it, and its edge (D4) sets its width.",
+     "The page's own editing, which stays in C. Background work, which goes to D5.",
+     "Issues, the list of findings, where a click selects the cell an issue points to; Details; Help. Drawing waits, inactive, until it is decided.",
+     "Claude's side pane (issuecomment-7492881276). StationX's design: tabs, each section naming its tab (design-shell 5.5).",
+     True),
+    ("D5", "Activity panel", "لوحة النشاط",
+     "What is running, and what it made", "ما الذي يعمل الآن، وما الذي أنتجه",
+     "Background work and its results: a calculation, a write to Excel, an export, each with its progress, Cancel, and what it produced. "
+     "In Claude it shows the session: where it runs, how much context it has used, and what it made.",
+     "A view of the page's data: Details stays a side-pane tab.",
+     "Writing the bar schedule: its progress, then the sheet it wrote.",
+     "Claude's Activity panel (issuecomment-7492881276). StationX's design gave progress with Cancel to the status bar (design-shell 5.6); here its detail moves to D5, and the line keeps a few words.",
+     True),
+    ("E", "Status line", "سطر الحالة",
+     "Whether all is well, in one line under the page", "هل كل شيء على ما يرام، في سطر واحد تحت الصفحة",
+     "E1: Ready, Loading, the last action's result, a few words on what is running, Waiting for Excel with Retry. "
+     "E2: the look, theme, direction and data source, and a product's own, such as the workbook's state or the count of errors.",
+     "A long message, which goes in a banner in C or in D5.",
+     "Ready, or a write's result in a few words; the count of issues.",
+     "Claude's line under its message box (issuecomment-7493876517, approved). StationX's status bar items (design-shell 5.6) fold into E1, E2 and D5.",
+     True),
+    ("F", "Settings window", "نافذة الإعدادات",
+     "How I want the app, apart from any project", "كيف أريد التطبيق، بعيدًا عن أي مشروع",
+     "Appearance (the look, theme, fonts, density, motion and contrast), Accessibility, Language and Window, fixed; a product's own sections, per product.",
+     "A project's data, or a page's own options, which stay on the page.",
+     "Nothing of its own.",
+     "Claude's Settings (issuecomment-7490619724, -7493599090).",
+     True),
+    ("G", "Menus and dialogs", "القوائم والنوافذ المنبثقة",
+     "More, when asked", "المزيد عند الطلب",
+     "A page's or tab's actions beyond its main one (G1); a confirmation before what cannot be undone (G2); a button's name and shortcut (G3); "
+     "the account (G4); the kinds of tab (G5); moving a tab (G6); the app menu (G7).",
+     "Anything I need to see while I work, which stays in C or E.",
+     "Export DXF, later, in the title menu.",
+     "Claude's menus (issuecomment-7492255666, -7492881276, -7493599090).",
+     True),
+]
+ROLE = {r[0]: r for r in ROLES}
+
+# What the roles change, each waiting for the owner's yes or no: (title, what changes)
+DECISIONS = [
+    ("The page's header moves into the top row.",
+     "StationX's design drew a header under the top row: the title, a subtitle and a row of actions (design-shell 5.4). "
+     "As in Claude, A2 now holds the title and one main action, and the page's other actions wait in its title menu (G1)."),
+    ("Show drawings goes.",
+     "StationX's design showed it while the side pane was closed (design-shell 5.4 and 5.5). "
+     "The side pane toggle opens the pane on the tab the page names, so one button does the job."),
+    ("The live subtitle goes.",
+     "StationX's design wrote counts such as \"1 error · 2 differences\" under the title (design-shell 5.4). "
+     "A page's count sits on its row in B1b instead, and the open page's in E2."),
+    ("The status bar's items find new homes.",
+     "StationX's design drew a status bar across the window (design-shell 5.6). With E a line under the page: "
+     "the workbook's state and the counts go to E2; the message, and a few words on what is running, to E1; "
+     "progress with Cancel, and what an action made, to D5."),
+    ("D5 is activity; findings and Details are side-pane tabs.",
+     "The mock-up's Details tab stays a side-pane tab, where RebarX asks for it: this answers the question the parts left open. "
+     "RebarX reports each data problem as an issue, with a severity and what it stops (Xadd-in#231, issuecomment-7507993291). "
+     "A list of them that stays in sight, where a click selects the cell an issue points to, is a view that helps with the page: a side-pane tab, Issues, which RebarX's pages open with. "
+     "The issues could have gone in Details or in D5; D5 is proposed for activity alone."),
+    ("A group for each module.",
+     "The mock-up's sidebar had one group named Modules, listing StationX and Price analysis. "
+     "As RebarX asks, each module becomes a group holding its pages, and the tools keep a group of their own."),
+]
+
+# Supabase at the pin and Microsoft's guidance beside each role, as the owner's rule asks of
+# every Xadd-in study: (code, what Supabase says, what Microsoft says, how it sits with the role)
+COMPARE = [
+    ("A1", "A button toggles the sidebar (sidebar.mdx:1057-1061). Studio's corner holds its organization, project and branch switchers. No back, forward or mode switch.",
+     "A menu button toggles the navigation pane, with a back button at its top left [NV]. Back only: forward and a mode switch are not described [BACK]. A title bar's icon opens the system menu [TBD].",
+     "The toggle and back agree. Forward and the mode switch are Claude's alone. The app menu (G7) keeps its own Menu button, apart from any icon."),
+    ("A2", "One primary button; actions that are related but distinct go in an overflow menu (button.mdx:124-128). Actions sit where the user is already looking (layout.mdx:37-47).",
+     "A command bar keeps the most important commands visible and moves the rest to its overflow as the width runs out, about four at 320 wide [CB]. A frequent command gets its own button [MENU].",
+     "Supabase matches one main action; Microsoft would show as many as fit. Neither has a title whose {cd} opens actions: in Studio a chevron beside a name switches project."),
+    ("A3", "None: Supabase is a web product.",
+     "The caption buttons' corner is the system's: nothing interactive under it. Empty title-bar space drags the window, and a double-click maximizes it [TBD]. The title-bar APIs work with WinForms [TBC].",
+     "Agrees. It is the drawn title bar's checklist."),
+    ("B1a", "The sidebar's sticky top slot; its example is a workspace switcher (sidebar.mdx:543-560). Studio puts Search in its top header.",
+     "The pane may hold the app's search [NV]. Fluent's Nav has a slot for search or a primary button [F-NAV].",
+     "Agrees."),
+    ("B1b", "Groups fold inside a Collapsible, and a badge shows a count (sidebar.mdx:665-741, 999-1021). Studio's groups do not fold; Advisors shows a dot.",
+     "Headers label groups; nested items fold, two levels at most [NV]. A count badge is for what needs attention, never for critical errors [IB].",
+     "Agrees on folding groups and counts. An error that stops the work belongs in a banner on the page (C); the row's count only points to it."),
+    ("B2", "The sidebar footer's example is a user menu: Account, Billing, Sign out (sidebar.mdx:589-644). Studio puts its avatar menu top right.",
+     "Account and Help may sit in the pane's footer, and Settings is its own item, pinned last [NV][SET]. Or a person picture beside the caption buttons [TBD].",
+     "The place agrees. Microsoft keeps Settings out of the account menu; you set it there."),
+    ("C", "A page is a container, breadcrumbs, a header and sections, its width chosen by its content (layout.mdx:6-31). Data Grid for spreadsheet-like editing (tables.mdx:28-32).",
+     "The content area shows one page at a time [NV][NAVB]. App-wide status goes in an inline InfoBar [INFOBAR], and a message bar sits under the commands [F-MB].",
+     "Agrees: one page, with its banners inline at its top."),
+    ("D", "Sheets are side panels, on the right unless there is a strong reason, and modal by default (modality.mdx:62-74). Studio's right pane resizes and shows one panel at a time, each with its own header button: no tabs.",
+     "Fluent's inline drawer holds supplemental content beside the page, and one button opens and closes it [F-DRW]. Tabs suit related views; a dropdown when space is narrow [F-TAB].",
+     "Agrees on the role, the toggle and the side. Tabs: Fluent has them; Studio uses buttons instead."),
+    ("D5", "No such panel: progress toasts, and running queries in a sheet where each can be stopped (sonner.mdx:110-112).",
+     "Progress toasts for what the user started, and a notification centre on the right [F-TOAST][F-DRW]. Stop or Cancel for long work [PB].",
+     "The content agrees. A docked panel for it is Claude's alone."),
+    ("E", "No status bar for the window: app notices go in a top banner. The table editor's footer sits under its grid only, with paging and the record count (Footer.tsx:29-44).",
+     "Only the Windows 7 guide covers status bars: at the bottom of a primary window, for state and background progress, never a second toolbar [SB]. WinUI and Fluent 2 have none.",
+     "Under the page matches Supabase's footer; Windows 7 ties the bar to the window. Its Retry, and any indicator that can be clicked, need care."),
+    ("F", "Settings are a page: one column, small width (layout.mdx:23-27, 57-60). Studio's account settings are a full page with a grouped side menu.",
+     "WinUI: a settings page that fills the window, its changes applied at once, its entry pinned at the bottom of the pane [SET]. Only the Windows 7 guide uses a modal options window [PW].",
+     "A window over the main one sides with Claude and Windows 7; Supabase and WinUI use a page."),
+    ("G", "An alert dialog for what cannot be undone, and typed confirmation for the most destructive (modality.mdx:33-46). Overflow menus hold extra actions, and a tooltip says why.",
+     "Confirm only what cannot be undone and costs much; otherwise offer Undo [CONF][DF]. Icon buttons need tooltips [TT]; a menu's dangerous items go last [F-MENU].",
+     "Agrees. Microsoft adds Undo over routine confirmations; Supabase adds typed confirmation."),
+]
+# Where they disagree, with each other or with a role: (title, text)
+COMPARE_NOTES = [
+    ("One main action, or as many as fit (A2).",
+     "Supabase shows one primary button and puts the rest in a menu; Microsoft shows as many as fit before its overflow. The roles follow Supabase and Claude. Under Microsoft's way, A2 would show a page's frequent actions while they fit, and G1 would keep the rest."),
+    ("The chevron beside a title (A2, D2).",
+     "In Claude it opens the page's actions; in Supabase's Studio a chevron beside a name switches to another organization or project. Neither source gives it Claude's meaning, so it rests on Claude alone."),
+    ("Errors in the sidebar (B1b).",
+     "Microsoft keeps critical errors out of count badges: a count is for what needs attention. So an error that stops the work shows as a banner on the page, and the row's count points to it."),
+    ("The status line (E).",
+     "You approved it as a line under the page, which matches Supabase's footer under its grid. The Windows 7 guide ties the bar to the window and keeps it from becoming a second toolbar. Open: whether E's items open what they report, as Claude's do, or only show it."),
+    ("Settings as a window (F).",
+     "As in Claude and the mock-up you approved, Settings opens over the window. Supabase and WinUI use a page that fills it. Only the Windows 7 guide has a modal options window, and that one waits for OK; Claude's applies each change at once."),
+    ("Back and forward (A1).", "Microsoft describes back only. Forward is Claude's."),
+    ("Where the sidebar hides.",
+     "Claude hides it at a content width of 700 (measured). WinUI shows icons only from 641 to 1,007 and a menu button at 640 and below [NV][BRK]; Fluent's web Nav becomes an overlay at 640 and has no icon rail [F-NAV]; Supabase's rail becomes a sheet below 768 (use-mobile.tsx:3). The roles follow Claude's 700."),
+    ("Two notes on the sources.",
+     "Four of Microsoft's pages here, status bars and the options window among them, are the Windows 7 guide, never brought up to date. And Supabase documents Ctrl+B for its sidebar while its own code has the shortcut commented out (sidebar.mdx:393-397 against sidebar.tsx:92-103); Claude's Ctrl+B is still to measure."),
+]
+# Microsoft's pages, by key: (key, URL, the date the page shows)
+COMPARE_SOURCES = [
+    ("NV", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview", "2026-10-02"),
+    ("BRK", "https://learn.microsoft.com/en-us/windows/apps/design/layout/screen-sizes-and-breakpoints-for-responsive-design", "2026-07-13"),
+    ("NAVB", "https://learn.microsoft.com/en-us/windows/apps/design/basics/navigation-basics", "2025-04-15"),
+    ("BACK", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/navigation/navigation-history-and-backwards-navigation", "2026-09-19"),
+    ("TBD", "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design", "2024-07-31"),
+    ("TBC", "https://learn.microsoft.com/en-us/windows/apps/develop/title-bar", "2026-10-13"),
+    ("CB", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/command-bar", "2026-10-13"),
+    ("MENU", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/menus-and-context-menus", "2026-10-13"),
+    ("IB", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/info-badge", "2026-02-28"),
+    ("INFOBAR", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/infobar", "2026-02-25"),
+    ("TT", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/tooltips", "2026-02-25"),
+    ("DF", "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/", "2026-10-14"),
+    ("SET", "https://learn.microsoft.com/en-us/windows/apps/design/app-settings/guidelines-for-app-settings", "2026-04-15"),
+    ("SB", "https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-status-bars", "2021-06-04, Windows 7 guide"),
+    ("PB", "https://learn.microsoft.com/en-us/windows/win32/uxguide/progress-bars", "2021-11-17, Windows 7 guide"),
+    ("CONF", "https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm", "2021-08-26, Windows 7 guide"),
+    ("PW", "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-property-win", "2021-02-09, Windows 7 guide"),
+    ("F-NAV", "https://fluent2.microsoft.design/components/web/react/core/nav/usage", "no date shown"),
+    ("F-DRW", "https://fluent2.microsoft.design/components/web/react/core/drawer/usage", "no date shown"),
+    ("F-TAB", "https://fluent2.microsoft.design/components/web/react/core/tablist/usage", "no date shown"),
+    ("F-MENU", "https://fluent2.microsoft.design/components/web/react/core/menu/usage", "no date shown"),
+    ("F-TOAST", "https://fluent2.microsoft.design/components/web/react/core/toast/usage", "no date shown"),
+    ("F-MB", "https://fluent2.microsoft.design/components/web/react/core/messagebar/usage", "no date shown"),
+]
+
 ALLOWED = {
     "path": {"d"}, "circle": {"cx", "cy", "r"}, "line": {"x1", "y1", "x2", "y2"},
     "rect": {"x", "y", "width", "height", "rx", "ry"}, "polyline": {"points"}, "polygon": {"points"},
@@ -344,6 +524,75 @@ activity = f"""
  </div></div>
 </div>"""
 
+def t0(code):
+    """A bare tag: the roles map marks review states in its table, not on the map."""
+    return f'<b class="tag">{code}</b>'
+
+
+def rl(en, ar, ex=""):
+    x = f'<small class="rx">{fmt(ex)}</small>' if ex else ""
+    return f'<span class="rq">{e(en)}</span><span class="ra" lang="ar" dir="rtl">{e(ar)}</span>{x}'
+
+
+def rr(code, ex=""):
+    r = ROLE[code]
+    return rl(r[3], r[4], ex)
+
+
+def rp(code, text):
+    """A piece inside a part, named on the roles map."""
+    return f'<span class="rp"><b class="tag">{code}</b>{e(text)}</span>'
+
+
+roles_map = f"""
+<div class="rmap" role="img" aria-label="The role of each part of the window">
+ <div class="r col rr ra1" {p('A')}>{t0('A1')}{rl('Getting around', 'التنقل')}</div>
+ <div class="r col rr ra2" {p('A')}>{t0('A2')}{rl('This page: its title and its main action', 'هذه الصفحة: عنوانها وإجراؤها الرئيسي', 'RebarX: Write schedule')}</div>
+ <div class="r col rr rd1" {p('D')}>{t0('D1')}{rl("The pane's tabs", 'تبويبات اللوحة')}</div>
+ <div class="r col rr ra3" {p('A')}>{t0('A3')}{rl('The window', 'النافذة')}</div>
+ <div class="r col rr rb" {p('B')}>{t0('B')}{rr('B', 'RebarX: a group holding Piles and its pages; more elements later')}{rp('B1a', 'Entries for the whole product: New, Search')}{rp('B1b', 'A group for each module, holding its pages; one for the tools')}{rp('B2', 'Who is signed in, and the account menu')}</div>
+ <div class="r col rr rc" {p('C')}>{t0('C')}{rr('C', 'RebarX: six input tables, each unit in its column header')}{rp('C1', 'Tables, fields, check results, banners, empty and loading states')}</div>
+ <div class="r col rr rd" {p('D')}>{t0('D')}{rr('D', 'RebarX: Issues, Details, Help; Drawing inactive for now')}{rp('D2', "The open tab's title and its own buttons")}{rp('D3', "The tab's content")}{rp('D4', 'Its edge sets its width')}</div>
+ <div class="r col rr re" {p('E')}>{t0('E')}{rr('E')}</div>
+</div>"""
+
+roles_activity = f"""
+<div class="rmap2" role="img" aria-label="The role of the Activity panel">
+ <div class="r col rr ra2" {p('A')}>{t0('A2')}{rl('This page', 'هذه الصفحة')}</div>
+ <div class="r col rr ra3" {p('A')}>{t0('A3')}{rl('The window', 'النافذة')}</div>
+ <div class="r col rr rc" {p('C')}>{t0('C')}{rr('C')}</div>
+ <div class="r col rr rd5" {p('D5')}>{t0('D5')}{rr('D5', 'RebarX: writing the bar schedule, then the sheet it wrote')}</div>
+ <div class="r col rr re" {p('E')}>{t0('E')}{rr('E')}</div>
+</div>"""
+
+role_rows = []
+for code, name, ar, en, arl, holds, never, ex, rests, st in ROLES:
+    role_rows.append(
+        f'<tr {p(code)}><td><b class="tag">{code}</b>{review_mark(st)}<br><b>{e(name)}</b><br><span lang="ar" dir="rtl">{e(ar)}</span></td>'
+        f'<td><b>{e(en)}</b><br><span lang="ar" dir="rtl">{e(arl)}</span></td>'
+        f'<td>{fmt(holds)}<br><span class="mute2">In RebarX\'s first version:</span> {fmt(ex)}</td>'
+        f'<td>{fmt(never)}</td><td class="src">{fmt(rests)}</td></tr>')
+
+decision_notes = "".join(f'<p class="note"><em class="prop">proposed</em> <b>{e(t)}</b> {fmt(x)}</p>' for t, x in DECISIONS)
+
+compare_band = ""
+if COMPARE:
+    compare_rows = "".join(
+        f'<tr {p(c)}><td><b class="tag">{c}</b></td><td>{fmt(s)}</td><td>{fmt(m)}</td><td>{fmt(v)}</td></tr>'
+        for c, s, m, v in COMPARE)
+    compare_band = (
+        '<h2 id="compare" style="margin-top:22px">How Supabase and Microsoft divide the same window</h2>'
+        '<p class="mute">Your rule for Xadd-in\'s studies: set Microsoft\'s guidance beside each Supabase reference, and show where they differ. '
+        'Supabase is read at 86c813ec, the pin Oxygen holds; Microsoft\'s pages carry the date each was last updated.</p>'
+        '<div class="scroll"><table class="stack"><colgroup><col style="width:7%"><col style="width:33%"><col style="width:33%"><col style="width:27%"></colgroup>'
+        '<thead><tr><th>Part</th><th>Supabase</th><th>Microsoft</th><th>Beside the role</th></tr></thead><tbody>'
+        f'{compare_rows}</tbody></table></div>'
+        '<h2 id="disagree" style="margin-top:22px">Where they disagree</h2>'
+        + "".join(f'<p class="note"><b>{e(t)}</b> {fmt(x)}</p>' for t, x in COMPARE_NOTES)
+        + '<p class="mute" style="margin-top:14px">Supabase\'s files are in its design system or Studio at 86c813ec. Microsoft\'s pages: '
+        + "; ".join(f'[{k}] <a href="{e(u)}">{e([s for s in u.split("//", 1)[1].split("/")[1:] if s and s != "usage"][-1])}</a> ({e(d)})' for k, u, d in COMPARE_SOURCES)
+        + '.</p>')
+
 part_rows = []
 for code, name, ar, holds, changed in PARTS:
     if len(code) == 1:
@@ -378,7 +627,7 @@ page = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mbi-window parts</title>
-<meta name="claude:search" content="A labelled map of the mbi-window shell: a sketch of the window, its Settings window and its pop-up layers, each part tagged with a letter and number, then a table of the parts with English and Arabic names and a table of every button, marked fixed in every product or per product, and active or inactive until decided. It works like an architect's plan or an exploded diagram with callouts.">
+<meta name="claude:search" content="A labelled map of the mbi-window shell: a map of what each region of the window is for, a sketch of the window, its Settings window and its pop-up layers, each part tagged with a letter and number, then a table of the parts with English and Arabic names and a table of every button, marked fixed in every product or per product, and active or inactive until decided. It works like an architect's plan or an exploded diagram with callouts.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -473,6 +722,17 @@ tr.grp th{{padding-top:22px;font-weight:600;font-size:17px}}tr.grp small{{displa
 .mute2{{color:var(--mute)}}
 code{{font-size:13px;overflow-wrap:anywhere}}
 .note{{border-left:3px solid var(--tag);padding:2px 0 2px 14px;max-width:80ch}}
+.rmap{{width:1180px;height:480px;border:1.5px solid var(--ink);border-radius:10px;display:grid;grid-template-columns:260px minmax(0,1fr) 300px 150px;grid-template-rows:96px minmax(0,1fr) 88px;overflow:hidden;font-size:13px}}
+.rmap2{{width:840px;height:400px;border:1.5px solid var(--ink);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:96px minmax(0,1fr) 88px;overflow:hidden;font-size:13px}}
+.rr{{align-items:baseline;gap:2px 8px;padding:10px 12px}}.rr>.rq{{flex:1 1 0}}.rr>.ra,.rr>.rx{{flex:1 0 100%}}
+.rq{{font-weight:600;font-size:15px;line-height:1.3}}.ra{{font-size:15px;line-height:1.55;color:var(--acc)}}.rx{{color:var(--mute);font-size:12px}}
+.rmap>.ra1{{grid-row:1;grid-column:1;border-right-width:1px;border-bottom-width:1px}}.rmap>.ra2{{grid-row:1;grid-column:2;border-bottom-width:1px}}
+.rmap>.rd1{{grid-row:1;grid-column:3;border-left-width:1px;border-bottom-width:1px}}.rmap>.ra3{{grid-row:1;grid-column:4;border-bottom-width:1px}}
+.rmap>.rb{{grid-row:2/4;grid-column:1;border-right-width:1px}}.rmap>.rc{{grid-row:2;grid-column:2}}.rmap>.re{{grid-row:3;grid-column:2;border-top-width:1px}}.rmap>.rd{{grid-row:2/4;grid-column:3/5;border-left-width:1px}}
+.rmap2>.ra2{{grid-row:1;grid-column:1;border-bottom-width:1px}}.rmap2>.ra3{{grid-row:1;grid-column:2;border-bottom-width:1px}}
+.rmap2>.rc{{grid-row:2;grid-column:1}}.rmap2>.re{{grid-row:3;grid-column:1;border-top-width:1px}}.rmap2>.rd5{{grid-row:2/4;grid-column:2;border-left-width:1px}}
+td.src{{font-size:13px;color:var(--mute)}}
+.rp{{flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12.5px;margin-top:8px}}.ra+.rp,.rx+.rp{{margin-top:14px}}
 @media(max-width:600px){{table{{font-size:13px}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}}.stack td::before{{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}.stack td:empty{{display:none}}}}
 @media(prefers-reduced-motion:reduce){{.r{{transition:none}}}}
 </style>
@@ -482,10 +742,24 @@ code{{font-size:13px;overflow-wrap:anywhere}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
 <header class="band">
 <h1>mbi-window in {n_grp} parts and {n_sub} pieces, each with a code to point at</h1>
-<p class="lead">Your reviews are drawn in, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
+<p class="lead">First, the role of each part, which you asked to agree on: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
 <p class="mute">Not to scale. The sizes will follow Claude's window as measured (the title bar is 44 high). Dashed circles stand for each product's own icons. Point at a piece, or at a row of a table, to light up both. The window sketch is about 1,250 wide: in a narrow pane, scroll it sideways.</p>
 {legend}
 </header>
+<section class="band" id="roles" style="padding-top:0">
+<h2>The role of each part</h2>
+<p class="mute">You asked to agree on how the window divides what it shows: what each part is for. Every role is <em class="prop">proposed</em>, waiting for your yes or no. RebarX's first version, as drafted on Xadd-in#231, is the example throughout.</p>
+<div class="scroll">{roles_map}</div>
+<h2 style="margin-top:22px">When the Activity panel is open</h2>
+<div class="scroll">{roles_activity}</div>
+<p class="note"><b>How the width is shared,</b> as measured in Claude (issuecomment-7483940503). The top row is 44 high. The sidebar's width is the user's, set by dragging; its default is not measured yet, and it hides by itself when the window's content is 700 wide or less. A tool's pane is 320 wide; an artifact's pane is 407 at a window width of 1,100 and 280 at 1,000 and below, while the main area narrows instead. The main area takes the rest, and Claude lets it shrink to 91 wide, too narrow for a table: the window's minimum size, still to propose with the sizes, will keep a floor for it. Claude's window will not narrow below about 600.</p>
+<div class="scroll" style="margin-top:14px"><table class="stack"><colgroup><col style="width:12%"><col style="width:18%"><col style="width:32%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>Part</th><th>Its role</th><th>What goes in it</th><th>What never goes in it</th><th>Rests on</th></tr></thead><tbody>
+{"".join(role_rows)}
+</tbody></table></div>
+<h2 style="margin-top:22px">What the roles change</h2>
+{decision_notes}
+{compare_band}
+</section>
 <section class="band" style="padding-top:0;padding-inline:max(2vw,12px)">
 <h2>The window</h2>
 <div class="scroll">{window}</div>

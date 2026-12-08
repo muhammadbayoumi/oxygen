@@ -2,7 +2,7 @@
 
 This is the study of mbi-window, the window shell the owner asked for on 2026-12-07. It is kept here so it is not lost when a session's temporary folder is cleared.
 
-Nothing here is Oxygen's reference yet. Once the owner has answered every part, the pattern moves to `patterns/mbi-window/`, with every rule given an exact, pinned source. That condition is his, on oxygen#5.
+Nothing here is Oxygen's reference yet. Once the owner has answered every part, the pattern moves to `patterns/mbi-window/`, with every rule given an exact, pinned source. That condition is the owner's, on oxygen#5.
 
 ## What the window is
 
@@ -17,9 +17,9 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | Path | Holds |
 |---|---|
 | `mock-up/index.html` | The HTML mock-up the owner approved on 2026-12-07, byte for byte the private artifact's version `1796626369-a2b2`. Its Clay heading font, Source Serif 4, predates the font decision: Poppins, the system font and Lora (issuecomment-7483463136). |
-| `parts/index.html` | The parts map: the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796672867-5f3d`. |
+| `parts/index.html` | The parts map. It opens with the role of each part, drawn as a map and set out in a table, and ends with how Supabase and Microsoft divide the same window. Then the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796711113-65a6`. |
 | `parts/buttons.md` | The same buttons table in Markdown, as posted on oxygen#5. |
-| `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`. |
+| `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`: the parts, the buttons, the roles, the changes they make, and the comparison with its sources. |
 | `parts/check_page.py` | The checks run before each publish. Its list of strings that must never be published stays on the machine that runs it. |
 | `icons/lucide/` | The 55 Lucide glyphs the page draws, read at lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0 (v0.436.0). `LICENSE` is the ISC licence as read at that commit. |
 | `tools/measure.ps1` | Captures the Claude window alone (PrintWindow). It may resize the window but sends it no keys or clicks. This is the method the owner chose (issuecomment-7483940503). |
@@ -34,7 +34,7 @@ To rebuild the parts page, run this from the root of this repository:
 python -I drafts/mbi-window/parts/build_parts_page.py drafts/mbi-window/icons drafts/mbi-window/parts/index.html drafts/mbi-window/parts/buttons.md
 ```
 
-## Where it stands, 2026-12-07
+## Where it stands, 2026-12-08
 
 The owner has answered these, each on oxygen#5:
 
@@ -43,14 +43,16 @@ The owner has answered these, each on oxygen#5:
 - **The button rule.** Every button is fixed or per product. A button with no use yet is drawn inactive (issuecomment-7492255666).
 - **The status line.** E is a line under the main area only, as in Claude (issuecomment-7493876517).
 - **Clay's blue.** In Clay, switches and meters take Claude's blue `#257DE0` (issuecomment-7494055268).
+- **The build.** The window is built first, independent of any module, once the roles are agreed (Xadd-in#231, issuecomment-7507302329).
 
 These are waiting on the owner:
 
-- yes or no on every piece the parts map marks *proposed*, and on every scope he did not set;
+- yes or no on the role of each part, and on the six changes the roles make, proposed on 2026-12-08 with the comparison of Supabase and Microsoft (issuecomment-7507608871);
+- yes or no on every piece the parts map marks *proposed*, and on every scope the owner did not set;
 - the dark-theme value of that blue;
 - pictures of what no screenshot shows yet: a confirm dialog, the app menu's submenus, a session's title menu, and Settings' other pages.
 
 ## Not here, on purpose
 
-- **The owner's screenshots of Claude, and every crop of them.** They show his account, so they never leave his machine. For the same reason, the icons comparison page, which embeds such crops, stays a private artifact (issuecomment-7490619724).
+- **The owner's screenshots of Claude, and every crop of them.** They show the owner's account, so they never leave the owner's machine. For the same reason, the icons comparison page, which embeds such crops, stays a private artifact (issuecomment-7490619724).
 - **The study's record.** It is oxygen#5.
