@@ -17,7 +17,7 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | Path | Holds |
 |---|---|
 | `mock-up/index.html` | The HTML mock-up the owner approved on 2026-12-07, byte for byte the private artifact's version `1796626369-a2b2`. Its Clay heading font, Source Serif 4, predates the font decision: Poppins, the system font and Lora (issuecomment-7483463136). |
-| `parts/index.html` | The parts map. It opens with the sizes proposed on 2026-12-09, the window drawn to scale at the widths where its panels give way, beside Claude's measured widths, Supabase and Microsoft. Then the role of each part, drawn as a map and set out in a table, and ends with how Supabase and Microsoft divide the same window. Then the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796815229-6577`. |
+| `parts/index.html` | The parts map. It opens with the sizes approved on 2026-12-09, the window drawn to scale at the widths where its panels give way, beside Claude's measured widths, Supabase and Microsoft. Then the role of each part, drawn as a map and set out in a table, and ends with how Supabase and Microsoft divide the same window. Then the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796818363-2102`. |
 | `parts/buttons.md` | The same buttons table in Markdown, as posted on oxygen#5. |
 | `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`: the parts, the buttons, the roles, the changes they make, the comparison with its sources, and the sizes with the rules that draw them (`sz_layout`). |
 | `parts/check_page.py` | The checks run before each publish. Its list of strings that must never be published stays on the machine that runs it. |
@@ -28,7 +28,7 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | `tools/runs.ps1` | Reads colour runs along a row or a column of a saved PNG. |
 | `tools/strips.ps1`, `tools/cut.ps1` | Cut regions out of screenshots and renders. |
 
-The measurements themselves are on oxygen#5, in issuecomment-7483940503, issuecomment-7492881276 and issuecomment-7493599090; the sizes in issuecomment-7549358657.
+The measurements themselves are on oxygen#5, in issuecomment-7483940503, issuecomment-7492881276 and issuecomment-7493599090; the sizes in issuecomment-7549358657, approved in issuecomment-7550606294.
 
 To rebuild the parts page, run this from the root of this repository:
 

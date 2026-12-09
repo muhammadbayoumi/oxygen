@@ -615,7 +615,7 @@ n_fix = sum(1 for x in BUTTONS if x[3] == FIX)
 n_sub = sum(1 for c, *_ in PARTS if len(c) > 1)
 n_grp = sum(1 for c, *_ in PARTS if len(c) == 1)
 
-# Sizes, proposed on 2026-12-09 for part 3 of Xadd-in's milestone 2. CSS px at 100 % scale; each part's
+# Sizes for part 3 of Xadd-in's milestone 2, proposed on 2026-12-09 and approved by the owner the same day. CSS px at 100 % scale; each part's
 # width counts its 1 px edge. Claude's figures were measured that day in Claude 18.57950.1 for Windows,
 # at 150 % display scale, by resizing its window (issuecomment-7483940503 has the method).
 SZ_K = 0.4          # the drawings' scale
@@ -629,7 +629,7 @@ SZ_SIDE_HIDE = 700  # the sidebar hides at this width and narrower
 
 
 def sz_layout(w, side, pane=0, act=False):
-    """(sidebar, page, pane, activity) at window width w, by the proposed rules."""
+    """(sidebar, page, pane, activity) at window width w, by the approved rules."""
     a = SZ_ACT if act and not pane and w >= SZ_ACT_SHOW else 0
     s = side if w > SZ_SIDE_HIDE and w - side - pane - a >= SZ_FLOOR else 0
     d = max(SZ_PANE_MIN, min(pane, w - s - a - SZ_FLOOR)) if pane else 0
@@ -655,7 +655,7 @@ def sz_sketch(caption, w, h, side=0, pane=0, act=False, claude=None):
         zones.append(box("zd", s + c, 0, d, h, f"D {d}"))
     if a:
         zones.append(box("zd5", s + c, SZ_TOP, a, h - SZ_TOP, f"D5 {a}"))
-    mark = '<em class="clm">Claude, measured</em>' if claude else '<em class="prop">proposed</em>'
+    mark = '<em class="clm">Claude, measured</em>' if claude else '<em class="apr">approved</em>'
     return (f'<figure class="sz"><div class="szw" style="width:{w * k:.1f}px;height:{h * k:.1f}px">{"".join(zones)}</div>'
             f'<figcaption>{mark} {caption}</figcaption></figure>')
 
@@ -676,7 +676,7 @@ SIZE_SKETCHES = [  # (group title, [(caption, width, height, how it is drawn)])
     ]),
 ]
 
-# (size, Claude as measured, Supabase at 86c813ec, Microsoft, proposed). Trusted HTML, written here.
+# (size, Claude as measured, Supabase at 86c813ec, Microsoft, approved). Trusted HTML, written here.
 SIZES = [
     ("The minimum size",
      "600 × 400. At 400 high every part stays: the top row, the sidebar with its account row, the message box and the line under it; the conversation scrolls.",
@@ -728,32 +728,34 @@ size_rows = "".join(
     for t, cl, su, ms, pr in SIZES)
 sizes_band = (
     '<section class="band" id="sizes" style="padding-top:0">'
-    '<h2>The sizes, proposed</h2>'
-    '<p class="mute">Part 3 of the build, how the width is shared, waits for four sizes: the minimum size and the page\'s floor, '
+    '<h2>The sizes, approved</h2>'
+    '<p class="mute">Part 3 of the build, how the width is shared, takes four sizes: the minimum size and the page\'s floor, '
     'the status line\'s height, where A1 goes when the sidebar hides, and how the Activity panel sits. Each was measured in '
     'Claude 18.57950.1 for Windows on 2026-12-09, at 150 % display scale, by resizing its window and putting it back. '
+    'You approved them the same day, the floor included: <span lang="ar" dir="rtl">«موافق على المقاسات وحد 320»</span>. '
     'Supabase at 86c813ec and Microsoft\'s guidance stand beside each, as your rule for Xadd-in\'s studies asks. '
     'Widths are in CSS px at 100 % and count each part\'s 1 px edge. The windows below are drawn to scale, at 0.4.</p>'
     + "".join(f'<h3 class="szh">{e(title)}</h3><div class="scroll"><div class="szs">'
               + "".join(sz_sketch(cap, w, h, **kw) for cap, w, h, kw in group) + '</div></div>'
               for title, group in SIZE_SKETCHES)
-    + '<p class="note"><em class="prop">proposed</em> <b>The one change from Claude: a floor for the page.</b> '
+    + '<p class="note"><em class="apr">approved</em> <b>The one change from Claude: a floor for the page.</b> '
     'Claude lets the page shrink to 91 wide when a side pane is open just above 700, too narrow for a table. '
     'Here the page keeps 320, WCAG 2.2\'s reflow width, and the sidebar hides instead, as it does anyway at 700. '
     'Everything else on this page follows Claude.</p>'
     '<div class="scroll" style="margin-top:14px"><table class="stack"><colgroup><col style="width:11%"><col style="width:22%">'
     '<col style="width:20%"><col style="width:20%"><col style="width:27%"></colgroup>'
-    '<thead><tr><th>Size</th><th>Claude, measured</th><th>Supabase</th><th>Microsoft</th><th>Proposed</th></tr></thead><tbody>'
+    '<thead><tr><th>Size</th><th>Claude, measured</th><th>Supabase</th><th>Microsoft</th><th>Approved</th></tr></thead><tbody>'
     f'{size_rows}</tbody></table></div>'
     '<h2 style="margin-top:22px">Not measured yet</h2>'
-    '<p class="note"><b>The side pane and the Activity panel together.</b> No picture shows both open. The Activity panel is open '
-    'in your Claude window now: open the side pane with the button at the top right, beside the window controls, and I will '
-    'capture what Claude does with the two.</p>'
+    '<p class="note"><b>The side pane and the Activity panel together.</b> No picture shows both open. With the Activity panel '
+    'open in your Claude window, open the side pane with the button at the top right, beside the window controls, and I will '
+    'capture what Claude does with the two. Until then they take turns, as in Supabase.</p>'
     '<p class="note"><b>What needs a press or a drag in Claude:</b> what the sidebar toggle does at 700 or narrower; what Ctrl+B '
     'leaves, a rail of icons or nothing; the sidebar\'s default width; and how narrow and how wide the sidebar\'s edge and the '
     'side pane\'s edge can be dragged.</p>'
     '<p class="note"><b>Which Windows text-size setting the window follows,</b> which your design profile also asks the shell\'s '
     'design to propose (section 4). Not studied yet.</p>'
+    '<p class="note"><b>A measurement that differs from the sizes above</b> comes back to you before it changes anything.</p>'
     '<p class="mute" style="margin-top:14px">Supabase\'s files at 86c813ec: '
     + "; ".join(f'<a href="https://github.com/supabase/supabase/blob/{SUPA_PIN}/{pth}">{e(n)}</a>' for n, pth in SIZE_SOURCES_SUPA)
     + '. Microsoft\'s pages: '
@@ -894,7 +896,7 @@ td.src{{font-size:13px;color:var(--mute)}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
 <header class="band">
 <h1>mbi-window in {n_grp} parts and {n_sub} pieces, each with a code to point at</h1>
-<p class="lead">Newest, the sizes that part 3 of the build waits for, measured in Claude on 2026-12-09, each marked <em class="prop">proposed</em>. Then the role of each part, which you approved on 2026-12-08: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
+<p class="lead">Newest, the window's sizes for part 3 of the build, measured in Claude on 2026-12-09 and approved by you the same day. Then the role of each part, which you approved on 2026-12-08: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
 <p class="mute">The sizes are drawn to scale in their own section; the other sketches are not. Dashed circles stand for each product's own icons. Point at a piece, or at a row of a table, to light up both. The window sketch is about 1,250 wide: in a narrow pane, scroll it sideways.</p>
 {legend}
 </header>
@@ -905,7 +907,7 @@ td.src{{font-size:13px;color:var(--mute)}}
 <div class="scroll">{roles_map}</div>
 <h2 style="margin-top:22px">When the Activity panel is open</h2>
 <div class="scroll">{roles_activity}</div>
-<p class="note"><b>How the width is shared,</b> as measured in Claude (issuecomment-7483940503). The top row is 44 high. The sidebar's width is the user's, set by dragging; its default is not measured yet, and it hides by itself when the window's content is 700 wide or less. A tool's pane is 320 wide; an artifact's pane is 407 at a window width of 1,100 and 280 at 1,000 and below, while the main area narrows instead. The main area takes the rest, and Claude lets it shrink to 91 wide, too narrow for a table; the sizes above propose a floor for it. Claude's window will not narrow below 600 by 400 (measured 2026-12-09).</p>
+<p class="note"><b>How the width is shared,</b> as measured in Claude (issuecomment-7483940503). The top row is 44 high. The sidebar's width is the user's, set by dragging; its default is not measured yet, and it hides by itself when the window's content is 700 wide or less. A tool's pane is 320 wide; an artifact's pane is 407 at a window width of 1,100 and 280 at 1,000 and below, while the main area narrows instead. The main area takes the rest, and Claude lets it shrink to 91 wide, too narrow for a table; the sizes above give it a floor of 320, which you approved. Claude's window will not narrow below 600 by 400 (measured 2026-12-09).</p>
 <div class="scroll" style="margin-top:14px"><table class="stack"><colgroup><col style="width:12%"><col style="width:18%"><col style="width:32%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>Part</th><th>Its role</th><th>What goes in it</th><th>What never goes in it</th><th>Rests on</th></tr></thead><tbody>
 {"".join(role_rows)}
 </tbody></table></div>
