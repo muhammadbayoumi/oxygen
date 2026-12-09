@@ -1,0 +1,48 @@
+{"q":"q1","opt":"head","seq":"narrowing","step":"1100","width":1100,"sidebar":420,"over":false,"page":360,"pane":0,"activity":320,"modeSwitch":true}
+{"q":"q1","opt":"head","seq":"narrowing","step":"1060","width":1060,"sidebar":420,"over":false,"page":320,"pane":0,"activity":320,"modeSwitch":true}
+{"q":"q1","opt":"head","seq":"narrowing","step":"1059","width":1059,"sidebar":0,"over":false,"page":739,"pane":0,"activity":320,"modeSwitch":false}
+{"q":"q1","opt":"head","seq":"narrowing","step":"1040","width":1040,"sidebar":0,"over":false,"page":720,"pane":0,"activity":320,"modeSwitch":false}
+{"q":"q1","opt":"head","seq":"narrowing","step":"1039","width":1039,"sidebar":420,"over":false,"page":619,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q1","opt":"head","seq":"narrowing","step":"900","width":900,"sidebar":420,"over":false,"page":480,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"1100","width":1100,"sidebar":420,"over":false,"page":360,"pane":0,"activity":320,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"1060","width":1060,"sidebar":420,"over":false,"page":320,"pane":0,"activity":320,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"1059","width":1059,"sidebar":420,"over":false,"page":639,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"1040","width":1040,"sidebar":420,"over":false,"page":620,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"1039","width":1039,"sidebar":420,"over":false,"page":619,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q1","opt":"A","seq":"narrowing","step":"900","width":900,"sidebar":420,"over":false,"page":480,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"head","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"opened","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"opened","step":"700 again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"head","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"head","seq":"closed","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"A","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"opened","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"A","seq":"opened","step":"700 again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"A","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"A","seq":"closed","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"opened","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"opened","step":"700 again","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q2","opt":"B","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false}
+{"q":"q2","opt":"B","seq":"closed","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"A","seq":"closed","step":"1280","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"A","seq":"closed","step":"dragged to 1200","width":1280,"sidebar":960,"over":false,"page":320,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"A","seq":"pane","step":"1280 side pane 400","width":1280,"sidebar":280,"over":false,"page":600,"pane":400,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"A","seq":"pane","step":"dragged to 1200","width":1280,"sidebar":560,"over":false,"page":320,"pane":400,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"B","seq":"closed","step":"1280","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}
+{"q":"q3","opt":"B","seq":"pane","step":"1280 side pane 400","width":1280,"sidebar":280,"over":false,"page":600,"pane":400,"activity":0,"modeSwitch":true}

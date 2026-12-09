@@ -21,6 +21,10 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | `parts/buttons.md` | The same buttons table in Markdown, as posted on oxygen#5. |
 | `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`: the parts, the buttons, the roles, the changes they make, the comparison with its sources, and the sizes with the rules that draw them (`sz_layout`). |
 | `parts/check_page.py` | The checks run before each publish. Its list of strings that must never be published stays on the machine that runs it. |
+| `width-choices/index.html` | The two choices the merge gate on Xadd-in#281 put to the owner on 2026-12-09. Each option is drawn to scale as a column of windows, one per step: the Activity panel beside a wide sidebar, and the sidebar opened over the page once there is room. The owner chose «Panel gives way» and «Latest press wins» (Xadd-in#281, issuecomment-7564477636). Byte for byte the private artifact's version `1796845828-37a6`. |
+| `width-choices/build_page.py`, `width-choices/template.html`, `width-choices/frames.jsonl` | Write the page: the template, filled with the frames the harness drew. |
+| `width-choices/harness/` | Draws the frames. `src/WidthShare.cs` and `src/WindowSizes.cs` are Xadd-in#281 at its head 3300908, before the owner's answers. `make_variants.py` writes one variant of `WidthShare` per option, and `Program.cs` runs each through the same steps and prints one frame per step. |
+| `width-choices/check_page.js` | Runs the page's script under Node, with a stand-in for the DOM, and prints what each figure draws. |
 | `icons/lucide/` | The 55 Lucide glyphs the page draws, read at lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0 (v0.436.0). `LICENSE` is the ISC licence as read at that commit. |
 | `tools/measure.ps1` | Captures the Claude window alone (PrintWindow). It may resize the window but sends it no keys or clicks. This is the method the owner chose (issuecomment-7483940503). |
 | `tools/measure2.ps1` | Steps the Claude window through a list of widths, captures each, finds the smallest size Windows lets it take, and puts the window back. It reads the placement `measure.ps1 -Action save` wrote, which must be fresh: `save` keeps an old one it finds. |
@@ -36,7 +40,15 @@ To rebuild the parts page, run this from the root of this repository:
 python -I drafts/mbi-window/parts/build_parts_page.py drafts/mbi-window/icons drafts/mbi-window/parts/index.html drafts/mbi-window/parts/buttons.md
 ```
 
-## Where it stands, 2026-12-08
+To rebuild the width choices page, run these from the root of this repository. Each gives back the saved file byte for byte:
+
+```
+python -I drafts/mbi-window/width-choices/harness/make_variants.py drafts/mbi-window/width-choices/harness/src
+dotnet run -c Release --project drafts/mbi-window/width-choices/harness | grep '^{' > drafts/mbi-window/width-choices/frames.jsonl
+python -I drafts/mbi-window/width-choices/build_page.py drafts/mbi-window/width-choices/template.html drafts/mbi-window/width-choices/frames.jsonl drafts/mbi-window/width-choices/index.html
+```
+
+## Where it stands, 2026-12-09
 
 The owner has answered these, each on oxygen#5:
 
@@ -47,6 +59,7 @@ The owner has answered these, each on oxygen#5:
 - **Clay's blue.** In Clay, switches and meters take Claude's blue `#257DE0` (issuecomment-7494055268).
 - **The roles.** The role of each part and the six changes the roles make are approved; any of them can change later (issuecomment-7508587188).
 - **The build.** The window is built first, independent of any module (Xadd-in#231, issuecomment-7507302329).
+- **The sizes.** The window's sizes and the page's floor of 320 (issuecomment-7550606294). Two rules that apply them were settled on Xadd-in#281 on 2026-12-09 (issuecomment-7564477636): the Activity panel gives way to a sidebar that is switched on where both would not fit, and the sidebar toggle's latest press decides whether the sidebar shows, provisional until Claude's toggle is measured at 700 or narrower. Xadd-in's window core holds them since Xadd-in#281 merged (01fd4c1).
 
 These are waiting on the owner:
 
