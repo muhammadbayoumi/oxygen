@@ -17,16 +17,18 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | Path | Holds |
 |---|---|
 | `mock-up/index.html` | The HTML mock-up the owner approved on 2026-12-07, byte for byte the private artifact's version `1796626369-a2b2`. Its Clay heading font, Source Serif 4, predates the font decision: Poppins, the system font and Lora (issuecomment-7483463136). |
-| `parts/index.html` | The parts map. It opens with the role of each part, drawn as a map and set out in a table, and ends with how Supabase and Microsoft divide the same window. Then the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796712239-2835`. |
+| `parts/index.html` | The parts map. It opens with the sizes proposed on 2026-12-09, the window drawn to scale at the widths where its panels give way, beside Claude's measured widths, Supabase and Microsoft. Then the role of each part, drawn as a map and set out in a table, and ends with how Supabase and Microsoft divide the same window. Then the window in 7 parts and 24 pieces, coded A1 to G7. Every button is marked fixed in every product or per product, and active or inactive until decided. Byte for byte the private artifact's version `1796815229-6577`. |
 | `parts/buttons.md` | The same buttons table in Markdown, as posted on oxygen#5. |
-| `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`: the parts, the buttons, the roles, the changes they make, and the comparison with its sources. |
+| `parts/build_parts_page.py` | Writes both pages from the data at its top and the glyphs in `icons/`: the parts, the buttons, the roles, the changes they make, the comparison with its sources, and the sizes with the rules that draw them (`sz_layout`). |
 | `parts/check_page.py` | The checks run before each publish. Its list of strings that must never be published stays on the machine that runs it. |
 | `icons/lucide/` | The 55 Lucide glyphs the page draws, read at lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0 (v0.436.0). `LICENSE` is the ISC licence as read at that commit. |
 | `tools/measure.ps1` | Captures the Claude window alone (PrintWindow). It may resize the window but sends it no keys or clicks. This is the method the owner chose (issuecomment-7483940503). |
+| `tools/measure2.ps1` | Steps the Claude window through a list of widths, captures each, finds the smallest size Windows lets it take, and puts the window back. It reads the placement `measure.ps1 -Action save` wrote, which must be fresh: `save` keeps an old one it finds. |
+| `tools/bbox.ps1` | Finds the box of the dark pixels in a region of a saved PNG, such as the status line's text. |
 | `tools/runs.ps1` | Reads colour runs along a row or a column of a saved PNG. |
 | `tools/strips.ps1`, `tools/cut.ps1` | Cut regions out of screenshots and renders. |
 
-The measurements themselves are on oxygen#5, in issuecomment-7483940503, issuecomment-7492881276 and issuecomment-7493599090.
+The measurements themselves are on oxygen#5, in issuecomment-7483940503, issuecomment-7492881276 and issuecomment-7493599090; the sizes in issuecomment-7549358657.
 
 To rebuild the parts page, run this from the root of this repository:
 
