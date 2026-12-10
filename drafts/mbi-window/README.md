@@ -25,6 +25,8 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | `width-choices/build_page.py`, `width-choices/template.html`, `width-choices/frames.jsonl` | Write the page: the template, filled with the frames the harness drew. |
 | `width-choices/harness/` | Draws the frames. `src/WidthShare.cs` and `src/WindowSizes.cs` are Xadd-in#281 at its head 3300908, before the owner's answers. `make_variants.py` writes one variant of `WidthShare` per option, and `Program.cs` runs each through the same steps and prints one frame per step. |
 | `width-choices/check_page.js` | Runs the page's script under Node, with a stand-in for the DOM, and prints what each figure draws. |
+| `icon-match/index.html` | The icons comparison page: 60 icons of the Claude window, each beside its nearest Lucide 0.436.0 and Fluent System Icons glyphs, from which the owner chose Lucide (issuecomment-7490728871). It is a copy without the 60 crops of the owner's screenshots of Claude: each is an empty box with its name. The owner chose that copy on 2026-12-10, and the private artifact, version `1796664897-6419`, keeps the crops. |
+| `icon-match/strip_crops.py` | Writes that copy from the private artifact's page at version `1796664897-6419`, whose sha256 it checks, and refuses if a crop is still referenced. |
 | `icons/lucide/` | The 55 Lucide glyphs the page draws, read at lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0 (v0.436.0). `LICENSE` is the ISC licence as read at that commit. |
 | `tools/measure.ps1` | Captures the Claude window alone (PrintWindow). It may resize the window but sends it no keys or clicks. This is the method the owner chose (issuecomment-7483940503). |
 | `tools/measure2.ps1` | Steps the Claude window through a list of widths, captures each, finds the smallest size Windows lets it take, and puts the window back. It reads the placement `measure.ps1 -Action save` wrote, which must be fresh: `save` keeps an old one it finds. |
@@ -38,6 +40,12 @@ To rebuild the parts page, run this from the root of this repository:
 
 ```
 python -I drafts/mbi-window/parts/build_parts_page.py drafts/mbi-window/icons drafts/mbi-window/parts/index.html drafts/mbi-window/parts/buttons.md
+```
+
+To rebuild the icons page without its crops, run this from the root of this repository, with the private artifact's page saved on the machine. It gives back the saved file byte for byte:
+
+```
+python -I drafts/mbi-window/icon-match/strip_crops.py <the artifact's index.html> drafts/mbi-window/icon-match/index.html
 ```
 
 To rebuild the width choices page, run these from the root of this repository. Each gives back the saved file byte for byte:
@@ -70,5 +78,5 @@ These are waiting on the owner:
 
 ## Not here, on purpose
 
-- **The owner's screenshots of Claude, and every crop of them.** They show the owner's account, so they never leave the owner's machine. For the same reason, the icons comparison page, which embeds such crops, stays a private artifact (issuecomment-7490619724).
+- **The owner's screenshots of Claude, and every crop of them.** They show the owner's account, so they never leave the owner's machine. The icons comparison page is here without its crops (`icon-match/`), by the owner's choice of 2026-12-10. The private artifact keeps them (issuecomment-7490619724).
 - **The study's record.** It is oxygen#5.
