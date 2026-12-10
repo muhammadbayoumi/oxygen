@@ -25,6 +25,9 @@ The owner's words and every source are on oxygen#5, in issuecomment-7483463136.
 | `width-choices/build_page.py`, `width-choices/template.html`, `width-choices/frames.jsonl` | Write the page: the template, filled with the frames the harness drew. |
 | `width-choices/harness/` | Draws the frames. `src/WidthShare.cs` and `src/WindowSizes.cs` are Xadd-in#281 at its head 3300908, before the owner's answers. `make_variants.py` writes one variant of `WidthShare` per option, and `Program.cs` runs each through the same steps and prints one frame per step. |
 | `width-choices/check_page.js` | Runs the page's script under Node, with a stand-in for the DOM, and prints what each figure draws. |
+| `buttons-list/index.html` | The list of buttons put to the owner on 2026-12-10, step 1 of Xadd-in#306. Every piece the parts map marks proposed, and every button, each with the session's recommendation; ticked rows are copied as the owner's exceptions. Byte for byte the private artifact's version `1796900448-cf16`. |
+| `buttons-list/list.md` | The same list as recommended, as the table Xadd-in#267 asks for: each button, its part, its scope, its state and its source. |
+| `buttons-list/build_page.py` | Writes both from the parts and buttons in `parts/build_parts_page.py`, so the two pages hold one list, with the glyphs the parts page already checked, and from the recommendations at its own top. |
 | `icon-match/index.html` | The icons comparison page: 60 icons of the Claude window, each beside its nearest Lucide 0.436.0 and Fluent System Icons glyphs, from which the owner chose Lucide (issuecomment-7490728871). It is a copy without the 60 crops of the owner's screenshots of Claude: each is an empty box with its name. The owner chose that copy on 2026-12-10, and the private artifact, version `1796664897-6419`, keeps the crops. |
 | `icon-match/strip_crops.py` | Writes that copy from the private artifact's page at version `1796664897-6419`, whose sha256 it checks, and refuses if a crop is still referenced. |
 | `icons/lucide/` | The 55 Lucide glyphs the page draws, read at lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0 (v0.436.0). `LICENSE` is the ISC licence as read at that commit. |
@@ -40,6 +43,12 @@ To rebuild the parts page, run this from the root of this repository:
 
 ```
 python -I drafts/mbi-window/parts/build_parts_page.py drafts/mbi-window/icons drafts/mbi-window/parts/index.html drafts/mbi-window/parts/buttons.md
+```
+
+To rebuild the list of buttons, run this from the root of this repository. It gives back both saved files byte for byte:
+
+```
+python -I drafts/mbi-window/buttons-list/build_page.py drafts/mbi-window/parts/build_parts_page.py drafts/mbi-window/parts/index.html drafts/mbi-window/buttons-list/index.html drafts/mbi-window/buttons-list/list.md
 ```
 
 To rebuild the icons page without its crops, run this from the root of this repository, with the private artifact's page saved on the machine. It gives back the saved file byte for byte:
@@ -72,7 +81,7 @@ The owner has answered these, each on oxygen#5:
 These are waiting on the owner:
 
 - whether the status line's items open what they report, or only show it: the open point of the comparison of Supabase and Microsoft (issuecomment-7507608871);
-- yes or no on every piece the parts map marks *proposed*, and on every scope the owner did not set;
+- yes or no on every piece the parts map marks *proposed*, and on every scope the owner did not set. Since 2026-12-10 the list of buttons (`buttons-list/`) puts them all to the owner at once, each with a recommendation;
 - the dark-theme value of that blue;
 - pictures of what no screenshot shows yet: a confirm dialog, the app menu's submenus, a session's title menu, and Settings' other pages.
 
