@@ -22,56 +22,58 @@ OK = "ok"  # a piece the owner approved after its review; True marks one still p
 # Pieces: (code, name, Arabic name, what it holds, review state: False, True for proposed, or OK)
 PARTS = [
     ("A", "Title bar", "شريط العنوان", "The strip across the top, 44 high as in Claude. Dragging it moves the window. While the side pane is open, the pane's header takes the strip's right part.", False),
-    ("A1", "Sidebar header", "رأس القائمة الجانبية", "As in Claude: menu, sidebar toggle, back, forward, and the mode switch at the end. No mark or name.", True),
-    ("A2", "Page header", "رأس الصفحة", "As in Claude's newer pictures: the page title, whose {cd} opens the title menu (G1); then the page's main action, Share and the Activity panel toggle. No path and no More: Claude's newer top row has neither. It ends where the side pane begins; the side pane toggle moves to D1.", True),
+    ("A1", "Sidebar header", "رأس القائمة الجانبية", "As in Claude: menu, sidebar toggle, back, forward, and the mode switch at the end. No mark or name.", OK),
+    ("A2", "Page header", "رأس الصفحة", "As in Claude's newer pictures: the page title, whose {cd} opens the title menu (G1); then the page's main action, Share and the Activity panel toggle. No path and no More: Claude's newer top row has neither. It ends where the side pane begins; the side pane toggle moves to D1.", OK),
     ("A3", "Window controls", "أزرار النافذة", "Minimize, maximize or restore, close, in Windows' own glyphs, 46 wide each as in Claude. Desktop only.", False),
     ("B", "Sidebar", "القائمة الجانبية", "Three states: expanded, icons only, hidden.", False),
-    ("B1a", "Top block", "الكتلة العليا", "As in Claude: a block of fixed items at the top (New, Search, Projects, Artifacts, Plugins in Claude), then More.", True),
-    ("B1b", "Groups", "المجموعات", "Groups under small headings that fold: {cd} open, {cr} folded. They hold the product's sections, such as the mock-up's Modules and Tools. An item may have children and a sign at the end of its row.", True),
-    ("B2", "Account button", "زر الحساب", "As in Claude: avatar, name · plan, and a chevron {cd}. It opens the account menu (G4). The same in every product.", True),
+    ("B1a", "Top block", "الكتلة العليا", "As in Claude: a block of fixed items at the top (New, Search, Projects, Artifacts, Plugins in Claude), then More.", OK),
+    ("B1b", "Groups", "المجموعات", "Groups under small headings that fold: {cd} open, {cr} folded. As the roles set, a group for each module holds its pages, and one group holds the tools. An item may have children and a sign at the end of its row.", OK),
+    ("B2", "Account button", "زر الحساب", "As in Claude: avatar, name · plan, and a chevron {cd}. It opens the account menu (G4). The same in every product.", OK),
     ("C", "Main area", "المنطقة الرئيسية", "The open section's page. Claude's main area holds the conversation and its message box instead.", False),
     ("C1", "Page", "الصفحة", "The section's content: banners, cards, tables, an empty state while nothing is open.", False),
     ("D", "Side pane", "اللوحة الجانبية", "Beside the page, shown or closed. As in Claude, it runs the full height of the window when open, and its header takes the top row between A2 and A3.", False),
-    ("D1", "Pane header", "رأس اللوحة", "In the top row, as in Claude: the open tabs (an icon and a label each; the open one is a raised pill; a long label fades out), {cd} beside some kinds of tab (the pictures show it beside an Artifacts tab only), + to open a tab (G5), the move button (G6), and the side pane toggle just before A3. No Close button.", True),
-    ("D2", "Tab toolbar", "شريط أدوات التبويب", "A row under the top row that belongs to the open tab, as in Claude: the tab's title, whose {cd} opens the tab's menu (G1), and the tab's own buttons. The mock-up's caption, such as \"Selected row · 3\", becomes the title.", True),
+    ("D1", "Pane header", "رأس اللوحة", "In the top row, as in Claude: the open tabs (an icon and a label each; the open one is a raised pill; a long label fades out), {cd} beside some kinds of tab (the pictures show it beside an Artifacts tab only), + to open a tab (G5), the move button (G6), and the side pane toggle just before A3. No Close button.", OK),
+    ("D2", "Tab toolbar", "شريط أدوات التبويب", "A row under the top row that belongs to the open tab, as in Claude: the tab's title, whose {cd} opens the tab's menu (G1), and the tab's own buttons. The mock-up's caption, such as \"Selected row · 3\", becomes the title.", OK),
     ("D3", "Pane body", "محتوى اللوحة", "The open tab's content.", False),
-    ("D4", "Pane edge", "حافة اللوحة", "The line between the page and the pane, the full height of the window. Drag it to make the pane wider or narrower; the pictures do not show the drag.", True),
-    ("D5", "Activity panel", "لوحة النشاط", "A second panel on the right, opened by its button in A2 (Ctrl+Shift+A in Claude). It sits under the top row, which runs on above it. In Claude it shows the session: where it runs, how much context it has used, and what it made. What it shows here is per product.", True),
+    ("D4", "Pane edge", "حافة اللوحة", "The line between the page and the pane, the full height of the window. Drag it to make the pane wider or narrower; the pictures do not show the drag.", OK),
+    ("D5", "Activity panel", "لوحة النشاط", "A second panel on the right, opened by its button in A2 (Ctrl+Shift+A in Claude). It sits under the top row, which runs on above it. In Claude it shows the session: where it runs, how much context it has used, and what it made. Here, as its role says, it shows each running job with its progress and Cancel, then what the job made; which jobs there are is per product.", OK),
     ("E", "Status line", "سطر الحالة", "A line along the bottom of the main area only, as Claude's line under its message box; not a strip across the window. The sidebar's bottom keeps B2, and the side pane runs to the window's bottom.", False),
-    ("E1", "Status message", "رسالة الحالة", "At the start of the line: Ready, Loading, and the result of the last action.", OK),
-    ("E2", "Indicators", "المؤشرات", "At the end of the line, where Claude shows the model, the effort, the permission mode and a ring: here the look, theme, direction and data source.", OK),
+    ("E1", "Status message", "رسالة الحالة", "At the start of the line: Ready, Loading, and the result of the last action. Retry sits beside a status that can be retried, such as Waiting for Excel.", OK),
+    ("E2", "Indicators", "المؤشرات", "At the end of the line, where Claude shows the model, the effort, the permission mode and a ring: here the window's look, theme and direction, fixed in every product, then the data source and the product's own, per product.", OK),
     ("F", "Settings window", "نافذة الإعدادات", "Opens over the window, which dims behind it. In Claude about 1,026 by 581 in a 1,280 by 672 window, centred, with rounded corners.", False),
     ("F1", "Settings header", "رأس الإعدادات", "The title at the start and Close at the end, 44 high, as in Claude.", False),
-    ("F2", "Settings navigation", "تنقل الإعدادات", "As in Claude: Search, then the sections in groups split by short lines, the open one a grey pill. Claude's own sections stay, inactive and per product: Account, Billing, Usage; Your Claude, Capabilities, Notifications, Privacy, Wellbeing beside Appearance; Plugins, Code. Ours: Appearance, Accessibility, Language, and Window alone at the end, where Claude has Desktop app.", True),
-    ("F3", "Settings content", "محتوى الإعدادات", "As in Claude: headings that split the page, then rows of a title (with a small tag when needed, such as Claude's Local only), a description under it, and the control at the end: a button, a switch, a list or a text box.", True),
+    ("F2", "Settings navigation", "تنقل الإعدادات", "As in Claude: Search, then the sections in groups split by short lines, the open one a grey pill. Claude's own sections stay, inactive and per product: Account, Billing, Usage; Your Claude, Capabilities, Notifications, Privacy, Wellbeing beside Appearance; Plugins, Code. Ours: Appearance, Accessibility, Language, then Window at the end, where Claude has Desktop app, and About after it, as in the mock-up.", OK),
+    ("F3", "Settings content", "محتوى الإعدادات", "As in Claude: headings that split the page, then rows of a title (with a small tag when needed, such as Claude's Local only), a description under it, and the control at the end: a button, a switch, a list or a text box. The rows are the mock-up's: Look, Theme, the fonts and Density, Motion and Contrast, Banners, Language, and the Window section's.", OK),
     ("G", "Menus and dialogs", "القوائم والنوافذ المنبثقة", "Small layers that open over the window.", False),
-    ("G1", "Title menu", "قائمة العنوان", "Opens from {cd} beside a title, as in Claude: the page title's in A2, or the open tab's in D2. A muted line first (in Claude, when it was updated), then the actions in groups split by lines, Delete last in red. What it lists is per product.", True),
+    ("G1", "Title menu", "قائمة العنوان", "Opens from {cd} beside a title, as in Claude: the page title's in A2, or the open tab's in D2. A muted line first (in Claude, when it was updated), then the actions in groups split by lines, Delete last in red. What it lists is per product.", OK),
     ("G2", "Confirm dialog", "نافذة التأكيد", "Before an action that cannot be undone: a title, one line of text, Cancel and the action. No picture of Claude's yet.", False),
-    ("G3", "Tooltip", "التلميح", "Names an icon button on hover or keyboard focus and, as in Claude, gives its shortcut after the name in grey: a near-black box just under the button.", True),
-    ("G4", "Account menu", "قائمة الحساب", "Opens from B2, as in Claude: who is signed in, then Settings, Usage, Language, Help, Send feedback; Upgrade plan, Get apps and extensions; Log out.", True),
-    ("G5", "Tab menu", "قائمة التبويبات", "Opens from + in D1, as in Claude: the kinds of tab a product offers, each with its shortcut.", True),
-    ("G6", "Move menu", "قائمة النقل", "Opens from the move button in D1, as in Claude: move this tab to the left, right, top or bottom; Expand; Open in new window.", True),
-    ("G7", "App menu", "قائمة التطبيق", "Opens from Menu in A1, as in Claude: File, Edit, View, Go and Help, each opening a submenu that no picture shows.", True),
+    ("G3", "Tooltip", "التلميح", "Names an icon button on hover or keyboard focus and, as in Claude, gives its shortcut after the name in grey: a near-black box just under the button.", OK),
+    ("G4", "Account menu", "قائمة الحساب", "Opens from B2, as in Claude: who is signed in, then Settings, Usage, Language, Help, Send feedback; Upgrade plan, Get apps and extensions; Log out.", OK),
+    ("G5", "Tab menu", "قائمة التبويبات", "Opens from + in D1, as in Claude: the kinds of tab a product offers, each with its shortcut.", OK),
+    ("G6", "Move menu", "قائمة النقل", "Opens from the move button in D1, as in Claude: move this tab to the left, right, top or bottom; Expand; Open in new window.", OK),
+    ("G7", "App menu", "قائمة التطبيق", "Opens from Menu in A1, as in Claude: File, Edit, View, Go and Help, each opening a submenu that no picture shows.", OK),
 ]
 
 # Buttons: (piece, button, glyphs, scope, state, scope set by the owner, note)
 BUTTONS = [
     ("A1", "Menu", "menu", FIX, OFF, False, "Opens the app menu (G7), as in Claude. Inactive until we decide what G7's submenus hold."),
     ("A1", "Sidebar toggle", "panel-left", FIX, ON, False, "Moves here from A2, as in Claude."),
-    ("A1", "Back", "chevron-left", FIX, OFF, False, ""),
-    ("A1", "Forward", "chevron-right", FIX, OFF, False, ""),
+    ("A1", "Back", "chevron-left", FIX, ON, False, ""),
+    ("A1", "Forward", "chevron-right", FIX, ON, False, ""),
     ("A1", "Mode switch (Chat | Code in Claude)", "messages-square code-xml", PER, OFF, False, ""),
     ("G7", "File, Edit, View, Go, Help", "chevron-right", FIX, OFF, False, "The same five in every product, as in Claude; each opens a submenu that no picture shows. Help is also in G4."),
     ("A2", "Page title", "chevron-down", FIX, ON, False, "Its {cd} opens the title menu (G1), as the session title's does in Claude. No path: Claude shows the title alone."),
     ("A2", "The page's main action", "", PER, ON, False, "Such as Open. The page's other actions move to the title menu (G1)."),
     ("A2", "Share", "upload", PER, OFF, False, "An icon alone in the newer pictures (17 to 21); icon and label in the earlier ones (1 to 14)."),
-    ("A2", "Activity panel toggle", "list", FIX, OFF, False, "Opens D5; Ctrl+Shift+A in Claude. Inactive until we decide what D5 shows."),
+    ("A2", "Activity panel toggle", "list", FIX, ON, False, "Opens D5; Ctrl+Shift+A in Claude."),
     ("G1", "When it was updated", "", PER, ON, False, "A muted line, not a button. Here, when the page's data was loaded."),
     ("G1", "The page's own actions", "", PER, ON, False, "Each product's, moved here from A2."),
     ("G1", "Share, Export, Open in web", "upload arrow-down-to-line external-link", PER, OFF, False, "Claude's first group in an artifact's menu."),
     ("G1", "Pin, Install as app, Rename, Duplicate", "pin laptop pencil copy", PER, OFF, False, "Install as app carries a Beta tag in Claude."),
     ("G1", "Add to project, Refresh, Details, Give feedback", "archive rotate-cw info megaphone", PER, OFF, False, "Add to project and Details open submenus {cr}."),
     ("G1", "Delete", "trash-2", PER, OFF, False, "Last, alone, in red."),
+    ("G2", "Cancel", "", FIX, ON, False, "The same in every product."),
+    ("G2", "The action", "", PER, ON, False, "Named by the button that asks, with its confirm text."),
     ("A3", "Minimize, maximize or restore, close", "", FIX, ON, False, "Windows' own glyphs; desktop only."),
     ("B1a", "New", "plus", PER, OFF, False, ""),
     ("B1a", "Search", "search", PER, OFF, False, ""),
@@ -80,7 +82,7 @@ BUTTONS = [
     ("B1a", "Plugins", "unplug", PER, OFF, False, ""),
     ("B1a", "More", "ellipsis", FIX, ON, False, "Shows the items that do not fit."),
     ("B1b", "Fold or open a group", "chevron-down chevron-right", FIX, ON, False, ""),
-    ("B1b", "The product's sections", "", PER, ON, False, "Each with the product's own icon."),
+    ("B1b", "A group for each module, holding its pages, and a group for the tools", "", PER, ON, False, "RebarX's first: a group named RebarX, holding Piles and its pages."),
     ("B1b", "Child items and end-of-row signs", "", PER, ON, False, "A count, a warning or a merged mark, when a product needs them."),
     ("B2", "Account button", "chevron-down", FIX, ON, True, "Opens G4. Where nobody signs in, as in the ScrapeX Console, it shows the product's mark and name."),
     ("G4", "Who is signed in", "", PER, ON, False, "A line, not a button: the user, or the product when there is no user."),
@@ -99,19 +101,22 @@ BUTTONS = [
     ("D1", "Side pane toggle", "panel-right", FIX, ON, False, "Moves here from A2. It sits just before A3 and stays there when the pane is closed. It replaces the old Close button."),
     ("D2", "Tab title", "chevron-down", PER, ON, False, "Such as \"Selected row · 3\". Its {cd} opens the tab's menu (G1), as an artifact's title does in Claude."),
     ("D2", "The tab's own buttons", "", PER, ON, False, "28 by 28, as in Claude. Its Files tab has collapse all, tree view and more; an artifact has comments, with {cd}, and Share."),
-    ("D5", "The panel's sections", "", PER, OFF, False, "Inactive until we decide what the panel shows in each product."),
-    ("G5", "Details, Console, Help", "", PER, ON, False, "The mock-up's tabs become this product's kinds of tab; their icons are to choose."),
+    ("D5", "Each running job, then what it made", "", PER, ON, False, "RebarX's first: writing the bar schedule, then the sheet it wrote."),
+    ("D5", "Cancel, on a running job", "x", FIX, ON, False, ""),
+    ("D5", "Open what it made", "external-link", PER, ON, False, "RebarX: the sheet it wrote."),
+    ("G5", "The product's kinds of tab", "", PER, ON, False, "RebarX's: Issues, Details and Help. Drawing waits, inactive."),
     ("G5", "Changes", "diff", PER, OFF, False, "Ctrl+Shift+D in Claude."),
     ("G5", "Browser", "globe", PER, OFF, False, "Ctrl+Shift+B in Claude."),
     ("G5", "Files", "folder", PER, OFF, False, "Ctrl+Shift+F in Claude."),
     ("G5", "Terminal", "terminal", PER, OFF, False, "Ctrl+` in Claude."),
     ("G5", "Side chat", "messages-square", PER, OFF, False, "Ctrl+; in Claude."),
     ("G5", "Artifacts", "layers-2", PER, OFF, False, ""),
-    ("G5", "Background tasks", "diamond", PER, OFF, False, ""),
     ("G6", "Move this tab to the left, right, top or bottom", "panel-left panel-right panel-top panel-bottom", FIX, OFF, False, ""),
     ("G6", "Expand", "maximize-2", FIX, OFF, False, "Ctrl+Shift+\\ in Claude."),
     ("G6", "Open in new window", "app-window", FIX, OFF, False, ""),
-    ("E2", "Indicators", "", PER, ON, False, "Text for now. In Claude each one opens a picker."),
+    ("E1", "Retry, beside a status that can be retried", "rotate-cw", PER, ON, False, "Xadd-in: Waiting for Excel."),
+    ("E2", "Look, theme, direction", "", FIX, ON, False, "Text for now. Whether each opens a picker, as in Claude, is asked with part 6 (Xadd-in#306)."),
+    ("E2", "Data source, and the product's own", "", PER, ON, False, "Such as the workbook's state or the count of issues."),
     ("F1", "Close", "x", FIX, ON, False, ""),
     ("F2", "Search settings", "search", FIX, ON, False, ""),
     ("F2", "Account, Billing, Usage", "user credit-card gauge", PER, OFF, False, "Claude's first group. Only where a product has sign-in; Usage as in G4."),
@@ -120,9 +125,16 @@ BUTTONS = [
     ("F2", "Your Claude, Capabilities, Notifications, Privacy, Wellbeing", "concierge-bell briefcase bell shield heart", PER, OFF, False, "Claude's, beside Appearance. Your Claude takes the product's name."),
     ("F2", "The product's own sections", "", PER, ON, False, "In their own group before Window, where Claude has Plugins and Code."),
     ("F2", "Plugins, Code", "unplug code-xml", PER, OFF, False, "Claude's third group."),
-    ("F2", "Window", "app-window", FIX, ON, False, "Alone at the end, where Claude has Desktop app."),
+    ("F2", "Window", "app-window", FIX, ON, False, "At the end, where Claude has Desktop app; About follows it."),
+    ("F2", "About", "info", FIX, ON, False, "The version and the licences."),
     ("F3", "Theme: System, Light, Dark", "monitor sun moon", FIX, ON, False, ""),
     ("F3", "Row controls: button, switch, list, text box", "chevron-down", FIX, ON, False, "As in Claude. Its switch is 36 by 20 and blue (#257DE0) when on, the blue of the Activity panel's meter. You chose this blue for Clay's switches and meters; its dark-theme value is not measured yet."),
+    ("F3", "Look: Clay, Mint", "", FIX, ON, False, "Both looks ship in Oxygen v0.1.0 (oxygen#9)."),
+    ("F3", "Interface font, Headings font, Code and log font, Density", "", FIX, OFF, False, "Inactive until Oxygen holds the values each may take. Fonts come with its families, after colour (oxygen#9)."),
+    ("F3", "Motion: System, Reduce · Contrast: System, More", "", FIX, OFF, False, "Inactive until Oxygen holds motion and the raised contrast. No choice overrides Windows' own setting."),
+    ("F3", "Banners: Stay until closed, Close after 8 s", "", FIX, ON, False, "8 seconds is the mock-up's value. The first choice keeps a banner until it is closed."),
+    ("F3", "Language: English, العربية", "", FIX, ON, False, "The direction follows the language. The window translates its own words, and each product its own."),
+    ("F3", "Sidebar at start, Side pane at start, Reset", "", FIX, ON, False, "The Window section. Side pane at start sets whether the pane is open when the window opens; each page still names the tab it shows."),
 ]
 
 # The role of each part, asked for on 2026-12-08: (code, name, Arabic name, role, Arabic role,
@@ -402,11 +414,11 @@ CAPS = ('<span class="cap"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="
 
 window = f"""
 <div class="win" role="img" aria-label="Sketch of the mbi-window parts">
- <div class="r a1" {p('A1')}>{tag('A1')}{b('menu', FIX, OFF)}{b('panel-left')}{b('chevron-left', FIX, OFF)}{b('chevron-right', FIX, OFF)}<span class="grow"></span><span class="sw per off">{ic('messages-square')}{ic('code-xml')}</span></div>
- <div class="r a2" {p('A2')}>{tag('A2')}<span class="tt2"><b>StationX</b>{ic('chevron-down')}</span><span class="grow"></span><span class="act per">Open</span>{b('upload', PER, OFF)}{b('list', FIX, OFF)}</div>
+ <div class="r a1" {p('A1')}>{tag('A1')}{b('menu', FIX, OFF)}{b('panel-left')}{b('chevron-left')}{b('chevron-right')}<span class="grow"></span><span class="sw per off">{ic('messages-square')}{ic('code-xml')}</span></div>
+ <div class="r a2" {p('A2')}>{tag('A2')}<span class="tt2"><b>A page</b>{ic('chevron-down')}</span><span class="grow"></span><span class="act per">Open</span>{b('upload', PER, OFF)}{b('list')}</div>
  <div class="side">
   <div class="r col b1a" {p('B1a')}>{tag('B1a')}<div class="list">{row('plus', 'New', PER, OFF)}{row('search', 'Search', PER, OFF)}{row('archive', 'Projects', PER, OFF, '<span class="beta">Beta</span>')}{row('layers-2', 'Artifacts', PER, OFF)}{row('unplug', 'Plugins', PER, OFF)}{row('ellipsis', 'More', FIX, ON)}</div></div>
-  <div class="r col b1b" {p('B1b')}>{tag('B1b')}<div class="list"><span class="gh">Modules{ic('chevron-down')}</span><span class="it sel per"><i class="ph"></i><span>StationX</span></span><span class="it per"><i class="ph"></i><span>Price analysis</span><span class="cnt">2</span></span><span class="gh">Tools{ic('chevron-down')}</span><span class="it per"><i class="ph"></i><span>Log</span></span><span class="it per"><i class="ph"></i><span>ETL</span><span class="cnt">1</span></span><span class="gh">Recent{ic('chevron-right')}</span></div></div>
+  <div class="r col b1b" {p('B1b')}>{tag('B1b')}<div class="list"><span class="gh">StationX{ic('chevron-down')}</span><span class="it sel per"><i class="ph"></i><span>A page</span></span><span class="it per"><i class="ph"></i><span>Another page</span><span class="cnt">2</span></span><span class="gh">Price analysis{ic('chevron-right')}</span><span class="gh">Tools{ic('chevron-down')}</span><span class="it per"><i class="ph"></i><span>Log</span></span><span class="it per"><i class="ph"></i><span>ETL</span><span class="cnt">1</span></span><span class="gh">Recent{ic('chevron-right')}</span></div></div>
   <div class="r b2" {p('B2')}>{tag('B2')}<span class="av">U</span><span>User · Plan</span><span class="grow"></span>{ic('chevron-down')}</div>
  </div>
  <div class="r c1" {p('C1')}>{tag('C1')}<div class="sk-page"><i class="sk bn"></i><span class="cards"><i class="sk"></i><i class="sk"></i></span><i class="sk ln"></i><i class="sk ln"></i><i class="sk ln"></i><i class="sk ln s"></i></div></div>
@@ -421,7 +433,7 @@ window = f"""
  </div>
  <div class="sb">
   <div class="r e1" {p('E1')}>{tag('E1')}<span>Ready</span></div>
-  <div class="r e2" {p('E2')}><span class="per"><i class="dot"></i>Clay · System · LTR</span>{tag('E2')}</div>
+  <div class="r e2" {p('E2')}><i class="ph"></i><span><i class="dot"></i>Clay · System · LTR</span>{tag('E2')}</div>
  </div>
 </div>"""
 
@@ -434,11 +446,11 @@ settings = f"""
    <span class="it sel">{ic('palette')}<span>Appearance</span></span>{row('accessibility', 'Accessibility', FIX, ON)}{row('globe', 'Language', FIX, ON)}
    {row('concierge-bell', 'Your product', PER, OFF)}{row('briefcase', 'Capabilities', PER, OFF)}{row('bell', 'Notifications', PER, OFF)}{row('shield', 'Privacy', PER, OFF)}{row('heart', 'Wellbeing', PER, OFF)}<hr>
    <span class="it per"><i class="ph"></i><span>The product's own</span></span>{row('unplug', 'Plugins', PER, OFF)}{row('code-xml', 'Code', PER, OFF)}<hr>
-   {row('app-window', 'Window', FIX, ON)}</div></div>
+   {row('app-window', 'Window', FIX, ON)}{row('info', 'About', FIX, ON)}</div></div>
   <div class="r f3" {p('F3')}>{tag('F3')}<div class="rows"><b class="h">Appearance</b>
    <span class="row"><span class="rt"><span>Look</span><small>Clay or Mint</small></span><span class="cards2"><span class="card on">Clay</span><span class="card">Mint</span></span></span>
    <span class="row"><span class="rt"><span>Theme</span><small>System follows Excel, or Windows</small></span><span class="seg"><span class="sel">{ic('monitor')}System</span><span>{ic('sun')}Light</span><span>{ic('moon')}Dark</span></span></span>
-   <span class="row"><span class="rt"><span>Interface font</span><small>The look's own, or the system's</small></span><span class="pick">Default · the look's{ic('chevron-down')}</span></span>
+   <span class="row off"><span class="rt"><span>Interface font</span><small>The look's own, or the system's</small></span><span class="pick">Default · the look's{ic('chevron-down')}</span></span>
    <span class="row per"><span class="rt"><span>A setting <span class="beta">tag</span></span><small>What it does, in one line</small></span><span class="tg"><i></i></span></span></div></div>
  </div>
 </div>"""
@@ -465,8 +477,7 @@ tab_menu = (
     f'{row("folder", "Files", PER, OFF, "<kbd>Ctrl+Shift+F</kbd>")}'
     f'{row("terminal", "Terminal", PER, OFF, "<kbd>Ctrl+`</kbd>")}<hr>'
     f'{row("messages-square", "Side chat", PER, OFF, "<kbd>Ctrl+;</kbd>")}'
-    f'{row("layers-2", "Artifacts", PER, OFF)}'
-    f'{row("diamond", "Background tasks", PER, OFF)}</div></div>')
+    f'{row("layers-2", "Artifacts", PER, OFF)}</div></div>')
 
 move_menu = (
     f'<div class="r o col g6" {p("G6")}>{tag("G6")}<div class="menu">'
@@ -498,7 +509,7 @@ overlays = f"""
  {title_menu}
  {account_menu}
  <div class="r o col g2" {p('G2')}>{tag('G2')}<div class="dlg"><b>Stop the run?</b><small>Rows already loaded stay.</small><span class="btns"><span class="act">Cancel</span><span class="act dn">Stop</span></span></div></div>
- <div class="r o col g3" {p('G3')}>{tag('G3')}<div class="tipw">{b('list', FIX, OFF)}<span class="tip">Activity panel<kbd>Ctrl+Shift+A</kbd></span></div></div>
+ <div class="r o col g3" {p('G3')}>{tag('G3')}<div class="tipw">{b('list')}<span class="tip">Activity panel<kbd>Ctrl+Shift+A</kbd></span></div></div>
  {tab_menu}
  {move_menu}
 </div>"""
@@ -506,21 +517,18 @@ overlays = f"""
 activity = f"""
 <div class="awin" role="img" aria-label="Sketch of the window with the Activity panel open">
  <div class="atop">
-  <div class="r a2" {p('A2')}>{tag('A2')}<span class="tt2"><b>StationX</b>{ic('chevron-down')}</span><span class="grow"></span><span class="act per">Open</span>{b('upload', PER, OFF)}<span class="b prs off">{ic('list')}</span>{b('panel-right')}</div>
+  <div class="r a2" {p('A2')}>{tag('A2')}<span class="tt2"><b>A page</b>{ic('chevron-down')}</span><span class="grow"></span><span class="act per">Open</span>{b('upload', PER, OFF)}<span class="b prs">{ic('list')}</span>{b('panel-right')}</div>
   <div class="r a3" {p('A3')}>{tag('A3')}{CAPS}</div>
  </div>
  <div class="r c1" {p('C1')}>{tag('C1')}<div class="sk-page"><i class="sk bn"></i><i class="sk ln"></i><i class="sk ln"></i><i class="sk ln s"></i></div></div>
- <div class="r col d5" {p('D5')}>{tag('D5')}<div class="list off">
-  <small class="sec">Section</small>
-  <span class="it per"><i class="ph"></i><span>Row</span><small class="nt">note</small></span>
-  <span class="it per"><i class="ph"></i><span>Row</span><small class="nt">note</small></span>
-  <span class="it per"><i class="ph"></i><span>Row</span><small class="nt">note</small></span>
+ <div class="r col d5" {p('D5')}>{tag('D5')}<div class="list">
+  <small class="sec">Running</small>
+  <span class="it per"><span>A job</span><span class="meter"><i></i></span>{ic('x')}</span>
+  <span class="it per"><span>Another job</span><span class="meter"><i></i></span>{ic('x')}</span>
   <hr>
-  <span class="it per"><span>Row with a meter</span><span class="meter"><i></i></span></span>
-  <hr>
-  <small class="sec">Section</small>
-  <span class="it per"><i class="ph"></i><span>Row</span><small class="nt">note</small></span>
-  <span class="it per"><i class="ph"></i><span>Row</span><small class="nt">note</small></span>
+  <small class="sec">What it made</small>
+  <span class="it per"><i class="ph"></i><span>A result</span>{ic('external-link', 'i end')}</span>
+  <span class="it per"><i class="ph"></i><span>Another result</span>{ic('external-link', 'i end')}</span>
  </div></div>
 </div>"""
 
@@ -768,7 +776,6 @@ sizes_band = (
 legend = (f'<div class="legend"><span>{b("settings")} Fixed: the same in every product</span>'
           f'<span>{b("gauge", PER)} Per product: a product may change it and its icon, hide it, drop it, or put another button in its place</span>'
           f'<span>{b("circle-help", FIX, OFF)} Inactive until we decide</span>'
-          '<span><em class="prop">proposed</em> Changed by your review, waiting for your yes or no</span>'
           '<span><em class="apr">approved</em> You said yes</span></div>')
 
 page = f"""<!DOCTYPE html>
@@ -838,7 +845,7 @@ h2{{font-weight:600;font-size:24px;line-height:1.2;margin:0 0 6px}}
 .atop{{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line)}}.atop .a2{{flex:1}}.awin>.c1{{grid-row:2;grid-column:1}}.awin>.d5{{grid-row:2;grid-column:2;border-left:1px solid var(--line)}}
 .d5 .list{{gap:2px}}.sec{{font-size:11px;color:var(--mute);padding:6px 8px 2px}}.nt{{margin-left:auto;font-size:11px;color:var(--mute)}}.d5 hr{{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}}
 .meter{{margin-left:auto;width:36px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}}.meter i{{display:block;width:41%;height:100%;background:var(--acc)}}
-.sb{{grid-row:3;grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}}.sb .per{{padding:1px 4px}}
+.sb{{grid-row:3;grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}}.sb .per{{padding:1px 4px}}.sb span{{white-space:nowrap}}
 .dot{{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px}}
 .set{{width:760px;border:1.5px solid var(--ink);border-radius:14px;display:grid;grid-template-rows:44px auto;overflow:hidden;font-size:13px}}
 .f1{{border-bottom-width:1px}}.fb{{display:grid;grid-template-columns:220px minmax(0,1fr)}}
@@ -896,7 +903,7 @@ td.src{{font-size:13px;color:var(--mute)}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
 <header class="band">
 <h1>mbi-window in {n_grp} parts and {n_sub} pieces, each with a code to point at</h1>
-<p class="lead">Newest, the window's sizes for part 3 of the build, measured in Claude on 2026-12-09 and approved by you the same day. Then the role of each part, which you approved on 2026-12-08: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each change marked <em class="prop">proposed</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
+<p class="lead">Newest, the list of buttons: on 2026-12-12 you accepted every recommendation on it, so every piece you reviewed now reads <em class="apr">approved</em>, and the buttons table below is the final list. Before it, the window's sizes for part 3 of the build, measured in Claude on 2026-12-09 and approved by you the same day. Then the role of each part, which you approved on 2026-12-08: what each part is for, what goes in it and what never does, and what that changes from StationX's design. Then your reviews, each piece now <em class="apr">approved</em>: A1, B1 and B2 against Claude's sidebar, with the account menu as G4; part D against Claude's side pane, with the Activity panel as D5 and the pane's two menus as G5 and G6; and now the rest, from your earlier pictures: A2, the status line E, Settings F, the title menu G1, the tooltip G3, and Claude's app menu as G7. You approved E, the status line, so its pieces now read <em class="apr">approved</em>, and you chose Claude's blue for Clay's switches and meters. Every button shows whether it is fixed in every product or decided per product, and whether it works now or waits, inactive, until we decide.</p>
 <p class="mute">The sizes are drawn to scale in their own section; the other sketches are not. Dashed circles stand for each product's own icons. Point at a piece, or at a row of a table, to light up both. The window sketch is about 1,250 wide: in a narrow pane, scroll it sideways.</p>
 {legend}
 </header>
@@ -940,11 +947,11 @@ td.src{{font-size:13px;color:var(--mute)}}
 </section>
 <section class="band">
 <h2>Every button: {n_fix} fixed, {len(BUTTONS) - n_fix} per product; {n_on} active, {n_off} inactive</h2>
-<p class="mute">Glyphs from Lucide 0.436.0 at <a href="https://github.com/lucide-icons/lucide/tree/{LSHA}/icons">lucide-icons/lucide@{LSHA[:7]}</a>; the window controls are Windows' own. "You said" marks a scope you set: the account button, and Settings, Language, Help and Usage in its menu. Every other scope is my proposal.</p>
+<p class="mute">Glyphs from Lucide 0.436.0 at <a href="https://github.com/lucide-icons/lucide/tree/{LSHA}/icons">lucide-icons/lucide@{LSHA[:7]}</a>; the window controls are Windows' own. "You said" marks a scope you set yourself: the account button, and Settings, Language, Help and Usage in its menu. You accepted every other scope as recommended on 2026-12-12, with the list of buttons.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Piece</th><th>Button</th><th>Glyph</th><th>Scope</th><th>Now</th><th>Note</th></tr></thead><tbody>
 {"".join(btn_rows)}
 </tbody></table></div>
-<p class="mute" style="margin-top:14px">Not drawn yet, because no picture shows them: what the submenus of G7 and of Help in G4 hold, the title menu of a Claude session, Claude's confirm dialog (G2), and Settings' other pages. Each joins, inactive, when a picture shows it.</p>
+<p class="mute" style="margin-top:14px">Not drawn yet, because no picture shows them: what the submenus of G7 and of Help in G4 hold, the title menu of a Claude session, how Claude's confirm dialog (G2) looks (its two buttons are in the list), and Settings' other pages. Each joins, inactive, when a picture shows it.</p>
 </section>
 <script>
 {{
