@@ -1,0 +1,15 @@
+{
+  "id": "0018-mint-control-edges",
+  "kind": "ruling",
+  "date": "2026-12-12",
+  "title": "Mint's control edge is Supabase's input colour at 50 % in light and 40 % in dark, and tertiary-foreground under the pointer",
+  "question": "PR 3 of oxygen#9, Choice 2 of the page drafts/oxygen-v01-plan/2026-12-12-mandates/: the edge of Mint's text field and select (Mint is Supabase's own look, the packs supabase.light and supabase.dark), where Supabase's reads 1.38:1 to 1.52:1 at rest and 2.13:1 and 2.27:1 under the pointer, against a floor of 3:1 in both themes",
+  "chose": "A, as offered («حافة الـ mock-up (موصى به)»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-12; he chose from the page drafts/oxygen-v01-plan/2026-12-12-mandates/index.html",
+  "ruled": "At rest the edge is Supabase's own input colour at a higher alpha, as the approved mock-up draws it: #03030380 in light (3.88:1 to 3.99:1) and #eeefee66 in dark (3.40:1 to 3.65:1). Under the pointer and in focus it takes Supabase's own tertiary-foreground, 5.40:1 in light and 6.52:1 in dark, so it stays stronger than the edge at rest.",
+  "changes": [
+    "sources/mandates.json gains supabase-light-input and supabase-dark-input (two new alphas)",
+    "sources/mandates.json gains supabase-light-border-control-hover and supabase-dark-border-control-hover, each naming color.tertiary-foreground as its composition"
+  ],
+  "status": "in force"
+}

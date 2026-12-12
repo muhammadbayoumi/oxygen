@@ -1,0 +1,15 @@
+{
+  "id": "0019-mint-warning",
+  "kind": "ruling",
+  "date": "2026-12-12",
+  "title": "Mint writes warning words in foreground, and its amber is a touch darker in light",
+  "question": "PR 3 of oxygen#9, Choice 3 of the page drafts/oxygen-v01-plan/2026-12-12-mandates/: Mint's warning in the light theme (Mint is Supabase's own look, the packs supabase.light and supabase.dark), where Supabase's amber reads 2.68:1 to 2.95:1 as a glyph (floor 3:1) and 2.89:1 as words (floor 4.5:1); dark passes everything",
+  "chose": "A, as offered («الكلمات بلون النص، والكهرماني أغمق قليلًا (موصى به)»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-12; he chose from the page drafts/oxygen-v01-plan/2026-12-12-mandates/index.html",
+  "ruled": "Warning words are written in foreground, as Supabase's own warning Alert writes them; the amber is for glyphs, tiles and fills. In light only, warning moves from #ca8a10 to #c08100 (OKLCH lightness 0.68 to 0.6515) and warning-600 from #dc7b18 to #d97a18 (HSL lightness 47.8 to 47.3): the lightest values, at those steps, with which every glyph and tile passes 3:1. Dark keeps Supabase's values.",
+  "changes": [
+    "sources/mandates.json gains supabase-light-warning and supabase-light-warning-600",
+    "The contract holds no pair of warning as words (the design reference's T21): a product that writes warning words writes them in foreground"
+  ],
+  "status": "in force"
+}

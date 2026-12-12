@@ -1,0 +1,1000 @@
+{
+  "$comment": "The contract's closed role list (blueprint 3.2): every role a component may name, its family and DTCG type, what it means with the line at the pin that declares it, and its contrast pairs. A pair is the role drawn over its backdrop stack `on` (top first, the last opaque), compared with `against` or else with that backdrop, in one class; `appearance` limits a pair to light or dark packs; `ref` names the design reference's row it copies, as a label (drafts/design-reference/, section 8). The classes and their floors are Decision 0008's; which class each pair takes is the owner's, from the class sheet (Decision 0020).",
+  "classes": [
+    {
+      "id": "text",
+      "floor": 4.5,
+      "means": "Text and images of text below large scale: WCAG 2.2 SC 1.4.3 (AA).",
+      "gap": "contrast-floor",
+      "decided_by": "0008-strict-contrast-floor"
+    },
+    {
+      "id": "large-text",
+      "floor": 3,
+      "means": "Text of at least 18 pt, or 14 pt bold: WCAG 2.2 SC 1.4.3 (AA).",
+      "gap": "contrast-floor",
+      "decided_by": "0008-strict-contrast-floor"
+    },
+    {
+      "id": "non-text",
+      "floor": 3,
+      "means": "What identifies a control, its state, or a graphic needed to understand the content: WCAG 2.2 SC 1.4.11 (AA).",
+      "gap": "contrast-floor",
+      "decided_by": "0008-strict-contrast-floor"
+    },
+    {
+      "id": "focus",
+      "floor": 3,
+      "means": "A keyboard focus indicator, held to SC 1.4.11's 3:1 against the plate it is drawn on.",
+      "gap": "contrast-floor",
+      "decided_by": "0008-strict-contrast-floor"
+    },
+    {
+      "id": "decorative",
+      "floor": null,
+      "means": "Not required to identify anything: measured and reported, never asserted.",
+      "gap": "contrast-floor",
+      "decided_by": "0008-strict-contrast-floor"
+    }
+  ],
+  "roles": [
+    {
+      "id": "color.background",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The canvas: the plate under a window's content and a dialog's body (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:145).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Body text, and the strongest ink on the canvas and on every raised plate (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "body text on the canvas, Supabase's first semantic pair (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:144-147)",
+          "ref": [
+            "T1"
+          ]
+        },
+        {
+          "on": [
+            "color.card"
+          ],
+          "class": "text",
+          "where": "text in a card (supabase/packages/ui/src/components/shadcn/ui/card.tsx@86c813ec03e3:10)",
+          "ref": [
+            "T2"
+          ]
+        },
+        {
+          "on": [
+            "color.popover"
+          ],
+          "class": "text",
+          "where": "text in a sheet (supabase/packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec03e3:63)",
+          "ref": [
+            "T3"
+          ]
+        },
+        {
+          "on": [
+            "color.secondary"
+          ],
+          "class": "text",
+          "where": "a menu's text (supabase/packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec03e3:87)",
+          "ref": [
+            "T4"
+          ]
+        },
+        {
+          "on": [
+            "color.accent",
+            "color.secondary"
+          ],
+          "class": "text",
+          "where": "a highlighted menu item (supabase/packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec03e3:105)",
+          "ref": [
+            "T5"
+          ]
+        },
+        {
+          "on": [
+            "color.field",
+            "color.background"
+          ],
+          "class": "text",
+          "where": "the value in a text field (supabase/packages/ui/src/components/shadcn/ui/input.tsx@86c813ec03e3:14)",
+          "ref": [
+            "T6"
+          ]
+        },
+        {
+          "on": [
+            "color.brand-400"
+          ],
+          "appearance": "light",
+          "class": "text",
+          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
+          "ref": [
+            "T27"
+          ]
+        },
+        {
+          "on": [
+            "color.brand-500"
+          ],
+          "appearance": "dark",
+          "class": "text",
+          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
+          "ref": [
+            "T27"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-300"
+          ],
+          "appearance": "light",
+          "class": "text",
+          "where": "the danger button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:80-86)",
+          "ref": [
+            "T28"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-400"
+          ],
+          "appearance": "dark",
+          "class": "text",
+          "where": "the danger button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:80-86)",
+          "ref": [
+            "T28"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-300"
+          ],
+          "appearance": "light",
+          "class": "text",
+          "where": "the warning button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:88-94)",
+          "ref": [
+            "T29"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-400"
+          ],
+          "appearance": "dark",
+          "class": "text",
+          "where": "the warning button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:88-94)",
+          "ref": [
+            "T29"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-200"
+          ],
+          "class": "text",
+          "where": "a destructive alert's text (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:18-19)",
+          "ref": [
+            "T30"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-200"
+          ],
+          "class": "text",
+          "where": "a warning alert's text (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:20-21)",
+          "ref": [
+            "T32"
+          ]
+        },
+        {
+          "on": [
+            "color.accent",
+            "color.background"
+          ],
+          "class": "text",
+          "where": "the text button under the pointer (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:73-79)",
+          "ref": [
+            "T38"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.foreground-contrast",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Canvas-coloured text for an inverted fill, such as text on a foreground fill; not the ink on the primary fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:154).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.foreground"
+          ],
+          "class": "text",
+          "where": "the secondary button's label on its foreground fill (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:45-50)",
+          "ref": [
+            "T16"
+          ]
+        },
+        {
+          "on": [
+            "color.tertiary-foreground"
+          ],
+          "class": "non-text",
+          "where": "the glyph on the info status tile (supabase/packages/ui/src/components/StatusIcon.tsx@86c813ec03e3:39-44)",
+          "ref": [
+            "N22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.card",
+      "family": "color",
+      "$type": "color",
+      "meaning": "A card's plate, one elevation step above the canvas (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:156).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.popover",
+      "family": "color",
+      "$type": "color",
+      "meaning": "A sheet's or a popover's plate, two elevation steps above the canvas (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:158).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.secondary",
+      "family": "color",
+      "$type": "color",
+      "meaning": "A menu's plate, three elevation steps above the canvas (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:172).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.tertiary",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The foreground at the tertiary alpha: the strongest of the three translucent neutral fills (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:176).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.muted",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The foreground at the muted alpha: the faintest of the three translucent neutral fills (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:185).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.accent",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The foreground at the accent alpha: a highlighted menu item or a hovered row (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:194).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.muted-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Second-tier text: descriptions and secondary copy (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:190).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "a dialog's description (supabase/packages/ui/src/components/shadcn/ui/alert-dialog.tsx@86c813ec03e3:245)",
+          "ref": [
+            "T7"
+          ]
+        },
+        {
+          "on": [
+            "color.card"
+          ],
+          "class": "text",
+          "where": "second-tier text in a card, as the default badge draws it (supabase/packages/ui/src/components/shadcn/ui/badge.tsx@86c813ec03e3:11)",
+          "ref": [
+            "T8"
+          ]
+        },
+        {
+          "on": [
+            "color.secondary"
+          ],
+          "class": "text",
+          "where": "a menu's body text (supabase/packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec03e3:87)",
+          "ref": [
+            "T9"
+          ]
+        },
+        {
+          "on": [
+            "color.field",
+            "color.background"
+          ],
+          "class": "text",
+          "where": "a read-only text field (supabase/packages/ui/src/components/shadcn/ui/input.tsx@86c813ec03e3:14-15)",
+          "ref": [
+            "T10"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-200"
+          ],
+          "class": "text",
+          "where": "a destructive alert's description (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:18-19)",
+          "ref": [
+            "T31"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-200"
+          ],
+          "class": "text",
+          "where": "a warning alert's description (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:20-21)",
+          "ref": [
+            "T33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.tertiary-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Third-tier text: captions, placeholders and inactive tabs; also an icon tinted like text (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:181).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "an inactive tab (supabase/packages/ui/src/components/shadcn/ui/tabs.tsx@86c813ec03e3:29), an icon tinted like text, and the info tile's edge on the canvas (supabase/packages/ui/src/components/StatusIcon.tsx@86c813ec03e3:39-44)",
+          "ref": [
+            "T11"
+          ]
+        },
+        {
+          "on": [
+            "color.card"
+          ],
+          "class": "text",
+          "where": "a card's description (supabase/packages/ui/src/components/shadcn/ui/card.tsx@86c813ec03e3:41)",
+          "ref": [
+            "T12"
+          ]
+        },
+        {
+          "on": [
+            "color.secondary"
+          ],
+          "class": "text",
+          "where": "a menu's label (supabase/packages/ui/src/components/shadcn/ui/dropdown-menu.tsx@86c813ec03e3:167)",
+          "ref": [
+            "T13"
+          ]
+        },
+        {
+          "on": [
+            "color.field",
+            "color.background"
+          ],
+          "class": "text",
+          "where": "a text field's placeholder (supabase/packages/ui/src/components/shadcn/ui/input.tsx@86c813ec03e3:14)",
+          "ref": [
+            "T14"
+          ]
+        },
+        {
+          "on": [
+            "color.control-raised",
+            "color.background"
+          ],
+          "class": "text",
+          "where": "a select's placeholder and chevron (supabase/packages/ui/src/components/shadcn/ui/select.tsx@86c813ec03e3:50)",
+          "ref": [
+            "T15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.primary",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand's vivid fill, the same in both themes and kept apart from the brand scale (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:167).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.primary-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Ink on the primary fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:168).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.primary"
+          ],
+          "class": "text",
+          "where": "ink on the primary fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:160-170)",
+          "ref": [
+            "T17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.field",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The sunk plate of a text field: a black wash over the plate it sits on (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:219).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.control-raised",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The raised plate of a chooser such as a select: a white lift over the plate it sits on (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:220).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.warning",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning hue: its solid fill, and its icon on a plate (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:223).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "the bare warning status icon (supabase/packages/ui/src/components/StatusIcon.tsx@86c813ec03e3:91-96)",
+          "ref": [
+            "N17"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-300"
+          ],
+          "appearance": "light",
+          "class": "non-text",
+          "where": "the warning button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:145)",
+          "ref": [
+            "N14"
+          ]
+        },
+        {
+          "on": [
+            "color.warning-400"
+          ],
+          "appearance": "dark",
+          "class": "non-text",
+          "where": "the warning button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:145)",
+          "ref": [
+            "N14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.destructive",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive hue: its solid fill, its text and its icon (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:224).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "destructive text, used sparingly (supabase/apps/design-system/content/docs/color-usage.mdx@86c813ec03e3:10)",
+          "ref": [
+            "T22"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-300"
+          ],
+          "appearance": "light",
+          "class": "non-text",
+          "where": "the danger button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:144)",
+          "ref": [
+            "N13"
+          ]
+        },
+        {
+          "on": [
+            "color.destructive-400"
+          ],
+          "appearance": "dark",
+          "class": "non-text",
+          "where": "the danger button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:144)",
+          "ref": [
+            "N13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.info",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The informational hue: its solid fill and its text (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:241).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "informational text, used sparingly (supabase/apps/design-system/content/docs/color-usage.mdx@86c813ec03e3:10)",
+          "ref": [
+            "T23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.warning-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Ink on the solid warning fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:235).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.warning"
+          ],
+          "class": "text",
+          "where": "ink on the solid warning fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:226-237)",
+          "ref": [
+            "T18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.destructive-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Ink on the solid destructive fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:238).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.destructive"
+          ],
+          "class": "text",
+          "where": "ink on the solid destructive fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:226-240)",
+          "ref": [
+            "T19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.info-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Ink on the solid info fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:242).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.info"
+          ],
+          "class": "text",
+          "where": "ink on the solid info fill (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:241-244)",
+          "ref": [
+            "T20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.border-destructive",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive hue at 30 %: the border of a tinted destructive surface (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:247).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.border-warning",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning hue at 30 %: the border of a tinted warning surface (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:248).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.border-info",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The info hue at 30 %: the border of a tinted info surface (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:249).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.border-brand",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The primary fill at 30 %: the border of a tinted brand surface (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:250).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.border",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Hairlines and separators (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:252).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "decorative",
+          "where": "hairlines and separators, decorative by default (supabase/packages/ui/src/components/shadcn/ui/separator.tsx@86c813ec03e3:11)",
+          "ref": [
+            "N1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.input",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The boundary of a control at rest: a text field or a chooser (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:255).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.field",
+            "color.background"
+          ],
+          "against": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "a text field's boundary at rest, read against the canvas beside it (supabase/packages/ui/src/components/shadcn/ui/input.tsx@86c813ec03e3:14)",
+          "ref": [
+            "N2"
+          ]
+        },
+        {
+          "on": [
+            "color.control-raised",
+            "color.background"
+          ],
+          "against": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "a select's boundary at rest, read against the canvas beside it (supabase/packages/ui/src/components/shadcn/ui/select.tsx@86c813ec03e3:50)",
+          "ref": [
+            "N3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.border-control-hover",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The boundary of a control under the pointer or in focus (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:263).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.field",
+            "color.background"
+          ],
+          "against": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "a text field's boundary under the pointer and in focus, read against the canvas (supabase/packages/ui/src/components/shadcn/ui/input.tsx@86c813ec03e3:14-15)",
+          "ref": [
+            "N6"
+          ]
+        },
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "decorative",
+          "where": "the default button's border under the pointer, beside its label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:41)",
+          "ref": [
+            "N7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.ring",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The keyboard focus ring (supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:266).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "focus",
+          "where": "the focus ring on the canvas (supabase/packages/config/css/utilities.css@86c813ec03e3:184-198)",
+          "ref": [
+            "N8"
+          ]
+        },
+        {
+          "on": [
+            "color.card"
+          ],
+          "class": "focus",
+          "where": "the focus ring in a card (supabase/packages/config/css/utilities.css@86c813ec03e3:184-198)",
+          "ref": [
+            "N9"
+          ]
+        },
+        {
+          "on": [
+            "color.secondary"
+          ],
+          "class": "focus",
+          "where": "the inset focus band in a menu (supabase/packages/config/css/utilities.css@86c813ec03e3:200-208)",
+          "ref": [
+            "N10"
+          ]
+        },
+        {
+          "on": [
+            "color.popover"
+          ],
+          "class": "focus",
+          "where": "the focus ring in a sheet (supabase/packages/ui/src/components/shadcn/ui/sheet.tsx@86c813ec03e3:63)"
+        }
+      ]
+    },
+    {
+      "id": "color.brand-link",
+      "family": "color",
+      "$type": "color",
+      "meaning": "Green text that meets contrast: links and brand words (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:25).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "green text that meets contrast (supabase/apps/design-system/content/docs/typography.mdx@86c813ec03e3:15)",
+          "ref": [
+            "T25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.brand-default",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand green of the brand utility and its tints (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:42; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:26).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.brand-600",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand scale's step 600: the icon on the primary button and the link button's text (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "the link button's text (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:66)",
+          "ref": [
+            "T26"
+          ]
+        },
+        {
+          "on": [
+            "color.brand-400"
+          ],
+          "appearance": "light",
+          "class": "non-text",
+          "where": "the primary button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:136)",
+          "ref": [
+            "N12"
+          ]
+        },
+        {
+          "on": [
+            "color.brand-500"
+          ],
+          "appearance": "dark",
+          "class": "non-text",
+          "where": "the primary button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:136)",
+          "ref": [
+            "N12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.brand-500",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand scale's step 500: a brand border, and the primary button's fill in dark (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:44; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:28).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.brand-400",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand scale's step 400: the primary button's fill in light (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:45; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:29).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.brand-300",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand scale's step 300 (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:46; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:30).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.brand-200",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The brand scale's step 200: the scale's end nearest the canvas (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:47; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:31).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.warning-600",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning scale's step 600: the warning tile and the warning badge's words (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:49; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:33).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "the warning tile's edge on the canvas (supabase/packages/ui/src/components/StatusIcon.tsx@86c813ec03e3:91-96)",
+          "ref": [
+            "N19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.warning-500",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning scale's step 500: the border of a warning badge or toast (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:50; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:34).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.warning-400",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning scale's step 400: the warning alert's border, and the warning button's fill in dark (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:51; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:35).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.warning-300",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning scale's step 300: the warning button's fill in light (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:52; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:36).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.warning-200",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The warning scale's step 200: the plate of a warning alert or toast (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:53; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:37).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.warning-600"
+          ],
+          "class": "non-text",
+          "where": "the glyph on the warning tile, and the tile's edge on the warning alert's plate (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:20-21)",
+          "ref": [
+            "N20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.destructive-default",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's default step (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:54; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:38).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.destructive-600",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's step 600: the critical tile and the bare critical icon (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:55; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:39).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "non-text",
+          "where": "the bare critical status icon, and the critical tile's edge on the canvas (supabase/packages/ui/src/components/StatusIcon.tsx@86c813ec03e3:65-70)",
+          "ref": [
+            "N18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.destructive-500",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's step 500: the border of an error toast (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:56; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:40).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.destructive-400",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's step 400: the destructive alert's border, and the danger button's fill in dark (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:57; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:41).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.destructive-300",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's step 300: the danger button's fill in light (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:58; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:42).",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.destructive-200",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The destructive scale's step 200: the plate of a destructive alert or an error toast (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:59; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:43).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.destructive-600"
+          ],
+          "class": "non-text",
+          "where": "the glyph on the critical tile, and the tile's edge on the destructive alert's plate (supabase/packages/ui/src/components/shadcn/ui/alert.tsx@86c813ec03e3:18-19)",
+          "ref": [
+            "N21"
+          ]
+        }
+      ]
+    }
+  ]
+}

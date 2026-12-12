@@ -1,0 +1,163 @@
+{
+  "$comment": "The owner's deliberate changes to a system's values (blueprint 3.6; Decision 0008). Each row names the role, the value it replaces as the system gives it at the pin, the new value, and his decision; a row that takes another role's own value says so in `composition`. Add one with `python -I tools/oxygen.py scaffold mandate`; it stays red until he decides.",
+  "mandates": [
+    {
+      "id": "supabase-light-ring",
+      "system": "supabase",
+      "theme": "light",
+      "role": "color.ring",
+      "replaces": "#45cd8e8c",
+      "value": {
+        "colorSpace": "hsl",
+        "components": [
+          153.4,
+          86.5,
+          27.8
+        ],
+        "hex": "#0a844e"
+      },
+      "composition": "color.brand-link",
+      "decision": "0017-mint-focus-ring",
+      "why": "The focus ring in brand-link, as the approved mock-up draws it: 4.67:1 on background, 4.75:1 on card, 4.75:1 on secondary, 4.75:1 on popover.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-dark-ring",
+      "system": "supabase",
+      "theme": "dark",
+      "role": "color.ring",
+      "replaces": "#45cd8e8c",
+      "value": {
+        "colorSpace": "hsl",
+        "components": [
+          155,
+          100,
+          38.6
+        ],
+        "hex": "#00c573"
+      },
+      "composition": "color.brand-link",
+      "decision": "0017-mint-focus-ring",
+      "why": "The focus ring in brand-link, as the approved mock-up draws it: 8.12:1 on background, 7.69:1 on card, 7.21:1 on secondary, 7.45:1 on popover.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-light-input",
+      "system": "supabase",
+      "theme": "light",
+      "role": "color.input",
+      "replaces": "#03030325",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1,
+          0,
+          34
+        ],
+        "alpha": 0.501961,
+        "hex": "#030303"
+      },
+      "decision": "0018-mint-control-edges",
+      "why": "The edge at rest in Supabase's input colour at a higher alpha, as the approved mock-up draws it: 3.99:1 on field/background, 3.88:1 on control-raised/background.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-light-border-control-hover",
+      "system": "supabase",
+      "theme": "light",
+      "role": "color.border-control-hover",
+      "replaces": "#0303034c",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.52065,
+          0,
+          34
+        ],
+        "hex": "#696969"
+      },
+      "composition": "color.tertiary-foreground",
+      "decision": "0018-mint-control-edges",
+      "why": "The edge under the pointer and in focus in tertiary-foreground, stronger than at rest: 5.40:1 on field/background.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-dark-input",
+      "system": "supabase",
+      "theme": "dark",
+      "role": "color.input",
+      "replaces": "#eeefee22",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.95,
+          0.001375,
+          159
+        ],
+        "alpha": 0.4,
+        "hex": "#eeefee"
+      },
+      "decision": "0018-mint-control-edges",
+      "why": "The edge at rest in Supabase's input colour at a higher alpha, as the approved mock-up draws it: 3.40:1 on field/background, 3.65:1 on control-raised/background.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-dark-border-control-hover",
+      "system": "supabase",
+      "theme": "dark",
+      "role": "color.border-control-hover",
+      "replaces": "#eeefee47",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.684,
+          0.00275,
+          159
+        ],
+        "hex": "#989a99"
+      },
+      "composition": "color.tertiary-foreground",
+      "decision": "0018-mint-control-edges",
+      "why": "The edge under the pointer and in focus in tertiary-foreground, stronger than at rest: 6.52:1 on field/background.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-light-warning",
+      "system": "supabase",
+      "theme": "light",
+      "role": "color.warning",
+      "replaces": "#ca8a10",
+      "value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6515,
+          0.14,
+          75
+        ],
+        "hex": "#c08100"
+      },
+      "decision": "0019-mint-warning",
+      "why": "The amber a touch darker in light, the lightest value with which every glyph and tile passes: 3.24:1 on background, 3.001:1 on warning-300.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "supabase-light-warning-600",
+      "system": "supabase",
+      "theme": "light",
+      "role": "color.warning-600",
+      "replaces": "#dc7b18",
+      "value": {
+        "colorSpace": "hsl",
+        "components": [
+          30.3,
+          80.3,
+          47.3
+        ],
+        "hex": "#d97a18"
+      },
+      "decision": "0019-mint-warning",
+      "why": "The amber a touch darker in light, the lightest value with which every glyph and tile passes: 3.06:1 on background.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    }
+  ]
+}

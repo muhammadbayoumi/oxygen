@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The contract's roles",
+  "description": "The closed role list, its contrast classes and every role's pairs (blueprint 3.2, 3.7).",
+  "type": "object",
+  "required": [
+    "$comment",
+    "classes",
+    "roles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "floor",
+          "means",
+          "gap",
+          "decided_by"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "floor": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number",
+                "minimum": 1
+              }
+            ]
+          },
+          "means": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gap": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "decided_by": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "$type",
+          "meaning",
+          "since"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "$type": {
+            "enum": [
+              "color",
+              "dimension",
+              "duration",
+              "cubicBezier",
+              "fontFamily",
+              "fontWeight",
+              "number"
+            ]
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "deprecated": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pairs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "on",
+                "class",
+                "where"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "on": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                  },
+                  "minItems": 1
+                },
+                "against": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                  },
+                  "minItems": 1
+                },
+                "appearance": {
+                  "enum": [
+                    "light",
+                    "dark"
+                  ]
+                },
+                "class": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ref": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[TN][0-9]+$"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

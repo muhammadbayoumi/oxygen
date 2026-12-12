@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The generated-name grammar",
+  "description": "How each platform's generated names are formed from role ids (blueprint 3.2).",
+  "type": "object",
+  "required": [
+    "$comment",
+    "csharp"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "csharp": {
+      "type": "object",
+      "required": [
+        "namespace",
+        "classes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*(\\.[A-Z][A-Za-z0-9]*)*$"
+        },
+        "classes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z]*$"
+          }
+        },
+        "examples": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z]*\\.[A-Z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    }
+  }
+}

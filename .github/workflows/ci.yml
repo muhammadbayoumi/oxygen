@@ -57,7 +57,9 @@ jobs:
   upstream:
     # The one job that needs the network: Supabase's pinned files, fetched again at the commit
     # systems/supabase/system.json records, must equal the stored reading byte for byte
-    # (blueprint 3.7). Every other guard derives offline from that reading.
+    # (blueprint 3.7). Every other guard derives offline from that reading. The DTCG format schema
+    # is fetched here too, never committed, because its repository's licence does not say which
+    # of its two licences covers it (blueprint 7.7); sources/register.json holds its SHA-256.
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -71,3 +73,7 @@ jobs:
           python-version-file: .python-version
       - name: The reading is what the pin says
         run: python -I tools/oxygen.py read-upstream supabase --check
+      - name: The validator, pinned
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Every pack is DTCG 2025.10, by the schema at its recorded hash
+        run: python -I tools/oxygen.py validate-dtcg

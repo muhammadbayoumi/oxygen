@@ -32,6 +32,98 @@
       "read_at": "the Commit line of ScrapeX's Supabase notice",
       "read_on": "2026-12-01",
       "governs": "the cross-pin check in tests/test_supabase.py: until ScrapeX's readers retire into Oxygen's, both read Supabase at one commit (blueprint 3.3, R20)"
+    },
+    {
+      "id": "wcag-2-2",
+      "location": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "licence": "\"W3C liability, trademark and document use rules apply\", linking https://www.w3.org/copyright/document-license/ (the copyright block, \"Copyright 2020-2024 World Wide Web Consortium\")",
+      "read_at": "the W3C Recommendation of 12 December 2024, read at https://www.w3.org/TR/WCAG22/: success criteria 1.4.3 and 1.4.11, and the glossary's \"contrast ratio\", \"relative luminance\" and \"large scale\"",
+      "read_on": "2026-12-10",
+      "governs": "the contrast classes and floors of contract/roles.json, through the gap row contrast-floor, and the ratio tools/oxygen/contrast.py computes"
+    },
+    {
+      "id": "wcag-understanding-non-text-contrast",
+      "location": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "licence": "\"W3C liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material.\" (the page's footer, \"Copyright 2026 World Wide Web Consortium\")",
+      "read_at": "the page's sections \"Boundaries\" and \"Hover states\", and its footer",
+      "read_on": "2026-12-10",
+      "governs": "which control boundaries the gap row contrast-floor holds to 3:1, and why a hover treatment is decorative"
+    },
+    {
+      "id": "dtcg-format-schema",
+      "location": "https://www.designtokens.org/schemas/2025.10/format.json",
+      "sha256": "32e93b780e4e4bca778d0780cb797a560deedc470c608af16576223f7e42915f",
+      "licence": "Not stated for the schema. Its source repository's LICENSE.md licenses \"Reports\" under the W3C Software and Document License and \"Test Suites and Other Software\" under the W3C 3-clause BSD License, and names no schema (design-tokens/community-group@882ebd6716abef9a46d8ef5fb12e82009d6cee2e:LICENSE.md:1-9); schemas/ there has no licence file of its own",
+      "read_at": "LICENSE.md and schemas/ at that commit; the hosted file is a bundle that is not in the repository, so it is fetched by URL and checked by its SHA-256, never committed",
+      "read_on": "2026-12-10",
+      "governs": "tools/oxygen.py validate-dtcg: every pack in dist/packs/ validates against this file in CI"
+    },
+    {
+      "id": "dtcg-format-module",
+      "location": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/",
+      "licence": "\"Copyright 2025 the Contributors to the Design Tokens Format Module 2025.10 Specification, published by the Design Tokens Community Group under the W3C Community Final Specification Agreement (FSA).\"",
+      "read_at": "the report's copyright statement; \"Final Community Group Report 28 October 2025\"",
+      "read_on": "2026-12-10",
+      "governs": "the shape of every token file Oxygen writes: groups, $type, $value and colour values with colorSpace, components, alpha and hex"
+    },
+    {
+      "id": "ms-control-backcolor",
+      "location": "dotnet/dotnet-api-docs@03c263a5011eb2cdb283bdc6221b72ef05ae55cc:xml/System.Windows.Forms/Control.xml:1075",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.control.backcolor?view=netframework-4.8",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the sentence \"An ambient property is a control property that, if not set, is retrieved from the parent control\" on the page and at line 1075",
+      "read_on": "2026-12-10",
+      "governs": "the colour family's switch class for native WinForms controls (contract/families.json)"
+    },
+    {
+      "id": "ms-flatstyle",
+      "location": "dotnet/dotnet-api-docs@03c263a5011eb2cdb283bdc6221b72ef05ae55cc:xml/System.Windows.Forms/FlatStyle.xml:34",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.flatstyle?view=netframework-4.8",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the Remarks at line 34, which say BackColor is ignored for buttons whose style is System",
+      "read_on": "2026-12-10",
+      "governs": "the limit of the colour family's native switch class: buttons Windows draws (contract/families.json)"
+    },
+    {
+      "id": "ms-dwm-window-attribute",
+      "location": "MicrosoftDocs/sdk-api@656e9656bfaef34dd29cd7ee9e1146aec17e924c:sdk-api-src/content/dwmapi/ne-dwmapi-dwmwindowattribute.md:150-154",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; DWMWA_USE_IMMERSIVE_DARK_MODE at lines 150-154, \"supported starting with Windows 11 Build 22000\"",
+      "read_on": "2026-12-10",
+      "governs": "the limit of the colour family's native switch class: the title bar (contract/families.json)"
+    },
+    {
+      "id": "ms-error-messages",
+      "location": "MicrosoftDocs/win32@bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583:desktop-src/uxguide/mess-error.md",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the guide's title, \"Error Messages in Windows 7\" (line 2), and its notice that it \"has not been updated for newer versions of Windows\" (line 12)",
+      "read_on": "2026-12-10",
+      "governs": "the gap row ribbon-wording: error messages and supplemental instructions"
+    },
+    {
+      "id": "ms-ribbons",
+      "location": "MicrosoftDocs/win32@bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583:desktop-src/uxguide/cmd-ribbons.md",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the guide's title, \"Windows 7 Ribbons\" (line 2), and the same notice (line 12)",
+      "read_on": "2026-12-10",
+      "governs": "the gap row ribbon-wording: enhanced tooltip labels"
+    },
+    {
+      "id": "ms-writing-style",
+      "location": "MicrosoftDocs/windows-dev-docs@a3812316d9d6678be4e526ffb4b1c4f3958d956d:hub/apps/design/style/writing-style.md",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the page \"Writing style\", section \"Periods\" (lines 129-133)",
+      "read_on": "2026-12-10",
+      "governs": "the gap row ribbon-wording: when a tooltip ends with a period"
+    },
+    {
+      "id": "office-addin-voice",
+      "location": "OfficeDev/office-js-docs-pr@416f588193bf02167b0bae229761043d16d013bb:docs/design/voice-guidelines.md",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the page \"Writing and style guidelines for Office Add-ins\" (lines 41 and 51)",
+      "read_on": "2026-12-10",
+      "governs": "the gap row ribbon-wording: error messages and helper text in an Office add-in"
     }
   ]
 }

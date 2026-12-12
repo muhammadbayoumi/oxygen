@@ -1,0 +1,14 @@
+{
+  "$comment": "every probe role, named as gamma publishes it",
+  "system": "gamma",
+  "rows": [
+    {
+      "role": "color.surface",
+      "upstream": "color.surface"
+    },
+    {
+      "role": "color.text",
+      "upstream": "color.text"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "0017-mint-focus-ring",
+  "kind": "ruling",
+  "date": "2026-12-12",
+  "title": "Mint's focus ring is drawn in brand-link, in light and in dark",
+  "question": "PR 3 of oxygen#9, Choice 1 of the page drafts/oxygen-v01-plan/2026-12-12-mandates/: the colour of Mint's focus ring (Mint is Supabase's own look, the packs supabase.light and supabase.dark), where Supabase's ring (its primary green at 55 %) reads 1.47:1 on the light canvas against a floor of 3:1",
+  "chose": "A, as offered («brand-link في الثيمين (موصى به)»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-12; he chose from the page drafts/oxygen-v01-plan/2026-12-12-mandates/index.html",
+  "ruled": "In both themes the ring takes Supabase's own brand-link value, #0a844e in light and #00c573 in dark, as the approved mock-up draws it: 4.67:1 to 4.75:1 in light and 7.21:1 to 8.12:1 in dark against every plate the contract draws it on. No new colour enters.",
+  "changes": [
+    "sources/mandates.json gains supabase-light-ring and supabase-dark-ring, each naming color.brand-link as its composition"
+  ],
+  "status": "in force"
+}

@@ -1,0 +1,29 @@
+{
+  "because": "a product takes at least one output",
+  "declaration": {
+    "oxygen": {
+      "tag": "v0.1.0",
+      "commit": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "platform": "winforms-net48",
+    "outputs": [],
+    "offers": {
+      "supabase": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "palettes": []
+      }
+    },
+    "default": {
+      "system": "supabase",
+      "theme": "follow",
+      "palette": null
+    },
+    "follow": "office",
+    "switchable": [
+      "color"
+    ]
+  }
+}

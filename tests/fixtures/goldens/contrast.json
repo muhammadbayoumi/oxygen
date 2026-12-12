@@ -1,0 +1,691 @@
+{
+  "_what": "The contrast of every pair the design reference measured (drafts/design-reference/, sections 8.2 and 8.3), on Supabase's own values at the pin, before any mandate: the ratio as the reference printed it, to the decimals it printed. The row label is the reference's, never the proof.",
+  "rows": [
+    {
+      "ref": "T1",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.28"
+    },
+    {
+      "ref": "T1",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "15.99"
+    },
+    {
+      "ref": "T2",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.62"
+    },
+    {
+      "ref": "T2",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "15.14"
+    },
+    {
+      "ref": "T3",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.62"
+    },
+    {
+      "ref": "T3",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "14.67"
+    },
+    {
+      "ref": "T4",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.62"
+    },
+    {
+      "ref": "T4",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "14.19"
+    },
+    {
+      "ref": "T5",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "18.92"
+    },
+    {
+      "ref": "T5",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "12.51"
+    },
+    {
+      "ref": "T6",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "19.76"
+    },
+    {
+      "ref": "T6",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "16.26"
+    },
+    {
+      "ref": "T7",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.28"
+    },
+    {
+      "ref": "T7",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.80"
+    },
+    {
+      "ref": "T8",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.44"
+    },
+    {
+      "ref": "T8",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.28"
+    },
+    {
+      "ref": "T9",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.44"
+    },
+    {
+      "ref": "T9",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "8.70"
+    },
+    {
+      "ref": "T10",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.04"
+    },
+    {
+      "ref": "T10",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.96"
+    },
+    {
+      "ref": "T11",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.40"
+    },
+    {
+      "ref": "T11",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.52"
+    },
+    {
+      "ref": "T12",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.49"
+    },
+    {
+      "ref": "T12",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.18"
+    },
+    {
+      "ref": "T13",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.49"
+    },
+    {
+      "ref": "T13",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "5.79"
+    },
+    {
+      "ref": "T14",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.26"
+    },
+    {
+      "ref": "T14",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.63"
+    },
+    {
+      "ref": "T15",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.40"
+    },
+    {
+      "ref": "T15",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.23"
+    },
+    {
+      "ref": "T16",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.28"
+    },
+    {
+      "ref": "T16",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "15.99"
+    },
+    {
+      "ref": "T17",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "10.19"
+    },
+    {
+      "ref": "T17",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.12"
+    },
+    {
+      "ref": "T18",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "6.92"
+    },
+    {
+      "ref": "T18",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "10.65"
+    },
+    {
+      "ref": "T19",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.67"
+    },
+    {
+      "ref": "T19",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "8.60"
+    },
+    {
+      "ref": "T20",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.15"
+    },
+    {
+      "ref": "T20",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "7.34"
+    },
+    {
+      "ref": "T22",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.80"
+    },
+    {
+      "ref": "T22",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "7.82"
+    },
+    {
+      "ref": "T23",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.23"
+    },
+    {
+      "ref": "T23",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.67"
+    },
+    {
+      "ref": "T25",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "4.67"
+    },
+    {
+      "ref": "T25",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "8.12"
+    },
+    {
+      "ref": "T26",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.15"
+    },
+    {
+      "ref": "T26",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "11.76"
+    },
+    {
+      "ref": "T27",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "13.07"
+    },
+    {
+      "ref": "T27",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.48"
+    },
+    {
+      "ref": "T28",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "18.61"
+    },
+    {
+      "ref": "T28",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "11.70"
+    },
+    {
+      "ref": "T29",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "18.81"
+    },
+    {
+      "ref": "T29",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "11.30"
+    },
+    {
+      "ref": "T30",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "20.21"
+    },
+    {
+      "ref": "T30",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "15.66"
+    },
+    {
+      "ref": "T31",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.25"
+    },
+    {
+      "ref": "T31",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.60"
+    },
+    {
+      "ref": "T32",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "19.97"
+    },
+    {
+      "ref": "T32",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "14.74"
+    },
+    {
+      "ref": "T33",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "9.14"
+    },
+    {
+      "ref": "T33",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.04"
+    },
+    {
+      "ref": "T38",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "18.59"
+    },
+    {
+      "ref": "T38",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "14.32"
+    },
+    {
+      "ref": "N1",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.19"
+    },
+    {
+      "ref": "N1",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "1.20"
+    },
+    {
+      "ref": "N2",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.44"
+    },
+    {
+      "ref": "N2",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "1.38"
+    },
+    {
+      "ref": "N3",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.39"
+    },
+    {
+      "ref": "N3",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "1.52"
+    },
+    {
+      "ref": "N6",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.13"
+    },
+    {
+      "ref": "N6",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "2.27"
+    },
+    {
+      "ref": "N7",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.06"
+    },
+    {
+      "ref": "N7",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "2.32"
+    },
+    {
+      "ref": "N8",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.47"
+    },
+    {
+      "ref": "N8",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "3.55"
+    },
+    {
+      "ref": "N9",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.48"
+    },
+    {
+      "ref": "N9",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "3.51"
+    },
+    {
+      "ref": "N10",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "1.48"
+    },
+    {
+      "ref": "N10",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "3.38"
+    },
+    {
+      "ref": "N12",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "3.32"
+    },
+    {
+      "ref": "N12",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "4.76"
+    },
+    {
+      "ref": "N13",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.33"
+    },
+    {
+      "ref": "N13",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "5.73"
+    },
+    {
+      "ref": "N14",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.68"
+    },
+    {
+      "ref": "N14",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.84"
+    },
+    {
+      "ref": "N17",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.89"
+    },
+    {
+      "ref": "N17",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "9.67"
+    },
+    {
+      "ref": "N18",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.19"
+    },
+    {
+      "ref": "N18",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.08"
+    },
+    {
+      "ref": "N19",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.997"
+    },
+    {
+      "ref": "N19",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.93"
+    },
+    {
+      "ref": "N20",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "2.95"
+    },
+    {
+      "ref": "N20",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.39"
+    },
+    {
+      "ref": "N21",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.17"
+    },
+    {
+      "ref": "N21",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "5.96"
+    },
+    {
+      "ref": "N22",
+      "system": "supabase",
+      "theme": "light",
+      "appearance": "light",
+      "ratio": "5.40"
+    },
+    {
+      "ref": "N22",
+      "system": "supabase",
+      "theme": "dark",
+      "appearance": "dark",
+      "ratio": "6.52"
+    }
+  ]
+}
