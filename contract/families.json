@@ -1,0 +1,30 @@
+{
+  "$comment": "Per family: the axes that may change it, and what a switch can do to it on each platform, with the sources of that class (blueprint 3.5). A product's declaration may narrow this and never widen it: a family it declares switchable must have a class here on its platform. v0.1 holds the colour family on WinForms; each later family arrives with its first role.",
+  "switch_classes": {
+    "live": "a switch repaints it at once",
+    "next-open": "a switch shows the next time a surface opens",
+    "never": "no switch moves it"
+  },
+  "families": [
+    {
+      "id": "color",
+      "axes": [
+        "system",
+        "theme",
+        "palette"
+      ],
+      "switch": {
+        "winforms-net48": {
+          "native": "live",
+          "owner-drawn": "live",
+          "limits": "Native: live for BackColor and ForeColor, which are ambient. Windows keeps drawing a button whose FlatStyle is System, whatever its BackColor, and the scroll bars; a ComboBox drawn by the system is a screenshot check, since the source speaks of buttons only. A title bar stays Windows' unless the dark frame is requested, which Windows 11 Build 22000 and later honour. Owner-drawn: live when its painting reads the current pack.",
+          "sources": [
+            "ms-control-backcolor",
+            "ms-flatstyle",
+            "ms-dwm-window-attribute"
+          ]
+        }
+      }
+    }
+  ]
+}

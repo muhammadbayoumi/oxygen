@@ -176,10 +176,42 @@ def adds_second_product(root, base_ref: str) -> bool:
     return after >= 2 and after > before
 
 
+def _leaves(node, trail: tuple = ()):
+    """Every leaf of the public API as (path, value). A list's items are keys, so an item
+    removed is a name removed; an empty container holds no name and yields nothing."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if not (trail == () and key.startswith("$")):
+                yield from _leaves(value, trail + (key,))
+    elif isinstance(node, list):
+        for item in node:
+            yield trail + (json.dumps(item, sort_keys=True),), True
+    else:
+        yield trail, node
+
+
+def api_kind(base: dict, head: dict) -> str | None:
+    """The kind a change from `base` to `head` demands (blueprint 7.4): a public name removed, or
+    its type changed, is major; a name added is minor, except a property every declaration must now
+    carry, which breaks the declarations that lack it; nothing changed is None."""
+    before, after = dict(_leaves(base)), dict(_leaves(head))
+    if any(path not in after or after[path] != value for path, value in before.items()):
+        return "major"
+    added = [path for path in after if path not in before]
+    if any(path[0] == "declaration" and after[path] == "required" for path in added):
+        return "major"
+    return "minor" if added else None
+
+
 def computed_kind(root, base_ref: str) -> str | None:
-    """The kind the public API's diff demands. `dist/api.json` arrives with the contract
-    (pull request 3); until it exists there is no public API, and nothing is computed."""
-    return None
+    """The kind the public API's diff against `base_ref` demands. With no `dist/api.json` there is
+    no public API and nothing is computed; the first one is an addition."""
+    current = pathlib.Path(root) / "dist" / "api.json"
+    if not current.exists():
+        return None
+    head = json.loads(current.read_text(encoding="utf-8"))
+    base = _show(root, base_ref, "dist/api.json")
+    return "minor" if base is None else api_kind(json.loads(base), head)
 
 
 def _branch_slug(root) -> str:
@@ -253,6 +285,10 @@ def verify_intent(root, base_ref: str) -> list[str]:
     if current != expected:
         errors.append(f"ledger/version.json says {current}, but this pull request makes {expected}: "
                       f"the bump was lost (a rebase drops one silently); run intent again on top of main")
+    computed = computed_kind(root, base_ref)
+    if computed and base != "0.0.0" and KINDS.index(made["kind"]) < KINDS.index(computed):
+        errors.append(f"{added[0]} declares a {made['kind']} change, but the public API's diff against "
+                      f"{base_ref} makes it {computed} (dist/api.json)")
     return errors
 
 

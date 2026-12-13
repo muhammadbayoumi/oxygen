@@ -1,0 +1,43 @@
+{
+  "$description": "a probe colour palette: alpha's plate, warmer",
+  "$extensions": {
+    "io.github.muhammadbayoumi.oxygen": {
+      "admitted_by": [
+        "0002-probe-palettes"
+      ],
+      "label_key": "palette.warm"
+    }
+  },
+  "light": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.984314,
+            0.945098,
+            0.894118
+          ],
+          "hex": "#fbf1e4"
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.164706,
+            0.129412,
+            0.098039
+          ],
+          "hex": "#2a2119"
+        }
+      }
+    }
+  }
+}

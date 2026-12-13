@@ -1,0 +1,77 @@
+{
+  "$description": "the probe system delta's published values",
+  "light": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.992157,
+            0.992157,
+            0.992157
+          ],
+          "hex": "#fdfdfd"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.133333,
+            0.133333,
+            0.133333
+          ],
+          "hex": "#222222"
+        }
+      }
+    },
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.133333,
+            0.133333,
+            0.133333
+          ],
+          "hex": "#222222"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.992157,
+            0.992157,
+            0.992157
+          ],
+          "hex": "#fdfdfd"
+        }
+      }
+    },
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

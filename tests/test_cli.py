@@ -6,6 +6,7 @@ error and exits 0 turns a red check green.
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 
@@ -92,3 +93,73 @@ def test_break_guards_exits_non_zero_when_a_guard_is_blind():
     result = run(BREAK_GUARDS, "--blind-probe")
     assert result.returncode != 0, result.stdout + result.stderr
     assert "THE GUARD IS BLIND" in result.stdout
+
+
+def test_build_check_exits_non_zero_on_an_edited_pack_and_build_restores_it(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    pack = next((copy / "dist" / "packs").glob("*.tokens.json"))
+    original = pack.read_bytes()
+    pack.write_text(pack.read_text(encoding="utf-8").replace("GENERATED", "Edited", 1), encoding="utf-8", newline="\n")
+    stale = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    assert stale.returncode != 0, stale.stdout + stale.stderr
+    assert pack.name in stale.stdout + stale.stderr
+    written = run("tools/oxygen.py", "build", cwd=copy)
+    assert written.returncode == 0, written.stdout + written.stderr
+    assert repo.normalise(pack.read_bytes()) == repo.normalise(original)
+    again = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    assert again.returncode == 0, again.stdout + again.stderr
+
+
+def test_build_check_accepts_a_checkout_with_crlf(tmp_path):
+    """P7: a Windows checkout stores CRLF; the comparison normalises before it compares."""
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    for path in (copy / "dist").rglob("*.json"):
+        path.write_bytes(repo.normalise(path.read_bytes()).replace(b"\n", b"\r\n"))
+    result = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_contrast_exits_non_zero_when_a_pair_falls_under_its_floor(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    ok = run("tools/oxygen.py", "contrast", cwd=copy)
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    assert "supabase.light" in ok.stdout and "decorative" in ok.stdout
+    mandates = copy / "sources" / "mandates.json"
+    mandates.write_text('{"$comment": "emptied on purpose", "mandates": []}\n', encoding="utf-8", newline="\n")
+    bad = run("tools/oxygen.py", "contrast", cwd=copy)
+    assert bad.returncode != 0, bad.stdout + bad.stderr
+    assert "color.ring" in bad.stdout + bad.stderr
+
+
+def test_contrast_names_a_pair_it_cannot_measure_and_exits_non_zero(tmp_path):
+    """A backdrop stack that ends on a translucent role leaves the plate under it unknown: the
+    command says so in one line, with no traceback."""
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    roles = copy / "contract" / "roles.json"
+    data = json.loads(roles.read_text(encoding="utf-8"))
+    next(role for role in data["roles"] if role.get("pairs"))["pairs"][0]["on"] = ["color.input"]
+    roles.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "contrast", cwd=copy)
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "color.input ends a backdrop stack but is translucent" in result.stderr, result.stderr
+    assert "Traceback" not in result.stderr, result.stderr
+
+
+def test_validate_dtcg_exits_non_zero_on_a_schema_whose_hash_differs(tmp_path):
+    impostor = tmp_path / "format.json"
+    impostor.write_text('{"$schema": "http://json-schema.org/draft-07/schema#", "type": "object"}\n',
+                        encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "validate-dtcg", "--schema-url", impostor.as_uri())
+    assert result.returncode != 0, result.stdout + result.stderr
+    assert "SHA-256" in result.stdout + result.stderr
+
+
+def test_scaffold_mandate_adds_a_row_that_stays_red_until_filled(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    made = run("tools/oxygen.py", "scaffold", "mandate", "--system", "supabase", "--theme", "light",
+               "--role", "color.border", cwd=copy)
+    assert made.returncode == 0, made.stdout + made.stderr
+    assert "color.border" in (copy / "sources" / "mandates.json").read_text(encoding="utf-8")
+    scratch.stage(copy)
+    red = run("tools/oxygen.py", "check", "--quick", cwd=copy)
+    assert red.returncode != 0, red.stdout + red.stderr

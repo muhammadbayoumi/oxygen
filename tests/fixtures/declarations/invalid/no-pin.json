@@ -1,0 +1,42 @@
+{
+  "because": "the pin is required",
+  "declaration": {
+    "platform": "winforms-net48",
+    "outputs": [
+      {
+        "from": "csharp/OxygenTokens.g.cs",
+        "to": "src/DesignSystem/Generated/OxygenTokens.g.cs"
+      },
+      {
+        "from": "csharp/OxygenTokens.WinForms.g.cs",
+        "to": "src/DesignSystem/Generated/OxygenTokens.WinForms.g.cs"
+      },
+      {
+        "from": "notices/supabase-NOTICE.txt",
+        "to": "src/DesignSystem/Generated/supabase-NOTICE.txt"
+      },
+      {
+        "from": "tools/oxygen_pin.py",
+        "to": "tools/oxygen/oxygen_pin.py"
+      }
+    ],
+    "offers": {
+      "supabase": {
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "palettes": []
+      }
+    },
+    "default": {
+      "system": "supabase",
+      "theme": "follow",
+      "palette": null
+    },
+    "follow": "office",
+    "switchable": [
+      "color"
+    ]
+  }
+}

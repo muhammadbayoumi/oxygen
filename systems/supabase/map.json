@@ -1,0 +1,353 @@
+{
+  "$comment": "Supabase's upstream name for every role of the contract, one row per role, with the lines at the pin each rests on in every theme (blueprint 3.3, step 3). The build derives the value from the reading; nothing here is a value.",
+  "system": "supabase",
+  "rows": [
+    {
+      "role": "color.background",
+      "upstream": "--background",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:145"
+      ]
+    },
+    {
+      "role": "color.foreground",
+      "upstream": "--foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147"
+      ]
+    },
+    {
+      "role": "color.foreground-contrast",
+      "upstream": "--foreground-contrast",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:154"
+      ]
+    },
+    {
+      "role": "color.card",
+      "upstream": "--card",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:156"
+      ]
+    },
+    {
+      "role": "color.popover",
+      "upstream": "--popover",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:158"
+      ]
+    },
+    {
+      "role": "color.secondary",
+      "upstream": "--secondary",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:172"
+      ]
+    },
+    {
+      "role": "color.tertiary",
+      "upstream": "--tertiary",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:176"
+      ]
+    },
+    {
+      "role": "color.muted",
+      "upstream": "--muted",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:185"
+      ]
+    },
+    {
+      "role": "color.accent",
+      "upstream": "--accent",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:194"
+      ]
+    },
+    {
+      "role": "color.muted-foreground",
+      "upstream": "--muted-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:190"
+      ]
+    },
+    {
+      "role": "color.tertiary-foreground",
+      "upstream": "--tertiary-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:181"
+      ]
+    },
+    {
+      "role": "color.primary",
+      "upstream": "--primary",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:167"
+      ]
+    },
+    {
+      "role": "color.primary-foreground",
+      "upstream": "--primary-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:168"
+      ]
+    },
+    {
+      "role": "color.field",
+      "upstream": "--field",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:219"
+      ]
+    },
+    {
+      "role": "color.control-raised",
+      "upstream": "--control-raised",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:220"
+      ]
+    },
+    {
+      "role": "color.warning",
+      "upstream": "--warning",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:223"
+      ]
+    },
+    {
+      "role": "color.destructive",
+      "upstream": "--destructive",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:224"
+      ]
+    },
+    {
+      "role": "color.info",
+      "upstream": "--info",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:241"
+      ]
+    },
+    {
+      "role": "color.warning-foreground",
+      "upstream": "--warning-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:235"
+      ]
+    },
+    {
+      "role": "color.destructive-foreground",
+      "upstream": "--destructive-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:238"
+      ]
+    },
+    {
+      "role": "color.info-foreground",
+      "upstream": "--info-foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:242"
+      ]
+    },
+    {
+      "role": "color.border-destructive",
+      "upstream": "--border-destructive",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:247"
+      ]
+    },
+    {
+      "role": "color.border-warning",
+      "upstream": "--border-warning",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:248"
+      ]
+    },
+    {
+      "role": "color.border-info",
+      "upstream": "--border-info",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:249"
+      ]
+    },
+    {
+      "role": "color.border-brand",
+      "upstream": "--border-brand",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:250"
+      ]
+    },
+    {
+      "role": "color.border",
+      "upstream": "--border",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:252"
+      ]
+    },
+    {
+      "role": "color.input",
+      "upstream": "--input",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:255"
+      ]
+    },
+    {
+      "role": "color.border-control-hover",
+      "upstream": "--border-control-hover",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:263"
+      ]
+    },
+    {
+      "role": "color.ring",
+      "upstream": "--ring",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:266"
+      ]
+    },
+    {
+      "role": "color.brand-link",
+      "upstream": "--brand-link",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:25",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41"
+      ]
+    },
+    {
+      "role": "color.brand-default",
+      "upstream": "--brand-default",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:26",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:42"
+      ]
+    },
+    {
+      "role": "color.brand-600",
+      "upstream": "--brand-600",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43"
+      ]
+    },
+    {
+      "role": "color.brand-500",
+      "upstream": "--brand-500",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:28",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:44"
+      ]
+    },
+    {
+      "role": "color.brand-400",
+      "upstream": "--brand-400",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:29",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:45"
+      ]
+    },
+    {
+      "role": "color.brand-300",
+      "upstream": "--brand-300",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:30",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:46"
+      ]
+    },
+    {
+      "role": "color.brand-200",
+      "upstream": "--brand-200",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:31",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:47"
+      ]
+    },
+    {
+      "role": "color.warning-600",
+      "upstream": "--warning-600",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:33",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:49"
+      ]
+    },
+    {
+      "role": "color.warning-500",
+      "upstream": "--warning-500",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:34",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:50"
+      ]
+    },
+    {
+      "role": "color.warning-400",
+      "upstream": "--warning-400",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:35",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:51"
+      ]
+    },
+    {
+      "role": "color.warning-300",
+      "upstream": "--warning-300",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:36",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:52"
+      ]
+    },
+    {
+      "role": "color.warning-200",
+      "upstream": "--warning-200",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:37",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:53"
+      ]
+    },
+    {
+      "role": "color.destructive-default",
+      "upstream": "--destructive-default",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:38",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:54"
+      ]
+    },
+    {
+      "role": "color.destructive-600",
+      "upstream": "--destructive-600",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:39",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:55"
+      ]
+    },
+    {
+      "role": "color.destructive-500",
+      "upstream": "--destructive-500",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:40",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:56"
+      ]
+    },
+    {
+      "role": "color.destructive-400",
+      "upstream": "--destructive-400",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:41",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:57"
+      ]
+    },
+    {
+      "role": "color.destructive-300",
+      "upstream": "--destructive-300",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:42",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:58"
+      ]
+    },
+    {
+      "role": "color.destructive-200",
+      "upstream": "--destructive-200",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:43",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:59"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The governing source of each part",
+  "description": "One source per part per scope (blueprint 7.1): a row of sources/register.json or of sources/gaps.json.",
+  "type": "object",
+  "required": [
+    "$comment",
+    "parts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "scope",
+          "governed_by"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "part": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "^(oxygen|system:[a-z0-9-]+|platform:[a-z0-9-]+)$"
+          },
+          "governed_by": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  }
+}

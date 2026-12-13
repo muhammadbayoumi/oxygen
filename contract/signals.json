@@ -1,0 +1,39 @@
+{
+  "$comment": "The one precedence every product applies, written once (blueprint 3.5; judge G12). The first rule applies only to a product whose declaration opts in with \"contrast\": \"platform\"; overlays apply after the precedence has picked a pack.",
+  "precedence": [
+    {
+      "id": "contrast-override",
+      "only_when": {
+        "contrast": "platform"
+      },
+      "means": "the platform's contrast theme is on (Windows' contrast theme, or the web's forced colours): no pack applies, and the platform's colours paint"
+    },
+    {
+      "id": "stored-choice",
+      "means": "the user's stored choice, normalised against the product's offers (its record arrives at trigger T2)"
+    },
+    {
+      "id": "follow",
+      "means": "the host's appearance, through the active system's default theme for that appearance"
+    },
+    {
+      "id": "product-default",
+      "means": "the default the product's declaration names"
+    },
+    {
+      "id": "oxygen-default",
+      "means": "Oxygen's own default",
+      "value": {
+        "system": "supabase",
+        "theme": "follow",
+        "palette": null
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "id": "reduced-motion",
+      "means": "reduced motion, when the platform reports it; it outranks every choice"
+    }
+  ]
+}

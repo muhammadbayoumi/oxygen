@@ -31,6 +31,20 @@
       }
     }
   },
+  "themes": {
+    "light": {
+      "appearance": "light",
+      "label_key": "theme.light"
+    },
+    "dark": {
+      "appearance": "dark",
+      "label_key": "theme.dark"
+    }
+  },
+  "default_theme": {
+    "light": "light",
+    "dark": "dark"
+  },
   "licences": [
     {
       "licence": "Apache-2.0",

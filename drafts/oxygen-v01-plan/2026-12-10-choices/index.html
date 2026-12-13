@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxygen v0.1 choices</title>
+<meta name="claude:search" content="A decision sheet for finishing the Oxygen design system's first release. A route map shows the pull requests from today to the first window built on it, and four choices follow, each with its options drawn side by side and the recommended one first. Swatches of the two looks, Clay and Mint, in light and dark, and a preview of the contrast pictures still to come.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision sheet for the owner, calm and exact
+   IDEA a transit route map of the pull requests, with the junctions where the owner chooses
+   PICTURE the route from Oxygen's step 2 to the window, eight stations, the owner's stops filled
+   COLOUR white ground, near-black ink, one signal blue for the owner's stops; Clay's orange and Mint's green only on Clay and Mint
+   TYPE IBM Plex Sans 700/600 for headings, 400 for text; Plex Mono for paths
+   LAYOUT title block across the top, route full width under it; four choices, each two panels side by side, recommended first; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#15171a,#eceef0);--mute:light-dark(#555c66,#a6adb6);--rule:light-dark(#d8dce2,#2c3036);--panel:light-dark(#f6f7f9,#191b1e);--you:light-dark(#1546c7,#7ea3ff);--you-ink:light-dark(#ffffff,#0b1020);--clay:light-dark(#ae5630,#e08a6c);--mint:light-dark(#0a844e,#3ecf8e);--bad:light-dark(#b42318,#ff8b80);--good:light-dark(#11703f,#5fd38d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.lede{font-size:18px;color:var(--ink);max-width:68ch}
+.mute{color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.block{border:1.5px solid var(--ink);font-size:13px;min-width:230px}
+.block div{display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--rule);padding:5px 10px}
+.block div:first-child{border-top:0}
+.block b{font-weight:600}
+@media(max-width:760px){.head{grid-template-columns:1fr}.block{min-width:0}}
+/* the route */
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.route li{position:relative;padding:44px 10px 0 0}
+.route li::before{content:"";position:absolute;top:15px;left:0;right:0;height:4px;background:var(--ink)}
+.route li:last-child::before{right:auto;width:18px}
+.dot{position:absolute;top:4px;left:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);display:grid;place-items:center;font:700 12px/1 "IBM Plex Sans",sans-serif;z-index:1}
+.you .dot{background:var(--you);border-color:var(--you);color:var(--you-ink)}
+.route b{display:block;font-size:15px;line-height:1.25}
+.route small{display:block;font-size:13px;line-height:1.35;color:var(--mute);margin-top:3px}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;line-height:1.3;padding:2px 7px;border-radius:3px;background:var(--you);color:var(--you-ink)}
+.tag.q{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+@media(max-width:900px){.route{grid-template-columns:1fr}.route li{padding:2px 0 18px 44px}.route li::before{top:0;bottom:0;left:11px;right:auto;width:4px;height:auto}.route li:last-child::before{bottom:auto;height:14px;width:4px}.dot{top:0}}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);display:inline-block}
+.key i.f{background:var(--you);border-color:var(--you)}
+/* choices */
+.choice{border-top:1.5px solid var(--ink)}
+.qn{font-size:14px;font-weight:600;color:var(--you);margin:0 0 4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+.opt{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.opt.rec{border:2px solid var(--ink)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--ink);color:var(--bg);margin-bottom:8px}
+.badge.alt{background:transparent;color:var(--mute);border:1px solid var(--rule)}
+.opt ul{margin:8px 0 0;padding-left:18px}
+.opt li{margin:3px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.chain span{font-size:13px;font-weight:600;padding:4px 8px;border:1.5px solid var(--ink);border-radius:4px;white-space:nowrap}
+.chain span.c{border-color:var(--clay);color:var(--clay)}
+.chain span.t{background:var(--ink);color:var(--bg)}
+.chain em{font-style:normal;color:var(--mute)}
+.count{display:flex;gap:18px;font-size:14px;margin-top:4px}
+.count b{font-size:22px;display:block;line-height:1.1}
+/* system diagrams */
+.sys{display:grid;gap:8px;margin:12px 0;font-size:13px}
+.sys .row{display:grid;grid-template-columns:5.5em repeat(var(--n),minmax(0,1fr));gap:8px;align-items:stretch}
+.sys .cell{border:1.5px solid var(--rule);border-radius:4px;padding:6px 8px;line-height:1.3}
+.sys .lab{font-weight:600;align-self:center}
+.sys .h{font-weight:700;border:0;padding:2px 0}
+.sys .clay{border-color:var(--clay)}
+.sys .mint{border-color:var(--mint)}
+.sys .later{border-style:dashed;color:var(--mute)}
+.sys .no{border-style:dashed;color:var(--bad)}
+/* specimens of the four looks */
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.look figcaption{font-size:13px;margin-top:6px}
+.win{height:150px;border-radius:7px;overflow:hidden;background:var(--b);border:1px solid var(--l);display:grid;grid-template-columns:32% 1fr;grid-template-rows:20px 1fr;font:11px/1.2 system-ui,"Segoe UI",sans-serif;color:var(--f)}
+.win .tb{grid-column:1/3;background:var(--s);border-bottom:1px solid var(--l);display:flex;align-items:center;gap:4px;padding:0 6px}
+.win .tb i{width:5px;height:5px;border-radius:50%;background:var(--f2);opacity:.5}
+.win .sb{background:var(--s);border-right:1px solid var(--l);padding:8px 6px;display:grid;align-content:start;gap:6px}
+.win .sb u{display:block;height:6px;border-radius:3px;background:var(--f2);opacity:.45;text-decoration:none}
+.win .sb u.on{background:var(--sel);opacity:1;height:12px}
+.win .mn{padding:9px;display:grid;align-content:start;gap:7px}
+.win .cd{background:var(--c);border:1px solid var(--l);border-radius:5px;padding:7px;display:grid;gap:5px}
+.win .t1{height:7px;width:70%;border-radius:3px;background:var(--f)}
+.win .t2{height:5px;width:90%;border-radius:3px;background:var(--f2)}
+.win .bt{justify-self:start;background:var(--p);color:var(--op);border-radius:4px;padding:3px 9px;font-weight:600}
+/* preview of PR 3's pictures */
+.prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:900px){.prev{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.plate{border-radius:6px;padding:14px 10px;display:grid;justify-items:center;gap:8px;font:13px/1.3 system-ui,"Segoe UI",sans-serif}
+.plate .r{font-weight:700;font-size:15px}
+.plate .s{font-size:12px}
+.fail{color:var(--bad);font-weight:600}
+.pass{color:var(--good);font-weight:600}
+.lst{margin:8px 0 0;padding-left:18px}
+.lst li{margin:5px 0;max-width:80ch}
+.only{border:2px solid var(--you);border-radius:6px;padding:18px}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap head">
+  <div>
+   <h1>Four pull requests finish Oxygen v0.1, and one more pins it in Xadd-in. Four choices are yours first.</h1>
+   <p class="lede">On 10 December you chose «Oxygen first» for the window (Xadd-in#306). This sheet draws the road to the window and what each choice changes, the recommended option first. The plan in words is oxygen#9.</p>
+  </div>
+  <div class="block" aria-label="Sheet details">
+   <div><b>Project</b><span>Oxygen</span></div>
+   <div><b>Release</b><span>v0.1.0</span></div>
+   <div><b>Today</b><span>step 2 of 4, at ab4db26</span></div>
+   <div><b>Date</b><span>2026-12-10</span></div>
+   <div><b>Plan</b><span>oxygen#9</span></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <ol class="route" aria-label="The road from today to the window, eight stations">
+   <li class="you"><span class="dot">1</span><b>PR 3: the contract, and Mint</b><small>47 colour roles with their pairs, the registers, Supabase's two packs</small><span class="tag">Your pictures</span></li>
+   <li class="you"><span class="dot">2</span><b>PR 3b: Clay</b><small>Claude's theme as a look of its own, light and dark</small><span class="tag">Your pictures</span> <span class="tag q">Choices 2, 3</span></li>
+   <li><span class="dot">3</span><b>PR 3c: the window's two rows</b><small>the drawn title bar; Claude as the window's source</small></li>
+   <li><span class="dot">4</span><b>The review gate</b><small>all of v0.1, before the tag (#3)</small></li>
+   <li class="you"><span class="dot">5</span><b>PR 4: C# and the bootstrap</b><small>sets 0.1.0; your merge tags it</small><span class="tag">Your merge</span></li>
+   <li><span class="dot">6</span><b>v0.1.0</b><small>tagged by release.yml on the commit CI passed</small></li>
+   <li class="you"><span class="dot">7</span><b>Xadd-in adoption</b><small>pins v0.1.0, with two checks</small><span class="tag">Your token</span> <span class="tag q">Choice 4</span></li>
+   <li><span class="dot">8</span><b>The window</b><small>#306 steps 5 and 6 start</small></li>
+  </ol>
+  <div class="key"><span><i class="f"></i>You act here</span><span><i></i>Runs without you</span><span>Every Oxygen pull request is yours to merge (Oxygen's CLAUDE.md).</span></div>
+ </div>
+</header>
+
+<section class="band choice" id="plan">
+ <div class="wrap">
+  <p class="qn">Choice 1</p>
+  <h2>The plan: the route above, one pull request at a time</h2>
+  <p>Each pull request starts from main after the one before it merges. PR 3, 3b and 3c merge on green CI and your review of their pictures; the full review gate runs once over all of v0.1 before PR 4 merges, as you set on #3 (<bdi dir="rtl" lang="ar">«دمج الآن، ومراجعة قبل الوسم»</bdi>).</p>
+  <div class="opts">
+   <div class="opt rec"><span class="badge">Recommended</span><h3>Approve the plan</h3><p>The work starts with PR 3 today. What v0.1 leaves out, and when each piece comes, is listed at the end of this sheet.</p></div>
+   <div class="opt"><span class="badge alt">Other option</span><h3>Approve PR 3 only</h3><p>PR 3 starts; the rest waits for a second look at the plan once PR 3's pictures are in.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band choice" id="when">
+ <div class="wrap">
+  <p class="qn">Choice 2</p>
+  <h2>When Clay ships</h2>
+  <p>Mint is Supabase's own look, which v0.1 holds anyway: the approved mock-up's Mint colours are Supabase's derived values, apart from three changes where Supabase fails contrast. Clay is the new part.</p>
+  <div class="opts">
+   <div class="opt rec"><span class="badge">Recommended</span><h3>In v0.1.0</h3>
+    <div class="chain" aria-label="Route with Clay in v0.1.0"><span>PR 3</span><em>→</em><span class="c">PR 3b Clay</span><em>→</em><span>3c</span><em>→</em><span>gate</span><em>→</em><span>PR 4</span><em>→</em><span class="t">v0.1.0</span><em>→</em><span>pin</span><em>→</em><span>window</span></div>
+    <div class="count"><div><b>1</b>release</div><div><b>1</b>pin in Xadd-in</div></div>
+    <ul><li>The option you chose on #306 read "packs with Clay and Mint".</li><li>Xadd-in starts in Clay (<bdi dir="rtl" lang="ar">«حسب المنتج»</bdi>, oxygen#5), so the window needs Clay before it paints.</li></ul></div>
+   <div class="opt"><span class="badge alt">Other option</span><h3>In v0.1.1, right after</h3>
+    <div class="chain" aria-label="Route with Clay after v0.1.0"><span>PR 3</span><em>→</em><span>3c</span><em>→</em><span>gate</span><em>→</em><span>PR 4</span><em>→</em><span class="t">v0.1.0</span><em>→</em><span>pin</span><em>→</em><span class="c">Clay</span><em>→</em><span class="t">v0.1.1</span><em>→</em><span>re-pin</span><em>→</em><span>window</span></div>
+    <div class="count"><div><b>2</b>releases</div><div><b>2</b>pins in Xadd-in</div></div>
+    <ul><li>v0.1.0 lands sooner, and its gate reviews less.</li><li>Nothing paints from v0.1.0 until Clay arrives, so the window starts no earlier.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band choice" id="form">
+ <div class="wrap">
+  <p class="qn">Choice 3</p>
+  <h2>What Clay is, inside Oxygen</h2>
+  <p>The colours are the same under both options. Below: the approved mock-up's four looks. PR 3b re-reads Clay's values from the theme Claude publishes, the source you chose (<bdi dir="rtl" lang="ar">«ثيم Claude + البرتقالي»</bdi>), and shows you any value that moved.</p>
+  <div class="looks">
+   <figure class="look" style="margin:0"><div class="win" style="--b:#faf9f5;--s:#f3f1ea;--c:#ffffff;--f:#141413;--f2:#5e5d59;--l:#1f1e1d26;--sel:#1f1e1d14;--p:#ae5630;--op:#ffffff" role="img" aria-label="Clay light window"><div class="tb"><i></i><i></i><i></i></div><div class="sb"><u class="on"></u><u></u><u></u><u></u></div><div class="mn"><div class="cd"><div class="t1"></div><div class="t2"></div></div><span class="bt">Run</span></div></div><figcaption><b>Clay, light</b><br><span class="mute">#faf9f5 ground, #ae5630 action</span></figcaption></figure>
+   <figure class="look" style="margin:0"><div class="win" style="--b:#262624;--s:#1f1e1d;--c:#30302e;--f:#faf9f5;--f2:#c2c0b6;--l:#faf9f51f;--sel:#faf9f51c;--p:#d97757;--op:#141413" role="img" aria-label="Clay dark window"><div class="tb"><i></i><i></i><i></i></div><div class="sb"><u class="on"></u><u></u><u></u><u></u></div><div class="mn"><div class="cd"><div class="t1"></div><div class="t2"></div></div><span class="bt">Run</span></div></div><figcaption><b>Clay, dark</b><br><span class="mute">#262624 ground, #d97757 action</span></figcaption></figure>
+   <figure class="look" style="margin:0"><div class="win" style="--b:#fdfdfd;--s:#f6f6f6;--c:#ffffff;--f:#030303;--f2:#464646;--l:#03030315;--sel:#03030314;--p:#45cd8e;--op:#030303" role="img" aria-label="Mint light window"><div class="tb"><i></i><i></i><i></i></div><div class="sb"><u class="on"></u><u></u><u></u><u></u></div><div class="mn"><div class="cd"><div class="t1"></div><div class="t2"></div></div><span class="bt">Run</span></div></div><figcaption><b>Mint, light</b><br><span class="mute">#fdfdfd ground, #45cd8e action</span></figcaption></figure>
+   <figure class="look" style="margin:0"><div class="win" style="--b:#131413;--s:#181a19;--c:#181a19;--f:#edefee;--f2:#bcbdbc;--l:#eeefee13;--sel:#edefee14;--p:#45cd8e;--op:#131413" role="img" aria-label="Mint dark window"><div class="tb"><i></i><i></i><i></i></div><div class="sb"><u class="on"></u><u></u><u></u><u></u></div><div class="mn"><div class="cd"><div class="t1"></div><div class="t2"></div></div><span class="bt">Run</span></div></div><figcaption><b>Mint, dark</b><br><span class="mute">#131413 ground, #45cd8e action</span></figcaption></figure>
+  </div>
+  <div class="opts">
+   <div class="opt rec"><span class="badge">Recommended</span><h3>A look of its own (a system, like Supabase)</h3>
+    <div class="sys" style="--n:2" role="img" aria-label="Two systems, Clay and Supabase, each with its own colour, type and motion">
+     <div class="row"><span></span><span class="cell h">Clay</span><span class="cell h">Mint (Supabase)</span></div>
+     <div class="row"><span class="lab">Colour</span><span class="cell clay">Claude's theme + #d97757, in v0.1</span><span class="cell mint">Supabase at 86c813ec, in v0.1</span></div>
+     <div class="row"><span class="lab">Type</span><span class="cell later">Poppins, system, Lora: later</span><span class="cell later">Inter, Manrope: later</span></div>
+     <div class="row"><span class="lab">Motion</span><span class="cell later">Fluent 2: later</span><span class="cell later">Supabase's: later</span></div>
+     <div class="row"><span class="lab">Packs</span><span class="cell mono">clay.light<br>clay.dark</span><span class="cell mono">supabase.<wbr>light<br>supabase.<wbr>dark</span></div>
+    </div>
+    <ul><li>Your Settings row "Look" is the blueprint's style control, which lists systems (blueprint 3.5).</li><li>Every role Claude does not publish gets a value you see in a picture, never Supabase's in silence (blueprint 3.3).</li><li>Clay's fonts and motion join the same system when they come.</li><li>It needs the ruling you gave on oxygen#5 (<bdi dir="rtl" lang="ar">«نعم، قراران جديدان»</bdi>) in place of decision 0006. PR 3b writes it.</li></ul></div>
+   <div class="opt"><span class="badge alt">Other option</span><h3>Colours laid over Supabase (a palette)</h3>
+    <div class="sys" style="--n:1" role="img" aria-label="One system, Supabase, with a Clay colour layer over its colour only">
+     <div class="row"><span></span><span class="cell h">Supabase, with a Clay layer</span></div>
+     <div class="row"><span class="lab">Colour</span><span class="cell clay">Clay's colours over Supabase's, in v0.1</span></div>
+     <div class="row"><span class="lab">Type</span><span class="cell no">Supabase's for both looks</span></div>
+     <div class="row"><span class="lab">Motion</span><span class="cell no">Supabase's for both looks</span></div>
+     <div class="row"><span class="lab">Packs</span><span class="cell mono">supabase.<wbr>light+clay<br>supabase.<wbr>dark+clay</span></div>
+    </div>
+    <ul><li>Less to build now.</li><li>A palette may hold only colour (blueprint 3.4), so Clay's fonts and motion cannot join it. When they come, Clay is rebuilt as a system and its ids change; the old ids stay as aliases.</li><li>A role Clay leaves out takes Supabase's value.</li><li>It fits decision 0006 as it stands: one system until it is complete and stable.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band choice" id="adopt">
+ <div class="wrap">
+  <p class="qn">Choice 4</p>
+  <h2>What Xadd-in's adoption pull request changes</h2>
+  <p>Blueprint 8.2 bundles the pin with a new theme service and every dialog moved onto the packs. The window session already writes the theme service the window's parts paint through (your answer 2 on #306).</p>
+  <div class="opts">
+   <div class="opt rec"><span class="badge">Recommended</span><h3>The pin and its checks only</h3>
+    <div class="sys" style="--n:1" role="img" aria-label="What changes in Excel: nothing">
+     <div class="row"><span class="lab">Dialogs</span><span class="cell">unchanged; each moves in its own pull request later</span></div>
+     <div class="row"><span class="lab">Log, ETL</span><span class="cell">unchanged, as 8.2 already plans</span></div>
+     <div class="row"><span class="lab">Window</span><span class="cell clay">paints from Oxygen from its first part (#306 step 6)</span></div>
+     <div class="row"><span class="lab">Excel check</span><span class="cell">none: nothing you see changes</span></div>
+    </div>
+    <ul><li>Adds <code>oxygen.json</code>, the generated C#, the NOTICE, the bootstrap, the offline check in the test job, the online check job, the Oxygen profile and the rules-file line of decision 0013.</li><li>The window can start the day it merges.</li></ul></div>
+   <div class="opt"><span class="badge alt">Other option</span><h3>As blueprint 8.2 bundles it</h3>
+    <div class="sys" style="--n:1" role="img" aria-label="What changes in Excel: every dialog">
+     <div class="row"><span class="lab">Dialogs</span><span class="cell no">repainted from the packs, in Xadd-in's first look</span></div>
+     <div class="row"><span class="lab">Log, ETL</span><span class="cell">unchanged</span></div>
+     <div class="row"><span class="lab">Window</span><span class="cell clay">paints from Oxygen from its first part</span></div>
+     <div class="row"><span class="lab">Excel check</span><span class="cell no">yours, light and dark (blueprint 8.3 step 8)</span></div>
+    </div>
+    <ul><li>All of the first option, plus a theme service, Office's light or dark followed, and the literal guard.</li><li>The reference counted 221 uses of DialogTheme in 7 files (at b3a4b11), so the window waits for that refactor and your Excel check.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band choice" id="later">
+ <div class="wrap">
+  <p class="qn">Coming in PR 3, from pictures</p>
+  <h2>Where Supabase's own values fail, you pick the new one</h2>
+  <p>Every pack meets WCAG 2.2 AA with no departure (decision 0008): text 4.5:1, large text 3:1, a control's edge and focus 3:1. Three of the failures, light theme, Supabase's value against a candidate:</p>
+  <div class="prev">
+   <div class="opt"><h3>Focus ring</h3>
+    <div class="pair">
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="padding:5px 12px;border:1px solid #03030315;border-radius:5px;outline:2px solid #98e3c0;outline-offset:2px;background:#fff">Save</span><span class="r" style="color:#b42318">1.47:1</span><span class="s">Supabase's ring</span></div>
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="padding:5px 12px;border:1px solid #03030315;border-radius:5px;outline:2px solid #0a844e;outline-offset:2px;background:#fff">Save</span><span class="r" style="color:#11703f">4.67:1</span><span class="s">brand-link #0a844e</span></div>
+    </div>
+    <p class="mute" style="font-size:13px">The candidate is Supabase's own "green text that meets contrast", and the ring the approved mock-up drew.</p></div>
+   <div class="opt"><h3>A control's edge</h3>
+    <div class="pair">
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="display:block;width:100%;padding:6px 8px;border:1px solid #d5d5d5;border-radius:5px;background:#fafafa;color:#696969">Sheet name</span><span class="r" style="color:#b42318">1.44:1</span><span class="s">Supabase's input</span></div>
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="display:block;width:100%;padding:6px 8px;border:1px solid #7e7e7e;border-radius:5px;background:#fafafa;color:#696969">Sheet name</span><span class="r" style="color:#11703f">3.99:1</span><span class="s">mock-up #03030380</span></div>
+    </div>
+    <p class="mute" style="font-size:13px">Dark fails too: 1.38:1 against 3.40:1 for the mock-up's #eeefee66.</p></div>
+   <div class="opt"><h3>Warning as text</h3>
+    <div class="pair">
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="color:#ca8a10;font-weight:600">Excel is busy</span><span class="r" style="color:#b42318">2.89:1</span><span class="s">warning #ca8a10</span></div>
+     <div class="plate" style="background:#fdfdfd;color:#030303"><span style="color:#dc7b18;font-weight:600">Excel is busy</span><span class="r" style="color:#b42318">3.0:1</span><span class="s">warning-600 #dc7b18</span></div>
+    </div>
+    <p class="mute" style="font-size:13px">No Supabase value passes 4.5:1 here, so PR 3 draws new ones for you.</p></div>
+  </div>
+  <ul class="lst">
+   <li><b>About ten such pictures for Mint,</b> light and dark counted apart: the failures the reference lists (XADDIN-DESIGN-REFERENCE.md §8.4) on surfaces Xadd-in draws today. The contract fixes the exact list. Clay's follow in PR 3b, after its map.</li>
+   <li><b>One sheet of every pair and its class</b> (text, large text, a control's edge, focus, decorative). The class is yours (decision 0008): accept the sheet, or name the exceptions.</li>
+   <li>Supabase's figures are the reference's (§8.3: N2, N8; §8.2: T21). The candidates' are computed from their hex by <code>ratios.py</code>, saved beside this page.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band choice" id="you">
+ <div class="wrap">
+  <div class="only">
+   <h2>Only you can do these</h2>
+   <ul class="lst">
+    <li><b>Create a fine-grained token</b> with Contents: read on Oxygen only, and store it in Xadd-in's secrets as <code>OXYGEN_READ_TOKEN</code>. The adoption PR's online check needs it (blueprint 8.3 step 2). Xadd-in's secrets today: <code>DELIVERY_REPO_TOKEN</code> and the two signing secrets.</li>
+    <li><b>Merge each Oxygen pull request.</b> PR 4's merge tags v0.1.0.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="out">
+ <div class="wrap">
+  <h2>Not in v0.1, and when it comes</h2>
+  <ul class="lst">
+   <li><b>Clay's switch and meter blue, #257DE0,</b> and the window's own roles (sidebar ground, hover, selection): when the window first draws them (#306 step 6). A role enters when a product reads it (blueprint 3.2). The blue's dark value is measured then.</li>
+   <li><b>The stored choice,</b> with the Settings rows for fonts, density, motion and contrast: with the Settings window (#306 step 6), the blueprint's trigger T2.</li>
+   <li><b>Clay's fonts and motion:</b> with the families after colour (trigger T1).</li>
+   <li><b>#6's rules:</b> P4's gap row and its Microsoft sources go into PR 3's registers, as #6 asked; DC-W3 and your comparison rule stay on #6. <b>#8,</b> a design record per product, comes after v0.1.</li>
+   <li><b>The mbi-window pattern</b> in <code>patterns/mbi-window/</code>: after your answers on every part (oxygen#5).</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p>Sources: the blueprint, <code>drafts/oxygen-design/OXYGEN-BLUEPRINT.md</code> sections 3, 5 and 8, and decisions 0006 to 0016, at Oxygen's main ab4db26; the contrast figures, <code>drafts/design-reference/XADDIN-DESIGN-REFERENCE.md</code> section 8, at the same commit; Xadd-in#306, issuecomment-7575978973; oxygen#5, issuecomment-7474472239 (the looks approved), -7483463136 (Clay's sources and the two new rulings), -7491561757 (the drawn title bar), -7494055268 (Clay's blue). The mock-up's colours: oxygen#7, <code>drafts/mbi-window/mock-up/index.html</code>, lines 33 and 34.</p>
+ </div>
+</footer>
+</body>
+</html>

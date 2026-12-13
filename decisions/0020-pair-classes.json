@@ -1,0 +1,15 @@
+{
+  "id": "0020-pair-classes",
+  "kind": "ruling",
+  "date": "2026-12-12",
+  "title": "The class of every contrast pair, with the edge of every icon tile held to 3:1",
+  "question": "PR 3 of oxygen#9, Choice 4 of the page drafts/oxygen-v01-plan/2026-12-12-mandates/: the sheet of the contract's 56 pairs and their classes, and the 23 rows of the design reference it leaves out; the sheet proposed to report the warning tile's edge (N19) as decorative, after Figure 17 of WCAG's Understanding Non-text Contrast",
+  "chose": "B, as offered («أَلزِم حواف المربعات أيضًا»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-12; he chose from the page drafts/oxygen-v01-plan/2026-12-12-mandates/index.html",
+  "ruled": "The classes stand as the sheet draws them, except that the edge of every icon tile is held to 3:1 as non-text, stricter than WCAG's example. The warning tile's edge on the canvas (N19) is asserted. The other tiles' edges are held through pairs of the same colours: the critical tile on the canvas as N18, the info tile on the canvas as T11, and a tile on its alert's plate as N20 and N21, where the plate and the glyph are the same role. The rows the contract leaves out stay out for the reasons the sheet gives; each joins with the role, or the product, that first draws it.",
+  "changes": [
+    "contract/roles.json: N19 is non-text, and the where of N18, T11, N20 and N21 names the tile edge each one holds",
+    "The contract holds 56 pairs: 35 text, 15 non-text, 4 focus and 2 decorative"
+  ],
+  "status": "in force"
+}
