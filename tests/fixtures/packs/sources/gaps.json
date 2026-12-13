@@ -1,0 +1,26 @@
+{
+  "$comment": "the probe gap register: one gap the probe system epsilon fills",
+  "gaps": [
+    {
+      "id": "probe-ink",
+      "scope": "system:epsilon",
+      "part": "the probe ink",
+      "silence": {
+        "searched": "made up for the test",
+        "at": "nowhere"
+      },
+      "sources": [
+        "probe"
+      ],
+      "snippets": [
+        {
+          "source": "probe",
+          "words": "made up",
+          "at": "nowhere"
+        }
+      ],
+      "decided_by": "0001-probe-systems",
+      "status": "adopted"
+    }
+  ]
+}

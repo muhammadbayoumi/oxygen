@@ -116,28 +116,6 @@
         },
         {
           "on": [
-            "color.brand-400"
-          ],
-          "appearance": "light",
-          "class": "text",
-          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
-          "ref": [
-            "T27"
-          ]
-        },
-        {
-          "on": [
-            "color.brand-500"
-          ],
-          "appearance": "dark",
-          "class": "text",
-          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
-          "ref": [
-            "T27"
-          ]
-        },
-        {
-          "on": [
             "color.destructive-300"
           ],
           "appearance": "light",
@@ -806,7 +784,7 @@
       "id": "color.brand-600",
       "family": "color",
       "$type": "color",
-      "meaning": "The brand scale's step 600: the icon on the primary button and the link button's text (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27).",
+      "meaning": "The brand scale's step 600: the link button's text (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27).",
       "since": "0.1.0",
       "pairs": [
         {
@@ -818,7 +796,47 @@
           "ref": [
             "T26"
           ]
+        }
+      ]
+    },
+    {
+      "id": "color.brand-fill-foreground",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The words on the brand fill: the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-33, text-foreground on bg-brand-400 dark:bg-brand-500). Its own role, so a system whose label is not its body text can say so (oxygen#9 issuecomment-7671735567).",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.brand-400"
+          ],
+          "appearance": "light",
+          "class": "text",
+          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
+          "ref": [
+            "T27"
+          ]
         },
+        {
+          "on": [
+            "color.brand-500"
+          ],
+          "appearance": "dark",
+          "class": "text",
+          "where": "the primary button's label (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:30-37)",
+          "ref": [
+            "T27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.brand-fill-icon",
+      "family": "color",
+      "$type": "color",
+      "meaning": "The icon on the brand fill: the primary button's icon (supabase/packages/ui/src/components/Button/Button.tsx@86c813ec03e3:136). Its own role, kept apart from the brand scale's step 600, which also colours the link button's text (oxygen#9 issuecomment-7671735567).",
+      "since": "0.1.0",
+      "pairs": [
         {
           "on": [
             "color.brand-400"

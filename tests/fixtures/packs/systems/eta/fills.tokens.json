@@ -1,0 +1,47 @@
+{
+  "$description": "the probe system eta's gap fills",
+  "light": {
+    "color": {
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.113725,
+            0.113725,
+            0.105882
+          ],
+          "hex": "#1d1d1b"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "no-such-gap",
+            "formula": "made up for the test"
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627,
+            0.968627,
+            0.94902
+          ],
+          "hex": "#f7f7f2"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "no-such-gap",
+            "formula": "made up for the test"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "$comment": "Clay's name for every role the theme Claude publishes or Anthropic's brand skill reaches, one row per role, with the register row and the name it rests on (blueprint 3.3). The four roles with no row are gap fills (fills.tokens.json). Nothing here is a value.",
+  "system": "clay",
+  "rows": [
+    {
+      "role": "color.background",
+      "upstream": "color-background-secondary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-secondary"
+      ]
+    },
+    {
+      "role": "color.foreground",
+      "upstream": "color-text-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-primary"
+      ]
+    },
+    {
+      "role": "color.foreground-contrast",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.card",
+      "upstream": "color-background-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-primary"
+      ]
+    },
+    {
+      "role": "color.popover",
+      "upstream": "color-background-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-primary"
+      ]
+    },
+    {
+      "role": "color.secondary",
+      "upstream": "color-background-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-primary"
+      ]
+    },
+    {
+      "role": "color.muted-foreground",
+      "upstream": "color-text-secondary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-secondary"
+      ]
+    },
+    {
+      "role": "color.tertiary-foreground",
+      "upstream": "color-text-tertiary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-tertiary"
+      ]
+    },
+    {
+      "role": "color.primary",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.primary-foreground",
+      "upstream": "Dark",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:21"
+      ]
+    },
+    {
+      "role": "color.field",
+      "upstream": "color-background-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-primary"
+      ]
+    },
+    {
+      "role": "color.control-raised",
+      "upstream": "color-background-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-primary"
+      ]
+    },
+    {
+      "role": "color.warning",
+      "upstream": "color-text-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-warning"
+      ]
+    },
+    {
+      "role": "color.destructive",
+      "upstream": "color-text-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-danger"
+      ]
+    },
+    {
+      "role": "color.info",
+      "upstream": "color-text-info",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-info"
+      ]
+    },
+    {
+      "role": "color.warning-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.destructive-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.info-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.border-destructive",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.border-warning",
+      "upstream": "color-border-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-warning"
+      ]
+    },
+    {
+      "role": "color.border-info",
+      "upstream": "color-border-info",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-info"
+      ]
+    },
+    {
+      "role": "color.border-brand",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.border",
+      "upstream": "color-border-tertiary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-tertiary"
+      ]
+    },
+    {
+      "role": "color.input",
+      "upstream": "color-border-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-primary"
+      ]
+    },
+    {
+      "role": "color.border-control-hover",
+      "upstream": "color-text-tertiary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-tertiary"
+      ]
+    },
+    {
+      "role": "color.ring",
+      "upstream": "color-ring-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-ring-primary"
+      ]
+    },
+    {
+      "role": "color.brand-default",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.brand-600",
+      "upstream": "color-text-primary",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-primary"
+      ]
+    },
+    {
+      "role": "color.brand-fill-foreground",
+      "upstream": "Dark",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:21"
+      ]
+    },
+    {
+      "role": "color.brand-fill-icon",
+      "upstream": "Dark",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:21"
+      ]
+    },
+    {
+      "role": "color.brand-500",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.brand-400",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.brand-300",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.brand-200",
+      "upstream": "Orange",
+      "rests_on": [
+        "anthropics-skills/skills/brand-guidelines/SKILL.md@c82f95bc9d46:28"
+      ]
+    },
+    {
+      "role": "color.warning-600",
+      "upstream": "color-text-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-warning"
+      ]
+    },
+    {
+      "role": "color.warning-500",
+      "upstream": "color-border-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-warning"
+      ]
+    },
+    {
+      "role": "color.warning-400",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.warning-300",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.warning-200",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.destructive-default",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-600",
+      "upstream": "color-text-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-500",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-400",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-300",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-200",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    }
+  ]
+}

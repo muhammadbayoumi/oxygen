@@ -1,0 +1,23 @@
+{
+  "id": "zeta",
+  "label_key": "system.zeta",
+  "status": "admitted",
+  "admitted_by": [
+    "0001-probe-systems"
+  ],
+  "published": "values.tokens.json",
+  "themes": {
+    "light": {
+      "appearance": "light",
+      "label_key": "theme.light"
+    },
+    "dark": {
+      "appearance": "dark",
+      "label_key": "theme.dark"
+    }
+  },
+  "default_theme": {
+    "light": "light",
+    "dark": "dark"
+  }
+}

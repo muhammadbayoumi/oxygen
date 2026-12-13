@@ -1,0 +1,53 @@
+{
+  "$description": "the probe system epsilon's published values",
+  "light": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627,
+            0.968627,
+            0.94902
+          ],
+          "hex": "#f7f7f2"
+        }
+      }
+    },
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.113725,
+            0.113725,
+            0.105882
+          ],
+          "hex": "#1d1d1b"
+        }
+      }
+    },
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

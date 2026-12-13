@@ -73,7 +73,19 @@ the system's own values and changes how they are composed; a new value comes aft
 chooses from the page. Then `scaffold mandate` adds the row, and the session fills in his value, the
 `decisions/` file that quotes him, the reason and the page. `composition` names the role whose value
 a row borrows. Then `build` and `contrast` must pass. `decisions/0017` to `decisions/0020` and
-`drafts/oxygen-v01-plan/2026-12-12-mandates/` are the first such round.
+`drafts/oxygen-v01-plan/2026-12-12-mandates/` are the first such round; `decisions/0021` to
+`decisions/0024` and `drafts/oxygen-v01-plan/2026-12-13-clay/` are Clay's.
+
+## A system published as literal values
+
+A system whose source publishes literal values needs no reader (blueprint 3.3). Its `system.json`
+names `published` and `published_from` in place of a pin; `published.tokens.json` holds every value
+under the name its source gives it, with the register row and the source's own words beside it
+(`as_written`); `map.json` names, per role, that name and `<register id>#<name>`, or a pinned line.
+Re-reading a source that cannot be pinned is a re-pin: only on the owner's word, and the pull
+request shows every value that moved. A role neither source has is a gap fill: a row of
+`sources/gaps.json` scoped to the system, and its value in `fills.tokens.json`. The build refuses a
+fill for a role the map maps. Clay (`systems/clay/`) is the first.
 
 ## A pull request's fields
 

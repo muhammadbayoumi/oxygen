@@ -230,6 +230,21 @@
       ]
     },
     {
+      "role": "color.brand-fill-foreground",
+      "upstream": "--foreground",
+      "rests_on": [
+        "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147"
+      ]
+    },
+    {
+      "role": "color.brand-fill-icon",
+      "upstream": "--brand-600",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:27",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43"
+      ]
+    },
+    {
       "role": "color.brand-500",
       "upstream": "--brand-500",
       "rests_on": [

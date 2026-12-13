@@ -124,6 +124,31 @@
       "read_at": "LICENSE and LICENSE-CODE at the commit's root; the page \"Writing and style guidelines for Office Add-ins\" (lines 41 and 51)",
       "read_on": "2026-12-10",
       "governs": "the gap row ribbon-wording: error messages and helper text in an Office add-in"
+    },
+    {
+      "id": "claude-mcp-apps-theme",
+      "location": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines",
+      "licence": "None stated: the page states no licence, and the site's Commercial and Consumer Terms apply. The owner chose it knowing that (oxygen#5 issuecomment-7483463136).",
+      "read_at": "the section \"Style variables\": its colour tokens, light and dark, as the page writes them; the page shows no date",
+      "read_on": "2026-12-13",
+      "governs": "systems/clay: every value of published.tokens.json whose source is claude-mcp-apps-theme"
+    },
+    {
+      "id": "anthropic-brand-skill",
+      "location": "https://github.com/anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "licence": "Apache-2.0: skills/brand-guidelines/LICENSE.txt, \"Apache License, Version 2.0, January 2004\" (lines 1-2); its section 6 (lines 139-140) grants no permission to use trademarks",
+      "read_at": "skills/brand-guidelines/SKILL.md:21 (Dark) and :28 (Orange), and skills/brand-guidelines/LICENSE.txt, at the commit",
+      "read_on": "2026-12-13",
+      "governs": "systems/clay: Orange and Dark in published.tokens.json"
+    },
+    {
+      "id": "mbi-window-mock-up",
+      "location": "muhammadbayoumi/oxygen@8ea6705672b4f8692db2feda47ba2b8c6fdbe0a0:drafts/mbi-window/mock-up/index.html",
+      "records": "8ea6705672b4f8692db2feda47ba2b8c6fdbe0a0",
+      "licence": "The owner's own work, in Oxygen, which stays unlicensed while private (decision 0015)",
+      "read_at": "line 33, Clay's block: --sel, --hover and --ink",
+      "read_on": "2026-12-13",
+      "governs": "systems/clay/fills.tokens.json: the four roles the theme leaves empty (gap clay-fills-from-the-mock-up)"
     }
   ]
 }

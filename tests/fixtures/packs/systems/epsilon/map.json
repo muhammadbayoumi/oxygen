@@ -1,0 +1,14 @@
+{
+  "$comment": "the probe roles epsilon maps; the rest it fills",
+  "system": "epsilon",
+  "rows": [
+    {
+      "role": "color.surface",
+      "upstream": "color.surface"
+    },
+    {
+      "role": "radius.corner",
+      "upstream": "radius.corner"
+    }
+  ]
+}

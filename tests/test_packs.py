@@ -26,12 +26,12 @@ DECISIONS = {path.stem for path in (ROOT / "decisions").glob("*.json")}
 SYSTEMS = sorted(path.parent.name for path in (ROOT / "systems").glob("*/system.json"))
 KEY = build.EXTENSION_KEY
 
-FLOOR_PACKS = 2
+FLOOR_PACKS = 4
 
 
 def test_the_build_sees_every_pack():
     assert len(COMPOSED.packs) >= FLOOR_PACKS, (
-        f"the build composed {len(COMPOSED.packs)} packs; v0.1 has Supabase's light and dark")
+        f"the build composed {len(COMPOSED.packs)} packs; v0.1 has Supabase's light and dark and Clay's light and dark")
     assert len(PACK_FILES) >= FLOOR_PACKS, f"dist/packs/ holds {len(PACK_FILES)} packs"
 
 
@@ -75,24 +75,40 @@ def test_every_pack_fills_every_role_and_no_other_key(path):
             assert token["$type"] == ROLES[f"{family}.{name}"]["$type"], (path.name, name)
 
 
+PINNED = re.compile(r"[a-z0-9-]+/\S+@[0-9a-f]{8,40}:\d+(?:-\d+)?(?: \(\S+\))?")
+REGISTERED = re.compile(r"(?P<source>[a-z0-9]+(?:-[a-z0-9]+)*)#(?P<name>[A-Za-z0-9][A-Za-z0-9-]*)")
+SOURCE_IDS = {row["id"] for row in repo.load_json(ROOT / "sources" / "register.json")["sources"]}
+GAP_ROWS = {row["id"]: row for row in repo.load_json(ROOT / "sources" / "gaps.json")["gaps"]}
+
+
 @pytest.mark.parametrize("path", PACK_FILES, ids=lambda path: path.name)
 def test_every_value_says_where_it_came_from(path):
-    """Provenance is `published`, `derived` or `mandate` (a `gap` fill arrives with the first one,
-    T11). A derived or published value names its line at the pin; a mandate names its row."""
+    """Provenance is `published`, `derived`, `fill` or `mandate`. A derived or published value names
+    what it rests on: its line at a pin, or a row of sources/register.json and the name that source
+    gives it; a fill names its row of sources/gaps.json, scoped to the pack's system, and the pinned
+    line it was read from; a mandate names its row."""
     rows = {row["id"]: row for row in MANDATES}
     pack = repo.load_json(path)
+    system = pack["$extensions"][KEY]["system"]
     for family, group in pack.items():
         if family.startswith("$"):
             continue
         for name, token in group.items():
             where = token["$extensions"][KEY]
-            assert where["provenance"] in {"published", "derived", "mandate"}, (path.name, name, where)
+            assert where["provenance"] in {"published", "derived", "fill", "mandate"}, (path.name, name, where)
             if where["provenance"] == "mandate":
                 row = rows.get(where["mandate"])
                 assert row, f"{path.name} {name}: names mandate {where['mandate']!r}, which is not in sources/mandates.json"
                 assert row["value"]["hex"] == token["$value"]["hex"] and row["role"] == f"{family}.{name}"
-            else:
-                assert re.fullmatch(r"supabase/\S+@[0-9a-f]{8,40}:\d+", where["formula"]), (path.name, name, where)
+                continue
+            if where["provenance"] == "fill":
+                gap = GAP_ROWS.get(where.get("gap"))
+                assert gap and gap["scope"] == f"system:{system}", (path.name, name, where)
+                assert PINNED.fullmatch(where["formula"]), (path.name, name, where)
+                continue
+            for part in where["formula"].split("; "):
+                found = REGISTERED.fullmatch(part)
+                assert PINNED.fullmatch(part) or (found and found["source"] in SOURCE_IDS), (path.name, name, where)
 
 
 TOKEN_FILES = PACK_FILES + sorted(ROOT.glob("palettes/*/*.tokens.json")) + sorted(ROOT.glob("systems/*/*.tokens.json"))
@@ -141,15 +157,26 @@ def test_no_probe_reaches_dist():
 MAPS = {system: repo.load_json(ROOT / "systems" / system / "map.json") for system in SYSTEMS}
 
 
+def filled_roles(system: str) -> dict[str, set[str]]:
+    """The roles a system's fills.tokens.json fills, per theme."""
+    path = ROOT / "systems" / system / "fills.tokens.json"
+    fills = repo.load_json(path) if path.is_file() else {}
+    return {theme: {f"{family}.{name}" for family, group in fills.get(theme, {}).items() for name in group}
+            for theme in repo.load_json(ROOT / "systems" / system / "system.json")["themes"]}
+
+
 @pytest.mark.parametrize("system", SYSTEMS)
 def test_the_map_fills_every_role_exactly_once(system):
+    """Every role has one value in every theme: a map row, or else a gap fill, never both."""
     rows = MAPS[system]["rows"]
     roles = [row["role"] for row in rows]
     doubled = sorted({role for role in roles if roles.count(role) > 1})
     assert not doubled, f"systems/{system}/map.json maps {doubled} more than once"
-    assert set(roles) == set(ROLES), (
-        f"systems/{system}/map.json leaves {sorted(set(ROLES) - set(roles))} unmapped and maps "
-        f"{sorted(set(roles) - set(ROLES))}, which the contract does not hold")
+    for theme, filled in filled_roles(system).items():
+        assert not filled & set(roles), f"systems/{system}: {sorted(filled & set(roles))} mapped and filled in {theme}"
+        assert set(roles) | filled == set(ROLES), (
+            f"systems/{system} ({theme}) leaves {sorted(set(ROLES) - set(roles) - filled)} empty and names "
+            f"{sorted((set(roles) | filled) - set(ROLES))}, which the contract does not hold")
 
 
 def test_the_supabase_map_rests_on_the_reading():

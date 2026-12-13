@@ -605,6 +605,42 @@
         }
       }
     },
+    "brand-fill-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.1,
+          0,
+          34
+        ],
+        "hex": "#030303"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "provenance": "derived",
+          "formula": "supabase/packages/ui/build/css/source/semantic.css@86c813ec03e3:147"
+        }
+      }
+    },
+    "brand-fill-icon": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          156.5,
+          86.5,
+          26.1
+        ],
+        "hex": "#097c4f"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "provenance": "published",
+          "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:43"
+        }
+      }
+    },
     "brand-500": {
       "$type": "color",
       "$value": {

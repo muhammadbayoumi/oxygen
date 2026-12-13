@@ -1,0 +1,44 @@
+{
+  "id": "clay",
+  "label_key": "system.clay",
+  "status": "admitted",
+  "admitted_by": [
+    "0025-clay-admitted",
+    "0026-clay-and-mint-from-the-first-version"
+  ],
+  "published": "published.tokens.json",
+  "published_from": [
+    "claude-mcp-apps-theme",
+    "anthropic-brand-skill"
+  ],
+  "themes": {
+    "light": {
+      "appearance": "light",
+      "label_key": "theme.light"
+    },
+    "dark": {
+      "appearance": "dark",
+      "label_key": "theme.dark"
+    }
+  },
+  "default_theme": {
+    "light": "light",
+    "dark": "dark"
+  },
+  "licences": [
+    {
+      "licence": "None stated. The page states no licence; the site's Commercial and Consumer Terms apply. The owner chose it knowing that (oxygen#5 issuecomment-7483463136).",
+      "governs": "the colours read from Claude's theme (published.tokens.json, source claude-mcp-apps-theme)",
+      "read_at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, read on 2026-12-13; the page shows no date and no licence or terms text"
+    },
+    {
+      "licence": "Apache-2.0",
+      "governs": "Orange and Dark (published.tokens.json, source anthropic-brand-skill)",
+      "read_at": "skills/brand-guidelines/LICENSE.txt:1-2, at anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0"
+    }
+  ],
+  "trademark_words": [
+    "Claude",
+    "Anthropic"
+  ]
+}

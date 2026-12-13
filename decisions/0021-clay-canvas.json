@@ -1,0 +1,14 @@
+{
+  "id": "0021-clay-canvas",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Clay's canvas is Claude's tertiary plate in light and its secondary plate in dark, as the mock-up draws it",
+  "question": "PR 3b of oxygen#9, Choice 1 of the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html: which of the theme's three plates is the window's canvas (Clay is the look built on the theme Claude publishes and Anthropic's orange, the packs clay.light and clay.dark). Its secondary plate, the map's reading, puts a caption at 4.38:1 on the light canvas against a floor of 4.5:1",
+  "chose": "A, as offered («خلفية الـ mock-up (موصى به)»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-13; he chose from the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html; recorded word for word in muhammadbayoumi/oxygen#9 issuecomment-7671705716",
+  "ruled": "The canvas is color-background-tertiary in light (#faf9f5) and color-background-secondary in dark (#262624), both Claude's own values, as the approved mock-up draws them. A caption reads 4.58:1 on the light canvas. No new colour enters.",
+  "changes": [
+    "sources/mandates.json gains clay-light-background, replacing #f5f4ed with Claude's #faf9f5"
+  ],
+  "status": "in force"
+}

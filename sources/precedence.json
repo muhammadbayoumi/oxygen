@@ -45,6 +45,21 @@
       "part": "ribbon wording",
       "scope": "platform:office",
       "governed_by": "ribbon-wording"
+    },
+    {
+      "part": "colour values",
+      "scope": "system:clay",
+      "governed_by": "claude-mcp-apps-theme"
+    },
+    {
+      "part": "the accent and the ink on it",
+      "scope": "system:clay",
+      "governed_by": "anthropic-brand-skill"
+    },
+    {
+      "part": "the fills the theme leaves empty",
+      "scope": "system:clay",
+      "governed_by": "clay-fills-from-the-mock-up"
     }
   ]
 }

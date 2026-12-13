@@ -465,6 +465,61 @@ def _probe_palettes_mended(copy):
                                             if not key.startswith("$") and key != "color"])
 
 
+CLAY = "systems/clay"
+
+
+def _clay_fill_for_a_mapped_role(copy):
+    """Clay's map gains a row for a role its fills already fill."""
+    _edit(copy, f"{CLAY}/map.json", lambda data: data["rows"].append(
+        {"role": "color.tertiary", "upstream": "color-border-tertiary",
+         "rests_on": ["claude-mcp-apps-theme#color-border-tertiary"]}))
+
+
+def _clay_fill_without_its_gap(copy):
+    def change(data):
+        for theme in ("light", "dark"):
+            data[theme]["color"]["tertiary"]["$extensions"][build.EXTENSION_KEY]["gap"] = "no-such-gap"
+    _edit(copy, f"{CLAY}/fills.tokens.json", change)
+
+
+def _clay_reading_edited(copy):
+    """A value of the reading moves, and the page's own words beside it do not."""
+    def change(data):
+        token = data["light"]["color-text-tertiary"]
+        token["$value"] = {"colorSpace": "srgb", "components": [0.4, 0.4, 0.4], "hex": "#666666"}
+    _edit(copy, f"{CLAY}/published.tokens.json", change)
+
+
+def _clay_row_on_an_unpublished_name(copy):
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.border")
+        row["upstream"] = "color-border-quaternary"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-quaternary"]
+    _edit(copy, f"{CLAY}/map.json", change)
+
+
+def _mint_label_moved(copy):
+    """Supabase's label on the brand fill rests on another of its names, so Mint's value moves."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.brand-fill-foreground")
+        row["upstream"] = "--muted-foreground"
+    _edit(copy, f"{SUPABASE}/map.json", change)
+
+
+def _clay_canvas_mandate_dropped(copy):
+    _edit(copy, MANDATES, lambda data: data.update(
+        mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
+
+
+def _system_read_and_published(copy):
+    _edit(copy, f"{SUPABASE}/system.json", lambda data: data.update(published="published.tokens.json"))
+
+
+def _probe_fill_mapped(copy):
+    _edit(copy, f"{PROBES}/systems/epsilon/map.json", lambda data: data["rows"].append(
+        {"role": "color.text", "upstream": "color.text"}))
+
+
 CASES = [
     ("a UTF-8 BOM on a decision", _bom,
      "test_no_tracked_file_starts_with_a_byte_order_mark"),
@@ -600,6 +655,22 @@ CASES = [
      "test_every_invalid_declaration_fails"),
     ("the probe palettes mended", _probe_palettes_mended,
      "test_a_palette_with_a_radius_key_is_refused"),
+    ("a Clay fill for a role its map maps", _clay_fill_for_a_mapped_role,
+     "test_the_map_fills_every_role_exactly_once"),
+    ("a Clay fill naming a gap row that does not exist", _clay_fill_without_its_gap,
+     "test_dist_is_what_the_build_writes"),
+    ("a value of Clay's reading edited, its source's words not", _clay_reading_edited,
+     "test_every_value_is_what_its_source_writes"),
+    ("a Clay row resting on a name the reading lacks", _clay_row_on_an_unpublished_name,
+     "test_every_row_rests_on_its_source_s_own_name"),
+    ("Mint's label on the brand fill mapped to another name", _mint_label_moved,
+     "test_mint_keeps_its_values_on_the_two_brand_fill_roles"),
+    ("Clay's light canvas mandate dropped", _clay_canvas_mandate_dropped,
+     "test_clay_s_mandates_are_the_owner_s_two"),
+    ("a system both read at a pin and published", _system_read_and_published,
+     "test_every_governed_file_validates_against_its_schema"),
+    ("a probe fill for a role its map maps", _probe_fill_mapped,
+     "test_a_gap_fill_completes_a_system_and_names_its_gap"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 

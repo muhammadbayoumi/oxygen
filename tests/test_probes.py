@@ -76,10 +76,34 @@ def test_a_system_without_an_admitting_decision_is_refused():
     assert found and any("decision" in refusal for refusal in found), COMPOSED.refusals
 
 
-def test_the_probe_tree_refuses_exactly_its_three_broken_pieces():
-    named = {word for word in ("gamma", "delta", "round") if refusals_naming(word)}
-    assert named == {"gamma", "delta", "round"}
-    assert len(COMPOSED.refusals) == 3, COMPOSED.refusals
+def test_a_gap_fill_completes_a_system_and_names_its_gap():
+    """A role the map leaves empty is filled from `fills.tokens.json`, and the pack says which row
+    of the gap register the fill rests on (blueprint 3.3: nothing is filled in silence)."""
+    for theme in ("light", "dark"):
+        pack = COMPOSED.packs.get(f"epsilon.{theme}")
+        assert pack, f"epsilon.{theme} did not resolve: {COMPOSED.refusals}"
+        assert pack.provenance["color.text"]["provenance"] == "fill"
+        assert pack.provenance["color.text"]["gap"] == "probe-ink"
+        assert pack.provenance["color.surface"]["provenance"] == "published"
+
+
+def test_a_fill_for_a_mapped_role_is_refused():
+    """A fill never overrides the system's own value: a role mapped and filled is refused."""
+    assert not [pack for pack in COMPOSED.packs if pack.startswith("zeta.")]
+    found = refusals_naming("zeta")
+    assert found and any("color.text" in refusal and "maps" in refusal for refusal in found), COMPOSED.refusals
+
+
+def test_a_fill_without_its_gap_row_is_refused():
+    assert not [pack for pack in COMPOSED.packs if pack.startswith("eta.")]
+    found = refusals_naming("eta")
+    assert found and any("no-such-gap" in refusal for refusal in found), COMPOSED.refusals
+
+
+def test_the_probe_tree_refuses_exactly_its_five_broken_pieces():
+    named = {word for word in ("gamma", "delta", "round", "zeta", "eta") if refusals_naming(word)}
+    assert named == {"gamma", "delta", "round", "zeta", "eta"}
+    assert len(COMPOSED.refusals) == 5, COMPOSED.refusals
 
 
 def test_writing_the_probe_tree_is_refused():

@@ -1,0 +1,19 @@
+{
+  "id": "0022-clay-ink-on-the-brand-fill",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "On Clay's orange fill, the label and the icon are the brand's Dark, in light and in dark",
+  "question": "PR 3b of oxygen#9, Choice 2 of the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html: the colour of the label on Clay's orange button (Clay is the look built on the theme Claude publishes and Anthropic's orange, the packs clay.light and clay.dark), where white on Claude's orange reads 3.12:1 against a floor of 4.5:1",
+  "chose": "A, as offered («الداكن ‎#141413 في الثيمين (موصى به)»)",
+  "words": [
+    "خلى create table فى dark اسود زى"
+  ],
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-13; he chose from the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html; recorded word for word in muhammadbayoumi/oxygen#9 issuecomment-7671705716. His words came after the four answers, with two crops of the page: Choice 4's option A (a darker orange with light text in dark) and Choice 2's option A (Claude's orange with the Dark label in both themes); recorded in muhammadbayoumi/oxygen#9 issuecomment-7671735567",
+  "ruled": "color.primary-foreground is the brand skill's Dark, #141413, in both themes: 5.90:1 on Claude's orange. His words make the primary button the same in dark: Claude's orange with the Dark label. The contract drew that label in color.foreground, which is light in dark, so the label and the icon on the brand fill become roles of their own.",
+  "changes": [
+    "contract/roles.json gains color.brand-fill-foreground and color.brand-fill-icon; color.foreground's two pairs on the brand fill and color.brand-600's two move to them, with their goldens T27 and N12",
+    "systems/supabase/map.json maps them to --foreground and --brand-600, so Mint's values do not move",
+    "systems/clay/map.json maps both to the brand's Dark"
+  ],
+  "status": "in force"
+}

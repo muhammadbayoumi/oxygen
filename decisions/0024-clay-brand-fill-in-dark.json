@@ -1,0 +1,17 @@
+{
+  "id": "0024-clay-brand-fill-in-dark",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Clay's orange fill in dark stays Claude's orange, with the Dark label",
+  "question": "PR 3b of oxygen#9, Choice 4 of the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html: the orange button's fill in dark (Clay is the look built on the theme Claude publishes and Anthropic's orange, the packs clay.light and clay.dark), where the contract drew the body text, #FAF9F5, on it, at 2.96:1 against a floor of 4.5:1",
+  "chose": "A, as offered («برتقالي الـ mock-up الأغمق ‎#ae5630 (موصى به)»), then replaced by his words below",
+  "words": [
+    "خلى create table فى dark اسود زى"
+  ],
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-13; he chose from the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html; recorded word for word in muhammadbayoumi/oxygen#9 issuecomment-7671705716; his words, with the two crops, in muhammadbayoumi/oxygen#9 issuecomment-7671735567",
+  "ruled": "His words replace the choice: the fill in dark stays Claude's orange, #d97757, and the label and icon on it are the brand's Dark (0022), at 5.90:1. The mandate for #ae5630 is not written.",
+  "changes": [
+    "No mandate: color.brand-500 in dark is Claude's orange, as the map reads it"
+  ],
+  "status": "in force"
+}

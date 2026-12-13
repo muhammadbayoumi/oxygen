@@ -1,0 +1,14 @@
+{
+  "id": "0023-clay-control-edge",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Clay's control edge in light is the mock-up's: Claude's border colour at 50 %",
+  "question": "PR 3b of oxygen#9, Choice 3 of the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html: the edge of a text field in light (Clay is the look built on the theme Claude publishes and Anthropic's orange, the packs clay.light and clay.dark), where Claude's primary border, #1F1E1D at 40 %, reads 2.34:1 against a floor of 3:1",
+  "chose": "A, as offered («حافة الـ mock-up، ‎#1F1E1D بنسبة 50% (موصى به)»)",
+  "where": "Asked in Arabic with AskUserQuestion, one question per choice, in a Claude Code session on 2026-12-13; he chose from the page drafts/oxygen-v01-plan/2026-12-13-clay/index.html; recorded word for word in muhammadbayoumi/oxygen#9 issuecomment-7671705716",
+  "ruled": "In light the edge is #1f1e1d at 50 %, the approved mock-up's --ctl and Claude's own border colour at a higher alpha, as he chose for Mint in 0018: 3.10:1. In dark Claude's own edge passes at 3.28:1 and stays.",
+  "changes": [
+    "sources/mandates.json gains clay-light-input, replacing #1f1e1d66 with #1f1e1d80"
+  ],
+  "status": "in force"
+}

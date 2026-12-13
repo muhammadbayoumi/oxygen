@@ -66,8 +66,16 @@
       "schema": "sources-register.schema.json"
     },
     {
+      "pattern": "systems/*/fills.tokens.json",
+      "schema": "fills.schema.json"
+    },
+    {
       "pattern": "systems/*/map.json",
       "schema": "map.schema.json"
+    },
+    {
+      "pattern": "systems/*/published.tokens.json",
+      "schema": "published.schema.json"
     },
     {
       "pattern": "systems/*/system.json",

@@ -86,6 +86,32 @@
       ],
       "decided_by": "https://github.com/muhammadbayoumi/oxygen/issues/6",
       "status": "adopted"
+    },
+    {
+      "id": "clay-fills-from-the-mock-up",
+      "scope": "system:clay",
+      "part": "the three translucent neutral fills (selected, hovered, faintest) and the accent's text colour",
+      "silence": {
+        "searched": "The theme's colour tokens are backgrounds, text, borders and rings; none is a translucent fill for a hovered or selected row, and none is an accent colour for text (the page: \"You can use your own brand colors for accents\")",
+        "at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, section \"Style variables\", read on 2026-12-13"
+      },
+      "sources": [
+        "mbi-window-mock-up"
+      ],
+      "snippets": [
+        {
+          "source": "mbi-window-mock-up",
+          "words": "--hover:light-dark(#1f1e1d0d,#faf9f50f);--sel:light-dark(#1f1e1d14,#faf9f51c)",
+          "at": "drafts/mbi-window/mock-up/index.html:33"
+        },
+        {
+          "source": "mbi-window-mock-up",
+          "words": "--ink:light-dark(#ae5630,#d97757)",
+          "at": "drafts/mbi-window/mock-up/index.html:33"
+        }
+      ],
+      "decided_by": "0025-clay-admitted",
+      "status": "adopted"
     }
   ]
 }
