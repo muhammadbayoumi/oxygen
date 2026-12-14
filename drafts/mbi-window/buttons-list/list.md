@@ -1,7 +1,7 @@
-# mbi-window: the list of buttons, as recommended on 2026-12-10
+# mbi-window: the list of buttons, as the owner accepted it on 2026-12-12
 
-Step 1 of Xadd-in#306. This is the list before the owner's answer: each row is the session's recommendation.
-79 buttons: 38 fixed and 41 per product, 44 active and 35 inactive.
+Step 1 of Xadd-in#306. The owner accepted every recommendation on 2026-12-12 (oxygen#5 -7645481726), and added one row the same day: G4.9, the product's own in the account menu, just before Log out (Xadd-in#267 -7651630187).
+80 buttons: 38 fixed and 42 per product, 45 active and 35 inactive.
 
 | Row | Part | Button | Scope | State | Source |
 |---|---|---|---|---|---|
@@ -72,7 +72,8 @@ Step 1 of Xadd-in#306. This is the list before the owner's answer: each row is t
 | G4.6 | G4 | Send feedback | Per product | Inactive | Claude (oxygen#5 -7492255666) |
 | G4.7 | G4 | Upgrade plan | Per product | Inactive | Claude (oxygen#5 -7492255666) |
 | G4.8 | G4 | Get apps and extensions | Per product | Inactive | Claude (oxygen#5 -7492255666) |
-| G4.9 | G4 | Log out | Per product | Inactive | Claude (oxygen#5 -7492255666) |
+| G4.9 | G4 | The product's own | Per product | Active | the owner (#267 -7651630187) |
+| G4.10 | G4 | Log out | Per product | Inactive | Claude (oxygen#5 -7492255666) |
 | G5.1 | G5 | The product's kinds of tab | Per product | Active | the roles (oxygen#5 -7508587188) |
 | G5.2 | G5 | Changes | Per product | Inactive | Claude (oxygen#5 -7492881276) |
 | G5.3 | G5 | Browser | Per product | Inactive | Claude (oxygen#5 -7492881276) |

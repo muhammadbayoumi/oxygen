@@ -6,7 +6,9 @@ usage: python -I build_page.py <parts builder .py> <parts index.html> <out index
 
 The pieces and buttons are read from the parts page's builder, so the two pages hold one list.
 The glyphs are copied from the parts page, whose builder already checked each one.
-The Markdown file is the list as recommended, laid out as the table Xadd-in#267 asks for.
+The page is the sheet put to the owner on 2026-12-10, as it was put. The Markdown file is the
+list as the owner accepted it on 2026-12-12, with the row the owner added the same day, laid
+out as the table Xadd-in#267 asks for.
 """
 import ast
 import html
@@ -522,12 +524,30 @@ page = f"""<!DOCTYPE html>
 OUT.write_text(page, encoding="utf-8", newline="\n")
 print(f"wrote {OUT}: {len(PROPOSED)} pieces ({PC} changed); rows {N}; kept {len(KEEP)}, fixed {FIXED}, active {ACTIVE}")
 
-lines = ["# mbi-window: the list of buttons, as recommended on 2026-12-10", "",
-         "Step 1 of Xadd-in#306. This is the list before the owner's answer: each row is the session's recommendation.",
-         f"{len(KEEP)} buttons: {FIXED} fixed and {len(KEEP) - FIXED} per product, {ACTIVE} active and {len(KEEP) - ACTIVE} inactive.", "",
-         "| Row | Part | Button | Scope | State | Source |", "|---|---|---|---|---|---|"]
+# The list as the owner accepted it on 2026-12-12 (oxygen#5 -7645481726): every row above, and the one row the owner
+# added the same day, a group of the product's own in the account menu just before Log out (Xadd-in#267 -7651630187).
+# The sheet above stays as it was put to the owner, so it does not hold the row.
+OWNER_ROW = {"piece": "G4", "name": "The product's own", "scope": PER, "state": ON, "owner": False,
+             "source": "the owner {xac:267:7651630187}"}
+ACCEPTED = []
 for r in KEEP:
+    if (r["piece"], r["name"]) == ("G4", "Log out"):
+        ACCEPTED.append(OWNER_ROW)
+    ACCEPTED.append(r)
+count = {}
+for r in ACCEPTED:
+    count[r["piece"]] = count.get(r["piece"], 0) + 1
+    r["id"] = f'{r["piece"]}.{count[r["piece"]]}'
+A_FIXED = sum(r["scope"] == FIX for r in ACCEPTED)
+A_ACTIVE = sum(r["state"] == ON for r in ACCEPTED)
+
+lines = ["# mbi-window: the list of buttons, as the owner accepted it on 2026-12-12", "",
+         "Step 1 of Xadd-in#306. The owner accepted every recommendation on 2026-12-12 (oxygen#5 -7645481726), "
+         "and added one row the same day: G4.9, the product's own in the account menu, just before Log out (Xadd-in#267 -7651630187).",
+         f"{len(ACCEPTED)} buttons: {A_FIXED} fixed and {len(ACCEPTED) - A_FIXED} per product, {A_ACTIVE} active and {len(ACCEPTED) - A_ACTIVE} inactive.", "",
+         "| Row | Part | Button | Scope | State | Source |", "|---|---|---|---|---|---|"]
+for r in ACCEPTED:
     cells = [r["id"], r["piece"], r["name"], SC[r["scope"]] + (" (owner)" if r["owner"] else ""), ST[r["state"]], plain(r["source"])]
     lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
 MD_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-print(f"wrote {MD_OUT}: {len(KEEP)} rows")
+print(f"wrote {MD_OUT}: {len(ACCEPTED)} rows")

@@ -37,6 +37,7 @@
 | G4 | Send feedback | `message-circle` | Per product | Inactive |  |
 | G4 | Upgrade plan | `circle-arrow-up` | Per product | Inactive |  |
 | G4 | Get apps and extensions | `monitor-smartphone` | Per product | Inactive |  |
+| G4 | The product's own | none | Per product | Active | Where a product's own buttons go in the account menu, by the owner's answer of 2026-12-12 (Xadd-in#267, issuecomment-7651630187). |
 | G4 | Log out | `log-out` | Per product | Inactive | Only where a product has sign-in. |
 | D1 | Tabs | none | Fixed | Active | An icon and a label each; the open one is a raised pill. The kinds a product offers come from G5. |
 | D1 | Chevron beside a tab | `chevron-down` | Per product | Inactive | Beside an Artifacts tab in the pictures (18 to 20), not beside Files or Background tasks (17). What it opens does not show. |

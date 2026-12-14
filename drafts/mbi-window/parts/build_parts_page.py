@@ -48,7 +48,7 @@ PARTS = [
     ("G1", "Title menu", "قائمة العنوان", "Opens from {cd} beside a title, as in Claude: the page title's in A2, or the open tab's in D2. A muted line first (in Claude, when it was updated), then the actions in groups split by lines, Delete last in red. What it lists is per product.", OK),
     ("G2", "Confirm dialog", "نافذة التأكيد", "Before an action that cannot be undone: a title, one line of text, Cancel and the action. No picture of Claude's yet.", False),
     ("G3", "Tooltip", "التلميح", "Names an icon button on hover or keyboard focus and, as in Claude, gives its shortcut after the name in grey: a near-black box just under the button.", OK),
-    ("G4", "Account menu", "قائمة الحساب", "Opens from B2, as in Claude: who is signed in, then Settings, Usage, Language, Help, Send feedback; Upgrade plan, Get apps and extensions; Log out.", OK),
+    ("G4", "Account menu", "قائمة الحساب", "Opens from B2, as in Claude: who is signed in, then Settings, Usage, Language, Help, Send feedback; Upgrade plan, Get apps and extensions; the product's own; Log out.", OK),
     ("G5", "Tab menu", "قائمة التبويبات", "Opens from + in D1, as in Claude: the kinds of tab a product offers, each with its shortcut.", OK),
     ("G6", "Move menu", "قائمة النقل", "Opens from the move button in D1, as in Claude: move this tab to the left, right, top or bottom; Expand; Open in new window.", OK),
     ("G7", "App menu", "قائمة التطبيق", "Opens from Menu in A1, as in Claude: File, Edit, View, Go and Help, each opening a submenu that no picture shows.", OK),
@@ -93,6 +93,7 @@ BUTTONS = [
     ("G4", "Send feedback", "message-circle", PER, OFF, False, ""),
     ("G4", "Upgrade plan", "circle-arrow-up", PER, OFF, False, ""),
     ("G4", "Get apps and extensions", "monitor-smartphone", PER, OFF, False, ""),
+    ("G4", "The product's own", "", PER, ON, False, "Where a product's own buttons go in the account menu, by the owner's answer of 2026-12-12 (Xadd-in#267, issuecomment-7651630187)."),
     ("G4", "Log out", "log-out", PER, OFF, False, "Only where a product has sign-in."),
     ("D1", "Tabs", "", FIX, ON, False, "An icon and a label each; the open one is a raised pill. The kinds a product offers come from G5."),
     ("D1", "Chevron beside a tab", "chevron-down", PER, OFF, False, "Beside an Artifacts tab in the pictures (18 to 20), not beside Files or Background tasks (17). What it opens does not show."),
@@ -465,6 +466,7 @@ account_menu = (
     f'{row("message-circle", "Send feedback", PER, OFF)}<hr>'
     f'{row("circle-arrow-up", "Upgrade plan", PER, OFF)}'
     f'{row("monitor-smartphone", "Get apps and extensions", PER, OFF)}<hr>'
+    '<span class="it per"><i class="ph"></i><span>The product\'s own</span></span><hr>'
     f'{row("log-out", "Log out", PER, OFF)}</div></div>')
 
 tab_menu = (
