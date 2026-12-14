@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3 width choices</title>
+<meta name="claude:search" content="A decision page for a desktop window's layout: three choices about how a sidebar, a page, an Activity panel and a side pane share the window's width. Each option is a column of window outlines drawn to one scale, one per step a user takes, with the part an option changes marked in blue. A layout decision record with side-by-side wireframes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision record for the owner, calm and exact
+   IDEA an engineer's layout sheet: the window drawn as outlines at one scale, step by step
+   PICTURE each option as a column of window outlines, the part it changes marked in blue
+   COLOUR white or near-black ground, ink, quiet greys for the parts, one blue for a change
+   TYPE Inter Tight for titles, Inter for text
+   LAYOUT title and the three asks across the top; one band per choice, options side by side, stacked under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171a,#ecedef);--mute:light-dark(#585c63,#a5a9b0);--line:light-dark(#cfd2d7,#3b3e45);--soft:light-dark(#f4f5f7,#1b1c20);--side:light-dark(#e9ebef,#262830);--page:light-dark(#ffffff,#17181c);--panel:light-dark(#f3efe6,#2a2822);--acc:light-dark(#1f6fd1,#5aa2f0);--accbg:light-dark(#e2eeff,#132a4b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:600}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:12px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:17px;color:var(--mute);margin-top:14px}
+.asks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.asks li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.asks b{display:block;margin-bottom:4px}
+.asks span{color:var(--mute);font-size:15px}
+section+section{border-top:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:20px 0 8px}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:14px 14px 4px;background:var(--bg)}
+figure.rec{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+figcaption{font-size:15px;margin-bottom:10px}
+figcaption b{display:block;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:2px}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:15px;color:var(--mute)}
+h3{font-size:15px;font-weight:600;margin:22px 0 0}
+svg text{font-family:Inter,system-ui,sans-serif;text-anchor:middle}
+svg .cap{text-anchor:start;font-size:13px;fill:var(--mute)}
+svg .lab{font-size:12px;fill:var(--mute)}
+svg .num{font-size:12px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg .win{fill:var(--page);stroke:var(--line);stroke-width:1}
+svg .bar{fill:var(--soft);stroke:var(--line);stroke-width:1}
+svg .side{fill:var(--side);stroke:var(--line);stroke-width:1}
+svg .pg{fill:var(--page);stroke:var(--line);stroke-width:1}
+svg .pnl{fill:var(--panel);stroke:var(--line);stroke-width:1}
+svg .over{fill:var(--side);stroke:var(--ink);stroke-width:1}
+svg .shade{fill:var(--ink);opacity:.12}
+svg .diff{fill:var(--accbg);stroke:var(--acc);stroke-width:2}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:none}
+a{color:var(--acc)}
+code{font-size:14px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Two choices before part 3 merges</h1>
+<p class="lead">The merge gate on <a href="https://github.com/muhammadbayoumi/Xadd-in/pull/281">Xadd-in #281</a> left two behaviours that the approved words do not settle, and they are yours to choose. Each is drawn below from the model's own numbers: the code as built, and each option as a small change to it, run through the same steps.</p>
+<ol class="asks">
+<li><b>1. A wide sidebar and the Activity panel</b><span>Recommended: the Activity panel gives way first, so nothing hides and comes back.</span></li>
+<li><b>2. The sidebar over the page, once the window widens</b><span>Recommended: the latest press wins, as in Microsoft's NavigationView.</span></li>
+</ol>
+</div></header>
+
+<section class="band" id="q1"><div class="wrap">
+<h2>1. A sidebar wider than 400 vanishes for 20 px, then comes back</h2>
+<p>With the Activity panel open and a 420 sidebar, narrowing the window hides the sidebar at 1,059, where the page would fall to 319. At 1,039 the panel hides by its own rule, and the sidebar comes back. The approved words give an order (the Activity panel hides first, then the sidebar) and each part its own rule; for a sidebar wider than 400 the two disagree. Your Claude sidebar was 420 wide in an earlier capture.</p>
+<div class="opts">
+<figure class="rec"><figcaption><span class="tag">Recommended</span><b>A. The Activity panel gives way first</b>It hides under 1,040, and also where a sidebar that is on would not fit beside it. This departs from the approved &ldquo;hides under 1,040&rdquo; for sidebars wider than 400.</figcaption><div class="fig" data-q="q1" data-opt="A" data-base="head"><svg role="img" aria-label="Option A: the 420 sidebar stays beside the page from 1,100 down to 900; the Activity panel hides at 1,059."></svg></div></figure>
+<figure><figcaption><span class="tag">As built</span><b>Each part keeps its own rule</b>The approved rules as written: the panel hides only under 1,040; the sidebar hides sooner wherever the page would fall under 320. The band would be written into the code's notes and pinned by a test.</figcaption><div class="fig" data-q="q1" data-opt="head" data-base="A"><svg role="img" aria-label="As built: the 420 sidebar hides at 1,059 and comes back at 1,039."></svg></div></figure>
+</div>
+<p class="note">Checked over every sidebar width from 1 to 1,500, with the Activity panel open, at every window width from 2,400 down to 0. As built, 319 sidebar widths (401 to 719) hide and come back; with A, none does, and the panel never comes back either. In both, the page keeps 320 at 600 and wider, and the parts beside the page add up to the window. For sidebars of 400 or narrower, A draws every window exactly as built, so the six windows on the parts page stay as approved. Claude is not measured here: whether its panel hides by the window's width or "to keep the page about 430 wide" was not told apart (oxygen #5, comment 7549358657).</p>
+</div></section>
+
+<section class="band" id="q2"><div class="wrap">
+<h2>2. The sidebar opened over the page, once the window widens</h2>
+<p>At 700 or narrower the sidebar has no room, so its toggle opens it over the page, as Supabase and Microsoft do. The approved words stop there. What happens when room comes back is the code's own rule today, and the two references disagree. Whichever you choose stays provisional until Claude's toggle at 700 or narrower is measured.</p>
+<h3>Opened over the page at 700, then widened and narrowed again</h3>
+<div class="opts">
+<figure class="rec"><figcaption><span class="tag">Recommended</span><b>A. The latest press wins</b>As Microsoft's NavigationView: opened over the page, it stays open, beside the page, once there is room. Narrowing closes the overlay.</figcaption><div class="fig" data-q="q2" data-seq="opened" data-opt="A" data-base="head"><svg role="img" aria-label="Option A: opened over the page at 700, the sidebar shows beside the page at 1,280, and is hidden again at 700."></svg></div></figure>
+<figure><figcaption><span class="tag">Supabase</span><b>B. The overlay keeps its own state</b>Widening shows the wide window's earlier choice; narrowing again opens the overlay again.</figcaption><div class="fig" data-q="q2" data-seq="opened" data-opt="B" data-base="A"><svg role="img" aria-label="Option B: at 1,280 the sidebar stays off; back at 700 it is over the page again."></svg></div></figure>
+<figure><figcaption><span class="tag">As built</span><b>C. Widening closes the overlay</b>The wide window's earlier choice comes back; narrowing again leaves the overlay closed.</figcaption><div class="fig" data-q="q2" data-seq="opened" data-opt="head" data-base="A"><svg role="img" aria-label="As built: at 1,280 the sidebar stays off; back at 700 nothing is over the page."></svg></div></figure>
+</div>
+<h3>Opened and closed again at 700, then widened</h3>
+<div class="opts">
+<figure class="rec"><figcaption><span class="tag">Recommended</span><b>A. The latest press wins</b>The last press closed it, so it stays closed at 1,280.</figcaption><div class="fig" data-q="q2" data-seq="closed" data-opt="A" data-base="head"><svg role="img" aria-label="Option A: closed at 700, the sidebar stays closed at 1,280."></svg></div></figure>
+<figure><figcaption><span class="tag">Supabase</span><b>B. The overlay keeps its own state</b>The wide window's choice was on, so it shows at 1,280.</figcaption><div class="fig" data-q="q2" data-seq="closed" data-opt="B" data-base="A"><svg role="img" aria-label="Option B: the sidebar shows beside the page at 1,280."></svg></div></figure>
+<figure><figcaption><span class="tag">As built</span><b>C. Widening closes the overlay</b>The wide window's choice was on, so it shows at 1,280.</figcaption><div class="fig" data-q="q2" data-seq="closed" data-opt="head" data-base="A"><svg role="img" aria-label="As built: the sidebar shows beside the page at 1,280."></svg></div></figure>
+</div>
+<p class="note">Why A: one toggle, one meaning. The sidebar is where the user last put it, at any width, and it is the platform's own control for a Windows app. As built, a press at 700 changes nothing once the window widens. Sources: NavigationView sets <code>m_wasForceClosed</code> on each press (<a href="https://github.com/microsoft/microsoft-ui-xaml/blob/289d426020b574d922017f8bab9c03c0fc23473e/controls/dev/NavigationView/NavigationView.cpp#L1872-L1883">NavigationView.cpp 1872-1883</a>), opens the pane on widening unless it is set (<a href="https://github.com/microsoft/microsoft-ui-xaml/blob/289d426020b574d922017f8bab9c03c0fc23473e/controls/dev/NavigationView/NavigationView.cpp#L1684-L1689">1684-1689</a>), and closes it in Minimal (<a href="https://github.com/microsoft/microsoft-ui-xaml/blob/289d426020b574d922017f8bab9c03c0fc23473e/controls/dev/NavigationView/NavigationView.cpp#L1699-L1702">1699-1702</a>). Supabase keeps <code>openMobile</code> apart from the desktop state (<a href="https://github.com/supabase/supabase/blob/86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94/packages/ui/src/components/shadcn/ui/sidebar.tsx#L66">sidebar.tsx 66</a>, <a href="https://github.com/supabase/supabase/blob/86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94/packages/ui/src/components/shadcn/ui/sidebar.tsx#L88-L90">88-90</a>, <a href="https://github.com/supabase/supabase/blob/86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94/packages/ui/src/components/shadcn/ui/sidebar.tsx#L189">189</a>). Claude's toggle at 700 or narrower is still to measure.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>The numbers come from the code at head 3300908 of #281 and three variants of it, one per option that changes it, run on 9 December 2026. Each outline is drawn to one scale: a 1,280 window fills its column. Blue marks a part that differs, at the same step, from the recommended option; in the recommended column, from the code as built (or, where the step is new, from the step before it). The approval: oxygen #5, comment 7550606294. The gate's verdicts are on #281, where the adversary found the code as built a defensible default on both choices.</p>
+</div></footer>
+
+<script>
+{
+const FRAMES = [{"q":"q1","opt":"head","seq":"narrowing","step":"1100","width":1100,"sidebar":420,"over":false,"page":360,"pane":0,"activity":320,"modeSwitch":true},{"q":"q1","opt":"head","seq":"narrowing","step":"1060","width":1060,"sidebar":420,"over":false,"page":320,"pane":0,"activity":320,"modeSwitch":true},{"q":"q1","opt":"head","seq":"narrowing","step":"1059","width":1059,"sidebar":0,"over":false,"page":739,"pane":0,"activity":320,"modeSwitch":false},{"q":"q1","opt":"head","seq":"narrowing","step":"1040","width":1040,"sidebar":0,"over":false,"page":720,"pane":0,"activity":320,"modeSwitch":false},{"q":"q1","opt":"head","seq":"narrowing","step":"1039","width":1039,"sidebar":420,"over":false,"page":619,"pane":0,"activity":0,"modeSwitch":true},{"q":"q1","opt":"head","seq":"narrowing","step":"900","width":900,"sidebar":420,"over":false,"page":480,"pane":0,"activity":0,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"1100","width":1100,"sidebar":420,"over":false,"page":360,"pane":0,"activity":320,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"1060","width":1060,"sidebar":420,"over":false,"page":320,"pane":0,"activity":320,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"1059","width":1059,"sidebar":420,"over":false,"page":639,"pane":0,"activity":0,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"1040","width":1040,"sidebar":420,"over":false,"page":620,"pane":0,"activity":0,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"1039","width":1039,"sidebar":420,"over":false,"page":619,"pane":0,"activity":0,"modeSwitch":true},{"q":"q1","opt":"A","seq":"narrowing","step":"900","width":900,"sidebar":420,"over":false,"page":480,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"head","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"opened","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"opened","step":"700 again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"head","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"head","seq":"closed","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"A","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"opened","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"A","seq":"opened","step":"700 again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"A","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"A","seq":"closed","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"opened","step":"1280 turned off","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"opened","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"opened","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"opened","step":"1280 again","width":1280,"sidebar":0,"over":false,"page":1280,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"opened","step":"700 again","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"closed","step":"1280 on","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true},{"q":"q2","opt":"B","seq":"closed","step":"700","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"closed","step":"700 opened over the page","width":700,"sidebar":280,"over":true,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"closed","step":"700 closed again","width":700,"sidebar":0,"over":false,"page":700,"pane":0,"activity":0,"modeSwitch":false},{"q":"q2","opt":"B","seq":"closed","step":"1280 again","width":1280,"sidebar":280,"over":false,"page":1000,"pane":0,"activity":0,"modeSwitch":true}];
+const CAPS = {
+  "1280 turned off": "1,280: the user turns the sidebar off",
+  "700": "Narrowed to 700",
+  "700 opened over the page": "700: the user opens it over the page",
+  "1280 again": "Widened to 1,280",
+  "700 again": "Narrowed to 700 again",
+  "1280 on": "1,280: the sidebar is on",
+  "700 closed again": "700: the user closes it again",
+  "1280": "1,280",
+  "dragged to 1200": "Dragged to 1,200: stops at the floor",
+  "1280 side pane 400": "1,280: side pane open at 400"
+};
+const fmt = n => n.toLocaleString("en-US");
+const cap = f => CAPS[f.step] || (fmt(f.width) + " wide");
+const pick = (q, seq, opt) => FRAMES.filter(f => f.q === q && f.opt === opt && (!seq || f.seq === seq));
+const CAPH = 20, BODY = 50, TOP = 8, FOOT = 6, GAP = 16;
+const ROW = CAPH + TOP + BODY + FOOT + GAP;
+
+function regions(f) {
+  const r = [];
+  const beside = f.sidebar > 0 && !f.over ? f.sidebar : 0;
+  if (beside) r.push({k: "side", cls: "side", w: beside, name: "Sidebar"});
+  r.push({k: "page", cls: "pg", w: f.page, name: "Page"});
+  if (f.pane) r.push({k: "pane", cls: "pnl", w: f.pane, name: "Side pane"});
+  if (f.activity) r.push({k: "act", cls: "pnl", w: f.activity, name: "Activity"});
+  return r;
+}
+
+function label(x, w, y, h, name, num) {
+  const cx = x + w / 2, cy = y + h / 2;
+  if (w >= Math.max(name.length * 7, num.length * 8) + 10)
+    return '<text class="lab" x="' + cx + '" y="' + (cy - 4) + '">' + name + '</text><text class="num" x="' + cx + '" y="' + (cy + 12) + '">' + num + '</text>';
+  if (w >= num.length * 8 + 6)
+    return '<text class="num" x="' + cx + '" y="' + (cy + 4) + '">' + num + '</text>';
+  return "";
+}
+
+function frameSvg(f, base, y, scale) {
+  const ww = f.width * scale;
+  let s = '<text class="cap" x="0" y="' + (y + 14) + '">' + cap(f) + '</text>';
+  const top = y + CAPH;
+  s += '<rect class="win" x="0.5" y="' + (top + 0.5) + '" width="' + (ww - 1) + '" height="' + (TOP + BODY + FOOT - 1) + '" rx="3"/>';
+  s += '<rect class="bar" x="0.5" y="' + (top + 0.5) + '" width="' + (ww - 1) + '" height="' + TOP + '"/>';
+  s += '<rect class="bar" x="0.5" y="' + (top + TOP + BODY - 0.5) + '" width="' + (ww - 1) + '" height="' + FOOT + '"/>';
+  const by = top + TOP + 0.5, bh = BODY - 1;
+  const br = base ? regions(base) : null;
+  let x = 0.5;
+  for (const g of regions(f)) {
+    const w = g.w * scale;
+    const other = br ? br.find(b => b.k === g.k) : null;
+    const diff = br && (!other || other.w !== g.w);
+    s += '<rect class="' + (diff ? "diff" : g.cls) + '" x="' + x + '" y="' + by + '" width="' + Math.max(0, w - 1) + '" height="' + bh + '"/>';
+    const ov = f.over && g.k === "page" ? Math.min(w, f.sidebar * scale + 6) : 0;
+    s += label(x + ov, w - ov, by, bh, g.name, fmt(g.w));
+    x += w;
+  }
+  if (f.over) {
+    const w = f.sidebar * scale;
+    const diff = base && !base.over;
+    s += '<rect class="shade" x="4" y="' + (by + 4) + '" width="' + w + '" height="' + bh + '"/>';
+    s += '<rect class="' + (diff ? "diff" : "over") + '" x="0.5" y="' + by + '" width="' + w + '" height="' + bh + '"/>';
+    s += label(0.5, w, by, bh, "Over the page", fmt(f.sidebar));
+  }
+  return s;
+}
+
+function draw(fig) {
+  const svg = fig.querySelector("svg");
+  const q = fig.dataset.q, seq = fig.dataset.seq, opt = fig.dataset.opt;
+  const own = pick(q, seq, opt), other = pick(q, seq, fig.dataset.base);
+  fig.style.height = (own.length * ROW - GAP + 4) + "px";
+  const W = fig.clientWidth;
+  const scale = (W - 2) / 1280;
+  let out = "";
+  own.forEach((f, i) => {
+    let base = other.find(b => b.step === f.step);
+    if (!base && i > 0) base = own[i - 1];
+    out += frameSvg(f, base, i * ROW, scale);
+  });
+  svg.setAttribute("viewBox", "0 0 " + W + " " + (own.length * ROW - GAP + 4));
+  svg.innerHTML = out;
+}
+
+const figs = Array.from(document.querySelectorAll(".fig"));
+const ro = new ResizeObserver(entries => { for (const e of entries) draw(e.target); });
+figs.forEach(f => { draw(f); ro.observe(f); });
+}
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ asked how they enter: «انقلها draft فهى قديمة جدا»). Until th
 |---|---|---|
 | `design-reference/` | The Supabase-to-Xadd-in design reference: `XADDIN-DESIGN-REFERENCE.md` (2,974 lines), its sources `XADDIN-DESIGN-SYSTEM-SOURCES.md`, the skills linkage plan `MBI-SKILLS-LINKAGE.md`, the reference's nine parts in `parts/`, three issue drafts, 1,172 cited facts in `facts/` and the three tools that query and merge them in `tools/` | 2026-11-28 to 2026-11-30 |
 | `oxygen-design/` | `OXYGEN-BLUEPRINT.md`, the plan Oxygen is built from, with the owner's eleven rulings of 2026-12-01 at its top; and its inputs: four fact files, three proposals, the judge's report and the independent review (`critique.json`) | 2026-11-30 to 2026-12-01 |
+| `mbi-window/` | The mbi-window study, kept here while it is under way rather than because it is old: the mock-up the owner approved, the parts map and its builder, the Lucide glyphs it draws, and the measuring scripts. Its README says where it stands | 2026-12-07 |
 | `oxygen-v01-plan/` | The pages the owner chose from while v0.1 was finished (oxygen#9), each with what builds it: `2026-12-10-choices/`, the plan's four choices; `2026-12-12-mandates/`, Mint's contrast choices and the class sheet, which decisions 0017 to 0020 answer; `2026-12-13-clay/`, Clay's contrast choices, which decisions 0021 to 0024 answer | 2026-12-10 to 2026-12-13 |
 
 ## How to read them
