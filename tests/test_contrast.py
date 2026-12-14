@@ -36,7 +36,7 @@ MEASURED, UNMEASURED = _measure_every_pack()
 ASSERTED = [(pack_id, result) for pack_id, result in MEASURED if result.floor is not None]
 
 # v0.1: two packs, each measured against every pair that applies to its appearance.
-FLOOR_MEASURED = 80
+FLOOR_MEASURED = 160
 FLOOR_GOLDENS = 60
 
 

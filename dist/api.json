@@ -33,6 +33,8 @@
     "color.brand-link": "color",
     "color.brand-default": "color",
     "color.brand-600": "color",
+    "color.brand-fill-foreground": "color",
+    "color.brand-fill-icon": "color",
     "color.brand-500": "color",
     "color.brand-400": "color",
     "color.brand-300": "color",
@@ -72,6 +74,10 @@
     }
   },
   "systems": {
+    "clay": [
+      "dark",
+      "light"
+    ],
     "supabase": [
       "dark",
       "light"
@@ -79,6 +85,8 @@
   },
   "palettes": {},
   "packs": [
+    "clay.dark",
+    "clay.light",
     "supabase.dark",
     "supabase.light"
   ],
@@ -117,6 +125,8 @@
       "color.brand-link": "ThemeColors.BrandLink",
       "color.brand-default": "ThemeColors.BrandDefault",
       "color.brand-600": "ThemeColors.Brand600",
+      "color.brand-fill-foreground": "ThemeColors.BrandFillForeground",
+      "color.brand-fill-icon": "ThemeColors.BrandFillIcon",
       "color.brand-500": "ThemeColors.Brand500",
       "color.brand-400": "ThemeColors.Brand400",
       "color.brand-300": "ThemeColors.Brand300",

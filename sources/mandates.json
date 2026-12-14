@@ -158,6 +158,45 @@
       "decision": "0019-mint-warning",
       "why": "The amber a touch darker in light, the lightest value with which every glyph and tile passes: 3.06:1 on background.",
       "pictures": "drafts/oxygen-v01-plan/2026-12-12-mandates/index.html"
+    },
+    {
+      "id": "clay-light-background",
+      "system": "clay",
+      "theme": "light",
+      "role": "color.background",
+      "replaces": "#f5f4ed",
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "hex": "#faf9f5"
+      },
+      "decision": "0021-clay-canvas",
+      "why": "The canvas as the approved mock-up draws it, Claude's own color-background-tertiary: a caption reads 4.58:1 on it, where it read 4.38:1 on the secondary plate.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-13-clay/index.html"
+    },
+    {
+      "id": "clay-light-input",
+      "system": "clay",
+      "theme": "light",
+      "role": "color.input",
+      "replaces": "#1f1e1d66",
+      "value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0.501961,
+        "hex": "#1f1e1d"
+      },
+      "decision": "0023-clay-control-edge",
+      "why": "The mock-up's edge, Claude's border colour at 50 %: 3.10:1 against the canvas, where its 40 % read 2.34:1.",
+      "pictures": "drafts/oxygen-v01-plan/2026-12-13-clay/index.html"
     }
   ]
 }

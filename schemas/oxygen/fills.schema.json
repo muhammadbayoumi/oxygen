@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "A system's gap fills",
+  "description": "A literal value per theme for each role the system leaves empty, each naming the row of sources/gaps.json it rests on and where the value was read (blueprint 3.3, trigger T11). The build refuses a fill for a role the map maps.",
+  "definitions": {
+    "colour": {
+      "type": "object",
+      "required": [
+        "colorSpace",
+        "components",
+        "hex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "colorSpace": {
+          "enum": [
+            "srgb",
+            "oklch",
+            "hsl"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value",
+        "$extensions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$value": {
+          "$ref": "#/definitions/colour"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "io.github.muhammadbayoumi.oxygen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "io.github.muhammadbayoumi.oxygen": {
+              "type": "object",
+              "required": [
+                "gap",
+                "formula"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9-]*$": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/token"
+            },
+            {
+              "$ref": "#/definitions/group"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "$description"
+  ],
+  "properties": {
+    "$description": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "patternProperties": {
+    "^[a-z][a-z0-9]*(-[a-z0-9]+)*$": {
+      "$ref": "#/definitions/group"
+    }
+  },
+  "additionalProperties": false
+}

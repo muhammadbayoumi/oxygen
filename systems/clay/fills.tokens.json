@@ -1,0 +1,161 @@
+{
+  "$description": "Clay's gap fills: the roles the theme Claude publishes leaves empty, taken from the mbi-window mock-up the owner approved (oxygen#5 issuecomment-7474472239), each naming its row of sources/gaps.json.",
+  "light": {
+    "color": {
+      "tertiary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.121569,
+            0.117647,
+            0.113725
+          ],
+          "alpha": 0.078431,
+          "hex": "#1f1e1d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--sel)"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.121569,
+            0.117647,
+            0.113725
+          ],
+          "alpha": 0.05098,
+          "hex": "#1f1e1d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--hover)"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.121569,
+            0.117647,
+            0.113725
+          ],
+          "alpha": 0.05098,
+          "hex": "#1f1e1d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--hover)"
+          }
+        }
+      },
+      "brand-link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.682353,
+            0.337255,
+            0.188235
+          ],
+          "hex": "#ae5630"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--ink)"
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "tertiary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.980392,
+            0.976471,
+            0.960784
+          ],
+          "alpha": 0.109804,
+          "hex": "#faf9f5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--sel)"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.980392,
+            0.976471,
+            0.960784
+          ],
+          "alpha": 0.058824,
+          "hex": "#faf9f5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--hover)"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.980392,
+            0.976471,
+            0.960784
+          ],
+          "alpha": 0.058824,
+          "hex": "#faf9f5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--hover)"
+          }
+        }
+      },
+      "brand-link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.85098,
+            0.466667,
+            0.341176
+          ],
+          "hex": "#d97757"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "clay-fills-from-the-mock-up",
+            "formula": "oxygen/drafts/mbi-window/mock-up/index.html@8ea6705672b4:33 (--ink)"
+          }
+        }
+      }
+    }
+  }
+}

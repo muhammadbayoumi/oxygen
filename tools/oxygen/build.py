@@ -3,14 +3,16 @@
 The order is fixed and guarded, from literal files only:
 1. the system's values: derived from its reading at the pin, or published as literals, each
    role named once by its `map.json`;
+   then its gap fills (`fills.tokens.json`), only for the roles the map leaves empty, each naming
+   its row of `sources/gaps.json`;
 2. the owner's mandates (`sources/mandates.json`), each naming the role, the value it replaces and
    his decision;
 3. a palette's colours (`palettes/<system>/<id>.tokens.json`), colour roles only.
 A pack is complete or it does not exist (P4): a system that cannot fill every role in every theme
 is refused whole, and in Oxygen itself any refusal stops the build. A role defined twice in one
 layer, a mandate equal to the value it replaces, a mandate whose replaced value is stale, and a
-palette key outside colour are each refused by name, so no layer wins on order in silence. Gap
-fills arrive with the first one (trigger T11).
+palette key outside colour are each refused by name, so no layer wins on order in silence; so is a
+fill for a role the map maps, or a fill whose gap row is missing or scoped to another system.
 """
 from __future__ import annotations
 
@@ -140,7 +142,45 @@ def _role_value(role: dict, token_value) -> object:
     return color_from_dtcg(token_value) if role["$type"] == "color" else token_value
 
 
-# ---- layer 1: the system's own values ---------------------------------------------------------
+# ---- layer 1: the system's own values, and its gap fills ---------------------------------------
+
+def _gap_rows(root: pathlib.Path) -> dict[str, dict]:
+    path = root / "sources" / "gaps.json"
+    return {row["id"]: row for row in repo.load_json(path)["gaps"]} if path.is_file() else {}
+
+
+def _fills(root: pathlib.Path, system: dict, theme: str, roles: dict) -> dict[str, dict]:
+    """The gap fills of one theme, by role (blueprint 3.3, trigger T11): each a literal token in
+    `fills.tokens.json`. Refuses a fill for a role the contract does not hold."""
+    path = root / "systems" / system["id"] / "fills.tokens.json"
+    if not path.is_file():
+        return {}
+    found = _tokens(repo.load_json(path).get(theme, {}))
+    stray = sorted(set(found) - set(roles))
+    if stray:
+        raise BuildError(f"{system['id']}.{theme}: fills.tokens.json fills {stray}, which the contract does not hold")
+    return found
+
+
+def _fill_values(root: pathlib.Path, system: dict, theme: str, fills: dict[str, dict],
+                 roles: dict) -> tuple[dict, dict]:
+    """Each fill's value and provenance. Refuses a fill whose row in sources/gaps.json is missing
+    or scoped to anything but this system."""
+    gaps = _gap_rows(root)
+    values, provenance = {}, {}
+    for role, token in sorted(fills.items()):
+        own = token.get("$extensions", {}).get(EXTENSION_KEY, {})
+        row = gaps.get(own.get("gap"))
+        if row is None:
+            raise BuildError(f"{system['id']}.{theme}: the fill for {role} names gap {own.get('gap')!r}, "
+                             f"which sources/gaps.json does not hold")
+        if row["scope"] != f"system:{system['id']}":
+            raise BuildError(f"{system['id']}.{theme}: the fill for {role} names gap {own['gap']!r}, "
+                             f"which is scoped to {row['scope']}, not system:{system['id']}")
+        values[role] = _role_value(roles[role], token["$value"])
+        provenance[role] = {"provenance": "fill", "gap": own["gap"], "formula": own["formula"]}
+    return values, provenance
+
 
 def _system_layer(root: pathlib.Path, system: dict, theme: str, contract) -> tuple[dict, dict]:
     """Every role's value in one theme, and where it came from. Refuses a role the map leaves
@@ -155,11 +195,16 @@ def _system_layer(root: pathlib.Path, system: dict, theme: str, contract) -> tup
     stray = sorted(set(mapped) - set(roles))
     if stray:
         raise BuildError(f"{system['id']}: map.json maps {stray}, which the contract does not hold")
-    missing = [role for role in roles if role not in mapped]
+    fills = _fills(root, system, theme, roles)
+    overlap = sorted(set(fills) & set(mapped))
+    if overlap:
+        raise BuildError(f"{system['id']}.{theme}: fills.tokens.json fills {overlap}, which map.json maps; "
+                         f"a fill is only for a role the system leaves empty")
+    missing = [role for role in roles if role not in mapped and role not in fills]
     if missing:
         raise BuildError(f"{system['id']}.{theme}: no value for {missing}")
 
-    values, provenance = {}, {}
+    values, provenance = _fill_values(root, system, theme, fills, roles)
     if "derive" in system:
         reading = repo.load_json(folder / "upstream" / "declarations.json")
         derived = derive.derive(system, reading, theme)
@@ -181,7 +226,8 @@ def _system_layer(root: pathlib.Path, system: dict, theme: str, contract) -> tup
             if token is None:
                 raise BuildError(f"{system['id']}.{theme}: {row['upstream']} is not published for {row['role']}")
             values[row["role"]] = _role_value(roles[row["role"]], token["$value"])
-            provenance[row["role"]] = {"provenance": "published", "formula": f"{system['published']}:{row['upstream']}"}
+            cited = "; ".join(row.get("rests_on", [])) or f"{system['published']}:{row['upstream']}"
+            provenance[row["role"]] = {"provenance": "published", "formula": cited}
     return values, provenance
 
 

@@ -152,6 +152,7 @@
                     "enum": [
                       "published",
                       "derived",
+                      "fill",
                       "mandate",
                       "palette"
                     ]
@@ -169,6 +170,10 @@
                     "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
                   },
                   "palette": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                  },
+                  "gap": {
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                   }

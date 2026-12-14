@@ -25,7 +25,7 @@ TEXT = {path: text for path in TRACKED if (text := repo.read_text(ROOT / path)) 
 # Floors sit below today's counts on purpose: they may fall as files are retired, never to
 # nothing. Raise one when a count grows for good; never lower one to make a guard pass.
 FLOOR_TRACKED = 40
-FLOOR_DECISIONS = 16
+FLOOR_DECISIONS = 27
 FLOOR_SCHEMAS = 5
 
 DECISIONS = sorted(path for path in TRACKED if repo.under(path, "decisions") and path.endswith(".json"))

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "A system's map",
-  "description": "The upstream name that fills each role, one row per role, with the lines at the pin it rests on (blueprint 3.3).",
+  "description": "The upstream name that fills each role, one row per role, with what it rests on: the lines at the pin it is read from, or, for a system published as literals, the register row and the name that source gives it (blueprint 3.3). A role the system leaves empty has no row: it is a gap fill.",
   "type": "object",
   "required": [
     "$comment",
@@ -44,7 +44,14 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^[a-z0-9-]+/[^\\s@]+@[0-9a-f]{12}:[0-9]+(-[0-9]+)?$"
+              "anyOf": [
+                {
+                  "pattern": "^[a-z0-9-]+/[^\\s@]+@[0-9a-f]{12}:[0-9]+(-[0-9]+)?$"
+                },
+                {
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*#[A-Za-z0-9][A-Za-z0-9-]*$"
+                }
+              ]
             }
           }
         }

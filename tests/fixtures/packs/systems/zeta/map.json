@@ -1,0 +1,18 @@
+{
+  "$comment": "the probe roles zeta maps; the rest it fills",
+  "system": "zeta",
+  "rows": [
+    {
+      "role": "color.surface",
+      "upstream": "color.surface"
+    },
+    {
+      "role": "color.text",
+      "upstream": "color.text"
+    },
+    {
+      "role": "radius.corner",
+      "upstream": "radius.corner"
+    }
+  ]
+}
