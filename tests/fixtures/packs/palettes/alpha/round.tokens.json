@@ -1,0 +1,33 @@
+{
+  "$description": "a probe palette that reaches outside colour, which a palette may never do",
+  "$extensions": {
+    "io.github.muhammadbayoumi.oxygen": {
+      "admitted_by": [
+        "0002-probe-palettes"
+      ],
+      "label_key": "palette.round"
+    }
+  },
+  "light": {
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "dark": {
+    "radius": {
+      "corner": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

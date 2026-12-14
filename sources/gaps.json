@@ -1,0 +1,117 @@
+{
+  "$comment": "The gap register (blueprint 7.2): a part the governing system does not reach, the evidence that it is silent, the source chosen to fill it, the words that source uses, and who decided. A row with no source chosen cannot enter: it stays an open decision. A licence lives once, in sources/register.json, under the row each source names.",
+  "gaps": [
+    {
+      "id": "contrast-floor",
+      "scope": "oxygen",
+      "part": "how much contrast a pair of colours must reach, per class of pair",
+      "silence": {
+        "searched": "Supabase states no contrast target: its own minimum is a four-line checklist that asks only whether text is legible and scalable (supabase/apps/design-system/content/docs/accessibility.mdx@86c813ec03e3:13-20), and it calls its shorthand colours \"contrast-checked\" without a ratio (supabase/apps/design-system/content/docs/color-usage.mdx@86c813ec03e3:6)",
+        "at": "supabase/apps/design-system/content/docs@86c813ec03e3"
+      },
+      "sources": [
+        "wcag-2-2",
+        "wcag-understanding-non-text-contrast"
+      ],
+      "snippets": [
+        {
+          "source": "wcag-2-2",
+          "words": "has a contrast ratio of at least 4.5:1",
+          "at": "success criterion 1.4.3, text"
+        },
+        {
+          "source": "wcag-2-2",
+          "words": "have a contrast ratio of at least 3:1",
+          "at": "success criterion 1.4.3, large-scale text"
+        },
+        {
+          "source": "wcag-2-2",
+          "words": "a contrast ratio of at least 3:1 against adjacent color(s)",
+          "at": "success criterion 1.4.11, user interface components and graphical objects"
+        },
+        {
+          "source": "wcag-understanding-non-text-contrast",
+          "words": "do not themselves need to contrast 3:1 against the background",
+          "at": "section \"Hover states\": a hover treatment is supplemental"
+        }
+      ],
+      "decided_by": "0008-strict-contrast-floor",
+      "status": "adopted"
+    },
+    {
+      "id": "ribbon-wording",
+      "scope": "platform:office",
+      "part": "the words on an Office ribbon command: its ScreenTip and SuperTip, and the error messages it leads to",
+      "silence": {
+        "searched": "Supabase's copywriting guide gives a tooltip no title and holds it to \"One sentence maximum\" (supabase/apps/design-system/content/docs/copywriting.mdx@86c813ec03e3:108-124); it has no ribbon, so a SuperTip's title and description are beyond it",
+        "at": "supabase/apps/design-system/content/docs@86c813ec03e3"
+      },
+      "sources": [
+        "ms-ribbons",
+        "ms-error-messages",
+        "ms-writing-style",
+        "office-addin-voice"
+      ],
+      "snippets": [
+        {
+          "source": "ms-ribbons",
+          "words": "Use the title to give the command name and its shortcut key, if applicable.",
+          "at": "cmd-ribbons.md:702"
+        },
+        {
+          "source": "ms-ribbons",
+          "words": "Start the description with a verb.",
+          "at": "cmd-ribbons.md:704"
+        },
+        {
+          "source": "ms-ribbons",
+          "words": "use complete sentences with ending punctuation",
+          "at": "cmd-ribbons.md:708"
+        },
+        {
+          "source": "ms-error-messages",
+          "words": "Aim for a maximum of three sentences of moderate length.",
+          "at": "mess-error.md:745"
+        },
+        {
+          "source": "ms-writing-style",
+          "words": "Use periods to end full sentences in tooltips, error messages, and dialogs.",
+          "at": "writing-style.md:132"
+        },
+        {
+          "source": "office-addin-voice",
+          "words": "tell users what happened, why, and what they can do next",
+          "at": "voice-guidelines.md:41"
+        }
+      ],
+      "decided_by": "https://github.com/muhammadbayoumi/oxygen/issues/6",
+      "status": "adopted"
+    },
+    {
+      "id": "clay-fills-from-the-mock-up",
+      "scope": "system:clay",
+      "part": "the three translucent neutral fills (selected, hovered, faintest) and the accent's text colour",
+      "silence": {
+        "searched": "The theme's colour tokens are backgrounds, text, borders and rings; none is a translucent fill for a hovered or selected row, and none is an accent colour for text (the page: \"You can use your own brand colors for accents\")",
+        "at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, section \"Style variables\", read on 2026-12-13"
+      },
+      "sources": [
+        "mbi-window-mock-up"
+      ],
+      "snippets": [
+        {
+          "source": "mbi-window-mock-up",
+          "words": "--hover:light-dark(#1f1e1d0d,#faf9f50f);--sel:light-dark(#1f1e1d14,#faf9f51c)",
+          "at": "drafts/mbi-window/mock-up/index.html:33"
+        },
+        {
+          "source": "mbi-window-mock-up",
+          "words": "--ink:light-dark(#ae5630,#d97757)",
+          "at": "drafts/mbi-window/mock-up/index.html:33"
+        }
+      ],
+      "decided_by": "0025-clay-admitted",
+      "status": "adopted"
+    }
+  ]
+}

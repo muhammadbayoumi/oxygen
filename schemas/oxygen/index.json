@@ -6,8 +6,36 @@
       "schema": "consumers-registry.schema.json"
     },
     {
+      "pattern": "contract/families.json",
+      "schema": "families.schema.json"
+    },
+    {
+      "pattern": "contract/names.json",
+      "schema": "names.schema.json"
+    },
+    {
+      "pattern": "contract/roles.json",
+      "schema": "roles.schema.json"
+    },
+    {
+      "pattern": "contract/signals.json",
+      "schema": "signals.schema.json"
+    },
+    {
       "pattern": "decisions/*.json",
       "schema": "decision.schema.json"
+    },
+    {
+      "pattern": "dist/api.json",
+      "schema": "api.schema.json"
+    },
+    {
+      "pattern": "dist/packs/*.tokens.json",
+      "schema": "pack.schema.json"
+    },
+    {
+      "pattern": "dist/registry.json",
+      "schema": "registry.schema.json"
     },
     {
       "pattern": "ledger/entries/*.json",
@@ -22,8 +50,32 @@
       "schema": "schema-index.schema.json"
     },
     {
+      "pattern": "sources/gaps.json",
+      "schema": "gaps.schema.json"
+    },
+    {
+      "pattern": "sources/mandates.json",
+      "schema": "mandates.schema.json"
+    },
+    {
+      "pattern": "sources/precedence.json",
+      "schema": "precedence.schema.json"
+    },
+    {
       "pattern": "sources/register.json",
       "schema": "sources-register.schema.json"
+    },
+    {
+      "pattern": "systems/*/fills.tokens.json",
+      "schema": "fills.schema.json"
+    },
+    {
+      "pattern": "systems/*/map.json",
+      "schema": "map.schema.json"
+    },
+    {
+      "pattern": "systems/*/published.tokens.json",
+      "schema": "published.schema.json"
     },
     {
       "pattern": "systems/*/system.json",

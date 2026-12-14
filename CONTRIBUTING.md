@@ -29,7 +29,11 @@ the standard library only, and the tests need pytest.
 | `python -I tools/oxygen.py intent --kind <patch\|minor\|major> --summary "<one line>" [--section <Added\|Changed\|Deprecated\|Removed\|Fixed\|Security>] [--to <0.1.0\|1.0.0>] [--slug <name>] [--base origin/main]` | writes `ledger/entries/<slug>.json`, sets `ledger/version.json` from main's version, and re-renders `CHANGELOG.md` | `--to 0.1.0` from any version but 0.0.0; `--to 1.0.0` without adding a second product; an existing entry of that name |
 | `python -I tools/oxygen.py intent --verify --base origin/main` | CI's check of a pull request | the pull request adds no entry, or two, or its version is not the one main's version and its kind make |
 | `python -I tools/oxygen.py release --dry-run [--notes <file>] [--github-output <file>]` | what a release of this commit would tag | an entry arrived after its version was tagged; the version is below an existing tag |
-| `python -I tools/break_guards.py` | breaks every guard on purpose in a scratch copy and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
+| `python -I tools/break_guards.py [--jobs <n>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
+| `python -I tools/oxygen.py build [--check]` | writes `dist/` from the contract, the systems, the mandates and the palettes, in that order; `--check` writes nothing | the build refuses a system, a mandate or a palette, and says why; with `--check`, a `dist/` that differs from what the build writes |
+| `python -I tools/oxygen.py contrast [--pack <id>]` | measures every pair the contract declares in every pack (or one), with its class, its floor and the colours compared | a pair falls under its class's floor; no pack of that id |
+| `python -I tools/oxygen.py scaffold mandate --system <id> --theme <id> --role <color.name>` | appends to `sources/mandates.json` a row that replaces the role's value as the system gives it, and stays red until the owner's choice, decision and reason fill it | the role is not in the contract; a row for that system, theme and role exists |
+| `python -I tools/oxygen.py validate-dtcg` | fetches the DTCG 2025.10 format schema, holds it to the SHA-256 in `sources/register.json`, and validates every pack in `dist/packs/` against it (needs the network and jsonschema) | the hash differs; jsonschema is missing; a pack does not validate |
 | `python -I tools/oxygen.py upstream-checkout supabase [--path <p>]` | checks Supabase out at the pin `systems/supabase/system.json` records, holding its study paths, into `~/.cache/oxygen/upstream/supabase-<sha12>`, for a design study to search | the pin is not a full SHA; the cache holds another commit, or a fetch that never finished |
 | `python -I tools/oxygen.py read-upstream supabase [--ref <40-hex>] [--check]` | reads the files the system lists, at the pin, into `systems/supabase/upstream/declarations.json`; `--check` writes nothing | the same, and with `--check` a stored reading that differs |
 | `python -I tools/oxygen.py derive supabase [--theme <light\|dark>]` | prints every colour Supabase derives in each theme, with the line it rests on | an expression outside the subset `tools/oxygen/css.py` evaluates; an input neither the theme nor the root declares |
@@ -60,6 +64,29 @@ Only on the owner's word: "The basis moves only by a deliberate re-pin, never by
 Until ScrapeX reads Supabase through Oxygen, the cross-pin test stays red until ScrapeX holds the
 same pin, or until the owner rules the divergence in a `decisions/` file.
 
+## A value under its contrast floor
+
+Every pack meets WCAG 2.2 AA, and nothing ships under its floor (`decisions/0008`). When `contrast`
+reports a pair under its floor, the session draws the failing value beside its candidates, in every
+theme it fails in, as a page under `drafts/` with the script that builds it. The first candidate keeps
+the system's own values and changes how they are composed; a new value comes after. The owner
+chooses from the page. Then `scaffold mandate` adds the row, and the session fills in his value, the
+`decisions/` file that quotes him, the reason and the page. `composition` names the role whose value
+a row borrows. Then `build` and `contrast` must pass. `decisions/0017` to `decisions/0020` and
+`drafts/oxygen-v01-plan/2026-12-12-mandates/` are the first such round; `decisions/0021` to
+`decisions/0024` and `drafts/oxygen-v01-plan/2026-12-13-clay/` are Clay's.
+
+## A system published as literal values
+
+A system whose source publishes literal values needs no reader (blueprint 3.3). Its `system.json`
+names `published` and `published_from` in place of a pin; `published.tokens.json` holds every value
+under the name its source gives it, with the register row and the source's own words beside it
+(`as_written`); `map.json` names, per role, that name and `<register id>#<name>`, or a pinned line.
+Re-reading a source that cannot be pinned is a re-pin: only on the owner's word, and the pull
+request shows every value that moved. A role neither source has is a gap fill: a row of
+`sources/gaps.json` scoped to the system, and its value in `fills.tokens.json`. The build refuses a
+fill for a role the map maps. Clay (`systems/clay/`) is the first.
+
 ## A pull request's fields
 
 The template asks for the need, the native-first translation, the source of every value and rule,
@@ -71,4 +98,5 @@ the `decisions/` file that quotes him.
 
 `.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then `break_guards.py`, then
 `release --dry-run`, and on a pull request `intent --verify` against main. It installs pytest 9.1.1
-and jsonschema 4.26.0, the second only to hold the standard-library validator equal to it.
+and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. A separate job,
+the only one that needs the network, runs `read-upstream supabase --check` and `validate-dtcg`.

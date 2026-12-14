@@ -1,0 +1,43 @@
+{
+  "$comment": "The probe families: colour moves with the system, theme and palette; radius with the system and theme only.",
+  "switch_classes": {
+    "live": "at once",
+    "next-open": "at the next open",
+    "never": "never"
+  },
+  "families": [
+    {
+      "id": "color",
+      "axes": [
+        "system",
+        "theme",
+        "palette"
+      ],
+      "switch": {
+        "winforms-net48": {
+          "native": "live",
+          "owner-drawn": "live",
+          "sources": [
+            "probe"
+          ]
+        }
+      }
+    },
+    {
+      "id": "radius",
+      "axes": [
+        "system",
+        "theme"
+      ],
+      "switch": {
+        "winforms-net48": {
+          "native": "never",
+          "owner-drawn": "live",
+          "sources": [
+            "probe"
+          ]
+        }
+      }
+    }
+  ]
+}

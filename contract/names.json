@@ -1,0 +1,13 @@
+{
+  "$comment": "The grammar of every generated name, per platform (blueprint 3.2). C# arrives with the C# output (pull request 4); CSS custom properties arrive at trigger T5. A role's name after its family becomes one member: each hyphen-separated word capitalised, digits kept.",
+  "csharp": {
+    "namespace": "Oxygen.Tokens",
+    "classes": {
+      "color": "ThemeColors"
+    },
+    "examples": {
+      "color.muted-foreground": "ThemeColors.MutedForeground",
+      "color.brand-200": "ThemeColors.Brand200"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "0025-clay-admitted",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Clay is admitted as a system of its own, built on the theme Claude publishes and Anthropic's orange",
+  "question": "What Clay is inside Oxygen, and where its colours come from (oxygen#9, Choice 3; oxygen#5)",
+  "chose": "«نظام مستقل مثل Supabase (موصى به)»",
+  "words": [
+    "أعتمد الصفحة والاسمين Clay وMint",
+    "مع الاخذ فى عين الاعتبار ان هيكون فى dark , light",
+    "ثيم Claude + البرتقالي"
+  ],
+  "where": "The choice: muhammadbayoumi/oxygen#9 issuecomment-7578112899 (2026-12-10, Choice 3). The page and the names: muhammadbayoumi/oxygen#5 issuecomment-7474472239 (2026-12-07). Clay's colours: muhammadbayoumi/oxygen#5 issuecomment-7483463136 (2026-12-07), where he chose the theme knowing its page states no licence",
+  "ruled": "Clay is a second system, clay, with the themes light and dark. Its colours are the theme Claude passes to the apps it embeds, with the Orange and the Dark of Anthropic's brand skill. Where neither has a role, the fill comes from the mbi-window mock-up he approved. Its fonts and motion join the same system later (trigger T1). Clay never shows the name or the logo.",
+  "changes": [
+    "systems/clay/ (system.json, map.json, published.tokens.json, fills.tokens.json, NOTICE.txt)",
+    "sources/register.json gains claude-mcp-apps-theme, anthropic-brand-skill and mbi-window-mock-up",
+    "sources/gaps.json gains clay-fills-from-the-mock-up; sources/precedence.json gains Clay's parts",
+    "dist/ gains clay.light and clay.dark"
+  ],
+  "status": "in force"
+}

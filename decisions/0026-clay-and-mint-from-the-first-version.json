@@ -1,0 +1,20 @@
+{
+  "id": "0026-clay-and-mint-from-the-first-version",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Clay and Mint both ship from the first version",
+  "question": "Decision 0006 kept one system until it is complete and stable; may Clay ship beside Mint now?",
+  "chose": "«في v0.1.0 (موصى به)»",
+  "words": [
+    "نعم، قراران جديدان"
+  ],
+  "where": "The two new rulings: muhammadbayoumi/oxygen#5 issuecomment-7483463136 (2026-12-07). When Clay ships: muhammadbayoumi/oxygen#9 issuecomment-7578112899 (2026-12-10, Choice 2)",
+  "ruled": "v0.1.0 holds two systems, supabase and clay, each in light and dark: four packs, one release and one pin. Each product still offers what its declaration names, and the first look follows the product («حسب المنتج», oxygen#5 issuecomment-7483463136).",
+  "changes": [
+    "0006's stage of one system ends; the rest of 0006 stands: switching between whole systems is built, and each product enables it or not"
+  ],
+  "supersedes": [
+    "0006-switching-between-systems (its one-system stage)"
+  ],
+  "status": "in force"
+}

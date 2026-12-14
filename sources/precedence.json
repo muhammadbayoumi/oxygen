@@ -1,0 +1,65 @@
+{
+  "$comment": "The one source that governs each part, per scope (blueprint 7.1): a system, a platform, or Oxygen itself. Two sources for one part would be two answers to one question. `governed_by` names a row of sources/register.json or of sources/gaps.json.",
+  "parts": [
+    {
+      "part": "colour values",
+      "scope": "system:supabase",
+      "governed_by": "supabase"
+    },
+    {
+      "part": "contrast floor",
+      "scope": "oxygen",
+      "governed_by": "contrast-floor"
+    },
+    {
+      "part": "colour conversion between OKLCH and sRGB",
+      "scope": "oxygen",
+      "governed_by": "oklab"
+    },
+    {
+      "part": "the sRGB transfer function",
+      "scope": "oxygen",
+      "governed_by": "css-color-4"
+    },
+    {
+      "part": "the token file format",
+      "scope": "oxygen",
+      "governed_by": "dtcg-format-module"
+    },
+    {
+      "part": "colour on native controls",
+      "scope": "platform:winforms-net48",
+      "governed_by": "ms-control-backcolor"
+    },
+    {
+      "part": "buttons Windows draws",
+      "scope": "platform:winforms-net48",
+      "governed_by": "ms-flatstyle"
+    },
+    {
+      "part": "the dark title bar",
+      "scope": "platform:winforms-net48",
+      "governed_by": "ms-dwm-window-attribute"
+    },
+    {
+      "part": "ribbon wording",
+      "scope": "platform:office",
+      "governed_by": "ribbon-wording"
+    },
+    {
+      "part": "colour values",
+      "scope": "system:clay",
+      "governed_by": "claude-mcp-apps-theme"
+    },
+    {
+      "part": "the accent and the ink on it",
+      "scope": "system:clay",
+      "governed_by": "anthropic-brand-skill"
+    },
+    {
+      "part": "the fills the theme leaves empty",
+      "scope": "system:clay",
+      "governed_by": "clay-fills-from-the-mock-up"
+    }
+  ]
+}

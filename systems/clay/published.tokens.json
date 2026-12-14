@@ -1,0 +1,1445 @@
+{
+  "$description": "Clay's published values: every colour variable of the theme Claude passes to the apps it embeds, as its design guidelines write them (https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, section \"Style variables\", read on 2026-12-13), and the Orange and Dark of Anthropic's brand skill (anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0:skills/brand-guidelines/SKILL.md:21,28). Typed from the page, which cannot be pinned; a re-read that differs is a re-pin, the owner's decision.",
+  "light": {
+    "color-background-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF"
+        }
+      }
+    },
+    "color-background-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.960784,
+          0.956863,
+          0.929412
+        ],
+        "hex": "#f5f4ed"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#F5F4ED"
+        }
+      }
+    },
+    "color-background-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "hex": "#faf9f5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FAF9F5"
+        }
+      }
+    },
+    "color-background-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413"
+        }
+      }
+    },
+    "color-background-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF (0%)"
+        }
+      }
+    },
+    "color-background-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.839216,
+          0.894118,
+          0.964706
+        ],
+        "hex": "#d6e4f6"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#D6E4F6"
+        }
+      }
+    },
+    "color-background-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.968627,
+          0.92549,
+          0.92549
+        ],
+        "hex": "#f7ecec"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#F7ECEC"
+        }
+      }
+    },
+    "color-background-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.913725,
+          0.945098,
+          0.862745
+        ],
+        "hex": "#e9f1dc"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#E9F1DC"
+        }
+      }
+    },
+    "color-background-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.964706,
+          0.933333,
+          0.87451
+        ],
+        "hex": "#f6eedf"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#F6EEDF"
+        }
+      }
+    },
+    "color-background-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.5,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF (50%)"
+        }
+      }
+    },
+    "color-text-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413"
+        }
+      }
+    },
+    "color-text-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.239216,
+          0.239216,
+          0.227451
+        ],
+        "hex": "#3d3d3a"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#3D3D3A"
+        }
+      }
+    },
+    "color-text-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.45098,
+          0.447059,
+          0.423529
+        ],
+        "hex": "#73726c"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#73726C"
+        }
+      }
+    },
+    "color-text-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF"
+        }
+      }
+    },
+    "color-text-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.45098,
+          0.447059,
+          0.423529
+        ],
+        "alpha": 0.5,
+        "hex": "#73726c"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#73726C (50%)"
+        }
+      }
+    },
+    "color-text-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.196078,
+          0.4,
+          0.678431
+        ],
+        "hex": "#3266ad"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#3266AD"
+        }
+      }
+    },
+    "color-text-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.498039,
+          0.172549,
+          0.156863
+        ],
+        "hex": "#7f2c28"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#7F2C28"
+        }
+      }
+    },
+    "color-text-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.14902,
+          0.356863,
+          0.098039
+        ],
+        "hex": "#265b19"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#265B19"
+        }
+      }
+    },
+    "color-text-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.352941,
+          0.282353,
+          0.082353
+        ],
+        "hex": "#5a4815"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#5A4815"
+        }
+      }
+    },
+    "color-text-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "alpha": 0.5,
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413 (50%)"
+        }
+      }
+    },
+    "color-border-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0.4,
+        "hex": "#1f1e1d"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1F1E1D (40%)"
+        }
+      }
+    },
+    "color-border-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0.3,
+        "hex": "#1f1e1d"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1F1E1D (30%)"
+        }
+      }
+    },
+    "color-border-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0.15,
+        "hex": "#1f1e1d"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1F1E1D (15%)"
+        }
+      }
+    },
+    "color-border-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.3,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF (30%)"
+        }
+      }
+    },
+    "color-border-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0,
+        "hex": "#1f1e1d"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1F1E1D (0%)"
+        }
+      }
+    },
+    "color-border-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.27451,
+          0.509804,
+          0.835294
+        ],
+        "hex": "#4682d5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#4682D5"
+        }
+      }
+    },
+    "color-border-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.654902,
+          0.239216,
+          0.223529
+        ],
+        "hex": "#a73d39"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#A73D39"
+        }
+      }
+    },
+    "color-border-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.262745,
+          0.454902,
+          0.14902
+        ],
+        "hex": "#437426"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#437426"
+        }
+      }
+    },
+    "color-border-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.501961,
+          0.360784,
+          0.121569
+        ],
+        "hex": "#805c1f"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#805C1F"
+        }
+      }
+    },
+    "color-border-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.121569,
+          0.117647,
+          0.113725
+        ],
+        "alpha": 0.1,
+        "hex": "#1f1e1d"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1F1E1D (10%)"
+        }
+      }
+    },
+    "color-ring-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "alpha": 0.7,
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413 (70%)"
+        }
+      }
+    },
+    "color-ring-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.239216,
+          0.239216,
+          0.227451
+        ],
+        "alpha": 0.7,
+        "hex": "#3d3d3a"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#3D3D3A (70%)"
+        }
+      }
+    },
+    "color-ring-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.7,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FFFFFF (70%)"
+        }
+      }
+    },
+    "color-ring-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.196078,
+          0.4,
+          0.678431
+        ],
+        "alpha": 0.5,
+        "hex": "#3266ad"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#3266AD (50%)"
+        }
+      }
+    },
+    "color-ring-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.654902,
+          0.239216,
+          0.223529
+        ],
+        "alpha": 0.5,
+        "hex": "#a73d39"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#A73D39 (50%)"
+        }
+      }
+    },
+    "color-ring-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.262745,
+          0.454902,
+          0.14902
+        ],
+        "alpha": 0.5,
+        "hex": "#437426"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#437426 (50%)"
+        }
+      }
+    },
+    "color-ring-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.501961,
+          0.360784,
+          0.121569
+        ],
+        "alpha": 0.5,
+        "hex": "#805c1f"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#805C1F (50%)"
+        }
+      }
+    },
+    "Orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.85098,
+          0.466667,
+          0.341176
+        ],
+        "hex": "#d97757"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "anthropic-brand-skill",
+          "as_written": "`#d97757` - Primary accent"
+        }
+      }
+    },
+    "Dark": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "anthropic-brand-skill",
+          "as_written": "`#141413` - Primary text and dark backgrounds"
+        }
+      }
+    }
+  },
+  "dark": {
+    "color-background-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.188235,
+          0.188235,
+          0.180392
+        ],
+        "hex": "#30302e"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#30302E"
+        }
+      }
+    },
+    "color-background-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.14902,
+          0.14902,
+          0.141176
+        ],
+        "hex": "#262624"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#262624"
+        }
+      }
+    },
+    "color-background-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413"
+        }
+      }
+    },
+    "color-background-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "hex": "#faf9f5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FAF9F5"
+        }
+      }
+    },
+    "color-background-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.188235,
+          0.188235,
+          0.180392
+        ],
+        "alpha": 0,
+        "hex": "#30302e"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#30302E (0%)"
+        }
+      }
+    },
+    "color-background-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.145098,
+          0.243137,
+          0.372549
+        ],
+        "hex": "#253e5f"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#253E5F"
+        }
+      }
+    },
+    "color-background-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.376471,
+          0.164706,
+          0.156863
+        ],
+        "hex": "#602a28"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#602A28"
+        }
+      }
+    },
+    "color-background-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.105882,
+          0.27451,
+          0.078431
+        ],
+        "hex": "#1b4614"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#1B4614"
+        }
+      }
+    },
+    "color-background-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.282353,
+          0.227451,
+          0.058824
+        ],
+        "hex": "#483a0f"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#483A0F"
+        }
+      }
+    },
+    "color-background-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.188235,
+          0.188235,
+          0.180392
+        ],
+        "alpha": 0.5,
+        "hex": "#30302e"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#30302E (50%)"
+        }
+      }
+    },
+    "color-text-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "hex": "#faf9f5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FAF9F5"
+        }
+      }
+    },
+    "color-text-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.760784,
+          0.752941,
+          0.713725
+        ],
+        "hex": "#c2c0b6"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#C2C0B6"
+        }
+      }
+    },
+    "color-text-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.611765,
+          0.603922,
+          0.572549
+        ],
+        "hex": "#9c9a92"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#9C9A92"
+        }
+      }
+    },
+    "color-text-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413"
+        }
+      }
+    },
+    "color-text-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.611765,
+          0.603922,
+          0.572549
+        ],
+        "alpha": 0.5,
+        "hex": "#9c9a92"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#9C9A92 (50%)"
+        }
+      }
+    },
+    "color-text-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.501961,
+          0.666667,
+          0.866667
+        ],
+        "hex": "#80aadd"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#80AADD"
+        }
+      }
+    },
+    "color-text-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.933333,
+          0.533333,
+          0.517647
+        ],
+        "hex": "#ee8884"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#EE8884"
+        }
+      }
+    },
+    "color-text-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.478431,
+          0.72549,
+          0.282353
+        ],
+        "hex": "#7ab948"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#7AB948"
+        }
+      }
+    },
+    "color-text-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.819608,
+          0.627451,
+          0.254902
+        ],
+        "hex": "#d1a041"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#D1A041"
+        }
+      }
+    },
+    "color-text-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "alpha": 0.5,
+        "hex": "#faf9f5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FAF9F5 (50%)"
+        }
+      }
+    },
+    "color-border-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.862745,
+          0.819608
+        ],
+        "alpha": 0.4,
+        "hex": "#dedcd1"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#DEDCD1 (40%)"
+        }
+      }
+    },
+    "color-border-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.862745,
+          0.819608
+        ],
+        "alpha": 0.3,
+        "hex": "#dedcd1"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#DEDCD1 (30%)"
+        }
+      }
+    },
+    "color-border-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.862745,
+          0.819608
+        ],
+        "alpha": 0.15,
+        "hex": "#dedcd1"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#DEDCD1 (15%)"
+        }
+      }
+    },
+    "color-border-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "alpha": 0.15,
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413 (15%)"
+        }
+      }
+    },
+    "color-border-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.862745,
+          0.819608
+        ],
+        "alpha": 0,
+        "hex": "#dedcd1"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#DEDCD1 (0%)"
+        }
+      }
+    },
+    "color-border-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.27451,
+          0.509804,
+          0.835294
+        ],
+        "hex": "#4682d5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#4682D5"
+        }
+      }
+    },
+    "color-border-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.803922,
+          0.360784,
+          0.345098
+        ],
+        "hex": "#cd5c58"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#CD5C58"
+        }
+      }
+    },
+    "color-border-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34902,
+          0.568627,
+          0.188235
+        ],
+        "hex": "#599130"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#599130"
+        }
+      }
+    },
+    "color-border-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.658824,
+          0.470588,
+          0.160784
+        ],
+        "hex": "#a87829"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#A87829"
+        }
+      }
+    },
+    "color-border-disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.862745,
+          0.819608
+        ],
+        "alpha": 0.1,
+        "hex": "#dedcd1"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#DEDCD1 (10%)"
+        }
+      }
+    },
+    "color-ring-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.980392,
+          0.976471,
+          0.960784
+        ],
+        "alpha": 0.7,
+        "hex": "#faf9f5"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#FAF9F5 (70%)"
+        }
+      }
+    },
+    "color-ring-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.760784,
+          0.752941,
+          0.713725
+        ],
+        "alpha": 0.7,
+        "hex": "#c2c0b6"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#C2C0B6 (70%)"
+        }
+      }
+    },
+    "color-ring-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "alpha": 0.7,
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#141413 (70%)"
+        }
+      }
+    },
+    "color-ring-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.501961,
+          0.666667,
+          0.866667
+        ],
+        "alpha": 0.5,
+        "hex": "#80aadd"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#80AADD (50%)"
+        }
+      }
+    },
+    "color-ring-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.803922,
+          0.360784,
+          0.345098
+        ],
+        "alpha": 0.5,
+        "hex": "#cd5c58"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#CD5C58 (50%)"
+        }
+      }
+    },
+    "color-ring-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34902,
+          0.568627,
+          0.188235
+        ],
+        "alpha": 0.5,
+        "hex": "#599130"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#599130 (50%)"
+        }
+      }
+    },
+    "color-ring-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.658824,
+          0.470588,
+          0.160784
+        ],
+        "alpha": 0.5,
+        "hex": "#a87829"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "claude-mcp-apps-theme",
+          "as_written": "#A87829 (50%)"
+        }
+      }
+    },
+    "Orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.85098,
+          0.466667,
+          0.341176
+        ],
+        "hex": "#d97757"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "anthropic-brand-skill",
+          "as_written": "`#d97757` - Primary accent"
+        }
+      }
+    },
+    "Dark": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.078431,
+          0.078431,
+          0.07451
+        ],
+        "hex": "#141413"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "source": "anthropic-brand-skill",
+          "as_written": "`#141413` - Primary text and dark backgrounds"
+        }
+      }
+    }
+  }
+}

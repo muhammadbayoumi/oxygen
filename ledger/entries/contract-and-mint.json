@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-12",
+  "summary": "The contract, the registers and Supabase's light and dark packs at WCAG 2.2 AA, with the owner's eight mandates and the contrast gate",
+  "changes": {
+    "Added": [
+      "The contract, the registers and Supabase's light and dark packs at WCAG 2.2 AA, with the owner's eight mandates and the contrast gate"
+    ]
+  }
+}

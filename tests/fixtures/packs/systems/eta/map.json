@@ -1,0 +1,14 @@
+{
+  "$comment": "the probe roles eta maps; the rest it fills",
+  "system": "eta",
+  "rows": [
+    {
+      "role": "color.surface",
+      "upstream": "color.surface"
+    },
+    {
+      "role": "radius.corner",
+      "upstream": "radius.corner"
+    }
+  ]
+}

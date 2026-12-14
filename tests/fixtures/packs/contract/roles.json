@@ -1,0 +1,52 @@
+{
+  "$comment": "The probe contract: two colour roles, one with a text pair, and one role of the radius family.",
+  "classes": [
+    {
+      "id": "text",
+      "floor": 4.5,
+      "means": "probe text"
+    },
+    {
+      "id": "non-text",
+      "floor": 3,
+      "means": "probe graphics"
+    },
+    {
+      "id": "decorative",
+      "floor": null,
+      "means": "measured, never asserted"
+    }
+  ],
+  "roles": [
+    {
+      "id": "color.surface",
+      "family": "color",
+      "$type": "color",
+      "meaning": "the probe plate",
+      "since": "0.1.0"
+    },
+    {
+      "id": "color.text",
+      "family": "color",
+      "$type": "color",
+      "meaning": "the probe ink",
+      "since": "0.1.0",
+      "pairs": [
+        {
+          "on": [
+            "color.surface"
+          ],
+          "class": "text",
+          "where": "probe text on the probe plate"
+        }
+      ]
+    },
+    {
+      "id": "radius.corner",
+      "family": "radius",
+      "$type": "dimension",
+      "meaning": "the probe corner",
+      "since": "0.1.0"
+    }
+  ]
+}

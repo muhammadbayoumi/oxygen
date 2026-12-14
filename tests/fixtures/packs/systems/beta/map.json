@@ -1,0 +1,18 @@
+{
+  "$comment": "every probe role, named as beta publishes it",
+  "system": "beta",
+  "rows": [
+    {
+      "role": "color.surface",
+      "upstream": "color.surface"
+    },
+    {
+      "role": "color.text",
+      "upstream": "color.text"
+    },
+    {
+      "role": "radius.corner",
+      "upstream": "radius.corner"
+    }
+  ]
+}

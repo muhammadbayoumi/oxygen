@@ -1,8 +1,8 @@
 # Oxygen
 
 The one reference every product reads for how it looks, and why: the closed vocabulary of
-**roles** a component may name, the **design systems** mapped onto them (Supabase first, read at a
-pinned commit), the **packs** a product loads, the native-first **patterns**, and the
+**roles** a component may name, the **design systems** mapped onto them (Supabase, read at a pinned
+commit, and Clay, published as literal values), the **packs** a product loads, the native-first **patterns**, and the
 **registers** behind every value: its source, its licence as read and where it was read, the
 reason, and the owner's decision.
 
@@ -23,16 +23,18 @@ owner merges.
 | `ledger/`, `CHANGELOG.md` | one entry per pull request, the one current version, and the changelog rendered from them |
 | `schemas/oxygen/` | the schema of every Oxygen file, in the subset of JSON Schema draft-07 the standard-library validator implements, and `index.json`, which says which schema governs which files |
 | `consumers/registry.json` | the one file that names products |
-| `systems/supabase/` | Supabase, the first system: its pin, the files read, where its root and themes are declared, its licences as read and the decisions that admitted it (`system.json`); the reading of those files at the pin, every declaration with its line (`upstream/`); and the `NOTICE.txt` that travels with its values |
-| `sources/register.json` | every outside source: where it is, its licence as the source writes it, where and when that was read, and what it governs |
+| `contract/` | the contract: the closed list of roles a component may name, each with its meaning and the line its name comes from, and the contrast pairs it is drawn in, each with its class and floor (`roles.json`); what a switch may change on each platform (`families.json`); the C# names the roles generate (`names.json`); and the order in which a product's signals choose a pack (`signals.json`) |
+| `systems/supabase/` | Supabase, the first system: its pin, the files read, where its root and themes are declared, its licences as read and the decisions that admitted it (`system.json`); the reading of those files at the pin, every declaration with its line (`upstream/`); the upstream name that fills each role (`map.json`); and the `NOTICE.txt` that travels with its values |
+| `systems/clay/` | Clay, the second system, published as literal values rather than read at a pin: its sources and licences as read (`system.json`); every colour its two sources publish, each beside the source's own words (`published.tokens.json`); the name that fills each role, with the source it rests on (`map.json`); the roles neither source has, each naming its gap row (`fills.tokens.json`); and its `NOTICE.txt` |
+| `sources/` | the registers: every outside source with its licence as the source writes it and where and when that was read (`register.json`); every rule a system is silent on, with the evidence and the source chosen (`gaps.json`); the one source that governs each part (`precedence.json`); and the owner's mandates, each moving one value of one theme by his decision (`mandates.json`) |
+| `dist/` | what the build writes, and nothing else writes: one pack per system and theme (`packs/`), the pack index (`registry.json`) and the public API a release is compared by (`api.json`) |
 | `tools/` | `oxygen.py`, the one command line, and `break_guards.py`, which breaks every guard on purpose |
-| `tests/` | the guards, each with a floor so that an empty walk cannot pass; the goldens, the design reference's verified hexes, each naming the line it rests on |
+| `tests/` | the guards, each with a floor so that an empty walk cannot pass; the goldens, the design reference's verified hexes and contrast ratios, each naming the line or the row it rests on; the shared declaration fixtures; and a probe tree of small systems that proves the machinery for several looks without shipping one (`fixtures/packs/`) |
 
-Still to come for v0.1.0, in this order: the contract, the registers and the packs (`contract/`,
-`dist/packs/`), then the C# output and the bootstrap every product carries (`dist/csharp/`,
-`dist/tools/`). The plan is
-`drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by the owner on 2026-12-01 (`decisions/0006` to
-`decisions/0016`).
+Still to come for v0.1.0, in the order oxygen#9 approved: the rows the first product's window needs,
+then the C# output and the bootstrap every product carries
+(`dist/csharp/`, `dist/tools/`). The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by
+the owner on 2026-12-01 (`decisions/0006` to `decisions/0016`).
 
 ## Principles
 

@@ -4,16 +4,20 @@ A guard nobody has seen fail is a guard nobody knows works. Each case below copi
 tree into a temporary repository, breaks one thing there, runs the guards (not the process
 tests), and reports which tests failed. A case fails the run when nothing catches it ("NOTHING -
 THE GUARD IS BLIND", as mbi-skills@66ea77cfa59747944c95fa20246b85b5117719fa:tools/break_guards.py:82 prints) or when the guard
-written for it is not among the catchers. The tree this file stands in is never written.
+written for it is not among the catchers. The tree this file stands in is never written. Cases
+run side by side, each in its own copy, and report in the order below.
 
     python -I tools/break_guards.py                every case
+    python -I tools/break_guards.py --jobs 1       every case, one at a time
     python -I tools/break_guards.py --blind-probe  one case that breaks nothing, which must be
                                                    reported blind (tests/test_cli.py runs it)
 """
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -23,7 +27,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from oxygen import repo, scratch  # noqa: E402
+from oxygen import build, repo, scratch  # noqa: E402
 
 ROOT = repo.ROOT
 
@@ -200,6 +204,322 @@ def _light_declares_warning_default(copy):
     _edit(copy, READING, change)
 
 
+ROLES = "contract/roles.json"
+MANDATES = "sources/mandates.json"
+REGISTRY = "dist/registry.json"
+LIGHT_PACK = "dist/packs/supabase.light.tokens.json"
+CONTRAST_GOLDENS = "tests/fixtures/goldens/contrast.json"
+DECLARATIONS = "tests/fixtures/declarations"
+PROBES = "tests/fixtures/packs"
+
+
+def _first_role_with_pairs(data):
+    return next(role for role in data["roles"] if role.get("pairs"))
+
+
+def _contract_without_pairs(copy):
+    def change(data):
+        for role in data["roles"]:
+            role.pop("pairs", None)
+    _edit(copy, ROLES, change)
+
+
+def _role_twice(copy):
+    _edit(copy, ROLES, lambda data: data["roles"].append(dict(data["roles"][1])))
+
+
+def _meaning_without_its_line(copy):
+    def change(data):
+        role = data["roles"][0]
+        role["meaning"] = role["meaning"].split(" (", 1)[0] + "."
+    _edit(copy, ROLES, change)
+
+
+def _pair_on_no_role(copy):
+    _edit(copy, ROLES, lambda data: _first_role_with_pairs(data)["pairs"][0].update(on=["color.nowhere"]))
+
+
+def _pair_twice(copy):
+    def change(data):
+        pairs = _first_role_with_pairs(data)["pairs"]
+        pairs.append(dict(pairs[0]))
+    _edit(copy, ROLES, change)
+
+
+def _class_without_decision(copy):
+    _edit(copy, ROLES, lambda data: data["classes"][0].update(decided_by="9999-never-ruled"))
+
+
+def _two_roles_one_name(copy):
+    """`color.brand200` and `color.brand-200` both generate `ThemeColors.Brand200`."""
+    def change(data):
+        twin = dict(next(role for role in data["roles"] if role["id"] == "color.brand-200"))
+        twin["id"] = "color.brand200"
+        twin.pop("pairs", None)
+        data["roles"].append(twin)
+    _edit(copy, ROLES, change)
+
+
+def _switch_class_unknown(copy):
+    def change(data):
+        family = data["families"][0]
+        family["switch"][sorted(family["switch"])[0]]["native"] = "sometimes"
+    _edit(copy, "contract/families.json", change)
+
+
+def _precedence_reordered(copy):
+    def change(data):
+        rules = data["precedence"]
+        rules[1], rules[2] = rules[2], rules[1]
+    _edit(copy, "contract/signals.json", change)
+
+
+def _contract_file_without_comment(copy):
+    _edit(copy, "contract/names.json", lambda data: data.pop("$comment"))
+
+
+def _gaps_emptied(copy):
+    _edit(copy, "sources/gaps.json", lambda data: data.update(gaps=data["gaps"][:1]))
+
+
+def _source_twice(copy):
+    _edit(copy, "sources/register.json", lambda data: data["sources"].append(dict(data["sources"][0])))
+
+
+def _gap_without_its_words(copy):
+    _edit(copy, "sources/gaps.json", lambda data: data["gaps"][0].update(snippets=[]))
+
+
+def _part_governed_twice(copy):
+    _edit(copy, "sources/precedence.json", lambda data: data["parts"].append(dict(data["parts"][0])))
+
+
+def _system_without_governing_source(copy):
+    _edit(copy, "sources/precedence.json", lambda data: data.update(
+        parts=[row for row in data["parts"] if row["scope"] != "system:supabase"]))
+
+
+def _dtcg_hash_dropped(copy):
+    def change(data):
+        for row in data["sources"]:
+            if row["location"].endswith("/format.json"):
+                row.pop("sha256", None)
+    _edit(copy, "sources/register.json", change)
+
+
+def _packs_gone(copy):
+    for path in (copy / "dist" / "packs").glob("*.tokens.json"):
+        path.unlink()
+
+
+def _mandate_for_no_role(copy):
+    def change(data):
+        row = dict(data["mandates"][0])
+        row.update(id="supabase-light-nowhere", role="color.nowhere")
+        data["mandates"].append(row)
+    _edit(copy, MANDATES, change)
+
+
+def _pack_edited_by_hand(copy):
+    _edit(copy, LIGHT_PACK, lambda data: data["color"]["background"]["$value"].update(hex="#fefefe"))
+
+
+def _api_edited_by_hand(copy):
+    _edit(copy, "dist/api.json", lambda data: data["roles"].pop("color.background"))
+
+
+def _generated_header_dropped(copy):
+    _edit(copy, REGISTRY, lambda data: data.update({"$comment": "Typed by hand."}))
+
+
+def _pack_with_a_role_outside_the_contract(copy):
+    _edit(copy, LIGHT_PACK, lambda data: data["color"].update(nowhere=dict(data["color"]["background"])))
+
+
+def _value_without_provenance(copy):
+    _edit(copy, LIGHT_PACK, lambda data: data["color"]["background"]["$extensions"][build.EXTENSION_KEY].update(
+        provenance="typed"))
+
+
+def _reference_in_a_pack(copy):
+    _edit(copy, LIGHT_PACK, lambda data: data["color"]["background"].update({"$value": "{color.foreground}"}))
+
+
+def _registry_lists_another_system(copy):
+    def change(data):
+        twin = dict(data["systems"][0])
+        twin["id"] = "nowhere"
+        data["systems"].append(twin)
+    _edit(copy, REGISTRY, change)
+
+
+def _probe_in_dist(copy):
+    probe = sorted((copy / PROBES / "systems").glob("*/system.json"))[0].parent.name
+
+    def change(data):
+        twin = dict(data["packs"][0])
+        twin.update(id=f"{probe}.{twin['theme']}", system=probe)
+        data["packs"].append(twin)
+    _edit(copy, REGISTRY, change)
+
+
+def _map_missing_a_role(copy):
+    _edit(copy, f"{SUPABASE}/map.json", lambda data: data["rows"].pop())
+
+
+def _map_rests_on_another_line(copy):
+    def change(data):
+        path, line = data["rows"][0]["rests_on"][0].rsplit(":", 1)
+        data["rows"][0]["rests_on"][0] = f"{path}:{int(line) + 1}"
+    _edit(copy, f"{SUPABASE}/map.json", change)
+
+
+def _appearances_swapped(copy):
+    def change(data):
+        for spec in data["themes"].values():
+            spec["appearance"] = "dark" if spec["appearance"] == "light" else "light"
+    _edit(copy, f"{SUPABASE}/system.json", change)
+
+
+def _mandate_stale(copy):
+    _edit(copy, MANDATES, lambda data: data["mandates"][0].update(replaces="#000000"))
+
+
+def _mandate_moves_nothing(copy):
+    def change(data):
+        row = data["mandates"][0]
+        row["value"] = build.dtcg_value(build.system_values(copy, row["system"], row["theme"])[row["role"]])
+        row.pop("composition", None)
+    _edit(copy, MANDATES, change)
+
+
+def _mandate_borrows_another_value(copy):
+    def change(data):
+        row = next(row for row in data["mandates"] if row.get("composition"))
+        row["composition"] = "color.foreground"
+    _edit(copy, MANDATES, change)
+
+
+def _mandated_roles_off_the_record(copy):
+    _edit(copy, REGISTRY, lambda data: data["systems"][0]["mandated"][sorted(data["systems"][0]["mandated"])[0]].pop())
+
+
+def _ring_mandates_withdrawn(copy):
+    _edit(copy, MANDATES, lambda data: data.update(
+        mandates=[row for row in data["mandates"] if row["role"] != "color.ring"]))
+
+
+def _decorative_class_asserted(copy):
+    def change(data):
+        for spec in data["classes"]:
+            if spec["floor"] is None:
+                spec["floor"] = 3
+    _edit(copy, ROLES, change)
+
+
+def _backdrop_ends_translucent(copy):
+    packs = list(build.compose(copy).packs.values())
+    translucent = next(role for role in sorted(packs[0].values)
+                       if all(pack.values[role].alpha != 1 for pack in packs))
+    _edit(copy, ROLES, lambda data: _first_role_with_pairs(data)["pairs"][0].update(on=[translucent]))
+
+
+def _contrast_goldens_emptied(copy):
+    _edit(copy, CONTRAST_GOLDENS, lambda data: data.update(rows=data["rows"][:10]))
+
+
+def _contrast_golden_edited(copy):
+    def change(data):
+        row = data["rows"][0]
+        decimals = len(row["ratio"].split(".")[1])
+        row["ratio"] = f"{float(row['ratio']) - 1:.{decimals}f}"
+    _edit(copy, CONTRAST_GOLDENS, change)
+
+
+def _contrast_golden_dropped(copy):
+    _edit(copy, CONTRAST_GOLDENS, lambda data: data["rows"].pop())
+
+
+def _declaration_fixtures_gone(copy):
+    for path in sorted((copy / DECLARATIONS / "invalid").glob("*.json"))[2:]:
+        path.unlink()
+
+
+def _invalid_declaration_filed_as_valid(copy):
+    source = sorted((copy / DECLARATIONS / "invalid").glob("*.json"))[0]
+    _write(copy, f"{DECLARATIONS}/valid/{source.name}", source.read_text(encoding="utf-8"))
+
+
+def _valid_declaration_filed_as_invalid(copy):
+    source = sorted((copy / DECLARATIONS / "valid").glob("*.json"))[-1]
+    case = _read(copy, source.relative_to(copy).as_posix())
+    case["because"] = "nothing: it is valid"
+    _write(copy, f"{DECLARATIONS}/invalid/{source.name}", case)
+
+
+def _probe_palettes_mended(copy):
+    """The palette that reaches outside colour loses what it reaches for."""
+    for path in sorted((copy / PROBES / "palettes").glob("*/*.tokens.json")):
+        relative = path.relative_to(copy).as_posix()
+        _edit(copy, relative, lambda data: [data.pop(key) for key in list(data)
+                                            if not key.startswith("$") and key != "color"])
+
+
+CLAY = "systems/clay"
+
+
+def _clay_fill_for_a_mapped_role(copy):
+    """Clay's map gains a row for a role its fills already fill."""
+    _edit(copy, f"{CLAY}/map.json", lambda data: data["rows"].append(
+        {"role": "color.tertiary", "upstream": "color-border-tertiary",
+         "rests_on": ["claude-mcp-apps-theme#color-border-tertiary"]}))
+
+
+def _clay_fill_without_its_gap(copy):
+    def change(data):
+        for theme in ("light", "dark"):
+            data[theme]["color"]["tertiary"]["$extensions"][build.EXTENSION_KEY]["gap"] = "no-such-gap"
+    _edit(copy, f"{CLAY}/fills.tokens.json", change)
+
+
+def _clay_reading_edited(copy):
+    """A value of the reading moves, and the page's own words beside it do not."""
+    def change(data):
+        token = data["light"]["color-text-tertiary"]
+        token["$value"] = {"colorSpace": "srgb", "components": [0.4, 0.4, 0.4], "hex": "#666666"}
+    _edit(copy, f"{CLAY}/published.tokens.json", change)
+
+
+def _clay_row_on_an_unpublished_name(copy):
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.border")
+        row["upstream"] = "color-border-quaternary"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-quaternary"]
+    _edit(copy, f"{CLAY}/map.json", change)
+
+
+def _mint_label_moved(copy):
+    """Supabase's label on the brand fill rests on another of its names, so Mint's value moves."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.brand-fill-foreground")
+        row["upstream"] = "--muted-foreground"
+    _edit(copy, f"{SUPABASE}/map.json", change)
+
+
+def _clay_canvas_mandate_dropped(copy):
+    _edit(copy, MANDATES, lambda data: data.update(
+        mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
+
+
+def _system_read_and_published(copy):
+    _edit(copy, f"{SUPABASE}/system.json", lambda data: data.update(published="published.tokens.json"))
+
+
+def _probe_fill_mapped(copy):
+    _edit(copy, f"{PROBES}/systems/epsilon/map.json", lambda data: data["rows"].append(
+        {"role": "color.text", "upstream": "color.text"}))
+
+
 CASES = [
     ("a UTF-8 BOM on a decision", _bom,
      "test_no_tracked_file_starts_with_a_byte_order_mark"),
@@ -249,14 +569,118 @@ CASES = [
      "test_every_system_names_the_decisions_that_admitted_it"),
     ("light declaring the --warning-default it comments out", _light_declares_warning_default,
      "test_light_declares_no_warning_default"),
+    ("a contract with no pair", _contract_without_pairs,
+     "test_the_contract_guards_see_the_contract"),
+    ("a role defined twice", _role_twice,
+     "test_role_ids_are_unique_and_carry_their_family"),
+    ("a role's meaning that cites no line at the pin", _meaning_without_its_line,
+     "test_every_role_says_what_it_means_and_where_its_name_comes_from"),
+    ("a pair drawn on a role the contract does not hold", _pair_on_no_role,
+     "test_every_pair_is_drawn_among_roles_in_a_known_class"),
+    ("a pair declared twice", _pair_twice,
+     "test_no_pair_is_declared_twice"),
+    ("a class naming a decision that does not exist", _class_without_decision,
+     "test_every_class_has_its_floor_and_its_source"),
+    ("two roles that generate one C# name", _two_roles_one_name,
+     "test_the_generated_names_are_unique_and_follow_the_grammar"),
+    ("a family switched by a class that does not exist", _switch_class_unknown,
+     "test_every_family_has_a_switch_class_on_every_platform_with_its_sources"),
+    ("the precedence out of order", _precedence_reordered,
+     "test_the_precedence_is_written_once_and_in_order"),
+    ("a contract file that does not say what it holds", _contract_file_without_comment,
+     "test_every_contract_file_says_what_it_is"),
+    ("the gap register cut to one row", _gaps_emptied,
+     "test_the_register_guards_see_the_registers"),
+    ("a source registered twice", _source_twice,
+     "test_source_ids_are_unique_and_every_licence_says_where_it_was_read"),
+    ("a gap with no quoted words from its source", _gap_without_its_words,
+     "test_every_gap_names_its_silence_its_source_and_who_decided"),
+    ("a part governed twice", _part_governed_twice,
+     "test_one_source_governs_each_part_in_each_scope"),
+    ("a system with no governing source", _system_without_governing_source,
+     "test_every_system_has_its_governing_source"),
+    ("the DTCG schema's SHA-256 dropped from the register", _dtcg_hash_dropped,
+     "test_the_dtcg_schema_is_recorded_with_its_hash"),
+    ("every pack gone from dist/", _packs_gone,
+     "test_the_build_sees_every_pack"),
+    ("a mandate for a role the contract does not hold", _mandate_for_no_role,
+     "test_the_build_refuses_nothing"),
+    ("a pack in dist/ edited by hand", _pack_edited_by_hand,
+     "test_dist_is_what_the_build_writes"),
+    ("dist/api.json edited by hand", _api_edited_by_hand,
+     "test_dist_is_what_the_build_writes"),
+    ("a file in dist/ that does not say it is generated", _generated_header_dropped,
+     "test_every_generated_file_says_it_is_generated"),
+    ("a pack holding a role outside the contract", _pack_with_a_role_outside_the_contract,
+     "test_every_pack_fills_every_role_and_no_other_key"),
+    ("a value whose provenance is none of the three", _value_without_provenance,
+     "test_every_value_says_where_it_came_from"),
+    ("a curly-brace reference in a pack", _reference_in_a_pack,
+     "test_token_files_use_only_oxygen_s_dtcg_subset"),
+    ("the pack index listing a system that is not admitted", _registry_lists_another_system,
+     "test_the_registry_lists_every_system_and_no_other"),
+    ("a probe system in the pack index", _probe_in_dist,
+     "test_no_probe_reaches_dist"),
+    ("a map that leaves a role unmapped", _map_missing_a_role,
+     "test_the_map_fills_every_role_exactly_once"),
+    ("a map row resting on another line than the reading's", _map_rests_on_another_line,
+     "test_the_supabase_map_rests_on_the_reading"),
+    ("the themes' appearances swapped in system.json", _appearances_swapped,
+     "test_every_theme_has_the_appearance_its_file_declares"),
+    ("a stale mandate", _mandate_stale,
+     "test_every_mandate_names_his_decision_and_moves_a_value"),
+    ("a mandate that moves nothing", _mandate_moves_nothing,
+     "test_every_mandate_names_his_decision_and_moves_a_value"),
+    ("a mandate claiming another role's value", _mandate_borrows_another_value,
+     "test_every_mandate_names_his_decision_and_moves_a_value"),
+    ("a mandated role missing from the pack index", _mandated_roles_off_the_record,
+     "test_the_number_of_mandated_roles_is_on_record"),
+    ("the focus ring's mandates withdrawn", _ring_mandates_withdrawn,
+     "test_every_pair_meets_its_floor_in_every_pack"),
+    ("the decorative class given a floor", _decorative_class_asserted,
+     "test_a_decorative_pair_is_measured_and_never_asserted"),
+    ("a backdrop stack that ends on a translucent role", _backdrop_ends_translucent,
+     "test_a_translucent_backdrop_is_composited_and_an_opaque_one_ends_the_stack"),
+    ("the contrast goldens cut to ten", _contrast_goldens_emptied,
+     "test_the_goldens_are_there"),
+    ("a contrast golden's ratio edited", _contrast_golden_edited,
+     "test_the_gate_reproduces_the_reference"),
+    ("a contrast golden dropped", _contrast_golden_dropped,
+     "test_every_pair_from_the_reference_has_its_goldens"),
+    ("the invalid declarations cut to two", _declaration_fixtures_gone,
+     "test_the_fixtures_are_there"),
+    ("an invalid declaration filed among the valid ones", _invalid_declaration_filed_as_valid,
+     "test_every_valid_declaration_passes"),
+    ("a valid declaration filed among the invalid ones", _valid_declaration_filed_as_invalid,
+     "test_every_invalid_declaration_fails"),
+    ("the probe palettes mended", _probe_palettes_mended,
+     "test_a_palette_with_a_radius_key_is_refused"),
+    ("a Clay fill for a role its map maps", _clay_fill_for_a_mapped_role,
+     "test_the_map_fills_every_role_exactly_once"),
+    ("a Clay fill naming a gap row that does not exist", _clay_fill_without_its_gap,
+     "test_dist_is_what_the_build_writes"),
+    ("a value of Clay's reading edited, its source's words not", _clay_reading_edited,
+     "test_every_value_is_what_its_source_writes"),
+    ("a Clay row resting on a name the reading lacks", _clay_row_on_an_unpublished_name,
+     "test_every_row_rests_on_its_source_s_own_name"),
+    ("Mint's label on the brand fill mapped to another name", _mint_label_moved,
+     "test_mint_keeps_its_values_on_the_two_brand_fill_roles"),
+    ("Clay's light canvas mandate dropped", _clay_canvas_mandate_dropped,
+     "test_clay_s_mandates_are_the_owner_s_two"),
+    ("a system both read at a pin and published", _system_read_and_published,
+     "test_every_governed_file_validates_against_its_schema"),
+    ("a probe fill for a role its map maps", _probe_fill_mapped,
+     "test_a_gap_fill_completes_a_system_and_names_its_gap"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 
 
 def run_guards(copy: pathlib.Path) -> tuple[int, list[str]]:
+    # A file that fails at collection stops pytest before any guard runs, its own or any other
+    # file's; with this flag the other files still run, and that file is reported by its path.
     result = subprocess.run(
         [sys.executable, "-I", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
-         "-m", "not process", "--tb=no", "-rfE"],
+         "-m", "not process", "--tb=no", "-rfE", "--continue-on-collection-errors"],
         cwd=copy, capture_output=True, text=True, encoding="utf-8")
     caught = []
     for line in result.stdout.splitlines():
@@ -266,35 +690,47 @@ def run_guards(copy: pathlib.Path) -> tuple[int, list[str]]:
     return result.returncode, sorted(set(caught))
 
 
+def run_case(folder: pathlib.Path, number: int, case) -> tuple[str, str | None, int, list[str]]:
+    """One case in its own copy, so cases can run side by side without seeing each other."""
+    what, breaks, expected = case
+    copy = scratch.copy_tracked(ROOT, folder / f"case-{number}")
+    breaks(copy)
+    scratch.stage(copy)
+    code, caught = run_guards(copy)
+    return what, expected, code, caught
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Break each guard on purpose in a scratch copy.")
     parser.add_argument("--blind-probe", action="store_true",
                         help="run only a case that breaks nothing; it must be reported blind")
+    parser.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
+                        help="cases run side by side, each in its own copy (default: the processors, at most 8)")
     args = parser.parse_args(argv)
     cases = [BLIND_PROBE] if args.blind_probe else CASES
     failures = 0
     with tempfile.TemporaryDirectory(prefix="oxygen-break-", ignore_cleanup_errors=True) as temporary:
-        clean = scratch.copy_tracked(ROOT, pathlib.Path(temporary) / "clean")
+        folder = pathlib.Path(temporary)
+        clean = scratch.copy_tracked(ROOT, folder / "clean")
         code, caught = run_guards(clean)
         if code != 0:
             print(f"the unbroken copy already fails ({caught}); fix that first")
             return 1
-        for number, (what, breaks, expected) in enumerate(cases, start=1):
-            copy = scratch.copy_tracked(ROOT, pathlib.Path(temporary) / f"case-{number}")
-            breaks(copy)
-            scratch.stage(copy)
-            code, caught = run_guards(copy)
-            print(f"  break: {what}")
-            if not caught:
-                print(f"    exit={code}  caught by: NOTHING - THE GUARD IS BLIND")
-                failures += 1
-            elif expected not in caught:
-                print(f"    exit={code}  caught by: {', '.join(caught)}; NOT BY {expected}")
-                failures += 1
-            else:
-                print(f"    exit={code}  caught by: {', '.join(caught)}")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            # map() hands the results back in the order of the cases, whatever order they finish in.
+            for what, expected, code, caught in pool.map(lambda numbered: run_case(folder, *numbered),
+                                                         enumerate(cases, start=1)):
+                print(f"  break: {what}", flush=True)
+                if not caught:
+                    print(f"    exit={code}  caught by: NOTHING - THE GUARD IS BLIND", flush=True)
+                    failures += 1
+                elif expected not in caught:
+                    print(f"    exit={code}  caught by: {', '.join(caught)}; NOT BY {expected}", flush=True)
+                    failures += 1
+                else:
+                    print(f"    exit={code}  caught by: {', '.join(caught)}", flush=True)
     print(f"\n{len(cases)} cases, {failures} not caught as they should be; "
           f"the tree this ran from was not written")
     return 1 if failures else 0

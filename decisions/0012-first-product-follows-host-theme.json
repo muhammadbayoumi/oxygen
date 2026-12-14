@@ -7,5 +7,5 @@
   "chose": "A, as offered («اتباع Office فقط (موصى به)»)",
   "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
   "ruled": "The first product follows Office's light or dark theme, as its own decision D7 of 2026-11-30 says; it shows no setting and stores no choice, so the stored-choice schema and its vectors (T2) stay out of v0.1.",
-  "status": "in force"
+  "status": "superseded by 0027-every-product-has-an-appearance-setting"
 }

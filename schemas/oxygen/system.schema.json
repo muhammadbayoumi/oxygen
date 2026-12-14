@@ -1,19 +1,17 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "A design system the owner admitted",
-  "description": "Its upstream at a full commit, the files the reader reads, where the root and each theme are declared, its licences as read, and the decisions that admitted it (blueprint 2.2, 3.3).",
+  "description": "A design system the owner admitted: either read at a full commit of its upstream, with the files the reader reads and where the root and each theme are declared, or published as literal values in its own folder, with the register rows they were read from; each theme's appearance and the default theme per appearance, its licences as read, and the decisions that admitted it (blueprint 2.2, 3.3).",
   "type": "object",
   "required": [
     "id",
     "label_key",
     "status",
     "admitted_by",
-    "upstream",
-    "reads",
-    "derive",
+    "themes",
+    "default_theme",
     "licences",
-    "trademark_words",
-    "study_paths"
+    "trademark_words"
   ],
   "additionalProperties": false,
   "properties": {
@@ -116,6 +114,45 @@
         }
       }
     },
+    "themes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "appearance",
+          "label_key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "appearance": {
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "label_key": {
+            "type": "string",
+            "pattern": "^theme\\.[a-z][a-z0-9-]*$"
+          }
+        }
+      }
+    },
+    "default_theme": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "dark": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      }
+    },
     "licences": {
       "type": "array",
       "minItems": 1,
@@ -158,6 +195,73 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "published": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.tokens\\.json$"
+    },
+    "published_from": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
     }
-  }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "upstream",
+        "reads",
+        "derive",
+        "study_paths"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "published"
+            ]
+          },
+          {
+            "required": [
+              "published_from"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "required": [
+        "published",
+        "published_from"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "upstream"
+            ]
+          },
+          {
+            "required": [
+              "reads"
+            ]
+          },
+          {
+            "required": [
+              "derive"
+            ]
+          },
+          {
+            "required": [
+              "study_paths"
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

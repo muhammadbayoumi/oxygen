@@ -1,0 +1,20 @@
+{
+  "id": "0027-every-product-has-an-appearance-setting",
+  "kind": "ruling",
+  "date": "2026-12-13",
+  "title": "Every product offers an appearance setting; the first product follows its host's light or dark until the user changes it",
+  "question": "Decision 0012 gave the first product no appearance choice; does the Settings window offer one?",
+  "words": [
+    "نعم، قراران جديدان",
+    "ولكن بالنسبة (Xadd-in ما يعرضش أي اختيار للمظهر ويتبع فاتح أو داكن Excel دا يبقى default لحد ما المستخدم يغير"
+  ],
+  "where": "muhammadbayoumi/oxygen#5 issuecomment-7483463136 (2026-12-07)",
+  "ruled": "The Settings window, in every product, offers the look and the theme. In the first product, following Excel's light or dark is the default until the user changes it. The stored choice, its schema and its vectors still arrive with the Settings window (trigger T2), not in v0.1.",
+  "changes": [
+    "0012's rule of no appearance choice ends; its default stands"
+  ],
+  "supersedes": [
+    "0012-first-product-follows-host-theme"
+  ],
+  "status": "in force"
+}

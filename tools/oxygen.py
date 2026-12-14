@@ -12,20 +12,28 @@ prove it.
     upstream-checkout SYSTEM     check the system's upstream out at its pin, for a design study
     read-upstream SYSTEM         read the pinned files again (--check: fail if the stored reading differs)
     derive SYSTEM [--theme T]    print every colour the system derives, with the line it rests on
+    build [--check]              write dist/ from the sources (--check: fail if dist/ differs)
+    contrast [--pack ID]         measure every pair in every pack; fail on a pair under its floor
+    validate-dtcg                fetch the DTCG format schema, check its SHA-256, validate every pack
+    scaffold mandate ...         add a mandate row that stays red until the owner decides it
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
 import subprocess
 import sys
+import urllib.request
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from oxygen import css, derive, ledger, repo, upstream  # noqa: E402
+from oxygen import build, contract, contrast, css, derive, ledger, repo, upstream  # noqa: E402
+
+DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 
 
 def _system(root: pathlib.Path, system_id: str) -> dict:
@@ -80,6 +88,112 @@ def _derive(root: pathlib.Path, args: argparse.Namespace) -> int:
     for theme in themes:
         for name, found in sorted(derive.derive(system, reading, theme).items()):
             print(f"{theme:<6} {name:<34} {found.hex:<10} {found.source}")
+    return 0
+
+
+def _build(root: pathlib.Path, args: argparse.Namespace) -> int:
+    if args.check:
+        differences = build.check(root)
+        for difference in differences:
+            print(f"build: {difference}", file=sys.stderr)
+        if differences:
+            print("build: dist/ is stale; run `python -I tools/oxygen.py build`", file=sys.stderr)
+            return 1
+        print("build: dist/ is what the build writes")
+        return 0
+    written = build.write(root)
+    print(f"build: wrote {len(written)} files under dist/")
+    return 0
+
+
+def _contrast(root: pathlib.Path, args: argparse.Namespace) -> int:
+    found = build.compose(root)
+    rules = contract.load(root)
+    packs = {pack_id: pack for pack_id, pack in sorted(found.packs.items()) if args.pack in (None, pack_id)}
+    if args.pack and not packs:
+        print(f"contrast: no pack {args.pack!r}; the build composed {sorted(found.packs)}", file=sys.stderr)
+        return 1
+    failing = []
+    for pack_id, pack in packs.items():
+        for result in contrast.measure(pack.values, rules, pack.appearance):
+            verdict = "decorative" if result.floor is None else ("pass" if result.passed else "FAIL")
+            floor = "-" if result.floor is None else f"{result.floor:g}"
+            line = (f"{pack_id:<16} {verdict:<10} {result.ratio:6.2f} {floor:>4} {result.cls:<10} {result.role} "
+                    f"{result.foreground} on {'/'.join(result.on)} against {result.against_hex}")
+            print(line)
+            if not result.passed:
+                failing.append(line)
+    for refusal in found.refusals:
+        print(f"contrast: refused: {refusal}", file=sys.stderr)
+    if failing:
+        print(f"contrast: {len(failing)} pairs fall under their floor. Decision 0008 allows no departure: the "
+              f"owner picks a mandate from pictures (sources/mandates.json).", file=sys.stderr)
+        for line in failing:
+            print(f"contrast: {line}", file=sys.stderr)
+    if failing or found.refusals:
+        return 1
+    print(f"contrast: every asserted pair meets its floor in {len(packs)} packs")
+    return 0
+
+
+def _validate_dtcg(root: pathlib.Path, args: argparse.Namespace) -> int:
+    rows = [row for row in repo.load_json(root / "sources" / "register.json")["sources"]
+            if row["location"] == DTCG_FORMAT]
+    if len(rows) != 1 or "sha256" not in rows[0]:
+        print(f"validate-dtcg: sources/register.json must hold one row for {DTCG_FORMAT} with its sha256",
+              file=sys.stderr)
+        return 1
+    url = args.schema_url or DTCG_FORMAT
+    with urllib.request.urlopen(url, timeout=60) as response:
+        data = response.read()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != rows[0]["sha256"]:
+        print(f"validate-dtcg: {url} has SHA-256 {digest}, but sources/register.json records {rows[0]['sha256']}: "
+              f"the schema changed under its URL, so no pack is validated against it until the row is re-read",
+              file=sys.stderr)
+        return 1
+    try:
+        import jsonschema
+    except ImportError:
+        print("validate-dtcg: jsonschema is not installed; CI installs the version it pins", file=sys.stderr)
+        return 1
+    validator = jsonschema.Draft7Validator(json.loads(data))
+    packs = sorted((root / "dist" / "packs").glob("*.tokens.json"))
+    if not packs:
+        print("validate-dtcg: dist/packs/ holds no pack", file=sys.stderr)
+        return 1
+    failures = 0
+    for path in packs:
+        errors = sorted(validator.iter_errors(repo.load_json(path)), key=lambda error: list(error.path))
+        for error in errors:
+            print(f"validate-dtcg: {path.name} {'/'.join(str(part) for part in error.path)}: {error.message}",
+                  file=sys.stderr)
+        failures += bool(errors)
+    if failures:
+        return 1
+    print(f"validate-dtcg: {len(packs)} packs validate against {DTCG_FORMAT} (SHA-256 {digest[:12]})")
+    return 0
+
+
+def _scaffold(root: pathlib.Path, args: argparse.Namespace) -> int:
+    values = build.system_values(root, args.system, args.theme)
+    if args.role not in values:
+        print(f"scaffold: {args.role!r} is not a role of the contract", file=sys.stderr)
+        return 1
+    path = root / "sources" / "mandates.json"
+    data = repo.load_json(path)
+    row_id = f"{args.system}-{args.theme}-{args.role.split('.', 1)[1]}"
+    if any(row["id"] == row_id for row in data["mandates"]):
+        print(f"scaffold: sources/mandates.json already holds {row_id}", file=sys.stderr)
+        return 1
+    current = values[args.role]
+    data["mandates"].append({
+        "id": row_id, "system": args.system, "theme": args.theme, "role": args.role,
+        "replaces": current.hex, "value": build.dtcg_value(current),
+        "decision": "0000-his-decision",
+        "why": "Not decided: set value to the colour he chose, decision to his decision's id and why to his reason"})
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"scaffold: added {row_id} to sources/mandates.json, replacing {current.hex}; it stays red until filled")
     return 0
 
 
@@ -173,19 +287,37 @@ def main(argv: list[str] | None = None) -> int:
     deriving.add_argument("system")
     deriving.add_argument("--theme", help="one theme (default: every theme)")
 
+    building = commands.add_parser("build", help="write dist/ from the sources")
+    building.add_argument("--check", action="store_true", help="write nothing; fail if dist/ differs")
+
+    measuring = commands.add_parser("contrast", help="measure every pair in every pack")
+    measuring.add_argument("--pack", help="one pack (default: every pack)")
+
+    dtcg = commands.add_parser("validate-dtcg", help="validate every pack against the DTCG format schema")
+    dtcg.add_argument("--schema-url", help=argparse.SUPPRESS)
+
+    scaffold = commands.add_parser("scaffold", help="add a row that stays red until it is decided")
+    kinds = scaffold.add_subparsers(dest="what", required=True)
+    mandate = kinds.add_parser("mandate", help="a mandate row in sources/mandates.json")
+    mandate.add_argument("--system", required=True)
+    mandate.add_argument("--theme", required=True)
+    mandate.add_argument("--role", required=True, help="a role id, such as color.ring")
+
     args, rest = parser.parse_known_args(argv)
     if rest and args.command != "break-guards":
         parser.error(f"unrecognised arguments: {' '.join(rest)}")
     root = args.root.resolve()
     commands_by_name = {"intent": _intent, "release": _release, "upstream-checkout": _upstream_checkout,
-                        "read-upstream": _read_upstream, "derive": _derive}
+                        "read-upstream": _read_upstream, "derive": _derive, "build": _build,
+                        "contrast": _contrast, "validate-dtcg": _validate_dtcg, "scaffold": _scaffold}
     try:
         if args.command == "check":
             return _check(root, args.quick)
         if args.command == "break-guards":
             return subprocess.run([sys.executable, "-I", str(TOOLS / "break_guards.py"), *rest]).returncode
         return commands_by_name[args.command](root, args)
-    except (ledger.LedgerError, upstream.UpstreamError, css.CssError) as refused:
+    except (ledger.LedgerError, upstream.UpstreamError, css.CssError, build.BuildError,
+            contrast.ContrastError) as refused:
         print(f"{args.command}: {refused}", file=sys.stderr)
         return 1
 
