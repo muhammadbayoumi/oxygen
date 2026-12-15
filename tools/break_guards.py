@@ -335,6 +335,18 @@ def _csharp_argb_edited_by_hand(copy):
     _write(copy, relative, re.sub(r"(background: 0x)[0-9A-F]{8}", r"\g<1>12345678", text, count=1))
 
 
+def _notice_differs(copy):
+    relative = "dist/notices/supabase-NOTICE.txt"
+    _write(copy, relative, (copy / relative).read_text(encoding="utf-8") + "Edited by hand.\n")
+
+
+def _adapter_crossed(copy):
+    relative = "dist/csharp/OxygenTokens.WinForms.g.cs"
+    text = (copy / relative).read_text(encoding="utf-8")
+    assert text.count("(int)colors.Background)") == 1, "the adapter converts Background more or less than once"
+    _write(copy, relative, text.replace("(int)colors.Background)", "(int)colors.Foreground)"))
+
+
 def _generated_header_dropped(copy):
     _edit(copy, REGISTRY, lambda data: data.update({"$comment": "Typed by hand."}))
 
@@ -635,6 +647,10 @@ CASES = [
      "test_dist_is_what_the_build_writes"),
     ("an ARGB constant in dist/csharp edited by hand", _csharp_argb_edited_by_hand,
      "test_every_argb_constant_equals_its_pack_hex"),
+    ("a NOTICE in dist/ that differs from its system's", _notice_differs,
+     "test_every_notice_equals_its_system_s_file"),
+    ("an adapter line that converts another role", _adapter_crossed,
+     "test_the_adapter_names_each_role_once"),
     ("a file in dist/ that does not say it is generated", _generated_header_dropped,
      "test_every_generated_file_says_it_is_generated"),
     ("a pack holding a role outside the contract", _pack_with_a_role_outside_the_contract,

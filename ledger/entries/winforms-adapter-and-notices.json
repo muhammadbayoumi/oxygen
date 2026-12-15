@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "dist/csharp/OxygenTokens.WinForms.g.cs adapts each colour to System.Drawing.Color, and dist/notices/ carries each system's NOTICE byte for byte",
+  "changes": {
+    "Added": [
+      "dist/csharp/OxygenTokens.WinForms.g.cs adapts each colour to System.Drawing.Color, and dist/notices/ carries each system's NOTICE byte for byte"
+    ]
+  }
+}
