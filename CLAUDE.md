@@ -1,8 +1,9 @@
 # Rules for a session working inside Oxygen
 
 Read `README.md` and `CONTRIBUTING.md` first. The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`;
-the owner's rulings on it are `decisions/0006` to `decisions/0016`, and where a ruling and the
-blueprint disagree, the ruling wins.
+the owner's rulings on it are the `kind: ruling` files in `decisions/` from 0006 on, and where a
+ruling and the blueprint disagree, the ruling wins. A ruling's `supersedes` and `status` say what
+still holds.
 
 ## How work is done here
 
