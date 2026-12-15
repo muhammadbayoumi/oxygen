@@ -17,6 +17,7 @@ made before the first release are released as 0.1.0.
 - The mbi-window study, kept in drafts while it is under way: the mock-up the owner approved, the parts map and its builder, the Lucide 0.436.0 glyphs it draws with their licence as read, and the measuring scripts; nothing in it is the reference yet
 - The contract, the registers and Supabase's light and dark packs at WCAG 2.2 AA, with the owner's eight mandates and the contrast gate
 - Clay, a second system published as literal values, with its light and dark packs at WCAG 2.2 AA, its gap fills and the owner's two mandates; the label and the icon on the brand fill as roles of their own
+- dist/csharp/OxygenTokens.g.cs: every pack's colours as C# 7.3 data, ARGB as uint, with no System.Drawing
 - Tests of the CSS evaluator on its own: each refusal its subset promises, and the calc(), clamp() and relative oklch() it evaluates
 - Tests that pin the ledger's refusals and boundaries: a --to it does not take, 1.0.0 from 1.x, an entry naming the wrong version, a registry that already held two products, a kind equal to the computed one, the 0.0.0 exemption, and a release below an existing tag
 - Tests that pin the validator's not, its exclusiveMinimum boundary, and its refusal of a reference with siblings and of an empty anyOf

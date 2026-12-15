@@ -19,6 +19,7 @@ import concurrent.futures
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -328,6 +329,12 @@ def _api_edited_by_hand(copy):
     _edit(copy, "dist/api.json", lambda data: data["roles"].pop("color.background"))
 
 
+def _csharp_argb_edited_by_hand(copy):
+    relative = "dist/csharp/OxygenTokens.g.cs"
+    text = (copy / relative).read_text(encoding="utf-8")
+    _write(copy, relative, re.sub(r"(background: 0x)[0-9A-F]{8}", r"\g<1>12345678", text, count=1))
+
+
 def _generated_header_dropped(copy):
     _edit(copy, REGISTRY, lambda data: data.update({"$comment": "Typed by hand."}))
 
@@ -626,6 +633,8 @@ CASES = [
      "test_dist_is_what_the_build_writes"),
     ("dist/api.json edited by hand", _api_edited_by_hand,
      "test_dist_is_what_the_build_writes"),
+    ("an ARGB constant in dist/csharp edited by hand", _csharp_argb_edited_by_hand,
+     "test_every_argb_constant_equals_its_pack_hex"),
     ("a file in dist/ that does not say it is generated", _generated_header_dropped,
      "test_every_generated_file_says_it_is_generated"),
     ("a pack holding a role outside the contract", _pack_with_a_role_outside_the_contract,
