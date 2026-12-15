@@ -1,5 +1,5 @@
 {
-  "$comment": "The owner's deliberate changes to a system's values (blueprint 3.6; Decision 0008). Each row names the role, the value it replaces as the system gives it at the pin, the new value, and his decision; a row that takes another role's own value says so in `composition`. Add one with `python -I tools/oxygen.py scaffold mandate`; it stays red until he decides.",
+  "$comment": "The owner's deliberate changes (blueprint 3.6; Decision 0008). In mandates, each row changes a system's value: it names the role, the value it replaces as the system gives it at the pin, the new value, and his decision; a row that takes another role's own value says so in composition. Add one with python -I tools/oxygen.py scaffold mandate; it stays red until he decides. In rules, each row sets aside a rule rather than a value: it names the pattern it governs (scope), the rule it sets aside, the rule that holds instead, and his decision.",
   "mandates": [
     {
       "id": "supabase-light-ring",
@@ -197,6 +197,24 @@
       "decision": "0023-clay-control-edge",
       "why": "The mock-up's edge, Claude's border colour at 50 %: 3.10:1 against the canvas, where its 40 % read 2.34:1.",
       "pictures": "drafts/oxygen-v01-plan/2026-12-13-clay/index.html"
+    }
+  ],
+  "rules": [
+    {
+      "id": "app-window-draws-its-title-bar",
+      "scope": "app-window",
+      "replaces": "A window keeps the platform's own frame and title bar.",
+      "rule": "The app-window pattern draws its own title bar, and the frame joins it. Minimize, maximize or restore, and close sit at its end in the platform's own glyphs, on the desktop only. The drawn bar keeps everything the platform's title bar gives: dragging, double-click to maximize or restore, Snap layouts when the pointer rests on maximize, and the system menu (Alt+Space); because the frame is drawn too, the window keeps resizing at its edges.",
+      "decision": "0028-app-window-draws-its-title-bar",
+      "why": "The owner approved both proposals for the title bar: the window controls in the platform's own glyphs, and the frame joined to the title bar, as in Claude's window."
+    },
+    {
+      "id": "app-window-follows-claude",
+      "scope": "app-window",
+      "replaces": "No other product's interface is a source; another product's name and look govern nothing.",
+      "rule": "The app-window pattern takes its structure and behaviour from Claude's desktop window. Where Anthropic publishes nothing for a dimension or a behaviour, it is measured from Claude's app and recorded as an observation, with the app's version and the date.",
+      "decision": "0029-app-window-follows-claude",
+      "why": "The owner builds the window to resemble Claude's, so Claude's window is the best reference for it."
     }
   ]
 }

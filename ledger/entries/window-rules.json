@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Mandates on a rule: the window pattern draws its own title bar and takes Claude's window as its reference",
+  "changes": {
+    "Added": [
+      "Mandates on a rule: the window pattern draws its own title bar and takes Claude's window as its reference"
+    ]
+  }
+}
