@@ -55,6 +55,13 @@ def tokenize(text: str) -> list[tuple[str, object]]:
     return tokens
 
 
+def is_computed(text: str) -> bool:
+    """Whether a declared value is computed rather than written as a literal: it calls var() or a
+    function of NUMERIC, or it is a relative colour (`from`)."""
+    functions = "|".join(("var", *NUMERIC))
+    return re.search(rf"(?:{functions})\(|\bfrom\b", text) is not None
+
+
 def is_metadata(value: str) -> bool:
     """A bare word such as `Light`: a label the theme carries, not a value to evaluate."""
     return re.fullmatch(r"[A-Za-z][\w-]*", value.strip()) is not None and value.strip() not in CHANNELS

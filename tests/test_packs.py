@@ -12,7 +12,7 @@ import re
 
 import pytest
 
-from oxygen import build, contract, derive, repo
+from oxygen import build, contract, css, derive, repo
 
 ROOT = repo.ROOT
 CONTRACT = contract.load(ROOT)
@@ -246,3 +246,13 @@ def test_the_number_of_mandated_roles_is_on_record():
             if row["system"] == system["id"]:
                 expected.setdefault(row["theme"], []).append(row["role"])
         assert recorded == {theme: sorted(roles) for theme, roles in expected.items()}, system["id"]
+
+
+@pytest.mark.parametrize("answer", [True, False])
+def test_provenance_is_labelled_by_the_evaluator_s_rule(monkeypatch, answer):
+    monkeypatch.setattr(css, "is_computed", lambda text: answer)
+    found = build.compose(repo.ROOT)
+    expected = {"derived"} if answer else {"published"}
+    for pack_id in ("supabase.light", "supabase.dark"):
+        labels = {row["provenance"] for row in found.packs[pack_id].provenance.values()} - {"mandate", "fill"}
+        assert labels == expected, pack_id

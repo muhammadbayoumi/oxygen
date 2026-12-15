@@ -43,3 +43,19 @@ def test_a_value_error_under_a_declaration_names_it(monkeypatch):
     with pytest.raises(css.CssError) as refused:
         _get("0 50% 50%")
     assert str(refused.value) == "--x (f.css:1): a channel converted to 300, which is not a byte"
+
+
+@pytest.mark.parametrize("text", ["var(--a)", "calc(1 + 2)", "clamp(1, 2, 3)", "min(1, 2)", "max(1, 2)",
+                                  "oklch(from #ffffff l c h)"])
+def test_a_value_that_calls_a_function_of_the_subset_is_computed(text):
+    assert css.is_computed(text) is True
+
+
+@pytest.mark.parametrize("text", ["14deg 80.4% 58%", "#ffffff", "oklch(0.5 0.1 120)", "fromage"])
+def test_a_literal_is_not_computed(text):
+    assert css.is_computed(text) is False
+
+
+def test_a_function_added_to_the_subset_is_computed(monkeypatch):
+    monkeypatch.setattr(css, "NUMERIC", (*css.NUMERIC, "hypot"))
+    assert css.is_computed("hypot(3, 4)") is True
