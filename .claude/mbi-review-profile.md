@@ -21,9 +21,9 @@ what a session or a builder does, and whether a removed rule still lives where a
 
 The architecture dimension says which of these it opened:
 
-- **The owner's decisions.** Admitting a system, a mandate on a value or a rule, a contrast class or
-  floor, a re-pin: each needs a `decisions/` file quoting the owner's words as he wrote them, and a
-  change that moves one without that file is a must fix. A session never words a ruling for him.
+- **The owner's decisions.** Everything `CLAUDE.md` lists under "What only the owner decides", and
+  a mandate on a rule, needs a `decisions/` file quoting the owner's words as he wrote them; a change
+  that moves one without that file is a must fix. A session never words a ruling for him.
 - **Every value names its source** (P3): a value in `systems/`, `sources/` or a fill without a
   register row, a pinned line, or a gap row is the defect.
 - **No fallback** (P4): a role that takes another system's value, or a pack built with a role
@@ -32,20 +32,21 @@ The architecture dimension says which of these it opened:
   owner's decision.
 - **Products named only where allowed**: `consumers/registry.json`, `decisions/` and `drafts/`.
 - **The standard-library validator** (`tools/oxygen/jsonsubset.py`): a schema keyword outside its
-  subset passes silently; CI holds it equal to jsonschema.
+  subset is refused by `check_schema`, so the defect to look for is a verdict that differs from
+  jsonschema's (held by `tests/test_jsonsubset.py`), or a keyword the validator gains without a case.
 - **The ledger**: exactly one entry per pull request, written by `intent`; `CHANGELOG.md` and
   `ledger/version.json` are never edited by hand.
 - **Bytes** (P7): LF, UTF-8, no BOM, in every generated and authored file; every hash and byte
   comparison normalises CRLF first.
-- **The network** (P6): only `read-upstream`, `validate-dtcg` and the release's checks reach it;
-  a build or a guard that fetches is the defect.
+- **The network** (P6): only `read-upstream`, `validate-dtcg`, `upstream-checkout` (a design
+  study's tool) and the release's checks reach it; a build or a guard that fetches is the defect.
 - **Every guard has a break** in `tools/break_guards.py`, caught by the test written for it.
 
 ## 3. The real scale the performance dimension judges against
 
 None that matters at runtime: Oxygen runs as a command line on a developer machine and in CI.
-At 2026-12-15: 2 systems, 4 packs, about 100 contrast pairs per pack, 2 products' worth of
-declarations. Re-count with `ls dist/packs` and `python -I tools/oxygen.py contrast`. The slow path
+At 2026-12-15: 2 systems, 4 packs, 50 contrast pairs per pack, 1 product with no declaration
+yet. Re-count with `ls dist/packs` and `python -I tools/oxygen.py contrast`. The slow path
 worth judging is `tools/break_guards.py`, which copies the tree once per case; its time is in CI's log.
 
 ## 4. Proving the environment, before any fan-out
