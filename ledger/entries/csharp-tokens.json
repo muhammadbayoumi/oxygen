@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "dist/csharp/OxygenTokens.g.cs: every pack's colours as C# 7.3 data, ARGB as uint, with no System.Drawing",
+  "changes": {
+    "Added": [
+      "dist/csharp/OxygenTokens.g.cs: every pack's colours as C# 7.3 data, ARGB as uint, with no System.Drawing"
+    ]
+  }
+}
