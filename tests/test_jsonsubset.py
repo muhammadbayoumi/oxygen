@@ -58,6 +58,8 @@ def test_every_case_schema_stays_inside_the_subset(case):
     ({"type": "array", "items": [{"type": "string"}]}, "items"),
     ({"properties": {"a": {"type": "string", "contentMediaType": "x"}}}, "contentMediaType"),
     ({"$ref": "https://example.com/other.json"}, "$ref"),
+    ({"$ref": "#/definitions/a", "type": "string", "definitions": {"a": {}}}, "siblings"),
+    ({"anyOf": []}, "anyOf"),
 ])
 def test_a_keyword_the_validator_does_not_implement_is_refused(schema, keyword):
     """A keyword the validator skipped would pass every instance in silence."""

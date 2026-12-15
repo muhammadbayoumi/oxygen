@@ -1,0 +1,40 @@
+{
+  "schema": {
+    "type": "object",
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "published"
+          ]
+        },
+        {
+          "required": [
+            "published_from"
+          ]
+        }
+      ]
+    }
+  },
+  "valid": [
+    {
+      "upstream": "x"
+    },
+    {}
+  ],
+  "invalid": [
+    {
+      "instance": {
+        "published": "x"
+      },
+      "because": "names published, which the not forbids"
+    },
+    {
+      "instance": {
+        "upstream": "x",
+        "published_from": "y"
+      },
+      "because": "names published_from, which the not forbids"
+    }
+  ]
+}

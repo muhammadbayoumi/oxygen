@@ -1,0 +1,21 @@
+{
+  "schema": {
+    "type": "number",
+    "minimum": 0,
+    "exclusiveMinimum": 1
+  },
+  "valid": [
+    1.5,
+    2
+  ],
+  "invalid": [
+    {
+      "instance": 1,
+      "because": "equal to the exclusive minimum"
+    },
+    {
+      "instance": 0.5,
+      "because": "above the minimum but not above the exclusive minimum"
+    }
+  ]
+}
