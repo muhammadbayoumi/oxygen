@@ -39,7 +39,8 @@ The architecture dimension says which of these it opened:
 - **Bytes** (P7): LF, UTF-8, no BOM, in every generated and authored file; every hash and byte
   comparison normalises CRLF first.
 - **The network** (P6): only `read-upstream`, `validate-dtcg`, `upstream-checkout` (a design
-  study's tool) and the release's checks reach it; a build or a guard that fetches is the defect.
+  study's tool), the C# compile harness's package restore (CI's `csharp` job) and the release's
+  checks reach it; a build or a guard that fetches is the defect.
 - **Every guard has a break** in `tools/break_guards.py`, caught by the test written for it.
 
 ## 3. The real scale the performance dimension judges against
