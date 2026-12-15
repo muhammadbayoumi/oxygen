@@ -556,6 +556,25 @@ def _probe_fill_mapped(copy):
         {"role": "color.text", "upstream": "color.text"}))
 
 
+HARNESS_NET48 = "tests/csharp/net48/Oxygen.Net48.csproj"
+
+
+def _harness_drops_a_file(copy):
+    target = copy / HARNESS_NET48
+    lines = target.read_text(encoding="utf-8").splitlines()
+    kept = [line for line in lines if "OxygenTokens.WinForms.g.cs" not in line]
+    assert len(lines) - len(kept) == 1
+    target.write_text("\n".join(kept) + "\n", encoding="utf-8", newline="\n")
+
+
+def _harness_language_raised(copy):
+    target = copy / HARNESS_NET48
+    text = target.read_text(encoding="utf-8")
+    assert text.count("<LangVersion>7.3</LangVersion>") == 1
+    target.write_text(text.replace("<LangVersion>7.3</LangVersion>", "<LangVersion>8.0</LangVersion>"),
+                      encoding="utf-8", newline="\n")
+
+
 CASES = [
     ("a UTF-8 BOM on a decision", _bom,
      "test_no_tracked_file_starts_with_a_byte_order_mark"),
@@ -721,6 +740,10 @@ CASES = [
      "test_the_window_pattern_s_rules_are_the_owner_s_two"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
+    ("a generated C# file the harness does not compile", _harness_drops_a_file,
+     "test_every_project_compiles_every_generated_file"),
+    ("the net48 harness at a later C# version", _harness_language_raised,
+     "test_the_net48_project_compiles_at_csharp_7_3_against_the_reference_assemblies"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 

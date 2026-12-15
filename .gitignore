@@ -2,3 +2,6 @@ __pycache__/
 .pytest_cache/
 # Sessions work in worktrees under .claude/worktrees/, as in mbi-skills; one is never committed.
 .claude/worktrees/
+# The compile harness's build output (tests/csharp/).
+tests/csharp/*/bin/
+tests/csharp/*/obj/

@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "The compile harness: every file of dist/csharp/ compiles for net48 at C# 7.3 against the reference assemblies, and for net8.0",
+  "changes": {
+    "Added": [
+      "The compile harness: every file of dist/csharp/ compiles for net48 at C# 7.3 against the reference assemblies, and for net8.0"
+    ]
+  }
+}

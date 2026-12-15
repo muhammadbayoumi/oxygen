@@ -149,6 +149,33 @@
       "read_at": "line 33, Clay's block: --sel, --hover and --ink",
       "read_on": "2026-12-13",
       "governs": "systems/clay/fills.tokens.json: the four roles the theme leaves empty (gap clay-fills-from-the-mock-up)"
+    },
+    {
+      "id": "ms-netfx-reference-assemblies",
+      "location": "https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies/1.0.3",
+      "url": "https://www.nuget.org/api/v2/package/Microsoft.NETFramework.ReferenceAssemblies/1.0.3",
+      "licence": "The package's .nuspec names no licence expression or file, only <licenseUrl>https://github.com/Microsoft/dotnet/blob/master/LICENSE</licenseUrl> (line 10) and <copyright>© Microsoft Corporation. All rights reserved.</copyright> (line 14); the URL now redirects to the main branch, whose LICENSE reads \"The MIT License (MIT)\" (line 1), \"Copyright (c) 2019 Microsoft\" (line 3) (microsoft/dotnet@fb8d575772ad9a4c39b63e9f71db019e81a48564:LICENSE). Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3, the dependency it pulls for net48 (.nuspec line 53), gives the same licenseUrl and copyright in NuGet's catalog",
+      "read_at": "Microsoft.NETFramework.ReferenceAssemblies.nuspec inside the package, read as a zip, never run; the package's SHA-512 equals NuGet's packageHash; the catalog entries of both packages; LICENSE at the commit",
+      "read_on": "2026-12-16",
+      "governs": "tests/csharp/net48/Oxygen.Net48.csproj: the PackageReference at Version 1.0.3 that lets the net48 compile of the harness run on a hosted runner (blueprint 4.3; oxygen#57)"
+    },
+    {
+      "id": "ms-csharp-language-version",
+      "location": "dotnet/docs@8ca9c245ac6025d1e05213c3d79cef9708da0d61:docs/csharp/language-reference/configure-language-version.md",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the page's <LangVersion> element in the project file (lines 35-43) and its table, included from includes/langversion-table.md, line 18: \"`7.3` | The compiler accepts only syntax that is included in C# 7.3 or lower.\"; language-versioning.md's defaults, includes/default-langversion-table.md line 19: \".NET Framework | all | C# 7.3\"; the live page says the same",
+      "read_on": "2026-12-16",
+      "governs": "the compile harness's <LangVersion>7.3</LangVersion> in tests/csharp/net48/Oxygen.Net48.csproj, and net8.0 left at its default (oxygen#57)"
+    },
+    {
+      "id": "ms-color-fromargb",
+      "location": "dotnet/dotnet-api-docs@7827a5eee444cce3b7337fa4b9478e084707aee7:xml/System.Drawing/Color.xml:2108",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.drawing.color.fromargb?view=netframework-4.8",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file nor the README says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the Remarks of FromArgb(Int32) at line 2108, \"The byte-ordering of the 32-bit ARGB value is AARRGGBB\", the same on the live page, which lists netframework-4.8 and net-8.0",
+      "read_on": "2026-12-16",
+      "governs": "the byte order of the WinForms adapter in dist/csharp/OxygenTokens.WinForms.g.cs: each uint packed AARRGGBB is passed to Color.FromArgb(Int32) unchanged (oxygen#9 OPEN-3, task 4b)"
     }
   ]
 }
