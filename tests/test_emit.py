@@ -69,6 +69,13 @@ def test_the_adapter_and_the_notice_are_what_build_writes():
     assert made[NOTICE] == written[NOTICE]
 
 
+def test_emit_writes_the_bootstrap():
+    whole = json.loads((FIXTURES / "valid" / "01-the-first-release.json").read_text(encoding="utf-8"))["declaration"]
+    made = emit.outputs(whole, ROOT)
+    assert PIN in made
+    assert made[PIN] == build.outputs(ROOT)[PIN]
+
+
 def test_offering_everything_emits_dist_but_the_default():
     declaration = copy.deepcopy(BASE)
     declaration["offers"] = {system: {"themes": ["light", "dark"], "palettes": []} for system in ("supabase", "clay")}
@@ -117,9 +124,8 @@ def test_a_promise_oxygen_cannot_keep_is_refused(change, named):
 
 
 @pytest.mark.parametrize("output", [{"from": "csharp/Nothing.g.cs", "to": "x"},
-                                    {"from": "notices/clay-NOTICE.txt", "to": "x"},
-                                    {"from": PIN, "to": "tools/oxygen/oxygen_pin.py"}],
-                         ids=["unknown", "notice-not-offered", "pin-until-4e1"])
+                                    {"from": "notices/clay-NOTICE.txt", "to": "x"}],
+                         ids=["unknown", "notice-not-offered"])
 def test_an_output_it_cannot_have_is_refused(output):
     declaration = copy.deepcopy(BASE)
     declaration["outputs"].append(output)

@@ -347,6 +347,16 @@ def _adapter_crossed(copy):
     _write(copy, relative, text.replace("(int)colors.Background)", "(int)colors.Foreground)"))
 
 
+def _bootstrap_rules_edited(copy):
+    relative = "dist/tools/oxygen_pin.py"
+    lines = (copy / relative).read_text(encoding="utf-8").split("\n")
+    rules = [number for number, line in enumerate(lines) if line.startswith("RULES = json.loads(")]
+    assert len(rules) == 1, "the bootstrap holds its rules line more or less than once"
+    assert "winforms-net48" in lines[rules[0]], "the bootstrap's rules name no winforms-net48"
+    lines[rules[0]] = lines[rules[0]].replace("winforms-net48", "winforms-net47", 1)
+    _write(copy, relative, "\n".join(lines))
+
+
 def _generated_header_dropped(copy):
     _edit(copy, REGISTRY, lambda data: data.update({"$comment": "Typed by hand."}))
 
@@ -670,6 +680,8 @@ CASES = [
      "test_every_notice_equals_its_system_s_file"),
     ("an adapter line that converts another role", _adapter_crossed,
      "test_the_adapter_names_each_role_once"),
+    ("the rules in the bootstrap edited by hand", _bootstrap_rules_edited,
+     "test_the_bootstrap_embeds_the_schema_and_the_switch_classes"),
     ("a file in dist/ that does not say it is generated", _generated_header_dropped,
      "test_every_generated_file_says_it_is_generated"),
     ("a pack holding a role outside the contract", _pack_with_a_role_outside_the_contract,
