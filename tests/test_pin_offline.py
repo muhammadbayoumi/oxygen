@@ -169,14 +169,14 @@ def test_a_missing_output_fails(product):
 def test_values_without_their_notice_fail(product):
     _declare(product, _without("notices/supabase-NOTICE.txt"))
     _refused(run(product, "check", "--offline"),
-             "outputs carries C# values without notices/supabase-NOTICE.txt; "
+             "check: oxygen.json: outputs carries C# values without notices/supabase-NOTICE.txt; "
              "the NOTICE travels with the values it covers")
 
 
 def test_a_declaration_without_the_bootstrap_fails(product):
     _declare(product, _without("tools/oxygen_pin.py"))
     _refused(run(product, "check", "--offline"),
-             "outputs does not carry tools/oxygen_pin.py; every product carries the bootstrap")
+             "check: oxygen.json: outputs does not carry tools/oxygen_pin.py; every product carries the bootstrap")
 
 
 def test_the_bootstrap_edited_by_hand_fails(product):
@@ -184,6 +184,70 @@ def test_the_bootstrap_edited_by_hand_fails(product):
     _write(path, path.read_text(encoding="utf-8") + "# edited\n")
     _refused(run(product, "check", "--offline"),
              f"check: {BOOTSTRAP}: its body does not hash to its header; it was edited by hand")
+
+
+def test_problems_come_in_the_declaration_s_order(product):
+    (product / TOKENS).unlink()
+    (product / NOTICE).unlink()
+    result = run(product, "check", "--offline")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stderr == (f"check: {TOKENS}: is missing; run {BOOTSTRAP} sync\n"
+                             f"check: {NOTICE}: is missing; run {BOOTSTRAP} sync\n")
+
+
+@pytest.mark.parametrize("source", ["packs/supabase.light.tokens.json", "registry"])
+def test_an_output_oxygen_writes_no_header_for_fails(product, source):
+    _declare(product, lambda declaration: declaration["outputs"].append({"from": source, "to": "extra"}))
+    _refused(run(product, "check", "--offline"),
+             f"check: oxygen.json: outputs carries {source}, a file Oxygen writes no header for")
+
+
+def test_an_output_that_is_a_folder_fails(product):
+    def change(declaration):
+        for output in declaration["outputs"]:
+            if output["from"] == "notices/supabase-NOTICE.txt":
+                output["to"] = "src"
+    _declare(product, change)
+    assert (product / "src").is_dir()
+    _refused(run(product, "check", "--offline"), f"check: src: is not a file; run {BOOTSTRAP} sync")
+
+
+def test_a_notice_that_is_not_utf8_is_left_out_and_the_headers_report_it(product):
+    (product / NOTICE).write_bytes(b"\xff\xfe not UTF-8\n")
+    result = run(product, "check", "--offline")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stderr == (f"check: {TOKENS}: its header is not the one sync writes\n"
+                             f"check: {WINFORMS}: its header is not the one sync writes\n")
+
+
+def test_a_product_without_csharp_needs_no_notice(product):
+    _declare(product, _without("csharp/OxygenTokens.g.cs"))
+    _declare(product, _without("csharp/OxygenTokens.WinForms.g.cs"))
+    _declare(product, _without("notices/supabase-NOTICE.txt"))
+    result = run(product, "check", "--offline")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout == f"check: 1 outputs match {TAG} at {COMMIT[:12]}\n"
+
+
+def test_outputs_are_found_beside_the_declaration_not_the_working_folder(product):
+    elsewhere = product / "elsewhere"
+    elsewhere.mkdir()
+    result = subprocess.run([PYTHON, "-I", str(product / BOOTSTRAP), "--declaration", str(product / "oxygen.json"),
+                             "check", "--offline"], cwd=elsewhere, capture_output=True, text=True, encoding="utf-8")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout == f"check: 4 outputs match {TAG} at {COMMIT[:12]}\n"
+
+
+def test_a_declaration_that_is_not_json_fails(product):
+    _write(product / "oxygen.json", "{")
+    _refused(run(product, "check", "--offline"), "check: oxygen.json: cannot be read: ")
+
+
+def test_a_non_ascii_path_is_printed_intact(product):
+    """The streams are reconfigured to UTF-8: without it, a Windows console's code page mangles
+    or cannot print the path. It bites on Windows only; elsewhere the streams are UTF-8 already."""
+    _refused(run(product, "--declaration", "oxygen-\u00e9.json", "check", "--offline"),
+             "check: oxygen-\u00e9.json: cannot be read: ")
 
 
 def test_a_declaration_that_cannot_be_read_fails(product):
