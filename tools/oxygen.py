@@ -31,16 +31,31 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from oxygen import build, contract, contrast, css, derive, ledger, repo, upstream  # noqa: E402
+from oxygen import build, contract, contrast, css, derive, jsonsubset, ledger, repo, upstream  # noqa: E402
 
 DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
+SOURCES = ("contract/", "sources/", "systems/")
+
+
+def _sources(root: pathlib.Path) -> None:
+    """Refuse, before anything is composed, a source file that is not JSON or does not match the schema
+    schemas/oxygen/index.json gives it, naming the file (#19)."""
+    for rule in repo.schema_index(root):
+        if not rule["pattern"].startswith(SOURCES):
+            continue
+        schema = repo.load_json(root / "schemas" / "oxygen" / rule["schema"], root)
+        for path in sorted(root.glob(rule["pattern"])):
+            errors = jsonsubset.validate(repo.load_json(path, root), schema)
+            if errors:
+                raise repo.SourceError(f"{path.relative_to(root).as_posix()} does not match {rule['schema']}: "
+                                       f"{errors[0]}")
 
 
 def _system(root: pathlib.Path, system_id: str) -> dict:
     path = root / "systems" / system_id / "system.json"
     if not path.is_file():
         raise upstream.UpstreamError(f"no system {system_id!r}: {path.relative_to(root).as_posix()} does not exist")
-    return json.loads(repo.read_text(path))
+    return repo.load_json(path, root)
 
 
 def _theme(system: dict, theme: str) -> None:
@@ -88,13 +103,14 @@ def _read_upstream(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 
 def _derive(root: pathlib.Path, args: argparse.Namespace) -> int:
+    _sources(root)
     system = _system(root, args.system)
     if "derive" not in system:
         raise upstream.UpstreamError(f"system {system['id']!r} derives nothing: "
                                      f"systems/{system['id']}/system.json has no derive block")
     if args.theme:
         _theme(system, args.theme)
-    reading = json.loads(repo.read_text(root / "systems" / system["id"] / "upstream" / "declarations.json"))
+    reading = repo.load_json(root / "systems" / system["id"] / "upstream" / "declarations.json", root)
     themes = [args.theme] if args.theme else list(system["derive"]["themes"])
     for theme in themes:
         for name, found in sorted(derive.derive(system, reading, theme).items()):
@@ -103,6 +119,7 @@ def _derive(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 
 def _build(root: pathlib.Path, args: argparse.Namespace) -> int:
+    _sources(root)
     if args.check:
         differences = build.check(root)
         for difference in differences:
@@ -118,6 +135,7 @@ def _build(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 
 def _contrast(root: pathlib.Path, args: argparse.Namespace) -> int:
+    _sources(root)
     found = build.compose(root)
     rules = contract.load(root)
     packs = {pack_id: pack for pack_id, pack in sorted(found.packs.items()) if args.pack in (None, pack_id)}
@@ -187,6 +205,7 @@ def _validate_dtcg(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 
 def _scaffold(root: pathlib.Path, args: argparse.Namespace) -> int:
+    _sources(root)
     _theme(_system(root, args.system), args.theme)
     values = build.system_values(root, args.system, args.theme)
     if args.role not in values:
@@ -329,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
             return subprocess.run([sys.executable, "-I", str(TOOLS / "break_guards.py"), *rest]).returncode
         return commands_by_name[args.command](root, args)
     except (ledger.LedgerError, upstream.UpstreamError, css.CssError, build.BuildError,
-            contrast.ContrastError) as refused:
+            contrast.ContrastError, repo.SourceError) as refused:
         print(f"{args.command}: {refused}", file=sys.stderr)
         return 1
 

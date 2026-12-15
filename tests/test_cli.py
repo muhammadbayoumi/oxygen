@@ -211,3 +211,69 @@ def test_build_check_refuses_a_system_whose_hsl_leaves_its_range(tmp_path):
     result = run("tools/oxygen.py", "build", "--check", cwd=copy)
     _refused(result, "system supabase refused whole: --code-block-5 (")
     assert "a saturation of 150% is outside 0% to 100%, in '14deg 150% 58%'" in result.stderr, result.stderr
+
+
+def test_build_check_refuses_a_truncated_source_by_file_and_line(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "clay" / "map.json").write_text('{"rows": [', encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    _refused(result, "build: systems/clay/map.json:1:11: not JSON: Expecting value")
+
+
+def test_contrast_refuses_a_truncated_source_by_file_and_line(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "clay" / "map.json").write_text('{"rows": [', encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "contrast", cwd=copy)
+    _refused(result, "contrast: systems/clay/map.json:1:11: not JSON: Expecting value")
+
+
+def test_derive_refuses_a_system_json_that_is_not_utf8(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "supabase" / "system.json").write_bytes(b"\xff\xfe{}")
+    result = run("tools/oxygen.py", "derive", "supabase", cwd=copy)
+    _refused(result, "derive: systems/supabase/system.json is not UTF-8 text")
+
+
+def test_read_upstream_refuses_a_system_json_that_is_not_utf8(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "supabase" / "system.json").write_bytes(b"\xff\xfe{}")
+    result = run("tools/oxygen.py", "read-upstream", "supabase", "--check", cwd=copy)
+    _refused(result, "read-upstream: systems/supabase/system.json is not UTF-8 text")
+
+
+def test_build_check_refuses_a_map_row_without_upstream(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    path = copy / "systems" / "clay" / "map.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["rows"][0]["upstream"]
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    _refused(result, "build: systems/clay/map.json does not match map.schema.json: /rows/0: 'upstream' is required")
+
+
+def test_derive_refuses_a_truncated_reading(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "supabase" / "upstream" / "declarations.json").write_text(
+        '{"files"', encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "derive", "supabase", cwd=copy)
+    _refused(result, "derive: systems/supabase/upstream/declarations.json:1:9: not JSON: Expecting ':' delimiter")
+
+
+def test_scaffold_refuses_a_truncated_mandates_file_and_writes_nothing(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    mandates = copy / "sources" / "mandates.json"
+    mandates.write_text('{"mandates": [', encoding="utf-8", newline="\n")
+    before = mandates.read_bytes()
+    result = run("tools/oxygen.py", "scaffold", "mandate", "--system", "supabase", "--theme", "light",
+                 "--role", "color.border", cwd=copy)
+    _refused(result, "scaffold: sources/mandates.json:1:15: not JSON: Expecting value")
+    assert mandates.read_bytes() == before
+
+
+def test_build_rewrites_a_malformed_dist_file(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "dist" / "registry.json").write_text("{", encoding="utf-8", newline="\n")
+    written = run("tools/oxygen.py", "build", cwd=copy)
+    assert written.returncode == 0, written.stdout + written.stderr
+    again = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    assert again.returncode == 0, again.stdout + again.stderr

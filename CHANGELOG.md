@@ -26,6 +26,7 @@ made before the first release are released as 0.1.0.
 
 ### Fixed
 
+- A source file that is not JSON, not UTF-8 text, or that breaks its schema is refused by name, with its line where it is not JSON, before anything is composed, with no traceback
 - Whether a pack labels a value published or derived now follows the functions the evaluator reads, so a function added to it can never ship its values labelled published
 - A mistyped system or theme, a system that derives nothing, and an HSL value that cannot be read or leaves 0% to 100% are each refused by name, with no traceback
 - A release never skips a version: CI on main is never cancelled, a version below the current one that was never tagged is refused by name, and a manual release tags only a commit whose CI passed
