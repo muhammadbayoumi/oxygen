@@ -11,7 +11,9 @@ and with the same rules as Oxygen's own guards (`tools/oxygen/declaration.py` ca
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 
 """A subset of JSON Schema draft-07, validated with the standard library only.
 
@@ -236,7 +238,91 @@ def validate(instance, schema, root=None, pointer: str = "") -> list[str]:
         errors.append(f"{where}: matches a schema it must not match")
     return errors
 
-RULES = json.loads('{"declaration_schema":{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"description":"What a product pins, where Oxygen\'s outputs land, the looks it offers, its default, what follow follows, the families a switch may move, and whether it opts into the platform\'s contrast override (blueprint 5.1). The rules a schema cannot hold (every offered look exists, the default is offered, every switchable family has a switch class on the platform) are tools/oxygen/declaration.py\'s.","properties":{"contrast":{"enum":["platform"]},"default":{"additionalProperties":false,"properties":{"palette":{"anyOf":[{"type":"null"},{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"}]},"system":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"theme":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"}},"required":["system","theme","palette"],"type":"object"},"follow":{"enum":["office","windows","web"]},"offers":{"additionalProperties":{"additionalProperties":false,"properties":{"palettes":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"type":"array","uniqueItems":true},"themes":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["themes","palettes"],"type":"object"},"minProperties":1,"type":"object"},"outputs":{"items":{"additionalProperties":false,"properties":{"from":{"minLength":1,"type":"string"},"to":{"minLength":1,"type":"string"}},"required":["from","to"],"type":"object"},"minItems":1,"type":"array"},"oxygen":{"additionalProperties":false,"properties":{"commit":{"pattern":"^[0-9a-f]{40}$","type":"string"},"tag":{"pattern":"^v(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)$","type":"string"}},"required":["tag","commit"],"type":"object"},"platform":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"switchable":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"type":"array","uniqueItems":true}},"required":["oxygen","platform","outputs","offers","default","follow","switchable"],"title":"A product\'s declaration (oxygen.json)","type":"object"},"switch":{"color":["winforms-net48"]}}')
+RULES = json.loads('{"body_marker":"---- body ----","comment":{".cs":"//",".py":"#"},"declaration_schema":{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"description":"What a product pins, where Oxygen\'s outputs land, the looks it offers, its default, what follow follows, the families a switch may move, and whether it opts into the platform\'s contrast override (blueprint 5.1). The rules a schema cannot hold (every offered look exists, the default is offered, every switchable family has a switch class on the platform) are tools/oxygen/declaration.py\'s.","properties":{"contrast":{"enum":["platform"]},"default":{"additionalProperties":false,"properties":{"palette":{"anyOf":[{"type":"null"},{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"}]},"system":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"theme":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"}},"required":["system","theme","palette"],"type":"object"},"follow":{"enum":["office","windows","web"]},"offers":{"additionalProperties":{"additionalProperties":false,"properties":{"palettes":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"type":"array","uniqueItems":true},"themes":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"minItems":1,"type":"array","uniqueItems":true}},"required":["themes","palettes"],"type":"object"},"minProperties":1,"type":"object"},"outputs":{"items":{"additionalProperties":false,"properties":{"from":{"minLength":1,"type":"string"},"to":{"minLength":1,"type":"string"}},"required":["from","to"],"type":"object"},"minItems":1,"type":"array"},"oxygen":{"additionalProperties":false,"properties":{"commit":{"pattern":"^[0-9a-f]{40}$","type":"string"},"tag":{"pattern":"^v(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)$","type":"string"}},"required":["tag","commit"],"type":"object"},"platform":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"switchable":{"items":{"pattern":"^[a-z][a-z0-9]*(-[a-z0-9]+)*$","type":"string"},"type":"array","uniqueItems":true}},"required":["oxygen","platform","outputs","offers","default","follow","switchable"],"title":"A product\'s declaration (oxygen.json)","type":"object"},"licence_line":"Covered by the licence of the repository that holds it","switch":{"color":["winforms-net48"]}}')
+
+GENERATED = "GENERATED by Oxygen. Do not edit: run {bootstrap} sync."
+SEPARATOR = " " + chr(0xB7) + " "
+GAP = " " * 3
+BOM = b"\xef\xbb\xbf"
+
+
+def normalise(data: bytes) -> bytes:
+    """CRLF -> LF, the one normalisation of P7 (it mirrors `repo.normalise`)."""
+    return data.replace(b"\r\n", b"\n")
+
+
+def digest(text: str) -> str:
+    """The SHA-256 of the text's UTF-8 bytes, 64 lower-case hex digits (it mirrors `build.digest`)."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def render_header(suffix, bootstrap, tag, commit, output, body, notices, rules=None) -> str:
+    """The five header lines `sync` writes over a generated file in a product (blueprint 5.2):
+    the pin, the output, the body's hash and the hash of each NOTICE beside it, by system."""
+    if rules is None:
+        rules = RULES
+    prefix = rules["comment"][suffix]
+    hashes = f"body-sha256: {digest(body)}" + "".join(
+        f"{GAP}{system}-notice-sha256: {digest(notices[system])}" for system in sorted(notices))
+    lines = [
+        GENERATED.format(bootstrap=bootstrap),
+        rules["licence_line"],
+        f"oxygen: {tag}{SEPARATOR}commit {commit}{SEPARATOR}output {output}",
+        hashes,
+        rules["body_marker"],
+    ]
+    return "".join(f"{prefix} {line}\n" for line in lines)
+
+
+def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, rules=None) -> list[str]:
+    """What is wrong with one generated file of a product against the pin, the output and the
+    NOTICEs its declaration names, with no network; empty when it is as `sync` writes it."""
+    if rules is None:
+        rules = RULES
+    if data.startswith(BOM):
+        return [f"{name}: starts with a byte order mark (U+FEFF); a BOM is a hand edit"]
+    try:
+        text = normalise(data).decode("utf-8")
+    except UnicodeDecodeError:
+        return [f"{name}: is not UTF-8 text"]
+    prefix = rules["comment"][suffix]
+    marker = prefix + " " + rules["body_marker"]
+    lines = text.split("\n")
+    if marker not in lines:
+        return [f"{name}: has no Oxygen header; run {bootstrap} sync"]
+    at = lines.index(marker)
+    head, body = lines[:at], "\n".join(lines[at + 1:])
+    pinned = None
+    if len(head) == 4:
+        pinned = re.fullmatch(re.escape(prefix + " oxygen: ") + r"(\S+)" + re.escape(SEPARATOR + "commit ")
+                              + r"(\S+)" + re.escape(SEPARATOR + "output ") + r"(\S+)", head[2])
+    if pinned is None:
+        return [f"{name}: its header is not the one sync writes"]
+    found = []
+    found_tag, found_commit, found_output = pinned.groups()
+    if found_tag != tag or found_commit != commit:
+        found.append(f"{name}: its header names {found_tag} at {found_commit[:12]}, "
+                     f"but the declaration pins {tag} at {commit[:12]}")
+    if found_output != output:
+        found.append(f"{name}: its header names output {found_output}, not {output}")
+    fields = head[3].split(GAP)
+    body_hash = re.fullmatch(re.escape(prefix + " body-sha256: ") + r"([0-9a-f]{64})", fields[0])
+    if body_hash is None or body_hash.group(1) != digest(body):
+        found.append(f"{name}: its body does not hash to its header; it was edited by hand")
+    notice_hashes = {}
+    for field in fields[1:]:
+        notice = re.fullmatch(r"(\S+)-notice-sha256: ([0-9a-f]{64})", field)
+        if notice is not None:
+            notice_hashes[notice.group(1)] = notice.group(2)
+    for system in sorted(notices):
+        if notice_hashes.get(system) != digest(notices[system]):
+            found.append(f"{name}: the {system} NOTICE does not hash to its header")
+    if found:
+        return found
+    if "".join(line + "\n" for line in head + [marker]) != render_header(
+            suffix, bootstrap, tag, commit, output, body, notices, rules):
+        return [f"{name}: its header is not the one sync writes"]
+    return []
 
 
 def switch_problems(declaration: dict, switch: dict) -> list[str]:
