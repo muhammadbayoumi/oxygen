@@ -211,7 +211,17 @@ def literal(value: str) -> color.Color | None:
     """A whole value that is a colour literal: an HSL triple or a hex colour."""
     triple = HSL_TRIPLE.fullmatch(value)
     if triple:
-        return color.hsl(*(float(part) for part in triple.groups()))
+        numbers = []
+        for part in triple.groups():
+            try:
+                numbers.append(float(part))
+            except ValueError:
+                raise CssError(f"cannot read {part!r} as a number in {value!r}") from None
+        for name, part, number in (("saturation", triple.group(2), numbers[1]),
+                                   ("lightness", triple.group(3), numbers[2])):
+            if number < 0 or number > 100:
+                raise CssError(f"a {name} of {part}% is outside 0% to 100%, in {value!r}")
+        return color.hsl(*numbers)
     solid = HEX.fullmatch(value)
     if solid:
         digits = solid.group(1)
@@ -242,7 +252,7 @@ class Environment:
             value, source = self.declarations[name]
             text = " ".join(value.split())
             found = literal(text) or _Parser(text, self).value()
-        except CssError as failed:
+        except (CssError, ValueError) as failed:
             raise CssError(f"{name} ({self.declarations[name][1]}): {failed}") from None
         finally:
             self._resolving.pop()

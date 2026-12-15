@@ -39,8 +39,14 @@ DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 def _system(root: pathlib.Path, system_id: str) -> dict:
     path = root / "systems" / system_id / "system.json"
     if not path.is_file():
-        raise upstream.UpstreamError(f"no system {system_id!r}: {path.relative_to(root)} does not exist")
+        raise upstream.UpstreamError(f"no system {system_id!r}: {path.relative_to(root).as_posix()} does not exist")
     return json.loads(repo.read_text(path))
+
+
+def _theme(system: dict, theme: str) -> None:
+    if theme not in system["themes"]:
+        raise upstream.UpstreamError(f"system {system['id']!r} has no theme {theme!r}; its themes are "
+                                     f"{sorted(system['themes'])}")
 
 
 def _upstream_checkout(root: pathlib.Path, args: argparse.Namespace) -> int:
@@ -83,6 +89,11 @@ def _read_upstream(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 def _derive(root: pathlib.Path, args: argparse.Namespace) -> int:
     system = _system(root, args.system)
+    if "derive" not in system:
+        raise upstream.UpstreamError(f"system {system['id']!r} derives nothing: "
+                                     f"systems/{system['id']}/system.json has no derive block")
+    if args.theme:
+        _theme(system, args.theme)
     reading = json.loads(repo.read_text(root / "systems" / system["id"] / "upstream" / "declarations.json"))
     themes = [args.theme] if args.theme else list(system["derive"]["themes"])
     for theme in themes:
@@ -176,6 +187,7 @@ def _validate_dtcg(root: pathlib.Path, args: argparse.Namespace) -> int:
 
 
 def _scaffold(root: pathlib.Path, args: argparse.Namespace) -> int:
+    _theme(_system(root, args.system), args.theme)
     values = build.system_values(root, args.system, args.theme)
     if args.role not in values:
         print(f"scaffold: {args.role!r} is not a role of the contract", file=sys.stderr)
