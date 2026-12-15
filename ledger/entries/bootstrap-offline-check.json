@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "The bootstrap's check --offline: every output a product's declaration lists is present, names the pin, hashes to its header and carries its NOTICEs, with no network",
+  "changes": {
+    "Added": [
+      "The bootstrap's check --offline: every output a product's declaration lists is present, names the pin, hashes to its header and carries its NOTICEs, with no network"
+    ]
+  }
+}
