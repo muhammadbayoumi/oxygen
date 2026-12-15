@@ -228,6 +228,11 @@ def _dump(data) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+def kind_too_low(base: str, kind: str, computed: str | None) -> bool:
+    """Whether a declared kind is lower than the kind the public API's diff computes; from 0.0.0 no kind is."""
+    return bool(computed) and base != "0.0.0" and KINDS.index(kind) < KINDS.index(computed)
+
+
 def intent(root, kind: str, summary: str, section: str = "Changed", base_ref: str = "origin/main",
            slug: str | None = None, to: str | None = None, today: str | None = None) -> dict:
     """Record this pull request's entry, set the version it makes, and re-render the changelog."""
@@ -238,7 +243,7 @@ def intent(root, kind: str, summary: str, section: str = "Changed", base_ref: st
         raise LedgerError("the summary is empty; say what changed in one line")
     base = version_at(root, base_ref)
     computed = computed_kind(root, base_ref)
-    if computed and base != "0.0.0" and KINDS.index(kind) < KINDS.index(computed):
+    if kind_too_low(base, kind, computed):
         raise LedgerError(f"this change is a {computed} by the public API's diff; {kind} is lower")
     version = next_version(base, kind, to=to, adds_second_product=adds_second_product(root, base_ref))
     slug = slug or _branch_slug(root)
@@ -286,7 +291,7 @@ def verify_intent(root, base_ref: str) -> list[str]:
         errors.append(f"ledger/version.json says {current}, but this pull request makes {expected}: "
                       f"the bump was lost (a rebase drops one silently); run intent again on top of main")
     computed = computed_kind(root, base_ref)
-    if computed and base != "0.0.0" and KINDS.index(made["kind"]) < KINDS.index(computed):
+    if kind_too_low(base, made["kind"], computed):
         errors.append(f"{added[0]} declares a {made['kind']} change, but the public API's diff against "
                       f"{base_ref} makes it {computed} (dist/api.json)")
     return errors

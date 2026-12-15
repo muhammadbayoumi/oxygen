@@ -214,7 +214,7 @@ def _system_layer(root: pathlib.Path, system: dict, theme: str, contract) -> tup
             if found is None:
                 raise BuildError(f"{system['id']}.{theme}: {row['upstream']} does not resolve for {row['role']}")
             text = declared[row["upstream"]][0]
-            literal = not re.search(r"var\(|calc\(|\bfrom\b|clamp\(|min\(|max\(", text)
+            literal = not css.is_computed(text)
             values[row["role"]] = found
             provenance[row["role"]] = {"provenance": "published" if literal else "derived",
                                        "formula": _cite(system, found.source)}

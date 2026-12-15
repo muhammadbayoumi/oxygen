@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Whether a pack labels a value published or derived now follows the functions the evaluator reads, so a function added to it can never ship its values labelled published",
+  "changes": {
+    "Fixed": [
+      "Whether a pack labels a value published or derived now follows the functions the evaluator reads, so a function added to it can never ship its values labelled published"
+    ]
+  }
+}

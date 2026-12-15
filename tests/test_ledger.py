@@ -315,3 +315,15 @@ def test_verify_refuses_a_kind_lower_than_the_api_demands(history):
                          "ledger/entries/drop.json": entry("minor", "0.1.1", "Drop the ring")})
     errors = ledger.verify_intent(h.path, "main")
     assert errors and any("major" in error for error in errors), errors
+
+
+@pytest.mark.parametrize("base, kind, computed, expected", [
+    ("0.1.0", "minor", "major", True),
+    ("0.1.0", "patch", "minor", True),
+    ("0.1.0", "minor", "minor", False),
+    ("0.1.0", "major", "minor", False),
+    ("0.1.0", "patch", None, False),
+    ("0.0.0", "patch", "major", False),
+])
+def test_a_kind_is_too_low_only_under_the_computed_one_and_never_from_0_0_0(base, kind, computed, expected):
+    assert ledger.kind_too_low(base, kind, computed) is expected
