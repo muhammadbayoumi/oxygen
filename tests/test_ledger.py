@@ -327,3 +327,86 @@ def test_verify_refuses_a_kind_lower_than_the_api_demands(history):
 ])
 def test_a_kind_is_too_low_only_under_the_computed_one_and_never_from_0_0_0(base, kind, computed, expected):
     assert ledger.kind_too_low(base, kind, computed) is expected
+
+
+# oxygen#31: the refusals and the entry's own version check, each pinned by its message.
+def test_1_0_0_is_refused_once_main_has_left_0_y_z():
+    with pytest.raises(ledger.LedgerError, match="already at 1.2.3"):
+        ledger.next_version("1.2.3", "major", to="1.0.0", adds_second_product=True)
+
+
+def test_a_to_that_is_not_a_milestone_is_refused():
+    with pytest.raises(ledger.LedgerError) as refused:
+        ledger.next_version("0.1.0", "minor", to="0.2.0")
+    assert str(refused.value) == "--to takes 0.1.0 or 1.0.0, not '0.2.0'"
+
+
+def test_verify_refuses_an_entry_that_names_the_wrong_version(history):
+    h = history
+    _base_at(h, "0.1.0")
+    h.commit("feature", {"ledger/version.json": {"version": "0.1.1"},
+                         "ledger/entries/role.json": entry("minor", "0.1.2", "A role")})
+    assert ledger.verify_intent(h.path, "main") == [
+        "ledger/entries/role.json says 0.1.2, but a minor change from main's 0.1.0 makes 0.1.1"]
+
+
+def test_a_registry_that_already_held_two_products_adds_no_second_one(history):
+    h = history
+    h.commit("main", {"ledger/version.json": {"version": "0.4.0"},
+                      "ledger/entries/base.json": entry("minor", "0.4.0", "Base"),
+                      "consumers/registry.json": {"products": [
+                          {"id": "first", "names": ["First"], "repository": "owner/first",
+                           "declaration": "oxygen.json"},
+                          {"id": "second", "names": ["Second"], "repository": "owner/second",
+                           "declaration": "oxygen.json"}]}})
+    h.git("checkout", "-q", "-b", "feature")
+    assert ledger.adds_second_product(h.path, "main") is False
+
+
+# oxygen#32: the computed kind's boundary, the 0.0.0 exemption, and a release below a tag.
+def _feature_with_api_at_0_0_0(h, base_api, head_api) -> None:
+    h.commit("main", {"ledger/version.json": {"version": "0.0.0"},
+                      "ledger/entries/base.json": entry("minor", "0.0.0", "Base"),
+                      "dist/api.json": base_api})
+    h.git("checkout", "-q", "-b", "feature")
+    h.write({"dist/api.json": head_api})
+
+
+def test_intent_accepts_a_kind_equal_to_the_one_the_api_demands(history):
+    _feature_with_api(history, API, _api(roles={**API["roles"], "color.info": "color"}))
+    made = ledger.intent(history.path, kind="minor", summary="Add info", base_ref="main",
+                         slug="add-info", today="2026-12-10")
+    assert made["version"] == "0.1.1"
+
+
+def test_verify_accepts_a_kind_equal_to_the_one_the_api_demands(history):
+    h = history
+    _feature_with_api(h, API, _api(roles={**API["roles"], "color.info": "color"}))
+    h.commit("feature", {"ledger/version.json": {"version": "0.1.1"},
+                         "ledger/entries/info.json": entry("minor", "0.1.1", "Add info")})
+    assert ledger.verify_intent(h.path, "main") == []
+
+
+def test_intent_at_0_0_0_accepts_a_kind_lower_than_the_api_demands(history):
+    _feature_with_api_at_0_0_0(history, API, _api(roles={"color.background": "color"}))
+    assert ledger.computed_kind(history.path, "main") == "major"
+    made = ledger.intent(history.path, kind="patch", summary="Drop the ring", base_ref="main",
+                         slug="drop-the-ring", today="2026-12-10")
+    assert made["version"] == "0.0.0"
+
+
+def test_verify_at_0_0_0_accepts_a_kind_lower_than_the_api_demands(history):
+    h = history
+    _feature_with_api_at_0_0_0(h, API, _api(roles={"color.background": "color"}))
+    h.commit("feature", {"ledger/entries/drop.json": entry("patch", "0.0.0", "Drop the ring")})
+    assert ledger.verify_intent(h.path, "main") == []
+
+
+def test_a_release_below_an_existing_tag_is_refused(history):
+    h = history
+    h.commit("first release", {"ledger/version.json": {"version": "0.1.0"},
+                               "ledger/entries/packs.json": entry("minor", "0.1.0", "Packs", to="0.1.0")})
+    h.tag("v0.2.0")
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "refuse"
+    assert plan["message"] == "refusing to release: the version 0.1.0 is below v0.2.0, which exists"

@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Tests that pin the ledger's refusals and boundaries: a --to it does not take, 1.0.0 from 1.x, an entry naming the wrong version, a registry that already held two products, a kind equal to the computed one, the 0.0.0 exemption, and a release below an existing tag",
+  "changes": {
+    "Added": [
+      "Tests that pin the ledger's refusals and boundaries: a --to it does not take, 1.0.0 from 1.x, an entry naming the wrong version, a registry that already held two products, a kind equal to the computed one, the 0.0.0 exemption, and a release below an existing tag"
+    ]
+  }
+}
