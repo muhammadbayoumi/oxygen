@@ -37,6 +37,12 @@ def test_emit_writes_what_the_declaration_lists():
     assert set(emit.outputs(copy.deepcopy(BASE), ROOT)) == {CSHARP, ADAPTER, NOTICE}
 
 
+def test_emit_writes_only_what_the_declaration_lists():
+    declaration = copy.deepcopy(BASE)
+    declaration["outputs"] = [entry for entry in declaration["outputs"] if entry["from"] == CSHARP]
+    assert set(emit.outputs(declaration, ROOT)) == {CSHARP}
+
+
 def test_emit_holds_only_the_offered_packs():
     text = emit.outputs(copy.deepcopy(BASE), ROOT)[CSHARP]
     assert '"supabase.dark"' in text and '"supabase.light"' in text
@@ -95,8 +101,12 @@ def _theme(declaration):
     declaration["offers"]["supabase"]["themes"] = ["sepia"]
 
 
-@pytest.mark.parametrize("change, named", [(_switchable, "type-family"), (_platform, "toaster-os"),
-                                           (_theme, "sepia")], ids=["switchable", "platform", "theme"])
+@pytest.mark.parametrize("change, named", [
+    (_switchable, "type-family"),
+    (_platform, "toaster-os"),
+    (_platform, "switchable family color has no switch class on toaster-os"),
+    (_theme, "sepia"),
+], ids=["switchable", "platform", "switch-class", "theme"])
 def test_a_promise_oxygen_cannot_keep_is_refused(change, named):
     declaration = copy.deepcopy(BASE)
     change(declaration)
