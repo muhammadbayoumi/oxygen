@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Tests of the CSS evaluator on its own: each refusal its subset promises, and the calc(), clamp() and relative oklch() it evaluates",
+  "changes": {
+    "Added": [
+      "Tests of the CSS evaluator on its own: each refusal its subset promises, and the calc(), clamp() and relative oklch() it evaluates"
+    ]
+  }
+}
