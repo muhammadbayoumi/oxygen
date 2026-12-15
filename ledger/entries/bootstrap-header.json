@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "The bootstrap writes the header of every generated file in a product and checks one file against it: its pin, its output, its body's hash and the hashes of the NOTICEs beside it",
+  "changes": {
+    "Added": [
+      "The bootstrap writes the header of every generated file in a product and checks one file against it: its pin, its output, its body's hash and the hashes of the NOTICEs beside it"
+    ]
+  }
+}
