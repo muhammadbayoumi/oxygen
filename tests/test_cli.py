@@ -251,6 +251,15 @@ def test_build_check_refuses_a_map_row_without_upstream(tmp_path):
     _refused(result, "build: systems/clay/map.json does not match map.schema.json: /rows/0: 'upstream' is required")
 
 
+def test_derive_refuses_a_system_json_that_breaks_its_schema(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    path = copy / "systems" / "supabase" / "system.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["derive"]["themes"]
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "derive", "supabase", cwd=copy)
+    _refused(result, "derive: systems/supabase/system.json does not match system.schema.json: /derive: 'themes' is required")
+
 def test_derive_refuses_a_truncated_reading(tmp_path):
     copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
     (copy / "systems" / "supabase" / "upstream" / "declarations.json").write_text(
