@@ -98,5 +98,6 @@ the `decisions/` file that quotes him.
 
 `.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then `break_guards.py`, then
 `release --dry-run`, and on a pull request `intent --verify` against main. It installs pytest 9.1.1
-and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. A separate job,
-the only one that needs the network, runs `read-upstream supabase --check` and `validate-dtcg`.
+and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Two separate
+jobs need the network: `upstream` runs `read-upstream supabase --check` and `validate-dtcg`, and
+`csharp`, on Windows, restores packages to compile `dist/csharp/` for net48 at C# 7.3 and for net8.0.
