@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Tests that pin the validator's not, its exclusiveMinimum boundary, and its refusal of a reference with siblings and of an empty anyOf",
+  "changes": {
+    "Added": [
+      "Tests that pin the validator's not, its exclusiveMinimum boundary, and its refusal of a reference with siblings and of an empty anyOf"
+    ]
+  }
+}
