@@ -80,3 +80,23 @@ jobs:
         run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
       - name: Every pack is DTCG 2025.10, by the schema at its recorded hash
         run: python -I tools/oxygen.py validate-dtcg
+
+  csharp:
+    # dist/csharp/ compiled as products compile it: net48 at C# 7.3 against the reference
+    # assemblies, and net8.0 (blueprint 4.6 "Compiled where the add-in compiles"; oxygen#57).
+    # It reaches the network for the package restore, like the upstream job.
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: net48 at C# 7.3
+        run: dotnet build tests/csharp/net48/Oxygen.Net48.csproj -c Release
+      - name: net8.0
+        run: dotnet build tests/csharp/net8/Oxygen.Net8.csproj -c Release
