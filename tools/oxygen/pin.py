@@ -146,17 +146,24 @@ def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | 
     outputs = declaration["outputs"]
     bootstrap = next((output["to"] for output in outputs if output["from"] == BOOTSTRAP), None)
     if bootstrap is None:
-        return [f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap"], declaration
+        found.append(f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap")
     by_from = {output["from"]: output["to"] for output in outputs}
     if any(output["from"].startswith("csharp/") for output in outputs):
-        found = [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
-                 f"the NOTICE travels with the values it covers"
-                 for system in sorted(declaration["offers"]) if f"notices/{system}-NOTICE.txt" not in by_from]
-        if found:
-            return found, declaration
+        found += [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
+                  f"the NOTICE travels with the values it covers"
+                  for system in sorted(declaration["offers"]) if f"notices/{system}-NOTICE.txt" not in by_from]
+    found += [f"{name}: outputs carries {output['from']}, a file Oxygen writes no header for"
+              for output in outputs if not output["from"].startswith("notices/")
+              and pathlib.PurePosixPath(output["from"]).suffix not in RULES["comment"]]
+    if found:
+        return found, declaration
     root = declaration_path.parent
-    found = [f"{output['to']}: is missing; run {bootstrap} sync"
-             for output in outputs if not (root / output["to"]).exists()]
+    for output in outputs:
+        path = root / output["to"]
+        if not path.exists():
+            found.append(f"{output['to']}: is missing; run {bootstrap} sync")
+        elif not path.is_file():
+            found.append(f"{output['to']}: is not a file; run {bootstrap} sync")
     if found:
         return found, declaration
     notices = {}
