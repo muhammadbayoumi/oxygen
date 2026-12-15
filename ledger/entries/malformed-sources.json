@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "A source file that is not JSON, not UTF-8 text, or that breaks its schema is refused by name, with its line where it is not JSON, before anything is composed, with no traceback",
+  "changes": {
+    "Fixed": [
+      "A source file that is not JSON, not UTF-8 text, or that breaks its schema is refused by name, with its line where it is not JSON, before anything is composed, with no traceback"
+    ]
+  }
+}

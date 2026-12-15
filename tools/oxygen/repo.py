@@ -57,11 +57,22 @@ def path_matches(path: str, pattern: str) -> bool:
         fnmatch.fnmatchcase(part, glob) for part, glob in zip(parts, patterns))
 
 
-def load_json(path: pathlib.Path):
+class SourceError(ValueError):
+    """A JSON file that is not UTF-8 text, or not JSON, named by its path."""
+
+
+def load_json(path: pathlib.Path, root: pathlib.Path | None = None):
+    """The file's data. Refuses a file that is not UTF-8 text or not JSON, naming it relative to
+    `root` in POSIX form when `root` is given, else as `path` reads in POSIX form."""
+    path = pathlib.Path(path)
+    name = (path.relative_to(root) if root is not None else path).as_posix()
     text = read_text(path)
     if text is None:
-        raise ValueError(f"{path} is not UTF-8 text")
-    return json.loads(text)
+        raise SourceError(f"{name} is not UTF-8 text")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as failed:
+        raise SourceError(f"{name}:{failed.lineno}:{failed.colno}: not JSON: {failed.msg}") from None
 
 
 def schema_index(root: pathlib.Path = ROOT) -> list[dict]:
