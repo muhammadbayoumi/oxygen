@@ -13,6 +13,7 @@ prove it.
     read-upstream SYSTEM         read the pinned files again (--check: fail if the stored reading differs)
     derive SYSTEM [--theme T]    print every colour the system derives, with the line it rests on
     build [--check]              write dist/ from the sources (--check: fail if dist/ differs)
+    emit --declaration F --out D  write exactly what one declaration offers
     contrast [--pack ID]         measure every pair in every pack; fail on a pair under its floor
     validate-dtcg                fetch the DTCG format schema, check its SHA-256, validate every pack
     scaffold mandate ...         add a mandate row that stays red until the owner decides it
@@ -31,7 +32,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from oxygen import build, contract, contrast, css, derive, jsonsubset, ledger, repo, upstream  # noqa: E402
+from oxygen import build, contract, contrast, css, derive, emit, jsonsubset, ledger, repo, upstream  # noqa: E402
 
 DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 SOURCES = ("contract/", "sources/", "systems/")
@@ -131,6 +132,21 @@ def _build(root: pathlib.Path, args: argparse.Namespace) -> int:
         return 0
     written = build.write(root)
     print(f"build: wrote {len(written)} files under dist/")
+    return 0
+
+
+def _emit(root: pathlib.Path, args: argparse.Namespace) -> int:
+    try:
+        declaration = repo.load_json(args.declaration)
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as error:
+        print(f"emit: {args.declaration.as_posix()} cannot be read: {error}", file=sys.stderr)
+        return 1
+    made = emit.outputs(declaration, root)
+    for name, text in made.items():
+        target = args.out.joinpath(*name.split("/"))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8", newline="\n")
+    print(f"emit: wrote {len(made)} files under {args.out.as_posix()}")
     return 0
 
 
@@ -321,6 +337,10 @@ def main(argv: list[str] | None = None) -> int:
     building = commands.add_parser("build", help="write dist/ from the sources")
     building.add_argument("--check", action="store_true", help="write nothing; fail if dist/ differs")
 
+    emitting = commands.add_parser("emit", help="write exactly what one declaration offers")
+    emitting.add_argument("--declaration", required=True, type=pathlib.Path)
+    emitting.add_argument("--out", required=True, type=pathlib.Path)
+
     measuring = commands.add_parser("contrast", help="measure every pair in every pack")
     measuring.add_argument("--pack", help="one pack (default: every pack)")
 
@@ -340,7 +360,7 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     commands_by_name = {"intent": _intent, "release": _release, "upstream-checkout": _upstream_checkout,
                         "read-upstream": _read_upstream, "derive": _derive, "build": _build,
-                        "contrast": _contrast, "validate-dtcg": _validate_dtcg, "scaffold": _scaffold}
+                        "emit": _emit, "contrast": _contrast, "validate-dtcg": _validate_dtcg, "scaffold": _scaffold}
     try:
         if args.command == "check":
             return _check(root, args.quick)
@@ -348,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             return subprocess.run([sys.executable, "-I", str(TOOLS / "break_guards.py"), *rest]).returncode
         return commands_by_name[args.command](root, args)
     except (ledger.LedgerError, upstream.UpstreamError, css.CssError, build.BuildError,
-            contrast.ContrastError, repo.SourceError) as refused:
+            contrast.ContrastError, repo.SourceError, emit.EmitError) as refused:
         print(f"{args.command}: {refused}", file=sys.stderr)
         return 1
 
