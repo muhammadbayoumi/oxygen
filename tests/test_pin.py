@@ -86,12 +86,16 @@ def _platform(decl):
     decl["platform"] = "toaster-os"
 
 
-@pytest.mark.parametrize("change", [_switchable, _platform], ids=["switchable", "platform"])
-def test_the_bootstrap_refuses_an_impossible_switch_class(change):
+@pytest.mark.parametrize("change, expected", [
+    (_switchable, ["switchable family type-family is not in the contract"]),
+    (_platform, ["platform toaster-os: no family has a switch class there (contract/families.json)",
+                 "switchable family color has no switch class on toaster-os"]),
+], ids=["switchable", "platform"])
+def test_the_bootstrap_refuses_an_impossible_switch_class(change, expected):
     decl = _declaration(FIXTURES / "valid" / "01-the-first-release.json")
     change(decl)
     found = _bootstrap().declaration_problems(decl)
-    assert found
+    assert found == expected  # rule 2's messages, word for word
     assert found == pin.switch_problems(decl, contract.switch_platforms(CONTRACT))
     kept = declaration.problems(decl, REGISTRY, CONTRACT)
     for line in found:
@@ -110,13 +114,14 @@ def test_the_build_refuses_to_embed_a_schema_outside_the_subset(tmp_path):
         "schemas/oxygen/declaration.schema.json cannot be embedded in the bootstrap: ")
 
 
-@pytest.mark.parametrize("line, message", [
-    (build.VALIDATOR_LINE, "tools/oxygen/pin.py must hold the line the validator replaces exactly once"),
-    (build.RULES_LINE, "tools/oxygen/pin.py must hold the line the rules replace exactly once"),
-], ids=["validator", "rules"])
-def test_the_build_refuses_a_source_without_its_marked_lines(tmp_path, line, message):
+@pytest.mark.parametrize("name, line, message", [
+    ("pin.py", build.VALIDATOR_LINE, "tools/oxygen/pin.py must hold the line the validator replaces exactly once"),
+    ("pin.py", build.RULES_LINE, "tools/oxygen/pin.py must hold the line the rules replace exactly once"),
+    ("jsonsubset.py", build.FUTURE_LINE, "tools/oxygen/jsonsubset.py must hold its __future__ import exactly once"),
+], ids=["validator", "rules", "future"])
+def test_the_build_refuses_a_source_without_its_marked_lines(tmp_path, name, line, message):
     copy = scratch.copy_tracked(repo.ROOT, tmp_path / "copy")
-    target = copy / "tools" / "oxygen" / "pin.py"
+    target = copy / "tools" / "oxygen" / name
     source = repo.read_text(target)
     assert source.count(line) == 1
     target.write_text(source.replace(line, ""), encoding="utf-8", newline="\n")
