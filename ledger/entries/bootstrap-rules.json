@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "dist/tools/oxygen_pin.py: the bootstrap every product carries, standard library only, with the declaration schema, the switch classes and the validator embedded by the build",
+  "changes": {
+    "Added": [
+      "dist/tools/oxygen_pin.py: the bootstrap every product carries, standard library only, with the declaration schema, the switch classes and the validator embedded by the build"
+    ]
+  }
+}
