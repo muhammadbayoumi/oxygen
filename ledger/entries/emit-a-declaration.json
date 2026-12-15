@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "emit --declaration --out writes exactly what one declaration offers, and refuses a declaration that fails its schema or promises an impossible switch class",
+  "changes": {
+    "Added": [
+      "emit --declaration --out writes exactly what one declaration offers, and refuses a declaration that fails its schema or promises an impossible switch class"
+    ]
+  }
+}

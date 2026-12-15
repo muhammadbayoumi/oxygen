@@ -13,7 +13,7 @@ import sys
 import pytest
 
 from conftest import entry
-from oxygen import repo, scratch
+from oxygen import emit, repo, scratch
 
 pytestmark = pytest.mark.process
 
@@ -286,3 +286,86 @@ def test_build_rewrites_a_malformed_dist_file(tmp_path):
     assert written.returncode == 0, written.stdout + written.stderr
     again = run("tools/oxygen.py", "build", "--check", cwd=copy)
     assert again.returncode == 0, again.stdout + again.stderr
+
+
+EMIT_FIXTURES = ROOT / "tests" / "fixtures" / "declarations"
+EMIT_OUTPUTS = ("csharp/OxygenTokens.g.cs", "csharp/OxygenTokens.WinForms.g.cs", "notices/supabase-NOTICE.txt")
+
+
+def _emit_base() -> dict:
+    case = json.loads((EMIT_FIXTURES / "valid" / "01-the-first-release.json").read_text(encoding="utf-8"))
+    declaration = case["declaration"]
+    declaration["outputs"] = [entry for entry in declaration["outputs"] if entry["from"] != "tools/oxygen_pin.py"]
+    return declaration
+
+
+def _write_declaration(tmp_path, declaration: dict):
+    path = tmp_path / "oxygen.json"
+    path.write_text(json.dumps(declaration, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return path
+
+
+def test_emit_writes_each_output_under_out(tmp_path):
+    path = _write_declaration(tmp_path, _emit_base())
+    out = tmp_path / "out"
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(out))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "emit: wrote 3 files under" in result.stdout, result.stdout
+    expected = emit.outputs(_emit_base(), ROOT)
+    for name in EMIT_OUTPUTS:
+        target = out.joinpath(*name.split("/"))
+        assert target.is_file(), name
+        assert b"\r" not in target.read_bytes(), name
+        assert target.read_bytes() == expected[name].encode("utf-8"), name
+
+
+def test_emit_writes_only_the_outputs_listed(tmp_path):
+    declaration = _emit_base()
+    declaration["outputs"] = [entry for entry in declaration["outputs"] if entry["from"] == EMIT_OUTPUTS[0]]
+    path = _write_declaration(tmp_path, declaration)
+    out = tmp_path / "out"
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(out))
+    assert result.returncode == 0, result.stdout + result.stderr
+    written = sorted(item.relative_to(out).as_posix() for item in out.rglob("*") if item.is_file())
+    assert written == [EMIT_OUTPUTS[0]]
+
+
+def test_emit_exits_non_zero_on_an_invalid_declaration(tmp_path):
+    case = json.loads((EMIT_FIXTURES / "invalid" / "short-commit.json").read_text(encoding="utf-8"))
+    path = _write_declaration(tmp_path, case["declaration"])
+    out = tmp_path / "out"
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(out))
+    _refused(result, "emit: the declaration fails its schema: ")
+    assert not out.exists()
+
+
+def test_emit_exits_non_zero_on_an_impossible_switch_class(tmp_path):
+    declaration = _emit_base()
+    declaration["switchable"] = ["color", "type-family"]
+    path = _write_declaration(tmp_path, declaration)
+    out = tmp_path / "out"
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(out))
+    _refused(result, "emit: the declaration promises what Oxygen cannot do: ")
+    assert "type-family" in result.stderr, result.stderr
+    assert not out.exists()
+
+
+def test_emit_exits_non_zero_on_a_platform_with_no_switch_class(tmp_path):
+    declaration = _emit_base()
+    declaration["platform"] = "toaster-os"
+    path = _write_declaration(tmp_path, declaration)
+    out = tmp_path / "out"
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(out))
+    _refused(result, "emit: the declaration promises what Oxygen cannot do: ")
+    assert "switchable family color has no switch class on toaster-os" in result.stderr, result.stderr
+    assert not out.exists()
+
+
+def test_emit_exits_non_zero_on_a_file_that_is_not_json(tmp_path):
+    path = tmp_path / "oxygen.json"
+    path.write_text("{", encoding="utf-8")
+    result = run(CLI, "emit", "--declaration", str(path), "--out", str(tmp_path / "out"))
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stderr.startswith("emit: "), result.stderr
+    assert "cannot be read" in result.stderr, result.stderr
+    assert "Traceback" not in result.stderr, result.stderr
