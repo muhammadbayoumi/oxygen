@@ -327,8 +327,8 @@ def release_plan(root) -> dict:
         return {"action": "refuse", "version": version,
                 "message": (f"refusing to release: the versions {skipped} are below {version} and "
                             f"were never tagged, so their entries would reach no release's notes "
-                            f"(oxygen#16). Tag each on the commit that set it, oldest first, then "
-                            f"run the release again.")}
+                            f"(oxygen#16). Re-run CI's push run on the commit that set each one, "
+                            f"oldest first: each green run releases its version.")}
     tag = "v" + version
     if tag in tags:
         return {"action": "nothing", "version": version, "tag": tag,

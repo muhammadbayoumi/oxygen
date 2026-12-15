@@ -140,6 +140,7 @@ def test_a_release_refuses_a_version_below_it_that_was_never_tagged(history):
     plan = ledger.release_plan(h.path)
     assert plan["action"] == "refuse"
     assert "['0.1.1']" in plan["message"] and "never tagged" in plan["message"]
+    assert "Re-run CI" in plan["message"]
 
 
 def test_a_release_names_every_skipped_version_oldest_first(history):
@@ -156,6 +157,18 @@ def test_a_release_tags_once_the_skipped_version_is_tagged(history):
     plan = ledger.release_plan(h.path)
     assert plan["action"] == "tag" and plan["tag"] == "v0.1.2"
     assert "pr-b" in plan["notes"] and "pr-a" not in plan["notes"]
+
+
+def test_a_release_ignores_an_untagged_version_below_the_newest_tag(history):
+    """Only a version between the newest tag and the current one is skipped: one below the newest
+    tag shipped its place to that tag already, and refusing it would block every release after."""
+    h = history
+    _released_then(h, ("pr-a", "0.1.1"), ("pr-b", "0.1.2"))
+    h.tag("v0.1.2")
+    h.commit("pr-c", {"ledger/version.json": {"version": "0.1.3"},
+                      "ledger/entries/pr-c.json": entry("patch", "0.1.3", "pr-c")})
+    plan = ledger.release_plan(h.path)
+    assert plan["action"] == "tag" and plan["tag"] == "v0.1.3"
 
 
 def test_a_release_with_no_tag_yet_refuses_an_untagged_0_1_0_below_it(history):

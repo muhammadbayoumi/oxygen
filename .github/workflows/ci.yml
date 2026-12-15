@@ -16,9 +16,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  # Only a pull request's older run is cancelled. A push to main always runs to its end: a
-  # cancelled run on main is never released, and its version would be skipped (oxygen#16).
+  # A pull request's runs share one group, and its older run is cancelled. Each push to main has
+  # a group of its own, so it is neither cancelled nor dropped while it waits: a run on main that
+  # does not conclude is never released, and its version would be skipped (oxygen#16).
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
