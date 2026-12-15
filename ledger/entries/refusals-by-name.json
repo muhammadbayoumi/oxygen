@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "A mistyped system or theme, a system that derives nothing, and an HSL value that cannot be read or leaves 0% to 100% are each refused by name, with no traceback",
+  "changes": {
+    "Fixed": [
+      "A mistyped system or theme, a system that derives nothing, and an HSL value that cannot be read or leaves 0% to 100% are each refused by name, with no traceback"
+    ]
+  }
+}

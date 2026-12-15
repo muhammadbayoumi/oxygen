@@ -163,3 +163,51 @@ def test_scaffold_mandate_adds_a_row_that_stays_red_until_filled(tmp_path):
     scratch.stage(copy)
     red = run("tools/oxygen.py", "check", "--quick", cwd=copy)
     assert red.returncode != 0, red.stdout + red.stderr
+
+
+def _refused(result: subprocess.CompletedProcess, line: str) -> None:
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert line in result.stderr, result.stderr
+    assert "Traceback" not in result.stderr, result.stderr
+
+
+def test_derive_refuses_a_theme_the_system_does_not_hold():
+    result = run(CLI, "derive", "supabase", "--theme", "nosuch")
+    _refused(result, "derive: system 'supabase' has no theme 'nosuch'; its themes are ['dark', 'light']")
+
+
+def test_derive_refuses_a_system_with_no_derive_block():
+    result = run(CLI, "derive", "clay")
+    _refused(result, "derive: system 'clay' derives nothing: systems/clay/system.json has no derive block")
+
+
+def test_scaffold_refuses_a_system_that_does_not_exist(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    mandates = copy / "sources" / "mandates.json"
+    before = mandates.read_bytes()
+    result = run("tools/oxygen.py", "scaffold", "mandate", "--system", "nosuch", "--theme", "dark",
+                 "--role", "color.ring", cwd=copy)
+    _refused(result, "scaffold: no system 'nosuch': systems/nosuch/system.json does not exist")
+    assert mandates.read_bytes() == before
+
+
+def test_scaffold_refuses_a_theme_the_system_does_not_hold(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    mandates = copy / "sources" / "mandates.json"
+    before = mandates.read_bytes()
+    result = run("tools/oxygen.py", "scaffold", "mandate", "--system", "supabase", "--theme", "nosuch",
+                 "--role", "color.ring", cwd=copy)
+    _refused(result, "scaffold: system 'supabase' has no theme 'nosuch'; its themes are ['dark', 'light']")
+    assert mandates.read_bytes() == before
+
+
+def test_build_check_refuses_a_system_whose_hsl_leaves_its_range(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    declarations = copy / "systems" / "supabase" / "upstream" / "declarations.json"
+    text = declarations.read_text(encoding="utf-8")
+    assert text.count('"value": "14deg 80.4% 58%"') == 1
+    declarations.write_text(text.replace('"value": "14deg 80.4% 58%"', '"value": "14deg 150% 58%"'),
+                            encoding="utf-8", newline="\n")
+    result = run("tools/oxygen.py", "build", "--check", cwd=copy)
+    _refused(result, "system supabase refused whole: --code-block-5 (")
+    assert "a saturation of 150% is outside 0% to 100%, in '14deg 150% 58%'" in result.stderr, result.stderr

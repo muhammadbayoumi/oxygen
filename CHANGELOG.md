@@ -26,5 +26,6 @@ made before the first release are released as 0.1.0.
 
 ### Fixed
 
+- A mistyped system or theme, a system that derives nothing, and an HSL value that cannot be read or leaves 0% to 100% are each refused by name, with no traceback
 - A release never skips a version: CI on main is never cancelled, a version below the current one that was never tagged is refused by name, and a manual release tags only a commit whose CI passed
 - CLAUDE.md and README.md point to every ruling in decisions/ from 0006 on, not to a range that stopped at 0016
