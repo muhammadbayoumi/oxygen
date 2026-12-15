@@ -152,6 +152,34 @@ def test_a_pack_with_a_palette_is_refused():
     assert str(refused.value) == "pack supabase.light has a palette; palettes reach C# with trigger T4"
 
 
+ADAPTER_PATH = ROOT / "dist" / "csharp" / "OxygenTokens.WinForms.g.cs"
+ADAPTER_LINE = re.compile(r"public Color (\w+) => Color\.FromArgb\(unchecked\(\(int\)colors\.(\w+)\)\);")
+
+
+def test_the_adapter_names_each_role_once():
+    lines = ADAPTER_LINE.findall(repo.read_text(ADAPTER_PATH))
+    assert len(lines) >= FLOOR_ROLES, f"the adapter has {len(lines)} property lines"
+    assert [name for name, _ in lines] == [emit_csharp.member(role["id"], NAMES) for role in ROLES]
+    for name, wrapped in lines:
+        assert name == wrapped, f"{name} converts colors.{wrapped}"
+
+
+def test_the_adapter_wraps_the_data_class_by_its_contract_name():
+    text = repo.read_text(ADAPTER_PATH)
+    assert "namespace " + NAMES["csharp"]["namespace"] in text
+    assert "private readonly " + NAMES["csharp"]["classes"]["color"] + " colors;" in text
+    assert "public sealed class " + emit_csharp.ADAPTER_CLASS in text
+
+
+def test_the_adapter_is_lf_utf8_without_a_bom():
+    text = build.outputs()["csharp/OxygenTokens.WinForms.g.cs"]
+    data = text.encode("utf-8")
+    assert b"\r" not in data
+    assert not data.startswith(b"\xef\xbb\xbf")
+    assert text.startswith(build.text_header(".cs"))
+    assert text.endswith("\n") and not text.endswith("\n\n")
+
+
 @pytest.mark.parametrize("hex_text, expected", [
     ("#000000", 0xFF000000),
     ("#1c1c1c", 0xFF1C1C1C),

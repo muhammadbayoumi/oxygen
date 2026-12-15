@@ -10,6 +10,7 @@ from oxygen import color, contract as contract_module
 
 PACK_CLASS = "Pack"
 REGISTRY_CLASS = "PackRegistry"
+ADAPTER_CLASS = "WinFormsColors"
 INDENT = "    "
 
 
@@ -110,6 +111,25 @@ def tokens(packs, systems, contract, header: str, default: dict | None = None) -
                      f"{{ {', '.join(field(pack.id) for pack in ordered)} }};", "")
     out += _lines(2, "public static readonly IReadOnlyDictionary<string, string> Aliases = "
                      "new Dictionary<string, string>();")
+    out += _lines(1, "}")
+    out += ["}"]
+    return header + "\n".join(out) + "\n"
+
+
+def adapter(contract, header: str) -> str:
+    """The whole of `OxygenTokens.WinForms.g.cs`: `header`, then a class that turns each ARGB `uint`
+    of the colour class into a `System.Drawing.Color`, one property per role, LF only, ending in one LF.
+    `Color.FromArgb(Int32)` reads AARRGGBB, the order `argb` packs; `unchecked` keeps an alpha of
+    0x80 or more from overflowing."""
+    grammar = contract.names["csharp"]
+    colors = grammar["classes"]["color"]
+    members = [member(role["id"], contract.names) for role in contract.roles]
+    out = [f"namespace {grammar['namespace']}", "{"]
+    out += _lines(1, "using System.Drawing;", "", f"public sealed class {ADAPTER_CLASS}", "{")
+    out += _lines(2, f"private readonly {colors} colors;", "", f"public {ADAPTER_CLASS}({colors} colors)", "{")
+    out += _lines(3, "this.colors = colors ?? throw new System.ArgumentNullException(nameof(colors));")
+    out += _lines(2, "}", "")
+    out += _lines(2, *(f"public Color {name} => Color.FromArgb(unchecked((int)colors.{name}));" for name in members))
     out += _lines(1, "}")
     out += ["}"]
     return header + "\n".join(out) + "\n"

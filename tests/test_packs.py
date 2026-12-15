@@ -12,7 +12,7 @@ import re
 
 import pytest
 
-from oxygen import build, contract, css, derive, repo
+from oxygen import build, contract, css, derive, repo, scratch
 
 ROOT = repo.ROOT
 CONTRACT = contract.load(ROOT)
@@ -54,6 +54,8 @@ def test_every_generated_file_says_it_is_generated():
     generated = sorted(path for path in DIST.rglob("*") if path.is_file())
     assert len(generated) >= FLOOR_PACKS + 2, f"dist/ holds {len(generated)} files"
     for path in generated:
+        if path.relative_to(DIST).as_posix().startswith("notices/"):
+            continue  # blueprint 5.2: a NOTICE is copied byte for byte, with no header of its own
         if path.name.endswith(".json"):
             data = repo.load_json(path)
             header = data.get("$description") if path.name.endswith(".tokens.json") else data.get("$comment")
@@ -62,6 +64,25 @@ def test_every_generated_file_says_it_is_generated():
         else:
             assert repo.read_text(path).startswith(build.text_header(path.suffix)), (
                 f"{path.relative_to(ROOT).as_posix()} does not say it is generated")
+
+
+def test_every_notice_equals_its_system_s_file():
+    folder = DIST / "notices"
+    present = {path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()}
+    assert len(SYSTEMS) >= 2, SYSTEMS
+    assert present == {f"{system}-NOTICE.txt" for system in SYSTEMS}, present
+    for system in SYSTEMS:
+        copied = (folder / f"{system}-NOTICE.txt").read_bytes()
+        assert repo.normalise(copied) == repo.normalise((ROOT / "systems" / system / "NOTICE.txt").read_bytes()), (
+            f"dist/notices/{system}-NOTICE.txt differs from systems/{system}/NOTICE.txt")
+
+
+def test_a_system_without_a_notice_is_refused(tmp_path):
+    copy = scratch.copy_tracked(ROOT, tmp_path / "copy")
+    (copy / "systems" / "clay" / "NOTICE.txt").unlink()
+    with pytest.raises(build.BuildError) as refused:
+        build.outputs(copy)
+    assert str(refused.value) == "systems/clay/NOTICE.txt is missing; a NOTICE travels with every system's values"
 
 
 @pytest.mark.parametrize("path", PACK_FILES, ids=lambda path: path.name)

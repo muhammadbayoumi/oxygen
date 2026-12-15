@@ -448,6 +448,20 @@ def pack_document(pack: Pack, found: Composition) -> dict:
     return document
 
 
+def notices(found: Composition) -> dict[str, str]:
+    """Each system's NOTICE, byte for byte after CRLF -> LF (blueprint 7.7, P7), by its path under
+    dist/. Refuses a system without one: the attribution travels with the values."""
+    copied = {}
+    for system in found.systems:
+        path = found.root / "systems" / system["id"] / "NOTICE.txt"
+        text = repo.read_text(path) if path.is_file() else None
+        if text is None:
+            raise BuildError(f"systems/{system['id']}/NOTICE.txt is missing; "
+                             f"a NOTICE travels with every system's values")
+        copied[f"notices/{system['id']}-NOTICE.txt"] = text
+    return copied
+
+
 def _dump(data) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
@@ -466,6 +480,8 @@ def outputs(root: pathlib.Path = repo.ROOT) -> dict[str, str]:
             text_header(".cs"))
     except ValueError as refused:
         raise BuildError(str(refused)) from refused
+    written["csharp/OxygenTokens.WinForms.g.cs"] = emit_csharp.adapter(found.contract, text_header(".cs"))
+    written.update(notices(found))
     return written
 
 
