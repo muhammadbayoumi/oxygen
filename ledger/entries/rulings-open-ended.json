@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "CLAUDE.md and README.md point to every ruling in decisions/ from 0006 on, not to a range that stopped at 0016",
+  "changes": {
+    "Fixed": [
+      "CLAUDE.md and README.md point to every ruling in decisions/ from 0006 on, not to a range that stopped at 0016"
+    ]
+  }
+}

@@ -34,7 +34,8 @@ owner merges.
 Still to come for v0.1.0, in the order oxygen#9 approved: the rows the first product's window needs,
 then the C# output and the bootstrap every product carries
 (`dist/csharp/`, `dist/tools/`). The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by
-the owner on 2026-12-01 (`decisions/0006` to `decisions/0016`).
+the owner from 2026-12-01 on: the `kind: ruling` files in `decisions/` from 0006 on, whose
+`supersedes` and `status` say what still holds.
 
 ## Principles
 
