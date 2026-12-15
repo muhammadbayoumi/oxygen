@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "The review gate reads Oxygen's own profile: its rules, controls, risk scale, surfaces and record (.claude/mbi-review-profile.md).",
+  "changes": {
+    "Changed": [
+      "The review gate reads Oxygen's own profile: its rules, controls, risk scale, surfaces and record (.claude/mbi-review-profile.md)."
+    ]
+  }
+}
