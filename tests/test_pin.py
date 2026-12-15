@@ -203,6 +203,11 @@ def test_a_bom_is_a_hand_edit():
         "x.g.cs: starts with a byte order mark (U+FEFF); a BOM is a hand edit"]
 
 
+def test_a_bom_is_found_before_the_utf8_check():
+    assert check(b"\xef\xbb\xbf\xff") == [
+        "x.g.cs: starts with a byte order mark (U+FEFF); a BOM is a hand edit"]
+
+
 def test_a_file_that_is_not_utf8_is_refused():
     found = check(b"\xff\xfe")
     assert len(found) == 1 and "is not UTF-8 text" in found[0], found
@@ -239,6 +244,28 @@ def test_a_notice_changed_under_its_values_is_refused():
     assert check(GOOD, notices={**NOTICES, "clay": "a"}) == ["x.g.cs: the clay NOTICE does not hash to its header"]
 
 
+def test_rules_5_5_to_5_8_all_report_in_order():
+    text = GOOD.decode("utf-8")
+    at = text.index(build.BODY_MARKER) + len(build.BODY_MARKER) + 10
+    edited = text[:at] + ("A" if text[at] != "A" else "B") + text[at + 1:]
+    notices = {"supabase": NOTICES["supabase"] + "x", "clay": "a"}  # not in system order on purpose
+    assert check(edited.encode("utf-8"), commit=OTHER, output="csharp/OxygenTokens.WinForms.g.cs",
+                 notices=notices) == [
+        f"x.g.cs: its header names v0.1.0 at 0123456789ab, but the declaration pins v0.1.0 at {OTHER[:12]}",
+        "x.g.cs: its header names output csharp/OxygenTokens.g.cs, not csharp/OxygenTokens.WinForms.g.cs",
+        "x.g.cs: its body does not hash to its header; it was edited by hand",
+        "x.g.cs: the clay NOTICE does not hash to its header",
+        "x.g.cs: the supabase NOTICE does not hash to its header",
+    ]
+
+
+def test_a_line_4_whose_first_field_does_not_parse_is_a_body_edit():
+    lines = GOOD.decode("utf-8").split("\n")
+    lines[3] = lines[3].replace("body-sha256: ", "body-sha512: ", 1)
+    assert check("\n".join(lines).encode("utf-8")) == [
+        "x.g.cs: its body does not hash to its header; it was edited by hand"]
+
+
 def _first_line(lines):
     lines[0] = lines[0].replace("Do not edit", "Edit freely")
 
@@ -251,7 +278,20 @@ def _bar(lines):
     lines[2] = lines[2].replace(chr(0xB7), "|")
 
 
-@pytest.mark.parametrize("change", [_first_line, _no_licence, _bar], ids=["first-line", "no-licence", "bar"])
+def _licence_changed(lines):
+    lines[1] = "// Covered by another licence"
+
+
+def _notice_not_offered(lines):
+    lines[3] += "   clay-notice-sha256: " + build.digest("a")
+
+
+def _no_line_4(lines):
+    del lines[3]
+
+
+@pytest.mark.parametrize("change", [_first_line, _no_licence, _bar, _licence_changed, _notice_not_offered, _no_line_4],
+                         ids=["first-line", "no-licence", "bar", "licence-changed", "notice-not-offered", "no-line-4"])
 def test_a_changed_header_line_is_refused(change):
     lines = GOOD.decode("utf-8").split("\n")
     change(lines)
