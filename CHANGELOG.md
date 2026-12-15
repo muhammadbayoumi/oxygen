@@ -17,3 +17,4 @@ made before the first release are released as 0.1.0.
 - The mbi-window study, kept in drafts while it is under way: the mock-up the owner approved, the parts map and its builder, the Lucide 0.436.0 glyphs it draws with their licence as read, and the measuring scripts; nothing in it is the reference yet
 - The contract, the registers and Supabase's light and dark packs at WCAG 2.2 AA, with the owner's eight mandates and the contrast gate
 - Clay, a second system published as literal values, with its light and dark packs at WCAG 2.2 AA, its gap fills and the owner's two mandates; the label and the icon on the brand fill as roles of their own
+- Mandates on a rule: the window pattern draws its own title bar and takes Claude's window as its reference

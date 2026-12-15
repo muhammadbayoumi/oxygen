@@ -1,0 +1,18 @@
+{
+  "id": "0029-app-window-follows-claude",
+  "kind": "ruling",
+  "date": "2026-12-07",
+  "title": "The app-window pattern takes Claude's desktop window as its reference",
+  "question": "Which sources the window pattern follows first, and where its dimensions and behaviour come from when Anthropic publishes none (muhammadbayoumi/oxygen#5)",
+  "words": [
+    "انا عاوز ابحث عن sources لها علاقة ب claude و supabase اولا خصوصا انى ابنى window شبهم ثم انظر فى باقى ref وابحث عن ref لو ملاقتش",
+    "انا ببنى window مشابها تماما ل claude window لذلك افضل ref يكون شبه claude وبما ان هيكون فى miint الى هو بيشبه subapbase افضل ايضا يكون له ref بحيث لو المستخدم غير الى mint",
+    "نقيس من نافذة Claude"
+  ],
+  "where": "muhammadbayoumi/oxygen#5 issuecomment-7483463136 (2026-12-07)",
+  "ruled": "The app-window pattern copies the structure and behaviour of Claude's desktop window. Its sources come in this order: those tied to Claude and to Supabase first, then the other references, and a new reference is searched for wherever none is found. Where Anthropic publishes nothing for the window's dimensions and behaviour, they are measured from Claude's app in screenshots, each recorded with the app's version and the date as an observation, not as a published, licensed source. Clay's values come from the sources decision 0025 names, and Mint's from Supabase.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-follows-claude"
+  ],
+  "status": "in force"
+}

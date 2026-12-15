@@ -1,0 +1,16 @@
+{
+  "id": "0028-app-window-draws-its-title-bar",
+  "kind": "ruling",
+  "date": "2026-12-07",
+  "title": "The app-window pattern draws its own title bar, and the frame joins it",
+  "question": "Two proposals for the window's title bar (muhammadbayoumi/oxygen#5 issuecomment-7491094879): the window controls in the platform's own glyphs, on the desktop only; and the mock-up's separate frame joined to the title bar, as in Claude's window",
+  "words": [
+    "موافق على الاثنين"
+  ],
+  "where": "muhammadbayoumi/oxygen#5 issuecomment-7491561757 (2026-12-07), with the build note that names what a drawn title bar keeps",
+  "ruled": "The app-window pattern draws its own title bar, and the frame joins it. The product's mark and name sit at its start; minimize, maximize or restore, and close sit at its end in the platform's own glyphs, on the desktop only. The window's title stays where the platform shows it, in the taskbar and in Alt+Tab. The drawn bar keeps everything the platform's own title bar gives: dragging, double-click to maximize or restore, Snap layouts when the pointer rests on maximize, and the system menu (Alt+Space).",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-draws-its-title-bar"
+  ],
+  "status": "in force"
+}

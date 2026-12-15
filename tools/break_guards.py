@@ -511,6 +511,23 @@ def _clay_canvas_mandate_dropped(copy):
         mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
 
 
+def _rule_without_its_decision(copy):
+    _edit(copy, MANDATES, lambda data: data["rules"][0].update(decision="0999-no-such-decision"))
+
+
+def _rule_sharing_a_mandate_s_id(copy):
+    _edit(copy, MANDATES, lambda data: data["rules"][0].update(id=data["mandates"][0]["id"]))
+
+
+def _title_bar_rule_dropped(copy):
+    _edit(copy, MANDATES, lambda data: data.update(
+        rules=[row for row in data["rules"] if row["id"] != "app-window-draws-its-title-bar"]))
+
+
+def _rule_carrying_a_role(copy):
+    _edit(copy, MANDATES, lambda data: data["rules"][0].update(role="color.ring"))
+
+
 def _system_read_and_published(copy):
     _edit(copy, f"{SUPABASE}/system.json", lambda data: data.update(published="published.tokens.json"))
 
@@ -671,6 +688,14 @@ CASES = [
      "test_every_governed_file_validates_against_its_schema"),
     ("a probe fill for a role its map maps", _probe_fill_mapped,
      "test_a_gap_fill_completes_a_system_and_names_its_gap"),
+    ("a rule naming a decision that does not exist", _rule_without_its_decision,
+     "test_every_rule_names_his_decision_in_force"),
+    ("two rows sharing one id", _rule_sharing_a_mandate_s_id,
+     "test_every_rule_names_his_decision_in_force"),
+    ("the title-bar rule dropped", _title_bar_rule_dropped,
+     "test_the_window_pattern_s_rules_are_the_owner_s_two"),
+    ("a rule carrying a role", _rule_carrying_a_role,
+     "test_every_governed_file_validates_against_its_schema"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 
