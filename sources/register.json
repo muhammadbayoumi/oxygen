@@ -145,7 +145,7 @@
       "id": "mbi-window-mock-up",
       "location": "muhammadbayoumi/oxygen@8ea6705672b4f8692db2feda47ba2b8c6fdbe0a0:drafts/mbi-window/mock-up/index.html",
       "records": "8ea6705672b4f8692db2feda47ba2b8c6fdbe0a0",
-      "licence": "The owner's own work, in Oxygen, which stays unlicensed while private (decision 0015)",
+      "licence": "The owner's own work, in Oxygen, public with no licence, so every right stays his (decisions 0015 and 0030)",
       "read_at": "line 33, Clay's block: --sel, --hover and --ink",
       "read_on": "2026-12-13",
       "governs": "systems/clay/fills.tokens.json: the four roles the theme leaves empty (gap clay-fills-from-the-mock-up)"

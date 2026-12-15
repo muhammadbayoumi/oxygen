@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "Oxygen is public with no licence (decision 0030): 0011's visibility is superseded, 0015 holds, and the mock-up's licence row is read again.",
+  "changes": {
+    "Changed": [
+      "Oxygen is public with no licence (decision 0030): 0011's visibility is superseded, 0015 holds, and the mock-up's licence row is read again."
+    ]
+  }
+}

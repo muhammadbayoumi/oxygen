@@ -1,0 +1,20 @@
+{
+  "id": "0030-oxygen-is-public-without-a-licence",
+  "kind": "ruling",
+  "date": "2026-12-15",
+  "title": "Oxygen is public and has no licence; every right stays the owner's",
+  "question": "Oxygen is public, but 0011 rules it private and 0015 leaves it unlicensed while private (oxygen#26): keep it public without a licence, public under MIT, or private again?",
+  "words": [
+    "يبقى عامًا بلا ترخيص (موصى به)"
+  ],
+  "where": "Asked in Arabic as choices, the recommended one first, in a Claude Code session on 2026-12-15; recorded on muhammadbayoumi/oxygen#26 issuecomment-7745445673",
+  "ruled": "muhammadbayoumi/oxygen is public. It has no LICENSE, so every right in it stays his. 0015's rule for generated files is unchanged: every generated header, the bootstrap's included, carries the line \"Covered by the licence of the repository that holds it\". A product reads Oxygen without a token.",
+  "changes": [
+    "0011's visibility: public, not private; its name, home and $extensions key stand",
+    "0015 holds as ruled, read without its \"while it is private\""
+  ],
+  "supersedes": [
+    "0011-repository-name-and-visibility (its visibility)"
+  ],
+  "status": "in force"
+}
