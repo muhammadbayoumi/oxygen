@@ -318,6 +318,17 @@ def release_plan(root) -> dict:
     if higher:
         return {"action": "refuse", "version": version,
                 "message": f"refusing to release: the version {version} is below {higher[-1]}, which exists"}
+    newest = max((parse(tag[1:]) for tag in tags if SEMVER.match(tag[1:])), default=None)
+    skipped = sorted({released_as(made["version"]) for made in entries
+                      if parse(released_as(made["version"])) < parse(version)
+                      and (newest is None or parse(released_as(made["version"])) > newest)
+                      and "v" + released_as(made["version"]) not in tags}, key=parse)
+    if skipped:
+        return {"action": "refuse", "version": version,
+                "message": (f"refusing to release: the versions {skipped} are below {version} and "
+                            f"were never tagged, so their entries would reach no release's notes "
+                            f"(oxygen#16). Re-run CI's push run on the commit that set each one, "
+                            f"oldest first: each green run releases its version.")}
     tag = "v" + version
     if tag in tags:
         return {"action": "nothing", "version": version, "tag": tag,

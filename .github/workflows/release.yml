@@ -11,11 +11,15 @@ on:
     workflows: ["CI"]
     types: [completed]
     branches: [main]
-  # To re-run after a fix. It takes no input: what to tag is whatever the ledger says.
+  # To re-run after a fix. It takes no input: what to tag is whatever the ledger says, on the
+  # newest commit of main whose CI push run passed. A dispatch never tags main's tip as such: it
+  # may be a commit CI failed, cancelled or has not finished (oxygen#17).
   workflow_dispatch:
 
 permissions:
   contents: write
+  # A dispatch reads CI's runs to find the newest commit that passed.
+  actions: read
 
 concurrency:
   # Two green runs on main minutes apart must not both try to create the same tag.
@@ -24,7 +28,7 @@ concurrency:
 
 jobs:
   release:
-    # A manual dispatch; or a CI run that passed, on a push, from this repository: a pull request
+    # A manual dispatch (which tags the newest commit CI passed, below); or a CI run that passed, on a push, from this repository: a pull request
     # from a branch named main passes `branches:`, and a fork's main never reaches a job that
     # writes tags.
     if: >-
@@ -37,10 +41,28 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Which commit CI passed
+        id: passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RUN_SHA" ]; then
+            sha="$RUN_SHA"
+          else
+            sha=$(gh run list -R "$GITHUB_REPOSITORY" --workflow CI --branch main --event push \
+              --status success -L 1 --json headSha -q '.[0].headSha')
+          fi
+          if [ -z "$sha" ]; then
+            echo "::error::no CI push run on main has passed: nothing may be tagged." >&2
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: The commit CI passed, with every tag
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          ref: ${{ steps.passed.outputs.sha }}
           fetch-depth: 0
           fetch-tags: true
       - uses: actions/setup-python@v5

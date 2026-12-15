@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.0.0",
+  "date": "2026-12-15",
+  "summary": "A release never skips a version: CI on main is never cancelled, a version below the current one that was never tagged is refused by name, and a manual release tags only a commit whose CI passed",
+  "changes": {
+    "Fixed": [
+      "A release never skips a version: CI on main is never cancelled, a version below the current one that was never tagged is refused by name, and a manual release tags only a commit whose CI passed"
+    ]
+  }
+}
