@@ -7,5 +7,5 @@
   "chose": "A, as offered («Oxygen، خاص (موصى به)»)",
   "where": "Asked in Arabic, one decision per question, in a Claude Code session on 2026-12-01; his answers are recorded in drafts/oxygen-design/OXYGEN-BLUEPRINT.md, section \"The owner's rulings\"",
   "ruled": "The repository is Oxygen, private, cloned beside mbi-skills, and sessions work in it through worktrees. He created it himself on 2026-12-01 as muhammadbayoumi/oxygen. The $extensions key in every token file is io.github.muhammadbayoumi.oxygen.",
-  "status": "in force"
+  "status": "in force, but for its visibility, which 0030-oxygen-is-public-without-a-licence supersedes"
 }

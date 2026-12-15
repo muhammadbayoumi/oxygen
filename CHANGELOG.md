@@ -21,4 +21,5 @@ made before the first release are released as 0.1.0.
 
 ### Changed
 
+- Oxygen is public with no licence (decision 0030): 0011's visibility is superseded, 0015 holds, and the mock-up's licence row is read again.
 - The review gate reads Oxygen's own profile: its rules, controls, risk scale, surfaces and record (.claude/mbi-review-profile.md).
