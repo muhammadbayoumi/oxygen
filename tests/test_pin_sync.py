@@ -1,0 +1,223 @@
+"""`sync`, run as a process in a product: the bootstrap fetches Oxygen at the pin, runs that Oxygen's
+own `emit` with the product's declaration, and writes each output at its `to` under the
+product-side header, so a product's generated files have one writer (blueprint 4.4, 5.1, 5.2;
+oxygen#63).
+
+The remote is a local copy of this Oxygen (`conftest.py`'s `oxygen_remote`) and the cache sits
+under `tmp_path`: nothing reaches the network or the real `~/.cache/oxygen`. The bootstrap runs
+from `dist/tools/oxygen_pin.py`, the file a product gets; `OXYGEN_PIN_PYTHON` names the
+interpreter, as in `tests/test_pin_offline.py`.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+from conftest import FIRST_RELEASE, History
+from oxygen import build, emit, repo
+
+pytestmark = pytest.mark.process
+
+PYTHON = os.environ.get("OXYGEN_PIN_PYTHON") or sys.executable
+BOOTSTRAP = "tools/oxygen/oxygen_pin.py"
+TOKENS = "src/DesignSystem/Generated/OxygenTokens.g.cs"
+NOTICE = "src/DesignSystem/Generated/supabase-NOTICE.txt"
+
+
+def run(product, remote, *args: str) -> subprocess.CompletedProcess:
+    env = {**os.environ, "OXYGEN_CACHE": str(product.parent / "cache")}
+    return subprocess.run([PYTHON, "-I", BOOTSTRAP, "--remote", remote, *args], cwd=product,
+                          capture_output=True, text=True, encoding="utf-8", env=env)
+
+
+def _passed(result):
+    assert result.returncode == 0, result.stdout + result.stderr
+    return result
+
+
+def _refused(result, *expected):
+    assert result.returncode == 1, result.stdout + result.stderr
+    for text in expected:
+        assert text in result.stderr, result.stderr
+    assert "Traceback" not in result.stderr, result.stderr
+
+
+def _declaration(product):
+    return json.loads((product / "oxygen.json").read_text(encoding="utf-8"))
+
+
+def _declare(product, change):
+    """Rewrite the product's oxygen.json after `change` edits its parsed declaration."""
+    declaration = _declaration(product)
+    change(declaration)
+    with open(product / "oxygen.json", "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(declaration, indent=2) + "\n")
+
+
+def _body(data: bytes, prefix: str) -> str:
+    """What follows the first marker line of a file sync wrote."""
+    lines = data.decode("utf-8").split("\n")
+    return "\n".join(lines[lines.index(f"{prefix} {build.BODY_MARKER}") + 1:])
+
+
+def _without_header(text: str, suffix: str) -> str:
+    header = build.text_header(suffix)
+    assert text.startswith(header)
+    return text[len(header):]
+
+
+def test_sync_writes_every_output_and_the_offline_check_passes(pin_product, oxygen_remote):
+    remote, commit = oxygen_remote
+    result = _passed(run(pin_product, remote, "sync"))
+    assert result.stdout == f"sync: wrote 4 outputs at v0.1.0 {commit[:12]}\n"
+    _passed(run(pin_product, remote, "check", "--offline"))
+
+
+def test_sync_writes_the_bodies_oxygen_emits(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _passed(run(pin_product, remote, "sync"))
+    expected = emit.outputs(_declaration(pin_product), repo.ROOT)["csharp/OxygenTokens.g.cs"]
+    assert _body((pin_product / TOKENS).read_bytes(), "//") == _without_header(expected, ".cs")
+    notice = build.outputs(repo.ROOT)["notices/supabase-NOTICE.txt"]
+    assert (pin_product / NOTICE).read_bytes().decode("utf-8") == notice
+
+
+def test_sync_holds_only_the_offered_packs(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _passed(run(pin_product, remote, "sync"))
+    text = (pin_product / TOKENS).read_text(encoding="utf-8")
+    assert '"supabase.light"' in text
+    assert '"clay.light"' not in text
+
+
+def test_sync_writes_lf_utf8_without_a_bom(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _passed(run(pin_product, remote, "sync"))
+    for output in _declaration(pin_product)["outputs"]:
+        data = (pin_product / output["to"]).read_bytes()
+        assert b"\r" not in data, output["to"]
+        assert not data.startswith(b"\xef\xbb\xbf"), output["to"]
+
+
+def test_sync_replaces_a_hand_edit(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _passed(run(pin_product, remote, "sync"))
+    path = pin_product / TOKENS
+    text = path.read_bytes().decode("utf-8")
+    at = text.index(build.BODY_MARKER) + len(build.BODY_MARKER) + 10
+    edited = text[:at] + ("x" if text[at] != "x" else "y") + text[at + 1:]
+    path.write_bytes(edited.encode("utf-8"))
+    assert run(pin_product, remote, "check", "--offline").returncode == 1
+    _passed(run(pin_product, remote, "sync"))
+    _passed(run(pin_product, remote, "check", "--offline"))
+
+
+def test_sync_writes_the_bootstrap_under_its_header(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _passed(run(pin_product, remote, "sync"))
+    data = (pin_product / BOOTSTRAP).read_bytes()
+    assert data.startswith(b"# GENERATED by Oxygen. Do not edit: run tools/oxygen/oxygen_pin.py sync.")
+    assert _body(data, "#") == _without_header(build.outputs(repo.ROOT)["tools/oxygen_pin.py"], ".py")
+
+
+def test_sync_refuses_what_the_pinned_emit_refuses(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _declare(pin_product, lambda declaration: declaration["offers"]["supabase"].update(themes=["light", "sepia"]))
+    _refused(run(pin_product, remote, "sync"), "sync: the pinned Oxygen's emit refused the declaration: ", "sepia")
+    assert not (pin_product / "src").exists()
+
+
+def test_sync_refuses_an_impossible_switch_class_before_fetching(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _declare(pin_product, lambda declaration: declaration.update(switchable=["color", "type-family"]))
+    _refused(run(pin_product, remote, "sync"), "switchable family type-family is not in the contract")
+    assert not (pin_product.parent / "cache").exists()
+
+
+def test_sync_refuses_values_without_their_notice(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _declare(pin_product, lambda declaration: declaration.update(outputs=[
+        output for output in declaration["outputs"] if output["from"] != "notices/supabase-NOTICE.txt"]))
+    _refused(run(pin_product, remote, "sync"), "outputs carries C# values without notices/supabase-NOTICE.txt")
+
+
+def test_sync_refuses_a_pin_the_remote_lacks(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    _declare(pin_product, lambda declaration: declaration["oxygen"].update(
+        commit="89abcdef0123456789abcdef0123456789abcdef"))
+    _refused(run(pin_product, remote, "sync"), "sync: fetching 89abcdef0123 from ", "failed")
+
+
+def _move_the_tokens_to(product, to):
+    """Point the C# tokens output's `to` at `to`, the way a hand-edited declaration could."""
+    def change(declaration):
+        for output in declaration["outputs"]:
+            if output["from"].startswith("csharp/"):
+                output["to"] = to
+    _declare(product, change)
+
+
+LEAVES = "which leaves the product folder; a to is a relative path with no .. segment"
+
+
+def _refused_before_writing(product, remote, outside, to):
+    _refused(run(product, remote, "sync"), f"sync: oxygen.json: outputs carries to {to!r}, {LEAVES}")
+    assert not outside.exists()
+    assert not (product.parent / "cache").exists()  # refused before fetching
+    _refused(run(product, remote, "check", "--offline"), f"outputs carries to {to!r}, {LEAVES}")
+    assert not outside.exists()
+
+
+def test_sync_refuses_an_absolute_to(pin_product, oxygen_remote):
+    outside = pin_product.parent / "outside" / "OxygenTokens.g.cs"
+    _move_the_tokens_to(pin_product, str(outside))
+    _refused_before_writing(pin_product, oxygen_remote[0], outside, str(outside))
+
+
+@pytest.mark.parametrize("to", ["../outside/OxygenTokens.g.cs", "src/../../outside/OxygenTokens.g.cs",
+                                "..\\outside\\OxygenTokens.g.cs"])
+def test_sync_refuses_a_to_that_climbs_out(pin_product, oxygen_remote, to):
+    outside = pin_product.parent / "outside" / "OxygenTokens.g.cs"
+    _move_the_tokens_to(pin_product, to)
+    _refused_before_writing(pin_product, oxygen_remote[0], outside, to)
+
+
+def test_sync_and_check_report_a_missing_notice_and_a_headerless_output_together(pin_product, oxygen_remote):
+    """Both of `declared`'s last rules are reported at once, by `sync` before fetching and by
+    `check --offline`, as 4e3's check reported them (#100 review)."""
+    def change(declaration):
+        declaration["outputs"] = [output for output in declaration["outputs"]
+                                  if not output["from"].startswith("notices/")]
+        declaration["outputs"].append({"from": "packs/supabase.light.tokens.json", "to": "packs/light.json"})
+    _declare(pin_product, change)
+    notice = "outputs carries C# values without notices/supabase-NOTICE.txt"
+    headerless = "outputs carries packs/supabase.light.tokens.json, a file Oxygen writes no header for"
+    _refused(run(pin_product, oxygen_remote[0], "sync"), f"sync: oxygen.json: {notice}", headerless)
+    assert not (pin_product.parent / "cache").exists()  # refused before fetching
+    _refused(run(pin_product, oxygen_remote[0], "check", "--offline"), notice, headerless)
+
+
+def test_sync_writes_nothing_when_one_output_has_no_header_to_replace(pin_product, oxygen_remote):
+    """A pinned Oxygen whose marker line differs from this bootstrap's: the NOTICE, listed first,
+    is ready, the next output is refused, and no file is written (rule 3's refusal; rule 4.5)."""
+    uri, _ = oxygen_remote
+    remote = pin_product.parent / "remote"
+    build_py = remote / "tools" / "oxygen" / "build.py"
+    build_py.write_bytes(build_py.read_bytes().replace(b'BODY_MARKER = "---- body ----"',
+                                                       b'BODY_MARKER = "---- text ----"'))
+    subprocess.run(["git", *History.IDENTITY, "commit", "-q", "-am", "another marker"], cwd=remote,
+                   capture_output=True, check=True)
+    later = subprocess.run(["git", "rev-parse", "HEAD"], cwd=remote, capture_output=True, text=True,
+                           check=True).stdout.strip()
+    _passed(run(pin_product, uri, "pin", "--sha", later))
+    _declare(pin_product, lambda declaration: declaration["outputs"].sort(
+        key=lambda output: not output["from"].startswith("notices/")))
+    before = (pin_product / BOOTSTRAP).read_bytes()
+    _refused(run(pin_product, uri, "sync"), "the pinned Oxygen wrote no header to replace")
+    assert not (pin_product / NOTICE).exists()
+    assert not (pin_product / TOKENS).exists()
+    assert (pin_product / BOOTSTRAP).read_bytes() == before
