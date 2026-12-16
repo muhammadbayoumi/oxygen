@@ -427,7 +427,7 @@ def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | 
 def _matches(field: str, value: str) -> bool:
     """Whether `value` is a valid `tag` or `commit` of the declaration, by the schema's own pattern."""
     pattern = RULES["declaration_schema"]["properties"]["oxygen"]["properties"][field]["pattern"]
-    return re.fullmatch(pattern, value) is not None
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
 
 
 def _not_a_sha(commit: str) -> PinError:
@@ -453,8 +453,9 @@ def fetch(commit: str, remote: str) -> pathlib.Path:
     dest = cache_root() / commit[:12]
     where = dest.as_posix()
     if (dest / ".git").exists():
-        head = _git("rev-parse", "HEAD", cwd=dest)
-        if head.returncode != 0:
+        # A .git with no HEAD file is no repository, so git would search the parent folders.
+        head = _git("rev-parse", "HEAD", cwd=dest) if (dest / ".git" / "HEAD").is_file() else None
+        if head is None or head.returncode != 0:
             raise PinError(f"{where} holds an unfinished fetch with no commit; remove it and fetch again")
         if head.stdout.strip() != commit:
             raise PinError(f"{where} holds Oxygen at another commit ({head.stdout.strip()[:12]}); "
@@ -487,10 +488,21 @@ def resolve_tag(tag: str, remote: str) -> str | None:
     return refs.get(f"refs/tags/{tag}^{{}}") or refs.get(f"refs/tags/{tag}")
 
 
+def load_pin(path: pathlib.Path) -> dict:
+    """The declaration, refused when it holds no pin to read or move; no full schema check, so
+    `pin --sha` still repairs a declaration whose only fault is its pin."""
+    declaration = load_declaration(path)
+    if not isinstance(declaration, dict):
+        raise PinError(f"{path.as_posix()}: is not a JSON object; run check --offline")
+    if not isinstance(declaration.get("oxygen"), dict):
+        raise PinError(f"{path.as_posix()}: has no oxygen pin (an object with tag and commit); run check --offline")
+    return declaration
+
+
 def pin(declaration_path: pathlib.Path, tag: str | None, sha: str | None, remote: str) -> dict:
     """Move the declaration's pin to a release tag (with its commit) or to a commit (keeping the
     tag), and write it back with its keys in order (blueprint 6.1 step 6)."""
-    declaration = load_declaration(declaration_path)
+    declaration = load_pin(declaration_path)
     if tag is not None:
         if not _matches("tag", tag):
             raise PinError(f"{tag!r} is not a release tag such as v0.1.0")
@@ -526,8 +538,8 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     try:
         if arguments.command == "fetch":
-            declaration = load_declaration(arguments.declaration)
-            print(fetch(declaration["oxygen"]["commit"], arguments.remote).as_posix())
+            declaration = load_pin(arguments.declaration)
+            print(fetch(declaration["oxygen"].get("commit"), arguments.remote).as_posix())
             return 0
         if arguments.command == "pin":
             oxygen = pin(arguments.declaration, arguments.tag, arguments.sha, arguments.remote)["oxygen"]
