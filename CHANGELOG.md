@@ -29,6 +29,7 @@ made before the first release are released as 0.1.0.
 - Mandates on a rule: the window pattern draws its own title bar and takes Claude's window as its reference
 - dist/csharp/OxygenTokens.WinForms.g.cs adapts each colour to System.Drawing.Color, and dist/notices/ carries each system's NOTICE byte for byte
 - The bootstrap's fetch checks Oxygen out at the pin into ~/.cache/oxygen/<sha12>, refusing a short SHA and a dirty, stale or half-filled cache, and pin moves the declaration to a tag or a commit
+- The bootstrap's check --online: the pin is a released tag, every output equals Oxygen's regeneration from the declaration at that commit, and the bootstrap equals Oxygen's copy
 - The bootstrap's sync writes every output a product declares, from the pinned Oxygen's emit, each under its product-side header
 
 ### Changed
