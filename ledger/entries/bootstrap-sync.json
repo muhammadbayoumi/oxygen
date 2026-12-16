@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-16",
+  "summary": "The bootstrap's sync writes every output a product declares, from the pinned Oxygen's emit, each under its product-side header",
+  "changes": {
+    "Added": [
+      "The bootstrap's sync writes every output a product declares, from the pinned Oxygen's emit, each under its product-side header"
+    ]
+  }
+}
