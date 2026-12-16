@@ -32,9 +32,10 @@ owner merges.
 | `tests/` | the guards, each with a floor so that an empty walk cannot pass; the goldens, the design reference's verified hexes and contrast ratios, each naming the line or the row it rests on; the shared declaration fixtures; and a probe tree of small systems that proves the machinery for several looks without shipping one (`fixtures/packs/`) |
 
 v0.1.0 holds the whole of what oxygen#9 approved: the rows the first product's window needs, the C#
-output (`dist/csharp/`) and the bootstrap every product carries (`dist/tools/`).
-The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by the owner from 2026-12-01 on: the `kind: ruling` files in `decisions/` from 0006 on, whose
-`supersedes` and `status` say what still holds.
+output (`dist/csharp/`) and the bootstrap every product carries (`dist/tools/`). The plan is
+`drafts/oxygen-design/OXYGEN-BLUEPRINT.md`, ruled by the owner from 2026-12-01 on: the
+`kind: ruling` files in `decisions/` from 0006 on, whose `supersedes` and `status` say what
+still holds.
 
 ## Principles
 
