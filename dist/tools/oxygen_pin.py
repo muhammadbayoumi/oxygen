@@ -600,6 +600,54 @@ def sync(declaration_path: pathlib.Path, remote: str) -> list[str]:
     return [to for to, _ in ready]
 
 
+def _after_marker(text: str, suffix: str) -> str:
+    """The text after the file's marker line, or the whole text when it has none."""
+    marker = RULES["comment"][suffix] + " " + RULES["body_marker"]
+    lines = text.split("\n")
+    return "\n".join(lines[lines.index(marker) + 1:]) if marker in lines else text
+
+
+def online_problems(declaration_path: pathlib.Path, remote: str) -> tuple[list[str], dict | None]:
+    """What only Oxygen at the pin can prove, on top of the offline check: the declared tag points at
+    the pinned commit, every output equals a regeneration from the declaration at that commit, and
+    the bootstrap equals Oxygen's copy (blueprint 5.3, 5.6, 8.3 step 6). A product that fails offline
+    gets its offline problems only."""
+    problems, declaration = offline_problems(declaration_path)
+    if problems:
+        return problems, declaration
+    name = declaration_path.as_posix()
+    tag, commit = declaration["oxygen"]["tag"], declaration["oxygen"]["commit"]
+    found = resolve_tag(tag, remote)
+    if found is None:
+        problems.append(f"{name}: {tag} is not a released tag of Oxygen; the pin must be a released tag "
+                        "(run pin --tag after the release)")
+    elif found != commit:
+        problems.append(f"{name}: {tag} points at {found[:12]}, not at the pinned {commit[:12]}; "
+                        "the pin must be a released tag")
+    try:
+        texts = emitted(declaration_path, fetch(commit, remote))
+    except PinError as error:
+        return problems + [str(error)], declaration
+    outputs = declaration["outputs"]
+    bootstrap = next(output["to"] for output in outputs if output["from"] == BOOTSTRAP)
+    for output in outputs:
+        source, to = output["from"], output["to"]
+        text = normalise((declaration_path.parent / to).read_bytes()).decode("utf-8", errors="replace")
+        if source.startswith("notices/"):
+            same = text == texts[source]
+        else:
+            suffix = pathlib.PurePosixPath(source).suffix
+            same = _after_marker(text, suffix) == _after_marker(texts[source], suffix)
+        if same:
+            continue
+        if source == BOOTSTRAP:
+            problems.append(f"{to}: the bootstrap differs from Oxygen's copy at {commit[:12]}; run {bootstrap} sync")
+        else:
+            problems.append(f"{to}: differs from what Oxygen writes for this declaration at {commit[:12]}; "
+                            f"run {bootstrap} sync")
+    return problems, declaration
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -609,8 +657,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--remote", default=REMOTE, help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="check the product against its declaration")
-    check.add_argument("--offline", action="store_true", required=True,
-                       help="every output as its header says, with no network")
+    mode = check.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--offline", action="store_true", help="every output as its header says, with no network")
+    mode.add_argument("--online", action="store_true",
+                      help="every output as Oxygen at the pin writes it, and the pin a released tag")
     commands.add_parser("fetch", help="check Oxygen out at the pin, into the cache")
     commands.add_parser("sync", help="write every output at the pin, each under its header")
     moving = commands.add_parser("pin", help="move the declaration's pin")
@@ -633,16 +683,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"pin: {arguments.declaration.as_posix()} pins {oxygen['tag']} at {oxygen['commit'][:12]}; "
                   "run sync next")
             return 0
+        if arguments.online:
+            problems, declaration = online_problems(arguments.declaration, arguments.remote)
+        else:
+            problems, declaration = offline_problems(arguments.declaration)
     except PinError as error:
         print(f"{arguments.command}: {error}", file=sys.stderr)
         return 1
-    problems, declaration = offline_problems(arguments.declaration)
     if problems:
         for problem in problems:
             print(f"check: {problem}", file=sys.stderr)
         return 1
     oxygen = declaration["oxygen"]
-    print(f"check: {len(declaration['outputs'])} outputs match {oxygen['tag']} at {oxygen['commit'][:12]}")
+    if arguments.online:
+        print(f"check: {len(declaration['outputs'])} outputs equal Oxygen {oxygen['tag']} at {oxygen['commit'][:12]}")
+    else:
+        print(f"check: {len(declaration['outputs'])} outputs match {oxygen['tag']} at {oxygen['commit'][:12]}")
     return 0
 
 
