@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.0.0",
+  "date": "2026-12-16",
+  "summary": "The bootstrap's fetch checks Oxygen out at the pin into ~/.cache/oxygen/<sha12>, refusing a short SHA and a dirty, stale or half-filled cache, and pin moves the declaration to a tag or a commit",
+  "changes": {
+    "Added": [
+      "The bootstrap's fetch checks Oxygen out at the pin into ~/.cache/oxygen/<sha12>, refusing a short SHA and a dirty, stale or half-filled cache, and pin moves the declaration to a tag or a commit"
+    ]
+  }
+}
