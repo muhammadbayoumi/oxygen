@@ -152,16 +152,28 @@ def load_declaration(path: pathlib.Path) -> dict:
         raise PinError(f"{path.as_posix()}: cannot be read: {error}") from None
 
 
+def _leaves(to: str) -> bool:
+    """Whether an output's `to` can land outside the product folder on either system: it has a
+    root or a drive (`/x`, `\\x`, `C:x`, `C:/x`), or a `..` segment, with `/` or `\\` between
+    segments (oxygen#90, ruled before v0.1.0 ships `sync`)."""
+    path = pathlib.PureWindowsPath(to)
+    return bool(path.anchor or pathlib.PurePosixPath(to).anchor) or ".." in path.parts
+
+
 def declared(declaration_path: pathlib.Path) -> tuple[dict, str]:
     """The declaration and its bootstrap's `to`, or a `PinError` naming the first problem: it reads,
-    passes its rules, carries the bootstrap, and carries the NOTICE of every offered system when it
-    carries C# values (blueprint 5.1, 7.7)."""
+    passes its rules, keeps every `to` inside the product folder (oxygen#90), carries the bootstrap,
+    and carries the NOTICE of every offered system when it carries C# values (blueprint 5.1, 7.7)."""
     name = declaration_path.as_posix()
     declaration = load_declaration(declaration_path)
     found = [f"{name}: {problem}" for problem in declaration_problems(declaration)]
     if found:
         raise PinError(*found)
     outputs = declaration["outputs"]
+    found = [f"{name}: outputs carries to {output['to']!r}, which leaves the product folder; "
+             f"a to is a relative path with no .. segment" for output in outputs if _leaves(output["to"])]
+    if found:
+        raise PinError(*found)
     bootstrap = next((output["to"] for output in outputs if output["from"] == BOOTSTRAP), None)
     if bootstrap is None:
         raise PinError(f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap")

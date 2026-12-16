@@ -150,3 +150,37 @@ def test_sync_refuses_a_pin_the_remote_lacks(pin_product, oxygen_remote):
     _declare(pin_product, lambda declaration: declaration["oxygen"].update(
         commit="89abcdef0123456789abcdef0123456789abcdef"))
     _refused(run(pin_product, remote, "sync"), "sync: fetching 89abcdef0123 from ", "failed")
+
+
+def _move_the_tokens_to(product, to):
+    """Point the C# tokens output's `to` at `to`, the way a hand-edited declaration could."""
+    def change(declaration):
+        for output in declaration["outputs"]:
+            if output["from"].startswith("csharp/"):
+                output["to"] = to
+    _declare(product, change)
+
+
+LEAVES = "which leaves the product folder; a to is a relative path with no .. segment"
+
+
+def _refused_before_writing(product, remote, outside, to):
+    _refused(run(product, remote, "sync"), f"sync: oxygen.json: outputs carries to {to!r}, {LEAVES}")
+    assert not outside.exists()
+    assert not (product.parent / "cache").exists()  # refused before fetching
+    _refused(run(product, remote, "check", "--offline"), f"outputs carries to {to!r}, {LEAVES}")
+    assert not outside.exists()
+
+
+def test_sync_refuses_an_absolute_to(pin_product, oxygen_remote):
+    outside = pin_product.parent / "outside" / "OxygenTokens.g.cs"
+    _move_the_tokens_to(pin_product, str(outside))
+    _refused_before_writing(pin_product, oxygen_remote[0], outside, str(outside))
+
+
+@pytest.mark.parametrize("to", ["../outside/OxygenTokens.g.cs", "src/../../outside/OxygenTokens.g.cs",
+                                "..\\outside\\OxygenTokens.g.cs"])
+def test_sync_refuses_a_to_that_climbs_out(pin_product, oxygen_remote, to):
+    outside = pin_product.parent / "outside" / "OxygenTokens.g.cs"
+    _move_the_tokens_to(pin_product, to)
+    _refused_before_writing(pin_product, oxygen_remote[0], outside, to)
