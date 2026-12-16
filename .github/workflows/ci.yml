@@ -56,6 +56,18 @@ jobs:
           # A pull request names its base; it reaches the script as data, never as shell text.
           BASE_REF: ${{ github.base_ref }}
         run: python -I tools/oxygen.py intent --verify --base "origin/${BASE_REF}"
+      # The bootstrap every product carries runs on Python 3.12 too (blueprint 4.3; oxygen#61, step 6):
+      # the suite stays on the version above and drives dist/tools/oxygen_pin.py, as a product
+      # runs it, on 3.12. `update-environment: false` keeps 3.12 off the PATH of the steps above.
+      - uses: actions/setup-python@v5
+        id: python312
+        with:
+          python-version: "3.12"
+          update-environment: false
+      - name: The bootstrap's offline check, run on Python 3.12
+        env:
+          OXYGEN_PIN_PYTHON: ${{ steps.python312.outputs.python-path }}
+        run: python -I -m pytest tests/test_pin_offline.py -q -p no:cacheprovider
 
   upstream:
     # The one job that needs the network: Supabase's pinned files, fetched again at the commit
