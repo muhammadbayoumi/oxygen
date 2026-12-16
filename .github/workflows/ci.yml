@@ -67,7 +67,7 @@ jobs:
       - name: The bootstrap's commands, run on Python 3.12
         env:
           OXYGEN_PIN_PYTHON: ${{ steps.python312.outputs.python-path }}
-        run: python -I -m pytest tests/test_pin_offline.py tests/test_pin_remote.py tests/test_pin_sync.py -q -p no:cacheprovider
+        run: python -I -m pytest tests/test_pin_offline.py tests/test_pin_remote.py tests/test_pin_sync.py tests/test_pin_online.py -q -p no:cacheprovider
 
   upstream:
     # The one job that needs the network: Supabase's pinned files, fetched again at the commit

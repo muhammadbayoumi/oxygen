@@ -99,8 +99,8 @@ the `decisions/` file that quotes him.
 
 `.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then `break_guards.py`, then
 `release --dry-run`, and on a pull request `intent --verify` against main; last, it runs
-the bootstrap's command tests (`tests/test_pin_offline.py`, `test_pin_remote.py`, `test_pin_sync.py`)
-with the bootstrap on Python 3.12 (`OXYGEN_PIN_PYTHON`).
+the bootstrap's command tests (`tests/test_pin_offline.py`, `test_pin_remote.py`, `test_pin_sync.py`,
+`test_pin_online.py`) with the bootstrap on Python 3.12 (`OXYGEN_PIN_PYTHON`).
 It installs pytest 9.1.1
 and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Two separate
 jobs need the network: `upstream` runs `read-upstream supabase --check` and `validate-dtcg`, and
