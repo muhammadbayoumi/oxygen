@@ -18,6 +18,7 @@ import sys
 
 import pytest
 
+from conftest import History
 from oxygen import repo
 
 pytestmark = pytest.mark.process
@@ -56,9 +57,13 @@ def cache(tmp_path):
 def _declare(product, commit):
     declaration = json.loads(FIRST_RELEASE.read_text(encoding="utf-8"))["declaration"]
     declaration["oxygen"]["commit"] = commit
+    _write_declaration(product, declaration)
+    return declaration
+
+
+def _write_declaration(product, declaration):
     with open(product / "oxygen.json", "w", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(declaration, indent=2) + "\n")
-    return declaration
 
 
 def run(product, cache, remote, *args: str) -> subprocess.CompletedProcess:
@@ -125,6 +130,21 @@ def test_fetch_refuses_a_half_filled_cache(product, cache, remote):
     _refused(run(product, cache, remote, "fetch"), "holds an unfinished fetch with no commit")
 
 
+def test_fetch_refuses_a_half_filled_cache_inside_a_repository(product, tmp_path, remote):
+    outer = History(tmp_path / "outer")
+    outer.commit("a repository the cache sits in", {"README.txt": "outer\n"})
+    cache = outer.path / "cache"
+    _declare(product, remote["pin"])
+    (cache / remote["pin"][:12] / ".git").mkdir(parents=True)
+    _refused(run(product, cache, remote, "fetch"), "holds an unfinished fetch with no commit")
+
+
+def test_fetch_refuses_a_commit_the_remote_lacks(product, cache, remote):
+    missing = "f" * 40
+    _declare(product, missing)
+    _refused(run(product, cache, remote, "fetch"), f"fetch: fetching {missing[:12]} from {remote['url']} failed: ")
+
+
 def test_fetch_refuses_a_cache_no_fetch_wrote(product, cache, remote):
     _declare(product, remote["pin"])
     (cache / remote["pin"][:12]).mkdir(parents=True)
@@ -141,6 +161,49 @@ def test_pin_tag_writes_the_tag_s_commit(product, cache, remote):
     assert list(written) == list(declared)
     assert b"\r" not in data
     assert data.endswith(b"}\n")
+
+
+def test_pin_tag_refuses_a_remote_it_cannot_read(product, cache, remote, tmp_path):
+    broken = {**remote, "url": (tmp_path / "no-such-remote").as_uri()}
+    _declare(product, remote["pin"])
+    _refused(run(product, cache, broken, "pin", "--tag", "v0.1.0"), f"pin: reading the tags of {broken['url']} failed: ")
+
+
+@pytest.mark.parametrize("flag", ["--tag", "--sha"])
+def test_pin_prints_the_pin_it_wrote(product, cache, remote, flag):
+    _declare(product, remote["later"] if flag == "--tag" else remote["pin"])
+    result = _passed(run(product, cache, remote, "pin", flag, "v0.1.0" if flag == "--tag" else remote["later"]))
+    commit = remote["pin"] if flag == "--tag" else remote["later"]
+    assert result.stdout == f"pin: oxygen.json pins v0.1.0 at {commit[:12]}; run sync next\n"
+
+
+NO_PIN = "oxygen.json: has no oxygen pin (an object with tag and commit); run check --offline"
+
+
+@pytest.mark.parametrize("command", [["fetch"], ["pin", "--sha", "0" * 40], ["pin", "--tag", "v0.1.0"]])
+@pytest.mark.parametrize("change, expected", [
+    (lambda declaration: [1], "oxygen.json: is not a JSON object; run check --offline"),
+    (lambda declaration: {key: value for key, value in declaration.items() if key != "oxygen"}, NO_PIN),
+    (lambda declaration: {**declaration, "oxygen": "x"}, NO_PIN),
+], ids=["a-list", "no-oxygen", "oxygen-a-string"])
+def test_a_declaration_with_no_pin_is_refused(product, cache, remote, command, change, expected):
+    _write_declaration(product, change(_declare(product, remote["pin"])))
+    _refused(run(product, cache, remote, *command), f"{command[0]}: {expected}")
+
+
+def test_fetch_refuses_a_commit_that_is_not_a_string(product, cache, remote):
+    declaration = _declare(product, remote["pin"])
+    declaration["oxygen"]["commit"] = 5
+    _write_declaration(product, declaration)
+    _refused(run(product, cache, remote, "fetch"), "fetch: 5 is not a full 40-character commit SHA")
+
+
+def test_pin_sha_repairs_a_commit_that_is_not_a_string(product, cache, remote):
+    declaration = _declare(product, remote["pin"])
+    declaration["oxygen"]["commit"] = 5
+    _write_declaration(product, declaration)
+    _passed(run(product, cache, remote, "pin", "--sha", remote["later"]))
+    assert _oxygen(product) == {"tag": "v0.1.0", "commit": remote["later"]}
 
 
 def test_pin_tag_refuses_a_tag_the_remote_lacks(product, cache, remote):
