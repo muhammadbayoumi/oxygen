@@ -10,6 +10,8 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
 ### Added
 
 - The skeleton under guards: the owner's decisions of 2026-11-30 and 2026-12-01 with four pointers to earlier rulings, the ledger and the release, the schemas and the standard-library validator that checks them, and the structure guards, each with a floor and each broken on purpose in CI
@@ -31,6 +33,7 @@ made before the first release are released as 0.1.0.
 - The bootstrap's fetch checks Oxygen out at the pin into ~/.cache/oxygen/<sha12>, refusing a short SHA and a dirty, stale or half-filled cache, and pin moves the declaration to a tag or a commit
 - The bootstrap's check --online: the pin is a released tag, every output equals Oxygen's regeneration from the declaration at that commit, and the bootstrap equals Oxygen's copy
 - The bootstrap's sync writes every output a product declares, from the pinned Oxygen's emit, each under its product-side header
+- v0.1.0, the first release: Supabase and Clay packs, the C# output a WinForms product compiles, and the bootstrap every product carries
 
 ### Changed
 
