@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -78,3 +79,38 @@ def entry(kind: str, version: str, summary: str, date: str = "2026-12-01", to: s
     if to:
         made["to"] = to
     return made
+
+
+FIRST_RELEASE = ROOT / "tests" / "fixtures" / "declarations" / "valid" / "01-the-first-release.json"
+
+
+@pytest.fixture
+def oxygen_remote(tmp_path):
+    """This Oxygen as a remote a product fetches from: a copy of its tracked files, committed and
+    tagged v0.1.0 (annotated). The URI and the commit; nothing reaches the network."""
+    from oxygen import repo, scratch
+
+    remote = scratch.copy_tracked(repo.ROOT, tmp_path / "remote")
+    for args in (("config", "uploadpack.allowFilter", "true"), ("config", "uploadpack.allowAnySHA1InWant", "true"),
+                 (*History.IDENTITY, "commit", "-q", "-m", "release"),
+                 (*History.IDENTITY, "tag", "-a", "v0.1.0", "-m", "v0.1.0")):
+        subprocess.run(["git", *args], cwd=remote, capture_output=True, check=True)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=remote, capture_output=True, text=True,
+                            check=True).stdout.strip()
+    return remote.as_uri(), commit
+
+
+@pytest.fixture
+def pin_product(tmp_path, oxygen_remote):
+    """A product holding the first release's declaration, pinned at `oxygen_remote`'s commit, and the
+    bootstrap from dist/."""
+    from oxygen import repo
+
+    product = tmp_path / "product"
+    declaration = json.loads(FIRST_RELEASE.read_text(encoding="utf-8"))["declaration"]
+    declaration["oxygen"]["commit"] = oxygen_remote[1]
+    (product / "tools" / "oxygen").mkdir(parents=True)
+    with open(product / "oxygen.json", "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(declaration, indent=2) + "\n")
+    shutil.copyfile(repo.ROOT / "dist" / "tools" / "oxygen_pin.py", product / "tools" / "oxygen" / "oxygen_pin.py")
+    return product

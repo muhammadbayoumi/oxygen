@@ -19,6 +19,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 """A subset of JSON Schema draft-07, validated with the standard library only.
 
@@ -254,7 +255,12 @@ REMOTE = "https://github.com/muhammadbayoumi/oxygen.git"  # read with no credent
 
 
 class PinError(Exception):
-    """A refusal; its message says why and what to do."""
+    """A refusal; its message says why and what to do. `problems` holds each reason, and the
+    message is them joined by "; "."""
+
+    def __init__(self, *problems: str):
+        super().__init__("; ".join(problems))
+        self.problems = list(problems)
 
 
 def normalise(data: bytes) -> bytes:
@@ -370,30 +376,44 @@ def load_declaration(path: pathlib.Path) -> dict:
         raise PinError(f"{path.as_posix()}: cannot be read: {error}") from None
 
 
-def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | None]:
-    """What is wrong with a product against its declaration, with no network: the declaration and
-    its rules, the bootstrap and the NOTICEs it must carry, and every output it lists, present and
-    as `sync` writes it (blueprint 5.3, 8.3 step 6). The declaration comes back when it was read."""
+def declared(declaration_path: pathlib.Path) -> tuple[dict, str]:
+    """The declaration and its bootstrap's `to`, or a `PinError` naming the first problem: it reads,
+    passes its rules, carries the bootstrap, and carries the NOTICE of every offered system when it
+    carries C# values (blueprint 5.1, 7.7)."""
     name = declaration_path.as_posix()
-    try:
-        declaration = load_declaration(declaration_path)
-    except PinError as error:
-        return [str(error)], None
+    declaration = load_declaration(declaration_path)
     found = [f"{name}: {problem}" for problem in declaration_problems(declaration)]
     if found:
-        return found, declaration
+        raise PinError(*found)
     outputs = declaration["outputs"]
     bootstrap = next((output["to"] for output in outputs if output["from"] == BOOTSTRAP), None)
     if bootstrap is None:
-        return [f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap"], declaration
+        raise PinError(f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap")
+    froms = {output["from"] for output in outputs}
+    if any(source.startswith("csharp/") for source in froms):
+        found = [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
+                 f"the NOTICE travels with the values it covers"
+                 for system in sorted(declaration["offers"]) if f"notices/{system}-NOTICE.txt" not in froms]
+        if found:
+            raise PinError(*found)
+    return declaration, bootstrap
+
+
+def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | None]:
+    """What is wrong with a product against its declaration, with no network: the declaration and
+    its rules, the bootstrap and the NOTICEs it must carry (`declared`), and every output it lists,
+    present and as `sync` writes it (blueprint 5.3, 8.3 step 6). The declaration comes back when it
+    passed `declared`."""
+    name = declaration_path.as_posix()
+    try:
+        declaration, bootstrap = declared(declaration_path)
+    except PinError as error:
+        return error.problems, None
+    outputs = declaration["outputs"]
     by_from = {output["from"]: output["to"] for output in outputs}
-    if any(output["from"].startswith("csharp/") for output in outputs):
-        found += [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
-                  f"the NOTICE travels with the values it covers"
-                  for system in sorted(declaration["offers"]) if f"notices/{system}-NOTICE.txt" not in by_from]
-    found += [f"{name}: outputs carries {output['from']}, a file Oxygen writes no header for"
-              for output in outputs if not output["from"].startswith("notices/")
-              and pathlib.PurePosixPath(output["from"]).suffix not in RULES["comment"]]
+    found = [f"{name}: outputs carries {output['from']}, a file Oxygen writes no header for"
+             for output in outputs if not output["from"].startswith("notices/")
+             and pathlib.PurePosixPath(output["from"]).suffix not in RULES["comment"]]
     if found:
         return found, declaration
     root = declaration_path.parent
@@ -519,6 +539,55 @@ def pin(declaration_path: pathlib.Path, tag: str | None, sha: str | None, remote
     return declaration
 
 
+def emitted(declaration_path: pathlib.Path, cache: pathlib.Path) -> dict[str, str]:
+    """The text the pinned Oxygen's `emit` writes for each output of the declaration, by its
+    `from` (blueprint 4.4): Oxygen at the pin decides every output, never this bootstrap."""
+    declaration = load_declaration(declaration_path)
+    with tempfile.TemporaryDirectory() as folder:
+        done = subprocess.run([sys.executable, "-I", str(cache / "tools" / "oxygen.py"), "emit",
+                               "--declaration", str(declaration_path.resolve()), "--out", folder],
+                              cwd=cache, capture_output=True, text=True, encoding="utf-8")
+        if done.returncode != 0:
+            raise PinError(f"the pinned Oxygen's emit refused the declaration: {done.stderr.strip()}")
+        return {output["from"]: normalise((pathlib.Path(folder) / output["from"]).read_bytes()).decode("utf-8")
+                for output in declaration["outputs"]}
+
+
+def product_text(output_from: str, text: str, bootstrap: str, oxygen: dict, notices: dict) -> str:
+    """What `sync` writes for one output, given the text `emit` wrote: a NOTICE as it is (it carries
+    no header), any other file with its dist-side header replaced by the product-side one (5.2)."""
+    if output_from.startswith("notices/"):
+        return text
+    suffix = pathlib.PurePosixPath(output_from).suffix
+    marker = RULES["comment"][suffix] + " " + RULES["body_marker"]
+    lines = text.split("\n")
+    if marker not in lines:
+        raise PinError(f"{output_from}: the pinned Oxygen wrote no header to replace")
+    body = "\n".join(lines[lines.index(marker) + 1:])
+    return render_header(suffix, bootstrap, oxygen["tag"], oxygen["commit"], output_from, body,
+                         notices if output_from.startswith("csharp/") else {}) + body
+
+
+def sync(declaration_path: pathlib.Path, remote: str) -> list[str]:
+    """Write every output the declaration lists at its `to`, from the pinned Oxygen's `emit`, each
+    under its product-side header (blueprint 4.4, 5.1, 5.2); nothing is written unless every output
+    is ready, and a file the declaration does not list is never touched. The `to` of each, in order."""
+    declaration, bootstrap = declared(declaration_path)
+    cache = fetch(declaration["oxygen"]["commit"], remote)
+    texts = emitted(declaration_path, cache)
+    notices = {system: texts[f"notices/{system}-NOTICE.txt"] for system in sorted(declaration["offers"])
+               if f"notices/{system}-NOTICE.txt" in texts}
+    ready = [(output["to"], product_text(output["from"], texts[output["from"]], bootstrap,
+                                         declaration["oxygen"], notices))
+             for output in declaration["outputs"]]
+    for to, text in ready:
+        path = declaration_path.parent / to
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(text)
+    return [to for to, _ in ready]
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -531,6 +600,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--offline", action="store_true", required=True,
                        help="every output as its header says, with no network")
     commands.add_parser("fetch", help="check Oxygen out at the pin, into the cache")
+    commands.add_parser("sync", help="write every output at the pin, each under its header")
     moving = commands.add_parser("pin", help="move the declaration's pin")
     to = moving.add_mutually_exclusive_group(required=True)
     to.add_argument("--tag", help="a release tag, such as v0.1.0")
@@ -540,6 +610,11 @@ def main(argv: list[str] | None = None) -> int:
         if arguments.command == "fetch":
             declaration = load_pin(arguments.declaration)
             print(fetch(declaration["oxygen"].get("commit"), arguments.remote).as_posix())
+            return 0
+        if arguments.command == "sync":
+            written = sync(arguments.declaration, arguments.remote)
+            oxygen = load_declaration(arguments.declaration)["oxygen"]
+            print(f"sync: wrote {len(written)} outputs at {oxygen['tag']} {oxygen['commit'][:12]}")
             return 0
         if arguments.command == "pin":
             oxygen = pin(arguments.declaration, arguments.tag, arguments.sha, arguments.remote)["oxygen"]
