@@ -179,6 +179,15 @@ def test_a_declaration_without_the_bootstrap_fails(product):
              "check: oxygen.json: outputs does not carry tools/oxygen_pin.py; every product carries the bootstrap")
 
 
+def test_a_declaration_without_the_bootstrap_reports_only_that(product):
+    _declare(product, _without("tools/oxygen_pin.py"))
+    _declare(product, _without("notices/supabase-NOTICE.txt"))
+    result = run(product, "check", "--offline")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stderr == ("check: oxygen.json: outputs does not carry tools/oxygen_pin.py; "
+                             "every product carries the bootstrap\n")
+
+
 def test_the_bootstrap_edited_by_hand_fails(product):
     path = product / BOOTSTRAP
     _write(path, path.read_text(encoding="utf-8") + "# edited\n")

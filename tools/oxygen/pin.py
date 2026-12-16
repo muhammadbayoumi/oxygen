@@ -146,7 +146,7 @@ def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | 
     outputs = declaration["outputs"]
     bootstrap = next((output["to"] for output in outputs if output["from"] == BOOTSTRAP), None)
     if bootstrap is None:
-        found.append(f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap")
+        return [f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap"], declaration
     by_from = {output["from"]: output["to"] for output in outputs}
     if any(output["from"].startswith("csharp/") for output in outputs):
         found += [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
