@@ -17,7 +17,7 @@ import sys
 
 import pytest
 
-from conftest import FIRST_RELEASE
+from conftest import FIRST_RELEASE, History
 from oxygen import build, emit, repo
 
 pytestmark = pytest.mark.process
@@ -184,3 +184,40 @@ def test_sync_refuses_a_to_that_climbs_out(pin_product, oxygen_remote, to):
     outside = pin_product.parent / "outside" / "OxygenTokens.g.cs"
     _move_the_tokens_to(pin_product, to)
     _refused_before_writing(pin_product, oxygen_remote[0], outside, to)
+
+
+def test_sync_and_check_report_a_missing_notice_and_a_headerless_output_together(pin_product, oxygen_remote):
+    """Both of `declared`'s last rules are reported at once, by `sync` before fetching and by
+    `check --offline`, as 4e3's check reported them (#100 review)."""
+    def change(declaration):
+        declaration["outputs"] = [output for output in declaration["outputs"]
+                                  if not output["from"].startswith("notices/")]
+        declaration["outputs"].append({"from": "packs/supabase.light.tokens.json", "to": "packs/light.json"})
+    _declare(pin_product, change)
+    notice = "outputs carries C# values without notices/supabase-NOTICE.txt"
+    headerless = "outputs carries packs/supabase.light.tokens.json, a file Oxygen writes no header for"
+    _refused(run(pin_product, oxygen_remote[0], "sync"), f"sync: oxygen.json: {notice}", headerless)
+    assert not (pin_product.parent / "cache").exists()  # refused before fetching
+    _refused(run(pin_product, oxygen_remote[0], "check", "--offline"), notice, headerless)
+
+
+def test_sync_writes_nothing_when_one_output_has_no_header_to_replace(pin_product, oxygen_remote):
+    """A pinned Oxygen whose marker line differs from this bootstrap's: the NOTICE, listed first,
+    is ready, the next output is refused, and no file is written (rule 3's refusal; rule 4.5)."""
+    uri, _ = oxygen_remote
+    remote = pin_product.parent / "remote"
+    build_py = remote / "tools" / "oxygen" / "build.py"
+    build_py.write_bytes(build_py.read_bytes().replace(b'BODY_MARKER = "---- body ----"',
+                                                       b'BODY_MARKER = "---- text ----"'))
+    subprocess.run(["git", *History.IDENTITY, "commit", "-q", "-am", "another marker"], cwd=remote,
+                   capture_output=True, check=True)
+    later = subprocess.run(["git", "rev-parse", "HEAD"], cwd=remote, capture_output=True, text=True,
+                           check=True).stdout.strip()
+    _passed(run(pin_product, uri, "pin", "--sha", later))
+    _declare(pin_product, lambda declaration: declaration["outputs"].sort(
+        key=lambda output: not output["from"].startswith("notices/")))
+    before = (pin_product / BOOTSTRAP).read_bytes()
+    _refused(run(pin_product, uri, "sync"), "the pinned Oxygen wrote no header to replace")
+    assert not (pin_product / NOTICE).exists()
+    assert not (pin_product / TOKENS).exists()
+    assert (pin_product / BOOTSTRAP).read_bytes() == before

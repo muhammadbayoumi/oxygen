@@ -163,7 +163,8 @@ def _leaves(to: str) -> bool:
 def declared(declaration_path: pathlib.Path) -> tuple[dict, str]:
     """The declaration and its bootstrap's `to`, or a `PinError` naming the first problem: it reads,
     passes its rules, keeps every `to` inside the product folder (oxygen#90), carries the bootstrap,
-    and carries the NOTICE of every offered system when it carries C# values (blueprint 5.1, 7.7)."""
+    carries the NOTICE of every offered system when it carries C# values, and lists only files Oxygen
+    writes a header for (blueprint 5.1, 7.7). The last two are reported together."""
     name = declaration_path.as_posix()
     declaration = load_declaration(declaration_path)
     found = [f"{name}: {problem}" for problem in declaration_problems(declaration)]
@@ -178,12 +179,16 @@ def declared(declaration_path: pathlib.Path) -> tuple[dict, str]:
     if bootstrap is None:
         raise PinError(f"{name}: outputs does not carry {BOOTSTRAP}; every product carries the bootstrap")
     froms = {output["from"] for output in outputs}
+    found = []
     if any(source.startswith("csharp/") for source in froms):
-        found = [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
+        found += [f"{name}: outputs carries C# values without notices/{system}-NOTICE.txt; "
                  f"the NOTICE travels with the values it covers"
                  for system in sorted(declaration["offers"]) if f"notices/{system}-NOTICE.txt" not in froms]
-        if found:
-            raise PinError(*found)
+    found += [f"{name}: outputs carries {output['from']}, a file Oxygen writes no header for"
+              for output in outputs if not output["from"].startswith("notices/")
+              and pathlib.PurePosixPath(output["from"]).suffix not in RULES["comment"]]
+    if found:
+        raise PinError(*found)
     return declaration, bootstrap
 
 
@@ -192,18 +197,13 @@ def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | 
     its rules, the bootstrap and the NOTICEs it must carry (`declared`), and every output it lists,
     present and as `sync` writes it (blueprint 5.3, 8.3 step 6). The declaration comes back when it
     passed `declared`."""
-    name = declaration_path.as_posix()
     try:
         declaration, bootstrap = declared(declaration_path)
     except PinError as error:
         return error.problems, None
     outputs = declaration["outputs"]
     by_from = {output["from"]: output["to"] for output in outputs}
-    found = [f"{name}: outputs carries {output['from']}, a file Oxygen writes no header for"
-             for output in outputs if not output["from"].startswith("notices/")
-             and pathlib.PurePosixPath(output["from"]).suffix not in RULES["comment"]]
-    if found:
-        return found, declaration
+    found = []
     root = declaration_path.parent
     for output in outputs:
         path = root / output["to"]
