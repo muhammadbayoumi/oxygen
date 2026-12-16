@@ -1,0 +1,12 @@
+{
+  "kind": "minor",
+  "version": "0.1.0",
+  "date": "2026-12-16",
+  "summary": "v0.1.0, the first release: Supabase and Clay packs, the C# output a WinForms product compiles, and the bootstrap every product carries",
+  "changes": {
+    "Added": [
+      "v0.1.0, the first release: Supabase and Clay packs, the C# output a WinForms product compiles, and the bootstrap every product carries"
+    ]
+  },
+  "to": "0.1.0"
+}
