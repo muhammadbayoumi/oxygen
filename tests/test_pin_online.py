@@ -171,3 +171,42 @@ def test_check_takes_one_mode(pin_product, oxygen_remote):
     _synced(pin_product, remote)
     result = run(pin_product, remote, "check", "--offline", "--online")
     assert result.returncode == 2, result.stdout + result.stderr
+
+
+def test_the_check_goes_on_after_a_tag_pointing_elsewhere(pin_product, oxygen_remote, tmp_path):
+    """Rule 1.2's "continue": the tag problem and the bootstrap's difference are both reported (#107 review)."""
+    remote, commit = oxygen_remote
+    later = _later(tmp_path)
+    _passed(run(pin_product, remote, "pin", "--sha", later))
+    _synced(pin_product, remote)
+    _rewrite(pin_product, BOOTSTRAP, "tools/oxygen_pin.py", lambda body: body + "# edited\n", {})
+    _refused(run(pin_product, remote, "check", "--online"),
+             f"check: oxygen.json: v0.1.0 points at {commit[:12]}, not at the pinned {later[:12]}",
+             f"check: {BOOTSTRAP}: the bootstrap differs from Oxygen's copy at {later[:12]}")
+
+
+def test_the_check_goes_on_after_an_unreleased_tag(pin_product, oxygen_remote):
+    """Rule 1.2's "continue" into rule 1.3: an unreleased tag and a dirty cache are both reported."""
+    remote, commit = oxygen_remote
+    _declare(pin_product, lambda declaration: declaration["oxygen"].update(tag="v0.2.0"))
+    _synced(pin_product, remote)
+    with open(pin_product.parent / "cache" / commit[:12] / "tools" / "oxygen.py", "a", encoding="utf-8") as stream:
+        stream.write("# dirty\n")
+    _refused(run(pin_product, remote, "check", "--online"),
+             "check: oxygen.json: v0.2.0 is not a released tag of Oxygen", f"has changes on top of {commit[:12]}")
+
+
+def test_an_edited_notice_with_its_hashes_fails(pin_product, oxygen_remote):
+    """A NOTICE edited with both C# headers rendered again over its new hash passes offline; only the
+    online check's whole-text compare (rule 1.4) finds it (#107 review)."""
+    remote, commit = oxygen_remote
+    _synced(pin_product, remote)
+    notice = (pin_product / NOTICE).read_bytes().decode("utf-8") + "edited\n"
+    (pin_product / NOTICE).write_bytes(notice.encode("utf-8"))
+    for to, source in ((TOKENS, "csharp/OxygenTokens.g.cs"),
+                       ("src/DesignSystem/Generated/OxygenTokens.WinForms.g.cs", "csharp/OxygenTokens.WinForms.g.cs")):
+        _rewrite(pin_product, to, source, lambda body: body, {"supabase": notice})
+    _passed(run(pin_product, remote, "check", "--offline"))
+    result = _refused(run(pin_product, remote, "check", "--online"),
+                      f"check: {NOTICE}: differs from what Oxygen writes for this declaration at {commit[:12]}")
+    assert result.stderr.count("check: ") == 1, result.stderr
