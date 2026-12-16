@@ -50,6 +50,12 @@ def load(root: pathlib.Path = repo.ROOT) -> Contract:
     )
 
 
+def switch_platforms(contract: Contract) -> dict[str, list[str]]:
+    """Each family's platforms that have a switch class, by family: the one shape of the switch
+    classes the bootstrap carries (blueprint 5.3)."""
+    return {family["id"]: sorted(family["switch"]) for family in contract.families}
+
+
 def pascal(words: str) -> str:
     """`muted-foreground` -> `MutedForeground`; `brand-200` -> `Brand200`."""
     return "".join(part[:1].upper() + part[1:] for part in re.split(r"[-_]", words) if part)

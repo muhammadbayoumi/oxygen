@@ -9,6 +9,8 @@ controls; the choices come from here, so the rule "a control with one option is 
 """
 from __future__ import annotations
 
+from oxygen import contract as contract_module, pin
+
 
 def choices(declaration: dict, registry: dict) -> dict:
     """The Style options a declaration offers, and whether the Style control is drawn: only for
@@ -25,10 +27,6 @@ def problems(declaration: dict, registry: dict, contract) -> list[str]:
     found = []
     systems = {system["id"]: system for system in registry["systems"]}
     palettes = {(palette["system"], palette["id"]) for palette in registry["palettes"]}
-    platform = declaration["platform"]
-    families = {family["id"]: family for family in contract.families}
-    if not any(platform in family["switch"] for family in families.values()):
-        found.append(f"platform {platform}: no family has a switch class there (contract/families.json)")
     for system_id, offer in declaration["offers"].items():
         system = systems.get(system_id)
         if system is None:
@@ -50,10 +48,5 @@ def problems(declaration: dict, registry: dict, contract) -> list[str]:
             found.append(f"default theme {default['theme']} is not offered with {default['system']}")
         if default["palette"] is not None and default["palette"] not in offer["palettes"]:
             found.append(f"default palette {default['palette']} is not offered with {default['system']}")
-    for family in declaration["switchable"]:
-        spec = families.get(family)
-        if spec is None:
-            found.append(f"switchable family {family} is not in the contract")
-        elif platform not in spec["switch"]:
-            found.append(f"switchable family {family} has no switch class on {platform}")
+    found += pin.switch_problems(declaration, contract_module.switch_platforms(contract))
     return found
