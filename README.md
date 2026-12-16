@@ -34,7 +34,8 @@ owner merges.
 v0.1.0 holds Oxygen's part of oxygen#9: Supabase and Clay, the two rows the window's first build
 needs (the drawn title bar and Claude as the window's source), the C# output (`dist/csharp/`) and
 the bootstrap every product carries (`dist/tools/`). The rows the window adds as it first draws
-them, and Xadd-in's pin, come after it. The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`,
+them, and the first product's pin, come after it. The plan is
+`drafts/oxygen-design/OXYGEN-BLUEPRINT.md`,
 ruled by the owner from 2026-12-01 on: the `kind: ruling` files in `decisions/` from 0006 on, whose
 `supersedes` and `status` say what still holds.
 
