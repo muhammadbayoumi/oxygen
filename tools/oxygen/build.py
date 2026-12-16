@@ -482,7 +482,8 @@ def bootstrap(found: Composition) -> str:
         raise BuildError("tools/oxygen/pin.py must hold the line the rules replace exactly once")
     if validator.count(FUTURE_LINE) != 1:
         raise BuildError("tools/oxygen/jsonsubset.py must hold its __future__ import exactly once")
-    rules = {"declaration_schema": schema, "switch": contract_module.switch_platforms(found.contract)}
+    rules = {"declaration_schema": schema, "switch": contract_module.switch_platforms(found.contract),
+             "comment": COMMENT, "licence_line": LICENCE_LINE, "body_marker": BODY_MARKER}
     rules_line = ("RULES = json.loads("
                   + repr(json.dumps(rules, sort_keys=True, ensure_ascii=True, separators=(",", ":"))) + ")\n")
     return (text_header(".py")
