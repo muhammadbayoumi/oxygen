@@ -14,8 +14,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 
 """A subset of JSON Schema draft-07, validated with the standard library only.
@@ -248,6 +250,11 @@ SEPARATOR = " " + chr(0xB7) + " "
 GAP = " " * 3
 BOM = b"\xef\xbb\xbf"
 BOOTSTRAP = "tools/oxygen_pin.py"  # the `from` of the bootstrap's own output (blueprint 5.1)
+REMOTE = "https://github.com/muhammadbayoumi/oxygen.git"  # read with no credential (decisions/0030)
+
+
+class PinError(Exception):
+    """A refusal; its message says why and what to do."""
 
 
 def normalise(data: bytes) -> bytes:
@@ -355,15 +362,23 @@ def declaration_problems(declaration, rules: dict | None = None) -> list[str]:
     return switch_problems(declaration, rules["switch"])
 
 
+def load_declaration(path: pathlib.Path) -> dict:
+    """The product's declaration, read as P7 reads every file; a `PinError` when it cannot be."""
+    try:
+        return json.loads(normalise(path.read_bytes()).decode("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        raise PinError(f"{path.as_posix()}: cannot be read: {error}") from None
+
+
 def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | None]:
     """What is wrong with a product against its declaration, with no network: the declaration and
     its rules, the bootstrap and the NOTICEs it must carry, and every output it lists, present and
     as `sync` writes it (blueprint 5.3, 8.3 step 6). The declaration comes back when it was read."""
     name = declaration_path.as_posix()
     try:
-        declaration = json.loads(normalise(declaration_path.read_bytes()).decode("utf-8"))
-    except (OSError, UnicodeDecodeError, ValueError) as error:
-        return [f"{name}: cannot be read: {error}"], None
+        declaration = load_declaration(declaration_path)
+    except PinError as error:
+        return [str(error)], None
     found = [f"{name}: {problem}" for problem in declaration_problems(declaration)]
     if found:
         return found, declaration
@@ -409,17 +424,119 @@ def offline_problems(declaration_path: pathlib.Path) -> tuple[list[str], dict | 
     return found, declaration
 
 
+def _matches(field: str, value: str) -> bool:
+    """Whether `value` is a valid `tag` or `commit` of the declaration, by the schema's own pattern."""
+    pattern = RULES["declaration_schema"]["properties"]["oxygen"]["properties"][field]["pattern"]
+    return re.fullmatch(pattern, value) is not None
+
+
+def _not_a_sha(commit: str) -> PinError:
+    return PinError(f"{commit!r} is not a full 40-character commit SHA; Oxygen is fetched at a commit, "
+                    "because a tag moves")
+
+
+def _git(*args: str, cwd: pathlib.Path) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+
+
+def cache_root() -> pathlib.Path:
+    """Where Oxygen is checked out, outside every repository (it mirrors `upstream.cache_root`)."""
+    return pathlib.Path(os.environ.get("OXYGEN_CACHE") or pathlib.Path.home() / ".cache" / "oxygen")
+
+
+def fetch(commit: str, remote: str) -> pathlib.Path:
+    """The whole Oxygen tree at `commit`, in `<cache>/<sha12>`: a one-commit, blobless fetch of a
+    full SHA only (blueprint 5.5; it mirrors `upstream.checkout` without the sparse set). A cache
+    already at `commit` and clean is re-used; any other is refused, never repaired."""
+    if not _matches("commit", commit):
+        raise _not_a_sha(commit)
+    dest = cache_root() / commit[:12]
+    where = dest.as_posix()
+    if (dest / ".git").exists():
+        head = _git("rev-parse", "HEAD", cwd=dest)
+        if head.returncode != 0:
+            raise PinError(f"{where} holds an unfinished fetch with no commit; remove it and fetch again")
+        if head.stdout.strip() != commit:
+            raise PinError(f"{where} holds Oxygen at another commit ({head.stdout.strip()[:12]}); "
+                           "remove it and fetch again")
+        if _git("status", "--porcelain", "--untracked-files=all", cwd=dest).stdout:
+            raise PinError(f"{where} has changes on top of {commit[:12]}; remove it and fetch again")
+        return dest
+    if dest.exists() and any(dest.iterdir()):
+        raise PinError(f"{where} holds files that no fetch wrote; remove it and fetch again")
+    dest.mkdir(parents=True, exist_ok=True)
+    for args in (("init", "-q"), ("remote", "add", "origin", remote),
+                 ("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit),
+                 ("checkout", "-q", commit)):
+        done = _git(*args, cwd=dest)
+        if done.returncode != 0:
+            raise PinError(f"fetching {commit[:12]} from {remote} failed: {(done.stderr or done.stdout).strip()}")
+    return dest
+
+
+def resolve_tag(tag: str, remote: str) -> str | None:
+    """The commit `tag` names on `remote` (an annotated tag's commit, not the tag object), or None."""
+    cache_root().mkdir(parents=True, exist_ok=True)
+    listed = _git("ls-remote", "--tags", remote, f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}", cwd=cache_root())
+    if listed.returncode != 0:
+        raise PinError(f"reading the tags of {remote} failed: {(listed.stderr or listed.stdout).strip()}")
+    refs = {}
+    for line in listed.stdout.splitlines():
+        commit, _, ref = line.partition("\t")
+        refs[ref] = commit
+    return refs.get(f"refs/tags/{tag}^{{}}") or refs.get(f"refs/tags/{tag}")
+
+
+def pin(declaration_path: pathlib.Path, tag: str | None, sha: str | None, remote: str) -> dict:
+    """Move the declaration's pin to a release tag (with its commit) or to a commit (keeping the
+    tag), and write it back with its keys in order (blueprint 6.1 step 6)."""
+    declaration = load_declaration(declaration_path)
+    if tag is not None:
+        if not _matches("tag", tag):
+            raise PinError(f"{tag!r} is not a release tag such as v0.1.0")
+        commit = resolve_tag(tag, remote)
+        if commit is None:
+            raise PinError(f"{tag} is not a tag of {remote}")
+        declaration["oxygen"] = {"tag": tag, "commit": commit}
+    else:
+        if not _matches("commit", sha):
+            raise _not_a_sha(sha)
+        declaration["oxygen"]["commit"] = sha
+    with open(declaration_path, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(declaration, indent=2, ensure_ascii=False) + "\n")
+    return declaration
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="oxygen_pin.py", description=__doc__.split("\n")[0])
     parser.add_argument("--declaration", type=pathlib.Path, default=pathlib.Path("oxygen.json"),
                         help="the product's declaration (default: oxygen.json)")
+    parser.add_argument("--remote", default=REMOTE, help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="check the product against its declaration")
     check.add_argument("--offline", action="store_true", required=True,
                        help="every output as its header says, with no network")
+    commands.add_parser("fetch", help="check Oxygen out at the pin, into the cache")
+    moving = commands.add_parser("pin", help="move the declaration's pin")
+    to = moving.add_mutually_exclusive_group(required=True)
+    to.add_argument("--tag", help="a release tag, such as v0.1.0")
+    to.add_argument("--sha", help="a full 40-character commit SHA")
     arguments = parser.parse_args(argv)
+    try:
+        if arguments.command == "fetch":
+            declaration = load_declaration(arguments.declaration)
+            print(fetch(declaration["oxygen"]["commit"], arguments.remote).as_posix())
+            return 0
+        if arguments.command == "pin":
+            oxygen = pin(arguments.declaration, arguments.tag, arguments.sha, arguments.remote)["oxygen"]
+            print(f"pin: {arguments.declaration.as_posix()} pins {oxygen['tag']} at {oxygen['commit'][:12]}; "
+                  "run sync next")
+            return 0
+    except PinError as error:
+        print(f"{arguments.command}: {error}", file=sys.stderr)
+        return 1
     problems, declaration = offline_problems(arguments.declaration)
     if problems:
         for problem in problems:
