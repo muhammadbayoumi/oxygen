@@ -1,0 +1,17 @@
+{
+  "id": "0033-app-window-main-action-from-the-pack",
+  "kind": "ruling",
+  "date": "2026-12-16",
+  "title": "The page's one main action is drawn from the pack, by each pack's own source",
+  "question": "Question 15: how the page's main action in the top bar looks in a dark pack, where the platform's own button stays light; the recommended option drew it from the pack. Question 16, its fill under the pointer in dark, was not asked: decision 0034 settles it by source (Xadd-in#306 issuecomment-7800817477).; and, asked after the gate on oxygen#115, Clay's pressed fill in dark, where Fluent's 80 % reads under decision 0008's floor",
+  "words": [
+    "ملوّن من الـ pack (مُوصى به)",
+    "A · الضغط = لون المرور 90 % (مُوصى به)"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#306 issuecomment-7796198447 (2026-12-16), for question 15; question 16 settled by source under 0034, muhammadbayoumi/Xadd-in#306 issuecomment-7800817477 (2026-12-17); muhammadbayoumi/Xadd-in#306 issuecomment-7805365494 (2026-12-17), for Clay's pressed fill in dark",
+  "ruled": "The main action is drawn from the pack, by each pack's source (0034): in Mint, Supabase's primary Button, its words in foreground; in Clay, Claude's Orange with its words in brand-fill-foreground, and Fluent's AccentButton states under the pointer and pressed (the fill at 90 % and 80 %), which Claude does not publish. This one control leaves the native-first rule; in a contrast theme it is the platform's own button. In Clay's dark theme Fluent's pressed fill reads 4.40:1 against its words, under 0008's 4.5:1, so there the pressed fill stays at the hover's 90 % (5.11:1), by the owner's answer of 2026-12-17.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-main-action-from-the-pack"
+  ],
+  "status": "in force"
+}

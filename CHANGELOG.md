@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Changed
+
+- The app-window pattern's first visible part: gap rows for the drawn title bar, its caption buttons and Retry in the status line; the rule that each pack takes its values from its own system, with Fluent where Claude has none; rules for Fluent's sidebar widths, three owner-drawn controls and the main action drawn from the pack; Lucide's licence and the Microsoft pages they quote in the register
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

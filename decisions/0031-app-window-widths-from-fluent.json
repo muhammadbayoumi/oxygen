@@ -1,0 +1,19 @@
+{
+  "id": "0031-app-window-widths-from-fluent",
+  "kind": "ruling",
+  "date": "2026-12-15",
+  "title": "The window's widths still owed in Claude take Fluent's values, unmeasured",
+  "question": "When to take the six measurements still owed in Claude's window (both panels open, the sidebar's toggle at 700 or narrower, Ctrl+B, the sidebar's default width and drag limits, the side pane's default width, the Windows text-size setting). Options: now in one sitting (recommended), at a time the owner names, or no measuring, with Fluent's values",
+  "words": [
+    "بلا قياس: قيم Fluent"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#181 issuecomment-7740804949 (2026-12-15)",
+  "ruled": "The values still owed in Claude's window take Fluent's, each named as Fluent's and not measured in Claude. For the sidebar that is NavigationView's 320 open and 48 compact, with no drag. Rule app-window-follows-claude still holds for every dimension already measured.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-widths-from-fluent"
+  ],
+  "supersedes": [
+    "0029-app-window-follows-claude (its measuring in Claude's app, for the six values still owed)"
+  ],
+  "status": "in force"
+}

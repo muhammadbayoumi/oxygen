@@ -212,9 +212,57 @@
       "id": "app-window-follows-claude",
       "scope": "app-window",
       "replaces": "No other product's interface is a source; another product's name and look govern nothing.",
-      "rule": "The app-window pattern takes its structure and behaviour from Claude's desktop window. Where Anthropic publishes nothing for a dimension or a behaviour, it is measured from Claude's app and recorded as an observation, with the app's version and the date.",
+      "rule": "The app-window pattern takes its structure and behaviour from Claude's desktop window. Where Anthropic publishes nothing for a dimension or a behaviour, it is measured from Claude's app and recorded as an observation, with the app's version and the date. A pack's own value follows rule app-window-source-per-pack, which holds over this one; this rule keeps the structure and behaviour every pack shares.",
       "decision": "0029-app-window-follows-claude",
       "why": "The owner builds the window to resemble Claude's, so Claude's window is the best reference for it."
+    },
+    {
+      "id": "app-window-source-per-pack",
+      "scope": "app-window",
+      "replaces": "Rule app-window-follows-claude: a dimension Anthropic does not publish is measured from Claude's app, and each question the sources leave open goes to the owner.",
+      "rule": "Each pack takes the window's values from its own system: Mint from Supabase, Clay from Claude. A value the window needs that Claude does not give comes, in Clay, from Fluent, Windows' own design system. A value one of these sources gives is cited and used without asking the owner; only a value none of them gives, or one where they disagree, goes to the owner, side by side. A value the owner named before this rule holds over it in every pack: rules app-window-widths-from-fluent, app-window-loading-skeleton, app-window-drawn-switch and app-window-count-sign-at-row-end. Structure and behaviour every pack shares, such as the caption buttons' sizes, still follow rule app-window-follows-claude. In Mint, a value Supabase does not give goes to the owner.",
+      "decision": "0034-app-window-source-per-pack",
+      "why": "The owner restated that Mint follows Supabase and Clay follows Claude, with Fluent for what Claude lacks because the window opens on Windows, so that questions settle by their source."
+    },
+    {
+      "id": "app-window-widths-from-fluent",
+      "scope": "app-window",
+      "replaces": "Rule app-window-follows-claude: a dimension Anthropic does not publish is measured from Claude's app.",
+      "rule": "The sidebar is 320 wide open and 48 compact, and the user cannot drag its edge: Fluent's NavigationView defaults, OpenPaneLength 320 DIP and CompactPaneLength 48 DIP (ms-navigationview-pane-lengths), taken without measuring Claude and named as Fluent's, not Claude's.",
+      "decision": "0031-app-window-widths-from-fluent",
+      "why": "The owner chose Fluent's values over measuring the widths still owed in Claude's window, whose sidebar the user sets by dragging, so it shows no default."
+    },
+    {
+      "id": "app-window-loading-skeleton",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a page that loads shows the platform's own indeterminate progress bar.",
+      "rule": "A page that loads shows Supabase's grey skeleton in its place, drawn by the product: \"Use to show a placeholder while content is loading.\" (apps/design-system/content/docs/components/skeleton.mdx:3 at supabase/supabase@86c813ec03e3).",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "The owner chose Supabase's skeleton over Fluent's native bar, because it is Supabase's base."
+    },
+    {
+      "id": "app-window-drawn-switch",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): an on/off setting is the platform's own check box.",
+      "rule": "An on/off setting is a switch drawn by the product, 36 × 20, that keeps Space to toggle it and UI Automation's Toggle pattern. In Clay its fill when on is Claude's blue, #257DE0, in both themes: measured in Claude's light theme (Claude 18.35363.2 at 150 %, muhammadbayoumi/oxygen#5 issuecomment-7494055268) and taken unmeasured in dark by the owner's choice; this rule sets no colour for another system.",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "WinForms has no switch control, and the owner chose the drawn switch, in Claude's blue, over a native check box."
+    },
+    {
+      "id": "app-window-count-sign-at-row-end",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a count goes inside the row's own label, as \"Issues (3)\".",
+      "rule": "A count on a sidebar row is a sign at the row's end, 24 wide, drawn by the product for the sign only, so that the row's selection and focus stay the platform's own.",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "Supabase's SidebarMenuBadge and Fluent's InfoBadge agree on a sign at the row's end, and the owner chose it."
+    },
+    {
+      "id": "app-window-main-action-from-the-pack",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a page's button is the platform's own, FlatStyle.System, which ignores the pack's colours (ms-flatstyle).",
+      "rule": "The page's one main action in the top bar is drawn by the product from the pack, by each pack's own source (rule app-window-source-per-pack). In Mint it is Supabase's primary Button (packages/ui/src/components/Button/Button.tsx:30-37 at supabase/supabase@86c813ec03e3): its fill brand-400 in light and brand-500 in dark; its edge brand-500 at 75 % in light and brand-default at 30 % in dark; its words in foreground, which in Mint is brand-fill-foreground; under the pointer its fill is brand-default at 80 % in light and at 50 % in dark, and its edge brand-600 in light and brand-default in dark. In Clay it is Claude's main button, and Fluent's accent button where Claude gives no value: its fill Claude's Orange, brand-400 in light and brand-500 in dark; its words in brand-fill-foreground. Claude publishes no state for it (claude-mcp-apps-theme and anthropic-brand-skill give only the Orange and the Dark), so its states are Fluent's AccentButton (ms-accent-button-states): under the pointer the fill at 90 % over the background; pressed, the fill at 80 %, except in dark, where the pressed fill stays at the hover's 90 % because 80 % reads under decision 0008's floor there (decision 0033); the words stay brand-fill-foreground in every state. In a contrast theme it is the platform's own button, FlatStyle.System.",
+      "decision": "0033-app-window-main-action-from-the-pack",
+      "why": "The platform's own button stays light in a dark pack; the owner chose the main action coloured from the pack, for this one control, and each pack's values come from its own source."
     }
   ]
 }

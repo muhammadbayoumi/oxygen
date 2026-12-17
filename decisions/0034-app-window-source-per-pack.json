@@ -1,0 +1,20 @@
+{
+  "id": "0034-app-window-source-per-pack",
+  "kind": "ruling",
+  "date": "2026-12-17",
+  "title": "Each pack takes the window's values from its own system, and Fluent fills what Claude lacks",
+  "question": "Where a value the app window needs comes from in each pack, so that a question settles by its source and does not return to the owner as a choice; and, asked after the gate on oxygen#115, whether Clay keeps the grey skeleton and the count sign the owner chose by name on 2026-12-15",
+  "words": [
+    "احنا عندنا سيستم design لل mint الا وهو subabase ,وعندنا system design ل clay الا وهو Claude وبما ان النافذة الان ستفتح على windows يبقى هناخد من fluent اى حاجة محتاججينها لا تتوفر فى Claude وده متتفق عليه مسبقا فى نظام oxygen انا بقوول تانى لحسم القرارت بسهولة",
+    "يبقى اختياري السابق (مُوصى به)"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#306 issuecomment-7800605080 and muhammadbayoumi/oxygen#5 issuecomment-7800605695 (2026-12-17); muhammadbayoumi/Xadd-in#306 issuecomment-7805365494 (2026-12-17), for the choices made before this ruling",
+  "ruled": "In the app-window pattern, Mint (the system supabase) takes each value from Supabase's design system, and Clay takes each value from Claude's. Because the window runs on Windows, a value it needs that Claude does not give comes from Fluent. A value one of these sources gives is cited and used; it is not put to the owner. Only a value none of them gives, or one where they disagree, goes to him, side by side. This restates what decisions 0025 and 0029 already hold and adds Fluent as Clay's fallback. A value the owner chose by name before this ruling keeps his choice in every pack, by his answer of 2026-12-17: 0031's Fluent widths and 0032's three controls stand, Clay's skeleton and count sign included. Structure and behaviour every pack shares, such as the caption buttons' sizes, still follow 0029: measured in Claude's app where nothing is published. In Mint, a value Supabase does not give goes to the owner.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-source-per-pack, and the rule app-window-follows-claude names which of the two holds"
+  ],
+  "supersedes": [
+    "0029-app-window-follows-claude (its measuring in Claude's app, for a pack's own value that Supabase's or Claude's system gives, or that Fluent gives in Clay)"
+  ],
+  "status": "in force"
+}
