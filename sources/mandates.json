@@ -215,6 +215,46 @@
       "rule": "The app-window pattern takes its structure and behaviour from Claude's desktop window. Where Anthropic publishes nothing for a dimension or a behaviour, it is measured from Claude's app and recorded as an observation, with the app's version and the date.",
       "decision": "0029-app-window-follows-claude",
       "why": "The owner builds the window to resemble Claude's, so Claude's window is the best reference for it."
+    },
+    {
+      "id": "app-window-widths-from-fluent",
+      "scope": "app-window",
+      "replaces": "Rule app-window-follows-claude: a dimension Anthropic does not publish is measured from Claude's app.",
+      "rule": "The sidebar is 320 wide open and 48 compact, and the user cannot drag its edge: Fluent's NavigationView defaults, OpenPaneLength 320 DIP and CompactPaneLength 48 DIP (ms-navigationview-pane-lengths), taken without measuring Claude and named as Fluent's, not Claude's.",
+      "decision": "0031-app-window-widths-from-fluent",
+      "why": "The owner chose Fluent's values over measuring the widths still owed in Claude's window, whose sidebar the user sets by dragging, so it shows no default."
+    },
+    {
+      "id": "app-window-loading-skeleton",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a page that loads shows the platform's own indeterminate progress bar.",
+      "rule": "A page that loads shows Supabase's grey skeleton in its place, drawn by the product: \"Use to show a placeholder while content is loading.\" (apps/design-system/content/docs/components/skeleton.mdx:3 at supabase/supabase@86c813ec03e3).",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "The owner chose Supabase's skeleton over Fluent's native bar, because it is Supabase's base."
+    },
+    {
+      "id": "app-window-drawn-switch",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): an on/off setting is the platform's own check box.",
+      "rule": "An on/off setting is a switch drawn by the product, 36 × 20, that keeps Space to toggle it and UI Automation's Toggle pattern. In Clay its fill when on is Claude's blue, #257DE0, measured in Claude's window; this rule sets no colour for another system.",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "WinForms has no switch control, and the owner chose the drawn switch, in Claude's blue, over a native check box."
+    },
+    {
+      "id": "app-window-count-sign-at-row-end",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a count goes inside the row's own label, as \"Issues (3)\".",
+      "rule": "A count on a sidebar row is a sign at the row's end, 24 wide, drawn by the product for the sign only, so that the row's selection and focus stay the platform's own.",
+      "decision": "0032-app-window-owner-drawn-exceptions",
+      "why": "Supabase's SidebarMenuBadge and Fluent's InfoBadge agree on a sign at the row's end, and the owner chose it."
+    },
+    {
+      "id": "app-window-main-action-from-the-pack",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a page's button is the platform's own, FlatStyle.System, which ignores the pack's colours (ms-flatstyle).",
+      "rule": "The page's one main action in the top bar is Supabase's primary Button, drawn by the product from the pack (packages/ui/src/components/Button/Button.tsx:30-37 at supabase/supabase@86c813ec03e3): its fill brand-400 in light and brand-500 in dark; its edge brand-500 at 75 % in light and brand-default at 30 % in dark; its words in brand-fill-foreground, not Supabase's foreground, which reads 2.96:1 on Clay's dark brand-500 where brand-fill-foreground reads 5.90:1. Under the pointer its fill is brand-default at 80 % in light, and in dark [Q16 PENDING: the dark hover waits for the owner's answer to question 16; this slot is filled before the pull request leaves draft]. In a contrast theme it is the platform's own button, FlatStyle.System.",
+      "decision": "0033-app-window-main-action-from-the-pack",
+      "why": "The platform's own button stays light in a dark pack; the owner chose the main action coloured from the pack, for this one control."
     }
   ]
 }

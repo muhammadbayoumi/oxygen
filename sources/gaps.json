@@ -112,6 +112,110 @@
       ],
       "decided_by": "0025-clay-admitted",
       "status": "adopted"
+    },
+    {
+      "id": "drawn-title-bar",
+      "scope": "platform:windows",
+      "part": "what the app-window pattern's drawn title bar keeps of the platform's own: its empty space drags the window, a double-click maximizes or restores it, a right-click shows the system menu, and the caption buttons have full-height backplates",
+      "silence": {
+        "searched": "Supabase draws no window: Studio's header is a page's top strip, \"h-11 md:h-12\", with no window behaviour (apps/studio/components/layouts/Navigation/LayoutHeader/LayoutHeader.tsx:104). Claude's window was measured, not documented, and its record names Microsoft's title-bar guidance for a product that draws its own (muhammadbayoumi/oxygen#5 issuecomment-7483940503)",
+        "at": "supabase/supabase@86c813ec03e3; muhammadbayoumi/oxygen#5"
+      },
+      "sources": [
+        "ms-titlebar-design"
+      ],
+      "snippets": [
+        {
+          "source": "ms-titlebar-design",
+          "words": "All empty space in the title bar or space taken up by non-interactive elements like the window title should be draggable.",
+          "at": "titlebar-design.md:33"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "A right-click/press-and-hold on any part of the title bar that does not have an interactive element should show the system window menu.",
+          "at": "titlebar-design.md:34"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "A double-click/tap should toggle between maximizing the window and restoring the window.",
+          "at": "titlebar-design.md:35"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "Caption buttons have full bleed backplates.",
+          "at": "titlebar-design.md:79"
+        }
+      ],
+      "decided_by": "0028-app-window-draws-its-title-bar",
+      "status": "adopted"
+    },
+    {
+      "id": "caption-buttons",
+      "scope": "platform:windows",
+      "part": "the drawn title bar's caption buttons: Minimize E921, Maximize E922, Restore E923 and Close E8BB, each button 46 wide and its glyph 10 high",
+      "silence": {
+        "searched": "Supabase draws no window. Microsoft's title-bar page names the glyphs but states no width for a caption button and no size for its glyph (titlebar-design.md:68-80). So both are measured, as rule app-window-follows-claude asks: Claude's caption buttons sit 46 apart (Claude 18.35363.2, 150 %, 2026-12-07, muhammadbayoumi/oxygen#5 issuecomment-7483940503), and Windows' own caption, measured in Settings on Windows 11 26300 at 150 % on 2026-12-16, sits 69 px apart with 15-px glyphs: 46 and 10 logical pixels. Observations, not a published source",
+        "at": "supabase/supabase@86c813ec03e3; MicrosoftDocs/windows-dev-docs@b71781ecae073a85f8ed9bc032f6f23e9433e5c6:hub/apps/design/basics/titlebar-design.md"
+      },
+      "sources": [
+        "ms-titlebar-design"
+      ],
+      "snippets": [
+        {
+          "source": "ms-titlebar-design",
+          "words": "Minimize icon: E921 ChromeMinimize",
+          "at": "titlebar-design.md:74"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "Maximize icon: E922 ChromeMaximize",
+          "at": "titlebar-design.md:75"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "Restore icon: E923 ChromeRestore",
+          "at": "titlebar-design.md:76"
+        },
+        {
+          "source": "ms-titlebar-design",
+          "words": "Close icon: E8BB ChromeClose",
+          "at": "titlebar-design.md:77"
+        }
+      ],
+      "decided_by": "0029-app-window-follows-claude",
+      "status": "adopted"
+    },
+    {
+      "id": "status-line-retry",
+      "scope": "platform:windows",
+      "part": "the app-window pattern's status line under the page: its message in a few words without ending punctuation, and Retry beside a message whose cause can be retried",
+      "silence": {
+        "searched": "Supabase has no status line for a message: it sends short feedback to a toast and a blocking state to an inline component (apps/design-system/content/docs/components/sonner.mdx:61-74); Studio's grid footer holds pagination and a view toggle, not a message (apps/studio/components/grid/components/footer/Footer.tsx:29-44)",
+        "at": "supabase/supabase@86c813ec03e3"
+      },
+      "sources": [
+        "ms-status-bars",
+        "ms-progress-controls"
+      ],
+      "snippets": [
+        {
+          "source": "ms-status-bars",
+          "words": "Make a status bar area interactive to allow users direct access to related commands and options.",
+          "at": "ctrl-status-bars.md:123"
+        },
+        {
+          "source": "ms-status-bars",
+          "words": "Prefer sentence fragments, without ending punctuation.",
+          "at": "ctrl-status-bars.md:132"
+        },
+        {
+          "source": "ms-progress-controls",
+          "words": "Use text when your app is performing tasks that don't have to be visible all the time, but you still need to show the status.",
+          "at": "progress-controls.md:85"
+        }
+      ],
+      "decided_by": "https://github.com/muhammadbayoumi/oxygen/issues/5#issuecomment-7508587188",
+      "status": "adopted"
     }
   ]
 }

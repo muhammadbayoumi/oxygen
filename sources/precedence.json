@@ -60,6 +60,21 @@
       "part": "the fills the theme leaves empty",
       "scope": "system:clay",
       "governed_by": "clay-fills-from-the-mock-up"
+    },
+    {
+      "part": "the drawn title bar's behaviour",
+      "scope": "platform:windows",
+      "governed_by": "drawn-title-bar"
+    },
+    {
+      "part": "the caption buttons",
+      "scope": "platform:windows",
+      "governed_by": "caption-buttons"
+    },
+    {
+      "part": "a message and Retry in a status line",
+      "scope": "platform:windows",
+      "governed_by": "status-line-retry"
     }
   ]
 }

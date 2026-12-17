@@ -176,6 +176,51 @@
       "read_at": "LICENSE and LICENSE-CODE at the commit's root; the Remarks of FromArgb(Int32) at line 2108, \"The byte-ordering of the 32-bit ARGB value is AARRGGBB\", the same on the live page, which lists netframework-4.8 and net-8.0",
       "read_on": "2026-12-16",
       "governs": "the byte order of the WinForms adapter in dist/csharp/OxygenTokens.WinForms.g.cs: each uint packed AARRGGBB is passed to Color.FromArgb(Int32) unchanged (oxygen#9 OPEN-3, task 4b)"
+    },
+    {
+      "id": "ms-titlebar-design",
+      "location": "MicrosoftDocs/windows-dev-docs@b71781ecae073a85f8ed9bc032f6f23e9433e5c6:hub/apps/design/basics/titlebar-design.md",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the title bar's behaviour (lines 33-35) and the caption buttons' design (lines 68-80), which names each glyph and states no width for a button and no size for its glyph",
+      "read_on": "2026-12-17",
+      "governs": "the gap rows drawn-title-bar and caption-buttons: what a drawn title bar keeps, and its caption glyphs"
+    },
+    {
+      "id": "ms-status-bars",
+      "location": "MicrosoftDocs/win32@bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583:desktop-src/uxguide/ctrl-status-bars.md",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-status-bars",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the guide's title, \"Status Bars (Design basics)\" (line 2), its notice that it \"has not been updated for newer versions of Windows\" (line 12), and its guidelines at lines 123 and 132",
+      "read_on": "2026-12-17",
+      "governs": "the gap row status-line-retry: a status line's words, and a command beside them"
+    },
+    {
+      "id": "ms-progress-controls",
+      "location": "MicrosoftDocs/windows-dev-docs@b71781ecae073a85f8ed9bc032f6f23e9433e5c6:hub/apps/develop/ui/controls/progress-controls.md",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/progress-controls",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; the section on when to show text (lines 83-85)",
+      "read_on": "2026-12-17",
+      "governs": "the gap row status-line-retry: background work reported in words"
+    },
+    {
+      "id": "ms-navigationview-pane-lengths",
+      "location": "MicrosoftDocs/winui-api@a23d9b70a63cbbee3e43b4141db20c218cd75bfb:microsoft.ui.xaml.controls/navigationview_openpanelength.md:21",
+      "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.navigationview.openpanelength",
+      "licence": "LICENSE, line 1: \"Attribution 4.0 International\"; LICENSE-CODE, line 1: \"The MIT License (MIT)\". Neither file says which covers what; by their names the first covers the documentation and the second its code. Both are named, the conservative reading.",
+      "read_at": "LICENSE and LICENSE-CODE at the commit's root; OpenPaneLength, \"The default is 320 device-independent pixel (DIP).\" (navigationview_openpanelength.md:21), and CompactPaneLength, \"The default is 48 device-independent pixel (DIP).\" (navigationview_compactpanelength.md:21)",
+      "read_on": "2026-12-17",
+      "governs": "the rule app-window-widths-from-fluent: the sidebar's width open and compact"
+    },
+    {
+      "id": "lucide",
+      "location": "https://github.com/lucide-icons/lucide@3c3f548ec1fffe0bd9d0d9661250e9559d586bf0",
+      "records": "3c3f548ec1fffe0bd9d0d9661250e9559d586bf0",
+      "licence": "ISC: LICENSE, line 1: \"ISC License\"; line 3: \"Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.\" A product that draws the icons carries this notice",
+      "read_at": "LICENSE at the commit, tag 0.436.0: the version Supabase pins, \"lucide-react\": \"^0.436.0\" (supabase/supabase@86c813ec03e3:packages/ui/package.json:28)",
+      "read_on": "2026-12-17",
+      "governs": "the app-window pattern's icons, one set for every look, chosen by the owner (muhammadbayoumi/oxygen#5 issuecomment-7490728871); drafts/mbi-window/icons/lucide/ holds the glyphs read at this commit"
     }
   ]
 }
