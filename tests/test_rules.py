@@ -39,7 +39,8 @@ def test_every_rule_names_his_decision_in_force():
 
 def test_the_window_pattern_s_rules_are_the_owner_s():
     """0028 and 0029 each wrote one rule for the window pattern; 0031 set its widths to Fluent's,
-    0032 approved three controls it draws itself, and 0033 drew its main action from the pack."""
+    0032 approved three controls it draws itself, 0033 drew its main action from the pack, and 0034
+    set each pack's source: Supabase for Mint, Claude for Clay, Fluent where Claude has none."""
     found = sorted((row["scope"], row["id"], row["decision"]) for row in RULES)
     assert found == [("app-window", "app-window-count-sign-at-row-end", "0032-app-window-owner-drawn-exceptions"),
                      ("app-window", "app-window-drawn-switch", "0032-app-window-owner-drawn-exceptions"),
@@ -47,6 +48,7 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
                      ("app-window", "app-window-follows-claude", "0029-app-window-follows-claude"),
                      ("app-window", "app-window-loading-skeleton", "0032-app-window-owner-drawn-exceptions"),
                      ("app-window", "app-window-main-action-from-the-pack", "0033-app-window-main-action-from-the-pack"),
+                     ("app-window", "app-window-source-per-pack", "0034-app-window-source-per-pack"),
                      ("app-window", "app-window-widths-from-fluent", "0031-app-window-widths-from-fluent")], found
 
 

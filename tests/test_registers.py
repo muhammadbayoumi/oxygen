@@ -18,7 +18,7 @@ SOURCES = {row["id"]: row for row in REGISTER}
 DECISIONS = {path.stem for path in (ROOT / "decisions").glob("*.json")}
 DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 
-FLOOR_SOURCES = 26
+FLOOR_SOURCES = 27
 FLOOR_GAPS = 6
 FLOOR_PARTS = 15
 

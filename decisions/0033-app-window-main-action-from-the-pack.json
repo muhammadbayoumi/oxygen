@@ -2,13 +2,13 @@
   "id": "0033-app-window-main-action-from-the-pack",
   "kind": "ruling",
   "date": "2026-12-16",
-  "title": "The page's one main action is drawn from the pack, as Supabase's primary Button",
-  "question": "Question 15: how the page's main action in the top bar looks in a dark pack, where the platform's own button stays light; the recommended option drew it from the pack. Question 16: its fill under the pointer in dark. [Q16 PENDING: the dark hover waits for the owner's answer to question 16; this slot is filled before the pull request leaves draft]",
+  "title": "The page's one main action is drawn from the pack, by each pack's own source",
+  "question": "Question 15: how the page's main action in the top bar looks in a dark pack, where the platform's own button stays light; the recommended option drew it from the pack. Question 16, its fill under the pointer in dark, was not asked: decision 0034 settles it by source (Xadd-in#306 issuecomment-7800817477).",
   "words": [
     "ملوّن من الـ pack (مُوصى به)"
   ],
-  "where": "muhammadbayoumi/Xadd-in#306 issuecomment-7796198447 (2026-12-16), for question 15",
-  "ruled": "The main action is Supabase's primary Button drawn from the pack: a brand-500 fill (light: brand-400), its words in brand-fill-foreground. This one control leaves the native-first rule; in a contrast theme it is the platform's own button.",
+  "where": "muhammadbayoumi/Xadd-in#306 issuecomment-7796198447 (2026-12-16), for question 15; question 16 settled by source under 0034, muhammadbayoumi/Xadd-in#306 issuecomment-7800817477 (2026-12-17)",
+  "ruled": "The main action is drawn from the pack, by each pack's source (0034): in Mint, Supabase's primary Button, its words in foreground; in Clay, Claude's Orange with its words in brand-fill-foreground, and Fluent's AccentButton states under the pointer and pressed, which Claude does not publish. This one control leaves the native-first rule; in a contrast theme it is the platform's own button. Clay's pressed fill in dark reads 4.40:1 and goes to the owner.",
   "changes": [
     "sources/mandates.json gains the rule app-window-main-action-from-the-pack"
   ],

@@ -221,6 +221,15 @@
       "read_at": "LICENSE at the commit, tag 0.436.0: the version Supabase pins, \"lucide-react\": \"^0.436.0\" (supabase/supabase@86c813ec03e3:packages/ui/package.json:28)",
       "read_on": "2026-12-17",
       "governs": "the app-window pattern's icons, one set for every look, chosen by the owner (muhammadbayoumi/oxygen#5 issuecomment-7490728871); drafts/mbi-window/icons/lucide/ holds the glyphs read at this commit"
+    },
+    {
+      "id": "ms-accent-button-states",
+      "location": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Button_themeresources.xaml:5-11",
+      "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/32788e80db681b12c12727128afaf9a9f3be588b/controls/dev/CommonStyles/Button_themeresources.xaml",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Microsoft Corporation. All rights reserved.\"",
+      "read_at": "LICENSE at the commit's root; Button_themeresources.xaml:6-7, AccentButtonBackgroundPointerOver = \"AccentFillColorSecondaryBrush\" and AccentButtonBackgroundPressed = \"AccentFillColorTertiaryBrush\", :9-10, AccentButtonForeground and AccentButtonForegroundPointerOver = \"TextOnAccentFillColorPrimaryBrush\"; Common_themeresources_any.xaml:128-130 (dark) and :338-340 (light), AccentFillColorSecondaryBrush at Opacity=\"0.9\" and AccentFillColorTertiaryBrush at Opacity=\"0.8\" of the default accent fill",
+      "read_on": "2026-12-17",
+      "governs": "the rule app-window-main-action-from-the-pack in Clay: the main action under the pointer and pressed, where Claude publishes no button state"
     }
   ]
 }
