@@ -94,8 +94,10 @@ def test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word():
     assert under == [("pressed", "dark")], (
         f"states under {floor}:1 are {under}; the rule and decision 0033 hold only Clay's dark pressed "
         f"fill as under the floor: a change here goes to the owner ({ratios})")
-    assert "except in dark, where the pressed fill stays at the hover's" in rule, rule
+    assert (f"except in dark, where the pressed fill stays at the hover's {hover * 100:.0f} % because "
+            f"{pressed * 100:.0f} % reads under decision 0008's floor there") in rule, rule
     ruled = repo.load_json(ROOT / "decisions" / "0033-app-window-main-action-from-the-pack.json")["ruled"]
+    assert f"(the fill at {hover * 100:.0f} % and {pressed * 100:.0f} %)" in ruled, ruled
     said = (f"Fluent's pressed fill reads {ratios['pressed', 'dark']:.2f}:1 against its words, under "
             f"0008's {floor}:1, so there the pressed fill stays at the hover's {hover * 100:.0f} % "
             f"({ratios['hover', 'dark']:.2f}:1), by the owner's answer")
