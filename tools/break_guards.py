@@ -749,7 +749,7 @@ CASES = [
     ("two rows sharing one id", _rule_sharing_a_mandate_s_id,
      "test_every_rule_names_his_decision_in_force"),
     ("the title-bar rule dropped", _title_bar_rule_dropped,
-     "test_the_window_pattern_s_rules_are_the_owner_s_two"),
+     "test_the_window_pattern_s_rules_are_the_owner_s"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
     ("a generated C# file the harness does not compile", _harness_drops_a_file,
