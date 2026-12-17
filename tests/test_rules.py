@@ -8,6 +8,7 @@ rule row ever reaches a pack.
 from __future__ import annotations
 
 import pathlib
+import re
 
 from oxygen import repo
 
@@ -58,3 +59,45 @@ def test_a_rule_moves_no_value():
     as well; this says why."""
     for row in RULES:
         assert not {"role", "value", "system", "theme"} & row.keys(), row
+
+
+def test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word():
+    """Clay's main action takes Fluent's AccentButton states, the fill at the opacities
+    ms-accent-button-states records over each pack's background. Each state is computed here
+    from the packs, against brand-fill-foreground: a state under decision 0008's 4.5:1 stands
+    only where decision 0033 names it with the ratio computed, and the value the owner chose
+    in its place meets the floor."""
+    from oxygen import color, contrast
+
+    floor = 4.5
+    register = {row["id"]: row for row in repo.load_json(ROOT / "sources" / "register.json")["sources"]}
+    found = re.search(r'AccentFillColorSecondaryBrush at Opacity="([\d.]+)" and '
+                      r'AccentFillColorTertiaryBrush at Opacity="([\d.]+)"',
+                      register["ms-accent-button-states"]["read_at"])
+    assert found, "ms-accent-button-states no longer records the two opacities"
+    hover, pressed = (float(value) for value in found.groups())
+    rule = next(row["rule"] for row in RULES if row["id"] == "app-window-main-action-from-the-pack")
+    assert f"under the pointer the fill at {hover * 100:.0f} %" in rule, rule
+    assert f"pressed, the fill at {pressed * 100:.0f} %" in rule, rule
+
+    def state(theme: str, opacity: float) -> float:
+        roles = repo.load_json(ROOT / "dist" / "packs" / f"clay.{theme}.tokens.json")["color"]
+        fill = roles["brand-400" if theme == "light" else "brand-500"]["$value"]["components"]
+        under = color.srgb(*roles["background"]["$value"]["components"])
+        shown = color.composite(color.srgb(*fill, opacity), under).hex
+        return contrast.ratio(shown, roles["brand-fill-foreground"]["$value"]["hex"])
+
+    ratios = {(name, theme): state(theme, opacity)
+              for name, opacity in (("rest", 1.0), ("hover", hover), ("pressed", pressed))
+              for theme in ("light", "dark")}
+    under = sorted(key for key, value in ratios.items() if value < floor)
+    assert under == [("pressed", "dark")], (
+        f"states under {floor}:1 are {under}; the rule and decision 0033 hold only Clay's dark pressed "
+        f"fill as under the floor: a change here goes to the owner ({ratios})")
+    assert "except in dark, where the pressed fill stays at the hover's" in rule, rule
+    ruled = repo.load_json(ROOT / "decisions" / "0033-app-window-main-action-from-the-pack.json")["ruled"]
+    said = (f"Fluent's pressed fill reads {ratios['pressed', 'dark']:.2f}:1 against its words, under "
+            f"0008's {floor}:1, so there the pressed fill stays at the hover's {hover * 100:.0f} % "
+            f"({ratios['hover', 'dark']:.2f}:1), by the owner's answer")
+    assert said in ruled, f"decision 0033 does not say {said!r}: {ruled}"
+    assert ratios["hover", "dark"] >= floor, ratios

@@ -3,15 +3,16 @@
   "kind": "ruling",
   "date": "2026-12-15",
   "title": "Three controls the app-window pattern draws itself: the loading skeleton, the switch and the count sign",
-  "question": "Three choices between Supabase and Fluent, drawn on a page at the window's sizes, the recommended option first: how a page looks while it loads (a native indeterminate bar, recommended, or Supabase's grey skeleton); the switch in Settings (a drawn switch, 36x20, #257DE0 when on, recommended, or a native check box); and a count on a sidebar row (a sign at the row's end, 24 wide, recommended, or the count inside the label). The switch's colour was asked on 2026-12-07: Claude's blue #257DE0 or Clay's orange #d97757",
+  "question": "Three choices between Supabase and Fluent, drawn on a page at the window's sizes, the recommended option first: how a page looks while it loads (a native indeterminate bar, recommended, or Supabase's grey skeleton); the switch in Settings (a drawn switch, 36x20, #257DE0 when on, recommended, or a native check box); and a count on a sidebar row (a sign at the row's end, 24 wide, recommended, or the count inside the label). The switch's colour was asked on 2026-12-07: Claude's blue #257DE0 or Clay's orange #d97757; and, on 2026-12-17, the switch's fill in Clay's dark theme, where the blue was measured in light only",
   "words": [
     "هيكل رمادي (Supabase)",
     "مفتاح مرسوم أزرق (مُوصى به)",
     "علامة في نهاية الصف (مُوصى به)",
-    "الأزرق كما في Claude"
+    "الأزرق كما في Claude",
+    "نفس #257DE0 في الداكن (مُوصى به)"
   ],
-  "where": "muhammadbayoumi/Xadd-in#181 issuecomment-7741202976 (2026-12-15), for the three controls; muhammadbayoumi/oxygen#5 issuecomment-7494055268 (2026-12-07), for the switch's blue",
-  "ruled": "Each of the three controls leaves the native-first rule, approved with its reason: the skeleton because it is Supabase's base, the switch because WinForms has none, and the sign because Supabase and Fluent agree. The sign is drawn for itself only, so the row's selection and focus stay the platform's own. The switch keeps Space and UI Automation's Toggle pattern.",
+  "where": "muhammadbayoumi/Xadd-in#181 issuecomment-7741202976 (2026-12-15), for the three controls; muhammadbayoumi/oxygen#5 issuecomment-7494055268 (2026-12-07), for the switch's blue; muhammadbayoumi/Xadd-in#306 issuecomment-7805365494 (2026-12-17), for the switch in dark",
+  "ruled": "Each of the three controls leaves the native-first rule, approved with its reason: the skeleton because it is Supabase's base, the switch because WinForms has none, and the sign because Supabase and Fluent agree. The sign is drawn for itself only, so the row's selection and focus stay the platform's own. The switch keeps Space and UI Automation's Toggle pattern. The switch's blue was measured in Claude's light theme; Clay's dark theme takes the same blue, not measured, by the owner's answer of 2026-12-17.",
   "changes": [
     "sources/mandates.json gains the rule app-window-loading-skeleton",
     "sources/mandates.json gains the rule app-window-drawn-switch",

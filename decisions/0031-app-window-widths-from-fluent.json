@@ -12,5 +12,8 @@
   "changes": [
     "sources/mandates.json gains the rule app-window-widths-from-fluent"
   ],
+  "supersedes": [
+    "0029-app-window-follows-claude (its measuring in Claude's app, for the six values still owed)"
+  ],
   "status": "in force"
 }

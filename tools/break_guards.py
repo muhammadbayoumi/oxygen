@@ -553,6 +553,11 @@ def _title_bar_rule_dropped(copy):
         rules=[row for row in data["rules"] if row["id"] != "app-window-draws-its-title-bar"]))
 
 
+def _clay_pressed_ratio_raised(copy):
+    _edit(copy, "decisions/0033-app-window-main-action-from-the-pack.json",
+          lambda data: data.update(ruled=data["ruled"].replace("reads 4.40:1", "reads 4.60:1")))
+
+
 def _rule_carrying_a_role(copy):
     _edit(copy, MANDATES, lambda data: data["rules"][0].update(role="color.ring"))
 
@@ -750,6 +755,8 @@ CASES = [
      "test_every_rule_names_his_decision_in_force"),
     ("the title-bar rule dropped", _title_bar_rule_dropped,
      "test_the_window_pattern_s_rules_are_the_owner_s"),
+    ("Clay's dark pressed ratio raised in decision 0033", _clay_pressed_ratio_raised,
+     "test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
     ("a generated C# file the harness does not compile", _harness_drops_a_file,
