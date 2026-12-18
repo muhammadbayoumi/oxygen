@@ -230,6 +230,15 @@
       "read_at": "LICENSE at the commit's root; Button_themeresources.xaml:6-7, AccentButtonBackgroundPointerOver = \"AccentFillColorSecondaryBrush\" and AccentButtonBackgroundPressed = \"AccentFillColorTertiaryBrush\", :9-10, AccentButtonForeground and AccentButtonForegroundPointerOver = \"TextOnAccentFillColorPrimaryBrush\"; Common_themeresources_any.xaml:128-130 (dark) and :338-340 (light), AccentFillColorSecondaryBrush at Opacity=\"0.9\" and AccentFillColorTertiaryBrush at Opacity=\"0.8\" of the default accent fill",
       "read_on": "2026-12-17",
       "governs": "the rule app-window-main-action-from-the-pack in Clay: the main action under the pointer and pressed, where Claude publishes no button state"
+    },
+    {
+      "id": "canvas-study-pages",
+      "location": "Xadd-in@d6e9b980be793340cb9c8919eb15303d9bab62f0:docs/platform/pages/2026-12-17-canvas-623-selection",
+      "records": "d6e9b980be793340cb9c8919eb15303d9bab62f0",
+      "licence": "The owner's own work, in a public repository of his with no licence, so every right stays his (as decisions 0015 and 0030 read Oxygen's own)",
+      "read_at": "model.py, lines 313-319 and 464-471: the dark roles' 3.10:1 margin and how each role is raised to it",
+      "read_on": "2026-12-18",
+      "governs": "the gap row drawing-roles: the drawing roles' colours, whose values the owner chose (decision 0035)"
     }
   ]
 }

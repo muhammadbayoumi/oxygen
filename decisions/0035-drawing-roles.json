@@ -1,0 +1,20 @@
+{
+  "id": "0035-drawing-roles",
+  "kind": "ruling",
+  "date": "2026-12-18",
+  "title": "Clay's drawing roles: the colours an engineering drawing is drawn in, each line held to 3.10:1",
+  "question": "Four questions on the product's drawing canvas: whether it follows the theme in dark (stage 3, Q2); how far each dark role is lightened (the selection study, Q2); light concrete, and the dark concrete's area (stage 6, questions 1 and 2)",
+  "words": [
+    "يتبع الثيم (مُوصى به)",
+    "هامش 3.10:1 (مُوصى به)",
+    "هامش 3.10 (مُوصى به)",
+    "تغميق المساحة (مُوصى به)"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#149 issuecomment-7769594435 (2026-12-16), stage 3 Q2; muhammadbayoumi/Xadd-in#623, recorded on #149 issuecomment-7799822625 (2026-12-17), Q2; muhammadbayoumi/Xadd-in#149 issuecomment-7834551849 (2026-12-18), stage 6 answers 1 and 2",
+  "ruled": "A drawing follows the pack's theme. Its paper, ink, selection, link and focus ring are the pack's background, foreground, brand-link and ring. Each drawing role is drawn in a colour of its own, held to 3.10:1 on the paper, a margin over decision 0008's 3:1 for a graphical object: in light, alignment and lap #1F5FBF, annotation and structure #2B2B2B, bar and bar.1 #B4441B, bar.2 #1F7A4D, bar.3 #6B3FA0, bar.4 #8A5A00, concrete and its area #938E81, ring #0E7C86, section cut #111820, spiral #C2185B; in dark, alignment and lap #256EDC, annotation, structure and section cut #FAF9F5, bar and bar.1 #C34A1D, bar.2 #218151, bar.3 #885CBF, bar.4 #9C6600, concrete #A8A398, ring #0E7D87, spiral #D91B66, and the concrete's area black, which at the area's 35 % over the paper is #191917, every line on it at 3.60:1 or more. A contrast theme takes the platform's own colours.",
+  "changes": [
+    "sources/gaps.json gains the row drawing-roles",
+    "sources/register.json gains the source canvas-study-pages"
+  ],
+  "status": "in force"
+}

@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-18
+
+### Added
+
+- Clay: the gap row drawing-roles, the colours an engineering drawing is drawn in, and the ruling 0035 that sets them
+
 ## [0.1.1] - 2026-12-17
 
 ### Changed
