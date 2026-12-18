@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.2",
+  "date": "2026-12-18",
+  "summary": "Clay: the gap row drawing-roles, the colours an engineering drawing is drawn in, and the ruling 0035 that sets them",
+  "changes": {
+    "Added": [
+      "Clay: the gap row drawing-roles, the colours an engineering drawing is drawn in, and the ruling 0035 that sets them"
+    ]
+  }
+}

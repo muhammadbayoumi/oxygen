@@ -216,6 +216,32 @@
       ],
       "decided_by": "https://github.com/muhammadbayoumi/oxygen/issues/5#issuecomment-7508587188",
       "status": "adopted"
+    },
+    {
+      "id": "drawing-roles",
+      "scope": "system:clay",
+      "part": "the colours an engineering drawing is drawn in on Clay's paper, one per drawing role (concrete and its area, bars, spiral, ring, lap, alignment, section cut, annotation, structure), in light and in dark; the paper, the ink, the selection, the link and the focus ring stay the pack's own background, foreground, brand-link and ring",
+      "silence": {
+        "searched": "Claude's theme publishes backgrounds, text, borders and rings, and no colour for a drawing's roles; Supabase draws no engineering drawing: the nearest is Studio's schema graph, whose edges and nodes take the brand and border colours (apps/studio/components/interfaces/Database/Schemas/SchemaGraph.tsx:573-598)",
+        "at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, section \"Style variables\", and supabase/supabase@86c813ec03e3"
+      },
+      "sources": [
+        "canvas-study-pages"
+      ],
+      "snippets": [
+        {
+          "source": "canvas-study-pages",
+          "words": "DARK_MARGIN = 3.10",
+          "at": "model.py:319"
+        },
+        {
+          "source": "canvas-study-pages",
+          "words": "each dark role under DARK_MARGIN raised, from its light colour's hue and",
+          "at": "model.py:466"
+        }
+      ],
+      "decided_by": "0035-drawing-roles",
+      "status": "adopted"
     }
   ]
 }
