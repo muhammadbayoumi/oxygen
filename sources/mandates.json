@@ -263,6 +263,22 @@
       "rule": "The page's one main action in the top bar is drawn by the product from the pack, by each pack's own source (rule app-window-source-per-pack). In Mint it is Supabase's primary Button (packages/ui/src/components/Button/Button.tsx:30-37 at supabase/supabase@86c813ec03e3): its fill brand-400 in light and brand-500 in dark; its edge brand-500 at 75 % in light and brand-default at 30 % in dark; its words in foreground, which in Mint is brand-fill-foreground; under the pointer its fill is brand-default at 80 % in light and at 50 % in dark, and its edge brand-600 in light and brand-default in dark. In Clay it is Claude's main button, and Fluent's accent button where Claude gives no value: its fill Claude's Orange, brand-400 in light and brand-500 in dark; its words in brand-fill-foreground. Claude publishes no state for it (claude-mcp-apps-theme and anthropic-brand-skill give only the Orange and the Dark), so its states are Fluent's AccentButton (ms-accent-button-states): under the pointer the fill at 90 % over the background; pressed, the fill at 80 %, except in dark, where the pressed fill stays at the hover's 90 % because 80 % reads under decision 0008's floor there (decision 0033); the words stay brand-fill-foreground in every state. In a contrast theme it is the platform's own button, FlatStyle.System.",
       "decision": "0033-app-window-main-action-from-the-pack",
       "why": "The platform's own button stays light in a dark pack; the owner chose the main action coloured from the pack, for this one control, and each pack's values come from its own source."
+    },
+    {
+      "id": "app-window-table-delete-flat",
+      "scope": "app-window",
+      "replaces": "Native controls stay native (principle P5): a table's delete cell is the platform's own push button, which ignores the pack's colours.",
+      "rule": "The table editor's delete cell is a flat ×, drawn by the product in the pack's colours. At rest the × is muted-foreground on the row's background (10.34:1 in light, 8.31:1 in dark); under the pointer the cell's background is accent (9.39:1 in light, 7.04:1 in dark); pressed, it is tertiary (8.89:1 in light, 5.97:1 in dark). A rule that turns the cell off draws the × in tertiary-foreground, and its tooltip names the rule. In a contrast theme the cell is the platform's own push button.",
+      "decision": "0036-app-window-table-editor",
+      "why": "The platform's push button stays light in a dark pack and draws a frame on every row; the owner chose the flat × in Clay's colours."
+    },
+    {
+      "id": "app-window-table-row-roles-as-text",
+      "scope": "app-window",
+      "replaces": "Rule app-window-source-per-pack: Supabase marks a row with a tint of its role (bg-destructive/5, bg-warning/5), and Clay gives no value for a marked row.",
+      "rule": "A row the table editor marks takes its role's colour as its text's, with no tint, and a 2-px edge on its leading cell in the same colour: a row waiting to be added takes info, because Clay has no success role; a row waiting to be deleted takes destructive-600 and is struck through; a row with an error takes destructive-600; a row with a warning and no error takes warning-600. Against the background these read 5.48:1 to 8.69:1 in light and 6.13:1 to 6.36:1 in dark. A selected row keeps a 2-px gutter in its own colour beside the edge; selection stays the platform's Highlight pair. In a contrast theme the row takes the platform's colours.",
+      "decision": "0036-app-window-table-editor",
+      "why": "The owner chose the text in its role's colour over Supabase's tints and over an edge alone, for Clay."
     }
   ]
 }
