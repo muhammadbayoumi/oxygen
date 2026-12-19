@@ -1,0 +1,19 @@
+{
+  "id": "0036-app-window-table-editor",
+  "kind": "ruling",
+  "date": "2026-12-16",
+  "title": "The table editor in the app-window pattern: its delete cell drawn flat in the pack's colours, and its row roles as the text's colour",
+  "question": "Three choices on a page that drew the window's editable table in Clay's light and dark at its states, the recommended option first: how a row the window marks is shown, (A) Supabase's tints, (B) the text in its role's colour, or (C) an edge only; where the delete cell goes at the sidebar's 320, (a) after the key, frozen, or (b) at the row's end; and how the × looks, (a) the platform's push button or (b) flat, in Clay's colours",
+  "words": [
+    "(B) Text in its role colour (Recommended)",
+    "(a) After the key, fixed (Recommended)",
+    "(b) Flat, in Clay colours (Recommended)"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#147 issuecomment-7768873517 (2026-12-16); the page is Xadd-in@8bb50138d54240250329f77e351e68630ee774a2:docs/platform/pages/2026-12-16-ws7-stage6/",
+  "ruled": "The table editor's delete cell leaves the native-first rule: it is a flat ×, drawn by the product in the pack's colours, and the platform's own push button only in a contrast theme. A row the window marks takes its role's colour as its text's, with no tint; Clay has no success role, so a row waiting to be added takes info. The cues that are not colour alone stay: a deleted row is struck through, and a row with an error or a warning shows the platform's error glyph in its header. Selection stays the platform's Highlight pair. Where the delete cell goes is the product's structure, not a value, and is recorded by the product.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-table-delete-flat",
+    "sources/mandates.json gains the rule app-window-table-row-roles-as-text"
+  ],
+  "status": "in force"
+}

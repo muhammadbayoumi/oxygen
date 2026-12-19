@@ -41,7 +41,8 @@ def test_every_rule_names_his_decision_in_force():
 def test_the_window_pattern_s_rules_are_the_owner_s():
     """0028 and 0029 each wrote one rule for the window pattern; 0031 set its widths to Fluent's,
     0032 approved three controls it draws itself, 0033 drew its main action from the pack, and 0034
-    set each pack's source: Supabase for Mint, Claude for Clay, Fluent where Claude has none."""
+    set each pack's source: Supabase for Mint, Claude for Clay, Fluent where Claude has none; 0036
+    drew the table editor's delete cell flat and its row roles as the text's colour."""
     found = sorted((row["scope"], row["id"], row["decision"]) for row in RULES)
     assert found == [("app-window", "app-window-count-sign-at-row-end", "0032-app-window-owner-drawn-exceptions"),
                      ("app-window", "app-window-drawn-switch", "0032-app-window-owner-drawn-exceptions"),
@@ -50,6 +51,8 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
                      ("app-window", "app-window-loading-skeleton", "0032-app-window-owner-drawn-exceptions"),
                      ("app-window", "app-window-main-action-from-the-pack", "0033-app-window-main-action-from-the-pack"),
                      ("app-window", "app-window-source-per-pack", "0034-app-window-source-per-pack"),
+                     ("app-window", "app-window-table-delete-flat", "0036-app-window-table-editor"),
+                     ("app-window", "app-window-table-row-roles-as-text", "0036-app-window-table-editor"),
                      ("app-window", "app-window-widths-from-fluent", "0031-app-window-widths-from-fluent")], found
 
 
@@ -103,3 +106,37 @@ def test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word():
             f"({ratios['hover', 'dark']:.2f}:1), by the owner's answer")
     assert said in ruled, f"decision 0033 does not say {said!r}: {ruled}"
     assert ratios["hover", "dark"] >= floor, ratios
+
+
+def test_the_table_editor_s_ratios_are_computed_from_clay_s_packs():
+    """Decision 0036's two rules quote contrast ratios; each is computed here from Clay's packs,
+    every role laid over the background as the product draws it, so a pack that moves a role
+    fails until the rule says the new ratio."""
+    from oxygen import color, contrast
+
+    packs = {theme: repo.load_json(ROOT / "dist" / "packs" / f"clay.{theme}.tokens.json")["color"]
+             for theme in ("light", "dark")}
+
+    def shown(theme: str, name: str) -> str:
+        roles = packs[theme]
+        value = roles[name]["$value"]
+        under = color.srgb(*roles["background"]["$value"]["components"])
+        return color.composite(color.srgb(*value["components"], value.get("alpha", 1.0)), under).hex
+
+    def ratio(theme: str, fore: str, back: str) -> float:
+        return contrast.ratio(shown(theme, fore), shown(theme, back))
+
+    rules = {row["id"]: row["rule"] for row in RULES}
+    delete = rules["app-window-table-delete-flat"]
+    for words, back in (("muted-foreground on the row's background", "background"),
+                        ("under the pointer the cell's background is accent", "accent"),
+                        ("pressed, it is tertiary", "tertiary")):
+        said = (f"({ratio('light', 'muted-foreground', back):.2f}:1 in light, "
+                f"{ratio('dark', 'muted-foreground', back):.2f}:1 in dark)")
+        assert f"{words} {said}" in delete, f"{words}: the rule does not say {said}: {delete}"
+
+    roles = ("info", "destructive-600", "warning-600")
+    for theme in ("light", "dark"):
+        values = [ratio(theme, role, "background") for role in roles]
+        said = f"{min(values):.2f}:1 to {max(values):.2f}:1 in {theme}"
+        assert said in rules["app-window-table-row-roles-as-text"], f"the row roles rule does not say {said}"

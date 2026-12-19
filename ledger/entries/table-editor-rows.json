@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.1.3",
+  "date": "2026-12-18",
+  "summary": "The app-window pattern's table editor: its delete cell drawn flat in the pack's colours, and a marked row's text in its role's colour, by the owner's ruling 0036",
+  "changes": {
+    "Changed": [
+      "The app-window pattern's table editor: its delete cell drawn flat in the pack's colours, and a marked row's text in its role's colour, by the owner's ruling 0036"
+    ]
+  }
+}
