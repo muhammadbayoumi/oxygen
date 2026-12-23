@@ -32,6 +32,7 @@ namespace Oxygen.Tokens
         public Color Warning => Color.FromArgb(unchecked((int)colors.Warning));
         public Color Destructive => Color.FromArgb(unchecked((int)colors.Destructive));
         public Color Info => Color.FromArgb(unchecked((int)colors.Info));
+        public Color Success => Color.FromArgb(unchecked((int)colors.Success));
         public Color WarningForeground => Color.FromArgb(unchecked((int)colors.WarningForeground));
         public Color DestructiveForeground => Color.FromArgb(unchecked((int)colors.DestructiveForeground));
         public Color InfoForeground => Color.FromArgb(unchecked((int)colors.InfoForeground));

@@ -1,0 +1,18 @@
+{
+  "id": "0038-success-role",
+  "kind": "ruling",
+  "date": "2026-12-23",
+  "title": "A success role: Claude's own green in Clay, and Supabase's in Mint",
+  "question": "Which green the app window draws for a good result, such as a check sign before \"No errors or warnings\". Asked twice. The first page said that Clay's source has no success colour and offered Fluent's, the concept's or Clay's info colour; he took Fluent's. Claude's theme does publish one, color-text-success, so he was asked again: Claude's green or Fluent's",
+  "words": [
+    "موافق على الأربعة",
+    "أخضر Claude"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#1438 issuecomment-7982205608 (2026-12-23), the first answer, D11 A; muhammadbayoumi/Xadd-in#1683 issuecomment-7982607255 (2026-12-23), the second, which replaces its colour",
+  "ruled": "The contract gains the role color.success, for the sign and the words of a good result. In Clay it is the theme's color-text-success, #265b19 in light and #7ab948 in dark: 7.69:1 and 6.40:1 on background, 8.10:1 and 5.58:1 on card. In Mint it is Supabase's brand-link, the green it writes words in, since Supabase declares no success colour: #0a844e in light and #00c573 in dark, 4.67:1 and 8.12:1 on background. In the app window a green check sign stands for every good result the concept marks in green. A contrast theme takes the platform's own colours. Decision 0036's choice of info for a row waiting to be added stands as ruled, though its reason, that Clay has no success role, no longer holds: changing it is his to decide.",
+  "changes": [
+    "contract/roles.json gains color.success",
+    "systems/clay/map.json maps it to color-text-success, and systems/supabase/map.json to --brand-link"
+  ],
+  "status": "in force"
+}

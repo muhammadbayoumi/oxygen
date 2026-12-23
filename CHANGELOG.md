@@ -14,7 +14,7 @@ made before the first release are released as 0.1.0.
 
 ### Added
 
-- A rule outside the app-window pattern: RebarX's content in the window takes its concept page v26 as its floor, like it or better, by the owner's ruling 0037
+- The role success: Claude's own green in Clay and Supabase's in Mint (ruling 0038); and a rule outside the app-window pattern: RebarX's content in the window takes its concept page v26 as its floor, like it or better (ruling 0037)
 
 ## [0.1.3] - 2026-12-18
 

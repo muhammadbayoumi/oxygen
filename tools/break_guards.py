@@ -535,6 +535,15 @@ def _mint_label_moved(copy):
     _edit(copy, f"{SUPABASE}/map.json", change)
 
 
+def _clay_success_moved(copy):
+    """Clay's success role rests on another of the theme's greens, so it is no longer the owner's."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.success")
+        row["upstream"] = "color-border-success"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-success"]
+    _edit(copy, "systems/clay/map.json", change)
+
+
 def _clay_canvas_mandate_dropped(copy):
     _edit(copy, MANDATES, lambda data: data.update(
         mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
@@ -743,6 +752,8 @@ CASES = [
      "test_every_row_rests_on_its_source_s_own_name"),
     ("Mint's label on the brand fill mapped to another name", _mint_label_moved,
      "test_mint_keeps_its_values_on_the_two_brand_fill_roles"),
+    ("Clay's success mapped to another of its greens", _clay_success_moved,
+     "test_success_is_each_system_s_own_green"),
     ("Clay's light canvas mandate dropped", _clay_canvas_mandate_dropped,
      "test_clay_s_mandates_are_the_owner_s_two"),
     ("a system both read at a pin and published", _system_read_and_published,
