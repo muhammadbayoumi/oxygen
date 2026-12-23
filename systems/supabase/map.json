@@ -129,6 +129,14 @@
       ]
     },
     {
+      "role": "color.success",
+      "upstream": "--brand-link",
+      "rests_on": [
+        "supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:25",
+        "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41"
+      ]
+    },
+    {
       "role": "color.warning-foreground",
       "upstream": "--warning-foreground",
       "rests_on": [

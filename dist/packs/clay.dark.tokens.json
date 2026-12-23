@@ -340,6 +340,24 @@
         }
       }
     },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.478431,
+          0.72549,
+          0.282353
+        ],
+        "hex": "#7ab948"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "provenance": "published",
+          "formula": "claude-mcp-apps-theme#color-text-success"
+        }
+      }
+    },
     "warning-foreground": {
       "$type": "color",
       "$value": {

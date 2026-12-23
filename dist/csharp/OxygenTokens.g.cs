@@ -26,6 +26,7 @@ namespace Oxygen.Tokens
             uint warning,
             uint destructive,
             uint info,
+            uint success,
             uint warningForeground,
             uint destructiveForeground,
             uint infoForeground,
@@ -76,6 +77,7 @@ namespace Oxygen.Tokens
             Warning = warning;
             Destructive = destructive;
             Info = info;
+            Success = success;
             WarningForeground = warningForeground;
             DestructiveForeground = destructiveForeground;
             InfoForeground = infoForeground;
@@ -127,6 +129,7 @@ namespace Oxygen.Tokens
         public uint Warning { get; }
         public uint Destructive { get; }
         public uint Info { get; }
+        public uint Success { get; }
         public uint WarningForeground { get; }
         public uint DestructiveForeground { get; }
         public uint InfoForeground { get; }
@@ -209,6 +212,7 @@ namespace Oxygen.Tokens
                 warning: 0xFFD1A041,
                 destructive: 0xFFEE8884,
                 info: 0xFF80AADD,
+                success: 0xFF7AB948,
                 warningForeground: 0xFF141413,
                 destructiveForeground: 0xFF141413,
                 infoForeground: 0xFF141413,
@@ -262,6 +266,7 @@ namespace Oxygen.Tokens
                 warning: 0xFF5A4815,
                 destructive: 0xFF7F2C28,
                 info: 0xFF3266AD,
+                success: 0xFF265B19,
                 warningForeground: 0xFFFFFFFF,
                 destructiveForeground: 0xFFFFFFFF,
                 infoForeground: 0xFFFFFFFF,
@@ -315,6 +320,7 @@ namespace Oxygen.Tokens
                 warning: 0xFFF2AF48,
                 destructive: 0xFFFA8880,
                 info: 0xFF9B8FF0,
+                success: 0xFF00C573,
                 warningForeground: 0xFF080503,
                 destructiveForeground: 0xFF090504,
                 infoForeground: 0xFF060509,
@@ -368,6 +374,7 @@ namespace Oxygen.Tokens
                 warning: 0xFFC08100,
                 destructive: 0xFFAB413E,
                 info: 0xFF6C5EBA,
+                success: 0xFF0A844E,
                 warningForeground: 0xFF080503,
                 destructiveForeground: 0xFFFFF9F8,
                 infoForeground: 0xFFFBFBFF,

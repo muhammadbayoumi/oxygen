@@ -344,6 +344,24 @@
         }
       }
     },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "hsl",
+        "components": [
+          153.4,
+          86.5,
+          27.8
+        ],
+        "hex": "#0a844e"
+      },
+      "$extensions": {
+        "io.github.muhammadbayoumi.oxygen": {
+          "provenance": "published",
+          "formula": "supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41"
+        }
+      }
+    },
     "warning-foreground": {
       "$type": "color",
       "$value": {

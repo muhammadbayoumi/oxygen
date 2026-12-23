@@ -85,6 +85,15 @@ def test_mint_keeps_its_values_on_the_two_brand_fill_roles():
         assert values["color.brand-fill-icon"].hex == values["color.brand-600"].hex
 
 
+def test_success_is_each_system_s_own_green():
+    """Decision 0038: Clay takes the success colour Claude's theme publishes, and Mint the green Supabase
+    writes words and links in, since Supabase declares no success colour."""
+    for theme, green in (("light", "#265b19"), ("dark", "#7ab948")):
+        clay, mint = (build.system_values(ROOT, system, theme) for system in ("clay", "supabase"))
+        assert clay["color.success"].hex == green == PUBLISHED[theme]["color-text-success"]["$value"]["hex"]
+        assert mint["color.success"].hex == mint["color.brand-link"].hex
+
+
 def test_clay_s_mandates_are_the_owner_s_two():
     """0021 and 0023 each wrote one mandate, in light; 0024 wrote none."""
     own = sorted((row["theme"], row["role"], row["decision"]) for row in MANDATES if row["system"] == "clay")

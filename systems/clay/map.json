@@ -108,6 +108,13 @@
       ]
     },
     {
+      "role": "color.success",
+      "upstream": "color-text-success",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-success"
+      ]
+    },
+    {
       "role": "color.warning-foreground",
       "upstream": "color-text-inverse",
       "rests_on": [

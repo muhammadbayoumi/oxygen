@@ -535,6 +535,22 @@
       ]
     },
     {
+      "id": "color.success",
+      "family": "color",
+      "$type": "color",
+      "meaning": "A result that is good: its sign and its words. Each system's own green (Decision 0038): Supabase declares no success colour and writes green words in brand-link (supabase/packages/ui/build/css/themes/light.css@86c813ec03e3:41; in dark, supabase/packages/ui/build/css/themes/dark.css@86c813ec03e3:25).",
+      "since": "0.1.4",
+      "pairs": [
+        {
+          "on": [
+            "color.background"
+          ],
+          "class": "text",
+          "where": "green text that meets contrast (supabase/apps/design-system/content/docs/typography.mdx@86c813ec03e3:15)"
+        }
+      ]
+    },
+    {
       "id": "color.warning-foreground",
       "family": "color",
       "$type": "color",
