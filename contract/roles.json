@@ -546,10 +546,7 @@
             "color.background"
           ],
           "class": "text",
-          "where": "green text that meets contrast (supabase/apps/design-system/content/docs/typography.mdx@86c813ec03e3:15)",
-          "ref": [
-            "T25"
-          ]
+          "where": "green text that meets contrast (supabase/apps/design-system/content/docs/typography.mdx@86c813ec03e3:15)"
         }
       ]
     },
