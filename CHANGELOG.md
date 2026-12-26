@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-26
+
+### Changed
+
+- Clay's notice says what its source states and no longer who chose it: the notice ships inside every product
+
 ## [0.1.4] - 2026-12-23
 
 ### Added
