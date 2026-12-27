@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.5",
+  "date": "2026-12-26",
+  "summary": "Clay's notice says what its source states and no longer who chose it: the notice ships inside every product",
+  "changes": {
+    "Changed": [
+      "Clay's notice says what its source states and no longer who chose it: the notice ships inside every product"
+    ]
+  }
+}
