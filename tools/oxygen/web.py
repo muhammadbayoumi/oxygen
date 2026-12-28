@@ -41,15 +41,16 @@ _NAMES = "(?i:" + "|".join(COLOUR_NAMES) + ")"
 _CSS_NAME = re.compile(rf"(?<![\w-]){_NAMES}(?![\w-])")
 _JS_NAME = re.compile(rf"(?<=(['\"`])){_NAMES}(?=\1)")
 _DECLARED = re.compile(r":([^;{}]*)[;}]")
-_GAP = r"(?:\s|/\*.*?\*/)*+"  # what may stand between two words of either language, taken whole
-# A text, an address and a comment in CSS: a colour's name there is no colour.
-_NO_VALUE = re.compile(r""" "(?:\\.|[^"\\\n])*" | '(?:\\.|[^'\\\n])*' | url\([^)]*\) | /\*.*?\*/ """,
+_GAP = r"(?:\s|/\*.*?\*/|//[^\n]*)*+"  # what may stand between two words of either language, taken whole
+# A text, an address and a comment in CSS: a colour's name there is no colour. An address in quotes is a text.
+_NO_VALUE = re.compile(r""" "(?:\\.|[^"\\\n])*" | '(?:\\.|[^'\\\n])*' | url\([^)"']*\) | /\*.*?\*/ """,
                        re.DOTALL | re.IGNORECASE | re.VERBOSE)
-# A `$` or a backslash goes on with the name: `--color-input${more}` names another one when it runs.
-_ROLE = re.compile(r"(?<![\w-])--color-[\w$\\-]*")
+# `--color-input${more}` names another one when it runs.
+_ROLE = re.compile(r"(?<![\w-])--color-[\w-]*(?:\$\{)?")
 _FALLBACK = re.compile(rf"(?i:var)\({_GAP}(--color-[\w-]+){_GAP},", re.DOTALL)
-_IMPORT = re.compile(rf"(?<![\w$.])(?:from{_GAP}|import{_GAP}(?P<call>\({_GAP})?)(['\"`])(?P<name>.*?)\2", re.DOTALL)
-_CALL = re.compile(rf"(?<![\w$.])import{_GAP}\({_GAP}(?!['\"`\s])", re.DOTALL)
+_IMPORT = re.compile(rf"(?:(?<![\w$.])from{_GAP}|(?<![\w$])import{_GAP}(?P<call>\({_GAP})?)"
+                     r"(['\"`])(?P<name>.*?)\2", re.DOTALL)
+_CALL = re.compile(rf"(?<![\w$])import{_GAP}\({_GAP}(?!['\"`\s])", re.DOTALL)
 _ENDS = re.compile(rf"{_GAP}[,)]", re.DOTALL)
 _PATH = re.compile(r"[A-Za-z0-9._/-]+")  # schemas/oxygen/api.schema.json, and a header's one word
 _OWN = re.compile(r"\./[\w.-]+\.js")
