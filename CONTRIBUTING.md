@@ -105,8 +105,9 @@ A web file's tests run in an Edge with no window: `dotnet test tests/web/Oxygen.
 Release`, on Windows, with .NET 8 or later and Microsoft Edge. Each `tests/web/js/<name>.test.js`
 holds tests as `test('<what holds>', async () => { … })` at the margin, and `run.js` gives them the
 keys, the mouse and the clipboard. A test opens a page of `tests/web/js/`, which loads a web file from
-`/source/<its path under web/>`. A test that fails leaves a picture and names its place. The runner
-itself comes from Xadd-in@df9a6c06399d1345fa851bee99164161ede0335c:tests/Web.Tests/Browser.cs:1.
+`/source/<its path under web/>`. A test that fails names its place, and leaves a picture unless the
+page no longer answers. The runner itself comes from
+Xadd-in@df9a6c06399d1345fa851bee99164161ede0335c:tests/Web.Tests/Browser.cs:1.
 
 ## A pull request's fields
 

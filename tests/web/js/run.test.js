@@ -131,4 +131,5 @@ test('Only the files of the tests are reached', async () => {
   const outside = await refusal(() => fetch('https://example.com/', { mode: 'no-cors' }));
   if (outside !== 'Failed to fetch') throw new Error(`Got: ${outside}`);
   equal((await fetch('nothing.js')).status, 404);
+  equal((await fetch('/index.html')).status, 404);
 });
