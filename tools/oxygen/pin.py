@@ -49,12 +49,16 @@ def digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def comment_line(suffix: str, line: str, rules: dict) -> str:
+    """One header line as a comment of the file's language; CSS closes each line's comment too."""
+    return f"{rules['comment'][suffix]} {line}{rules['comment_end'].get(suffix, '')}"
+
+
 def render_header(suffix, bootstrap, tag, commit, output, body, notices, rules=None) -> str:
     """The five header lines `sync` writes over a generated file in a product (blueprint 5.2):
     the pin, the output, the body's hash and the hash of each NOTICE beside it, by system."""
     if rules is None:
         rules = RULES
-    prefix = rules["comment"][suffix]
     hashes = f"body-sha256: {digest(body)}" + "".join(
         f"{GAP}{system}-notice-sha256: {digest(notices[system])}" for system in sorted(notices))
     lines = [
@@ -64,7 +68,7 @@ def render_header(suffix, bootstrap, tag, commit, output, body, notices, rules=N
         hashes,
         rules["body_marker"],
     ]
-    return "".join(f"{prefix} {line}\n" for line in lines)
+    return "".join(comment_line(suffix, line, rules) + "\n" for line in lines)
 
 
 def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, rules=None) -> list[str]:
@@ -78,8 +82,8 @@ def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, r
         text = normalise(data).decode("utf-8")
     except UnicodeDecodeError:
         return [f"{name}: is not UTF-8 text"]
-    prefix = rules["comment"][suffix]
-    marker = prefix + " " + rules["body_marker"]
+    prefix, end = rules["comment"][suffix], rules["comment_end"].get(suffix, "")
+    marker = comment_line(suffix, rules["body_marker"], rules)
     lines = text.split("\n")
     if marker not in lines:
         return [f"{name}: has no Oxygen header; run {bootstrap} sync"]
@@ -88,7 +92,7 @@ def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, r
     pinned = None
     if len(head) == 4:
         pinned = re.fullmatch(re.escape(prefix + " oxygen: ") + r"(\S+)" + re.escape(SEPARATOR + "commit ")
-                              + r"(\S+)" + re.escape(SEPARATOR + "output ") + r"(\S+)", head[2])
+                              + r"(\S+)" + re.escape(SEPARATOR + "output ") + r"(\S+)" + re.escape(end), head[2])
     if pinned is None:
         return [f"{name}: its header is not the one sync writes"]
     found = []
@@ -98,7 +102,7 @@ def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, r
                      f"but the declaration pins {tag} at {commit[:12]}")
     if found_output != output:
         found.append(f"{name}: its header names output {found_output}, not {output}")
-    fields = head[3].split(GAP)
+    fields = head[3].removesuffix(end).split(GAP)  # an end that is missing is found by the last check
     body_hash = re.fullmatch(re.escape(prefix + " body-sha256: ") + r"([0-9a-f]{64})", fields[0])
     if body_hash is None or body_hash.group(1) != digest(body):
         found.append(f"{name}: its body does not hash to its header; it was edited by hand")
@@ -347,7 +351,7 @@ def product_text(output_from: str, text: str, bootstrap: str, oxygen: dict, noti
     if output_from.startswith("notices/"):
         return text
     suffix = pathlib.PurePosixPath(output_from).suffix
-    marker = RULES["comment"][suffix] + " " + RULES["body_marker"]
+    marker = comment_line(suffix, RULES["body_marker"], RULES)
     lines = text.split("\n")
     if marker not in lines:
         raise PinError(f"{output_from}: the pinned Oxygen wrote no header to replace")
@@ -378,7 +382,7 @@ def sync(declaration_path: pathlib.Path, remote: str) -> list[str]:
 
 def _after_marker(text: str, suffix: str) -> str:
     """The text after the file's marker line, or the whole text when it has none."""
-    marker = RULES["comment"][suffix] + " " + RULES["body_marker"]
+    marker = comment_line(suffix, RULES["body_marker"], RULES)
     lines = text.split("\n")
     return "\n".join(lines[lines.index(marker) + 1:]) if marker in lines else text
 

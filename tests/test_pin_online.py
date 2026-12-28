@@ -20,6 +20,7 @@ import pytest
 from conftest import History
 from oxygen import build
 from test_pin import _bootstrap
+from test_pin_sync import PLACES, list_web_files
 
 pytestmark = pytest.mark.process
 
@@ -65,7 +66,7 @@ def _rewrite(product, to, source, change, notices):
     for that new body, so the offline check still passes."""
     pin = _bootstrap()
     suffix = os.path.splitext(to)[1]
-    marker = pin.RULES["comment"][suffix] + " " + pin.RULES["body_marker"]
+    marker = pin.RULES["comment"][suffix] + " " + pin.RULES["body_marker"] + pin.RULES["comment_end"].get(suffix, "")
     lines = (product / to).read_bytes().decode("utf-8").split("\n")
     body = change("\n".join(lines[lines.index(marker) + 1:]))
     oxygen = json.loads((product / "oxygen.json").read_text(encoding="utf-8"))["oxygen"]
@@ -210,3 +211,18 @@ def test_an_edited_notice_with_its_hashes_fails(pin_product, oxygen_remote):
     result = _refused(run(pin_product, remote, "check", "--online"),
                       f"check: {NOTICE}: differs from what Oxygen writes for this declaration at {commit[:12]}")
     assert result.stderr.count("check: ") == 1, result.stderr
+
+
+def test_the_web_files_are_compared_with_oxygen_s_own(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    list_web_files(pin_product)
+    _synced(pin_product, remote)
+    result = _passed(run(pin_product, remote, "check", "--online"))
+    assert result.stdout.startswith("check: 7 outputs equal Oxygen v0.1.0 at ")
+
+    for source, to in PLACES.items():
+        _rewrite(pin_product, to, source, lambda body: body + "/* edited */\n", {})
+    _passed(run(pin_product, remote, "check", "--offline"))
+    result = _refused(run(pin_product, remote, "check", "--online"))
+    said = [line.split(" at ")[0] for line in result.stderr.splitlines()]
+    assert said == [f"check: {to}: differs from what Oxygen writes for this declaration" for to in PLACES.values()]

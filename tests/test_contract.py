@@ -112,6 +112,20 @@ def test_the_generated_names_are_unique_and_follow_the_grammar():
         assert re.fullmatch(r"[A-Z][A-Za-z]*\.[A-Z][A-Za-z0-9]*", name), name
 
 
+def test_the_css_names_are_unique_and_follow_the_grammar():
+    """`color.muted-foreground` becomes `--color-muted-foreground`: the role's id with its dot as a
+    hyphen, so a family's name and a role's words may never meet in one name (oxygen#132)."""
+    names = {role["id"]: contract.css_name(role["id"]) for role in CONTRACT.roles}
+    examples = CONTRACT.names["css"]["examples"]
+    assert set(examples) == {"color.muted-foreground", "color.brand-200"}
+    assert {role: names[role] for role in examples} == examples
+    values = list(names.values())
+    doubled = sorted({name for name in values if values.count(name) > 1})
+    assert not doubled, f"{doubled}: two roles have one CSS name"
+    for name in values:
+        assert re.fullmatch(r"--[a-z]+(-[a-z0-9]+)+", name), name
+
+
 def test_every_family_has_a_switch_class_on_every_platform_with_its_sources():
     """What a switch may change is data, with each class's source (blueprint 3.5): a product
     that declares a family switchable on a platform with no class is refused."""

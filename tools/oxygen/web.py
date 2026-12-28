@@ -1,0 +1,133 @@
+"""The web files a product's page loads as they stand: the CSS and JavaScript under `web/`
+(oxygen#132, oxygen#134).
+
+A web file holds no value of a system, only the names of roles, so one file serves every pack and
+carries no NOTICE. `problems` holds what such a file may contain; the build refuses a tree with
+any. The rules are those a product's own page keeps
+(Xadd-in@bb085abe6feaa912b82ded354efa4b52a86fa46c:tests/Web.Tests/PageRuleTests.cs:129-153).
+"""
+from __future__ import annotations
+
+import pathlib
+import posixpath
+import re
+
+from oxygen import contract as contract_module, repo
+
+FOLDER = "web"
+SUFFIXES = (".css", ".js")
+
+# css-color-4 (sources/register.json), section 6.1: every named colour. `transparent`, `currentColor`
+# and the system colours are other sections' and are allowed.
+COLOUR_NAMES = tuple("""
+aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown
+burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan
+darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid
+darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet
+deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro
+ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki
+lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow
+lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine
+mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise
+mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab
+orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru
+pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown
+seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan
+teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen
+""".split())
+
+_NAMES = "(?i:" + "|".join(COLOUR_NAMES) + ")"
+_CSS_NAME = re.compile(rf"(?<![\w-]){_NAMES}(?![\w-])")
+_JS_NAME = re.compile(rf"(?<=(['\"`])){_NAMES}(?=\1)")
+_DECLARED = re.compile(r":([^;{}]*)[;}]")
+_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+_ROLE = re.compile(r"(?<![\w-])--color-[\w-]*")
+_IMPORT = re.compile(r"\b(?:from|import)\s*\(?\s*(['\"`])(?P<name>.+?)\1")
+_OWN = re.compile(r"\./[\w.-]+\.js")
+_OWN_ONLY = "a script imports only ./<file>.js from its own folder"
+
+# Each of these is refused wherever it stands, in a comment too, by what it says after the text found.
+_ANYWHERE = (
+    (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b", "is a colour value; a web file names a role"),
+    (r"\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(", "is a colour function; a web file names a role"),
+)
+_OUTSIDE = (
+    (r"https?:", "is an address; a web file holds none"),
+    (r"prefers-color-scheme", "is not a page's question; the pack decides light or dark"),
+    (r"chrome\.webview", "is the host's; a web file knows none"),
+    (r"innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|document\.write", "puts text in as HTML"),
+)
+
+
+def files(root: pathlib.Path) -> dict[str, str | None]:
+    """The text of every file under `web/`, by its path in the tree, with None for a file that is
+    not UTF-8 text; empty when the tree has no `web/`."""
+    root = pathlib.Path(root)
+    return {path.relative_to(root).as_posix(): repo.read_text(path)
+            for path in sorted((root / FOLDER).rglob("*")) if path.is_file()}
+
+
+def imports(text: str) -> list[str]:
+    """Every name a script imports, once each, in order. The types a JSDoc comment imports count:
+    the check that reads them needs their file as well."""
+    return list(dict.fromkeys(match["name"] for match in _IMPORT.finditer(text)))
+
+
+def imported(path: str, name: str) -> str:
+    """The path of the file that `path` imports as `name`."""
+    return posixpath.normpath(posixpath.join(posixpath.dirname(path), name))
+
+
+def _colour_names(path: str, text: str):
+    """Each colour name used as a colour, with where it stands: in CSS inside a declaration's value,
+    in JavaScript as a whole text in quotes."""
+    if path.endswith(".js"):
+        yield from ((match.start(), match.group()) for match in _JS_NAME.finditer(text))
+        return
+    # A comment becomes spaces, so what follows it keeps its place.
+    bare = _COMMENT.sub(lambda comment: re.sub(r"[^\n]", " ", comment.group()), text)
+    for declared in _DECLARED.finditer(bare):
+        yield from ((declared.start(1) + match.start(), match.group()) for match in _CSS_NAME.finditer(declared[1]))
+
+
+def _imports_problems(path: str, text: str, files):
+    for match in _IMPORT.finditer(text):
+        name = match["name"]
+        if not _OWN.fullmatch(name):
+            yield match.start(), f"imports {name}; {_OWN_ONLY}"
+        elif imported(path, name) not in files:
+            yield match.start(), f"imports {name}, and {imported(path, name)} does not exist"
+    for match in re.finditer(r"\bimport\s*\(\s*(?!['\"`\s])", text):
+        yield match.start(), f"imports a name made while it runs; {_OWN_ONLY}"
+
+
+def problems(path: str, text: str | None, contract: contract_module.Contract, files) -> list[str]:
+    """What is wrong with one web file of a tree that holds `files`; empty when nothing is. Each
+    problem names its line."""
+    if not path.endswith(SUFFIXES):
+        return [f"{path}: is neither .css nor .js"]
+    if text is None:
+        return [f"{path}: is not UTF-8 text"]
+    roles = {contract_module.css_name(role["id"]) for role in contract.roles}
+
+    def said(rules):
+        for pattern, why in rules:
+            for match in re.finditer(pattern, text, re.IGNORECASE):
+                yield match.start(), f"{match.group()} {why}"
+
+    found = list(said(_ANYWHERE))
+    found += [(at, f"{name} is a colour name; a web file names a role") for at, name in _colour_names(path, text)]
+    found += [(match.start(), f"{match.group()} is not the CSS name of a role")
+              for match in _ROLE.finditer(text) if match.group() not in roles]
+    found += [(match.start(), f"{match[1]} has a fallback; a role has a value in every pack")
+              for match in re.finditer(r"(?i:var)\(\s*(--color-[\w-]+)\s*,", text)]
+    if path.endswith(".css"):
+        found += [(match.start(), "@import; a page names each file it loads")
+                  for match in re.finditer("@import", text, re.IGNORECASE)]
+        found += [(match.start(), "@charset; it counts only as a file's first bytes, and the header is there")
+                  for match in re.finditer("@charset", text, re.IGNORECASE)]
+    else:
+        found += _imports_problems(path, text, files)
+    found += said(_OUTSIDE)
+    return [f"{path}:{text.count(chr(10), 0, at) + 1}: {why}" for at, why in found]

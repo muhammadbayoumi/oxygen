@@ -599,6 +599,42 @@ def _harness_language_raised(copy):
                       encoding="utf-8", newline="\n")
 
 
+PROBE_SHEET = "web/probe/one.css"
+
+
+def _replaced(copy, relative: str, old: str, new: str) -> None:
+    text = (copy / relative).read_text(encoding="utf-8")
+    assert text.count(old) == 1, f"{relative} holds {old!r} more or less than once"
+    _write(copy, relative, text.replace(old, new))
+
+
+def _web_file_edited_in_dist(copy):
+    _write(copy, PROBE_SHEET, ".probe { color: var(--color-foreground); }\n")
+    build.write(copy)
+    _replaced(copy, "dist/" + PROBE_SHEET, "--color-foreground", "--color-background")
+
+
+def _web_header_without_its_end(copy):
+    _replaced(copy, "tools/oxygen/build.py", 'COMMENT_END = {".css": " */"}', "COMMENT_END = {}")
+
+
+def _css_name_edited_by_hand(copy):
+    _edit(copy, "dist/api.json", lambda data: data["names"]["css"].update({"color.background": "--color-ground"}))
+
+
+def _css_name_of_another_grammar(copy):
+    _edit(copy, "contract/names.json", lambda data: data["css"]["examples"].update(
+        {"color.brand-200": "--color-brand200"}))
+
+
+def _web_file_with_a_colour(copy):
+    _write(copy, PROBE_SHEET, ".probe { color: #fff; }\n")
+
+
+def _script_without_its_import_let_through(copy):
+    _replaced(copy, "tools/oxygen/emit.py", "    if unmet:\n", "    if False:\n")
+
+
 CASES = [
     ("a UTF-8 BOM on a decision", _bom,
      "test_no_tracked_file_starts_with_a_byte_order_mark"),
@@ -774,6 +810,18 @@ CASES = [
      "test_every_project_compiles_every_generated_file"),
     ("the net48 harness at a later C# version", _harness_language_raised,
      "test_the_net48_project_compiles_at_csharp_7_3_against_the_reference_assemblies"),
+    ("a web file in dist/ edited by hand", _web_file_edited_in_dist,
+     "test_dist_is_what_the_build_writes"),
+    ("a style sheet's header lines without their end", _web_header_without_its_end,
+     "test_each_web_file_is_at_its_own_path_with_its_body_unchanged"),
+    ("a CSS name in dist/api.json edited by hand", _css_name_edited_by_hand,
+     "test_dist_is_what_the_build_writes"),
+    ("a CSS name the grammar does not give", _css_name_of_another_grammar,
+     "test_the_css_names_are_unique_and_follow_the_grammar"),
+    ("a colour value in a web file", _web_file_with_a_colour,
+     "test_every_web_file_keeps_the_rules"),
+    ("a script written without what it imports", _script_without_its_import_let_through,
+     "test_a_script_without_what_it_imports_is_refused"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 

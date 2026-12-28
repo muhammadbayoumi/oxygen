@@ -88,6 +88,19 @@ request shows every value that moved. A role neither source has is a gap fill: a
 `sources/gaps.json` scoped to the system, and its value in `fills.tokens.json`. The build refuses a
 fill for a role the map maps. Clay (`systems/clay/`) is the first.
 
+## A web file
+
+`web/` holds the CSS and JavaScript a product's page loads as they stand (oxygen#132). The build puts
+each file in `dist/web/` at the path it has here, under a header, and a product lists that path in
+`outputs`. A web file holds no system's value, so it carries no NOTICE and one file serves every pack:
+it names a role by its CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the
+product gives those names their values. `tools/oxygen/web.py` holds what a web file may contain, and
+the build refuses a tree that breaks any of it: no colour value, function or name; no role's name that
+is not one, and no fallback for a role; no address, no `@import`, nothing of a host, no text put in as
+HTML; and a script imports only files of its own folder. A product that lists a script lists what it
+imports too, in the same folder under the same name. A web file removed or renamed is a major
+change; one added is a minor.
+
 ## A pull request's fields
 
 The template asks for the need, the native-first translation, the source of every value and rule,

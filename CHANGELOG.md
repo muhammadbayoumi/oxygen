@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-28
+
+### Added
+
+- Oxygen builds the CSS and JavaScript files of web/ into dist/web/ under a header, holds them to the rules of a page that names roles only, gives every role a CSS name, and lets a product list them in its outputs
+
 ## [0.1.5] - 2026-12-26
 
 ### Changed

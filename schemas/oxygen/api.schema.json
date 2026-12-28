@@ -13,6 +13,7 @@
     "packs",
     "aliases",
     "names",
+    "web",
     "declaration"
   ],
   "additionalProperties": false,
@@ -89,6 +90,14 @@
         "additionalProperties": {
           "type": "string"
         }
+      }
+    },
+    "web": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^web/([A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\\.(css|js)$"
       }
     },
     "declaration": {
