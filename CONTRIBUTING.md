@@ -101,6 +101,13 @@ HTML; and a script imports only files of its own folder. A product that lists a 
 imports too, in the same folder under the same name. A web file removed or renamed is a major
 change; one added is a minor.
 
+A web file's tests run in an Edge with no window: `dotnet test tests/web/Oxygen.Web.Tests.csproj -c
+Release`, on Windows, with .NET 8 or later and Microsoft Edge. Each `tests/web/js/<name>.test.js`
+holds tests as `test('<what holds>', async () => { … })` at the margin, and `run.js` gives them the
+keys, the mouse and the clipboard. A test opens a page of `tests/web/js/`, which loads a web file from
+`/source/<its path under web/>`. A test that fails leaves a picture and names its place. The runner
+itself comes from Xadd-in@df9a6c06399d1345fa851bee99164161ede0335c:tests/Web.Tests/Browser.cs:1.
+
 ## A pull request's fields
 
 The template asks for the need, the native-first translation, the source of every value and rule,
@@ -117,4 +124,5 @@ the bootstrap's command tests (`tests/test_pin_offline.py`, `test_pin_remote.py`
 It installs pytest 9.1.1
 and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Two separate
 jobs need the network: `upstream` runs `read-upstream supabase --check` and `validate-dtcg`, and
-`csharp`, on Windows, restores packages to compile `dist/csharp/` for net48 at C# 7.3 and for net8.0.
+`csharp`, on Windows, restores packages to compile `dist/csharp/` for net48 at C# 7.3 and for net8.0,
+and then runs the web files' tests in a hidden Edge.

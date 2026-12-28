@@ -5,3 +5,6 @@ __pycache__/
 # The compile harness's build output (tests/csharp/).
 tests/csharp/*/bin/
 tests/csharp/*/obj/
+# The browser tests' build output, with the pictures of the tests that failed (tests/web/).
+tests/web/bin/
+tests/web/obj/
