@@ -41,31 +41,40 @@ _NAMES = "(?i:" + "|".join(COLOUR_NAMES) + ")"
 _CSS_NAME = re.compile(rf"(?<![\w-]){_NAMES}(?![\w-])")
 _JS_NAME = re.compile(rf"(?<=(['\"`])){_NAMES}(?=\1)")
 _DECLARED = re.compile(r":([^;{}]*)[;}]")
-_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
-_ROLE = re.compile(r"(?<![\w-])--color-[\w-]*")
-_IMPORT = re.compile(r"\b(?:from|import)\s*\(?\s*(['\"`])(?P<name>.+?)\1")
+_GAP = r"(?:\s|/\*.*?\*/)*+"  # what may stand between two words of either language, taken whole
+# A text, an address and a comment in CSS: a colour's name there is no colour.
+_NO_VALUE = re.compile(r""" "(?:\\.|[^"\\\n])*" | '(?:\\.|[^'\\\n])*' | url\([^)]*\) | /\*.*?\*/ """,
+                       re.DOTALL | re.IGNORECASE | re.VERBOSE)
+# A `$` or a backslash goes on with the name: `--color-input${more}` names another one when it runs.
+_ROLE = re.compile(r"(?<![\w-])--color-[\w$\\-]*")
+_FALLBACK = re.compile(rf"(?i:var)\({_GAP}(--color-[\w-]+){_GAP},", re.DOTALL)
+_IMPORT = re.compile(rf"(?<![\w$.])(?:from{_GAP}|import{_GAP}(?P<call>\({_GAP})?)(['\"`])(?P<name>.*?)\2", re.DOTALL)
+_CALL = re.compile(rf"(?<![\w$.])import{_GAP}\({_GAP}(?!['\"`\s])", re.DOTALL)
+_ENDS = re.compile(rf"{_GAP}[,)]", re.DOTALL)
+_PATH = re.compile(r"[A-Za-z0-9._/-]+")  # schemas/oxygen/api.schema.json, and a header's one word
 _OWN = re.compile(r"\./[\w.-]+\.js")
 _OWN_ONLY = "a script imports only ./<file>.js from its own folder"
 
 # Each of these is refused wherever it stands, in a comment too, by what it says after the text found.
 _ANYWHERE = (
-    (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b", "is a colour value; a web file names a role"),
+    (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})(?![\w-])", "is a colour value; a web file names a role"),
     (r"\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(", "is a colour function; a web file names a role"),
 )
 _OUTSIDE = (
     (r"https?:", "is an address; a web file holds none"),
     (r"prefers-color-scheme", "is not a page's question; the pack decides light or dark"),
-    (r"chrome\.webview", "is the host's; a web file knows none"),
-    (r"innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|document\.write", "puts text in as HTML"),
+    (r"\bchrome\s*\??\.\s*webview\b", "is the host's; a web file knows none"),
+    (r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|document\s*\.\s*write(?:ln)?)\b",
+     "puts text in as HTML"),
 )
 
 
 def files(root: pathlib.Path) -> dict[str, str | None]:
-    """The text of every file under `web/`, by its path in the tree, with None for a file that is
-    not UTF-8 text; empty when the tree has no `web/`."""
+    """The text of every file under `web/`, by its path in the tree and in the order of those
+    paths, with None for a file that is not UTF-8 text; empty when the tree has no `web/`."""
     root = pathlib.Path(root)
-    return {path.relative_to(root).as_posix(): repo.read_text(path)
-            for path in sorted((root / FOLDER).rglob("*")) if path.is_file()}
+    found = {path.relative_to(root).as_posix(): path for path in (root / FOLDER).rglob("*") if path.is_file()}
+    return {path: repo.read_text(found[path]) for path in sorted(found)}
 
 
 def imports(text: str) -> list[str]:
@@ -85,8 +94,8 @@ def _colour_names(path: str, text: str):
     if path.endswith(".js"):
         yield from ((match.start(), match.group()) for match in _JS_NAME.finditer(text))
         return
-    # A comment becomes spaces, so what follows it keeps its place.
-    bare = _COMMENT.sub(lambda comment: re.sub(r"[^\n]", " ", comment.group()), text)
+    # What is left out becomes spaces, so what follows it keeps its place.
+    bare = _NO_VALUE.sub(lambda left: re.sub(r"[^\n]", " ", left.group()), text)
     for declared in _DECLARED.finditer(bare):
         yield from ((declared.start(1) + match.start(), match.group()) for match in _CSS_NAME.finditer(declared[1]))
 
@@ -94,19 +103,23 @@ def _colour_names(path: str, text: str):
 def _imports_problems(path: str, text: str, files):
     for match in _IMPORT.finditer(text):
         name = match["name"]
-        if not _OWN.fullmatch(name):
+        if match["call"] and not _ENDS.match(text, match.end()):
+            yield match.start(), f"imports a name made while it runs; {_OWN_ONLY}"
+        elif not _OWN.fullmatch(name):
             yield match.start(), f"imports {name}; {_OWN_ONLY}"
         elif imported(path, name) not in files:
             yield match.start(), f"imports {name}, and {imported(path, name)} does not exist"
-    for match in re.finditer(r"\bimport\s*\(\s*(?!['\"`\s])", text):
+    for match in _CALL.finditer(text):
         yield match.start(), f"imports a name made while it runs; {_OWN_ONLY}"
 
 
 def problems(path: str, text: str | None, contract: contract_module.Contract, files) -> list[str]:
-    """What is wrong with one web file of a tree that holds `files`; empty when nothing is. Each
-    problem names its line."""
-    if not path.endswith(SUFFIXES):
+    """What is wrong with one web file of a tree that holds `files`; empty when nothing is. A
+    problem of the text names its line."""
+    if pathlib.PurePosixPath(path).suffix not in SUFFIXES:
         return [f"{path}: is neither .css nor .js"]
+    if not _PATH.fullmatch(path):
+        return [f"{path}: a web file's path holds only a-z, A-Z, 0-9, '.', '_', '-' and '/'"]
     if text is None:
         return [f"{path}: is not UTF-8 text"]
     roles = {contract_module.css_name(role["id"]) for role in contract.roles}
@@ -116,17 +129,19 @@ def problems(path: str, text: str | None, contract: contract_module.Contract, fi
             for match in re.finditer(pattern, text, re.IGNORECASE):
                 yield match.start(), f"{match.group()} {why}"
 
-    found = list(said(_ANYWHERE))
+    # Every reader turns CRLF into LF once more, so the body `sync` wrote would change under its hash.
+    found = [(match.start(), "holds a carriage return that ends no line") for match in re.finditer("\r+", text)]
+    found += said(_ANYWHERE)
     found += [(at, f"{name} is a colour name; a web file names a role") for at, name in _colour_names(path, text)]
     found += [(match.start(), f"{match.group()} is not the CSS name of a role")
               for match in _ROLE.finditer(text) if match.group() not in roles]
     found += [(match.start(), f"{match[1]} has a fallback; a role has a value in every pack")
-              for match in re.finditer(r"(?i:var)\(\s*(--color-[\w-]+)\s*,", text)]
+              for match in _FALLBACK.finditer(text)]
     if path.endswith(".css"):
         found += [(match.start(), "@import; a page names each file it loads")
-                  for match in re.finditer("@import", text, re.IGNORECASE)]
+                  for match in re.finditer(r"@import\b", text, re.IGNORECASE)]
         found += [(match.start(), "@charset; it counts only as a file's first bytes, and the header is there")
-                  for match in re.finditer("@charset", text, re.IGNORECASE)]
+                  for match in re.finditer(r"@charset\b", text, re.IGNORECASE)]
     else:
         found += _imports_problems(path, text, files)
     found += said(_OUTSIDE)

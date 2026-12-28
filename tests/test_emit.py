@@ -167,8 +167,9 @@ def test_an_unknown_web_file_is_refused(web_tree):
         "outputs names 'web/probe/three.css', which is no output this declaration can have")
 
 
-@pytest.mark.parametrize("beside", [[], [(TWO, "page/other/two.js")], [(TWO, "page/second.js")], [(TWO, "page/Two.js")]],
-                         ids=["not-listed", "another-folder", "another-name", "another-case"])
+@pytest.mark.parametrize("beside", [[], [(TWO, "page/other/two.js")], [(TWO, "page/second.js")], [(TWO, "page/Two.js")],
+                                    [(TWO, "page\\two.js")]],
+                         ids=["not-listed", "another-folder", "another-name", "another-case", "a-backslash"])
 def test_a_script_without_what_it_imports_is_refused(web_tree, beside):
     with pytest.raises(emit.EmitError) as refused:
         emit.outputs(_listing((ONE, "page/one.js"), *beside), web_tree)
@@ -177,8 +178,8 @@ def test_a_script_without_what_it_imports_is_refused(web_tree, beside):
 
 @pytest.mark.parametrize("listed", [[(ONE, "page/one.js"), (TWO, "page/two.js")],
                                     [(TWO, "page/two.js"), (ONE, "page/1.js")],
-                                    [(ONE, "page\\one.js"), (TWO, "page/two.js")]],
-                         ids=["after", "before", "separators"])
+                                    [(ONE, "./page/one.js"), (TWO, "page/two.js")]],
+                         ids=["after", "before", "a-dot"])
 def test_a_script_with_what_it_imports_beside_it_is_written(web_tree, listed):
     made = emit.outputs(_listing(*listed), web_tree)
     assert made[ONE].endswith(PROBE[ONE]) and made[TWO].endswith(PROBE[TWO])

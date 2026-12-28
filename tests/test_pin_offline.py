@@ -313,3 +313,18 @@ def test_a_style_sheet_that_sync_did_not_write_fails(web_product, old, new, said
     result = run(web_product, "check", "--offline")
     assert result.returncode == 1, result.stdout + result.stderr
     assert result.stderr == f"check: {SHEET}: {said}\n"
+
+
+@pytest.mark.parametrize("suffix, marker", [(".css", "/* ---- body ---- */"), (".js", "// ---- body ----")])
+def test_a_web_file_is_checked_to_its_last_line_end(suffix, marker):
+    """An empty body is the marker line and nothing after it, and a script's body is checked too."""
+    pin, output = _bootstrap(), "web/controls/button" + suffix
+
+    def problems(text):
+        return pin.file_problems("button", text.encode("utf-8"), suffix, BOOTSTRAP, TAG, COMMIT, output, {})
+
+    empty = pin.render_header(suffix, BOOTSTRAP, TAG, COMMIT, output, "", {})
+    assert empty.endswith(marker + "\n")
+    assert problems(empty) == []
+    assert problems(empty[:-1]) == ["button: its header is not the one sync writes"]
+    assert problems(empty + "\n") == ["button: its body does not hash to its header; it was edited by hand"]

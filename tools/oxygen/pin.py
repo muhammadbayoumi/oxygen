@@ -116,8 +116,7 @@ def file_problems(name, data, suffix, bootstrap, tag, commit, output, notices, r
             found.append(f"{name}: the {system} NOTICE does not hash to its header")
     if found:
         return found
-    if "".join(line + "\n" for line in head + [marker]) != render_header(
-            suffix, bootstrap, tag, commit, output, body, notices, rules):
+    if not text.startswith(render_header(suffix, bootstrap, tag, commit, output, body, notices, rules)):
         return [f"{name}: its header is not the one sync writes"]
     return []
 

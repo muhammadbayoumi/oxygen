@@ -9,7 +9,7 @@ own text.
 """
 from __future__ import annotations
 
-import pathlib
+import posixpath
 
 from oxygen import build, emit_csharp, jsonsubset, repo, web
 from oxygen import declaration as declaration_rules
@@ -21,8 +21,9 @@ class EmitError(Exception):
 
 def _unmet(listed: list[dict], available: dict[str, str]) -> list[str]:
     """Every import of a listed script that the product would not find: a page fails on one only when
-    it runs. What a script imports is listed too, in the same folder under the name it imports."""
-    places = {(entry["from"], pathlib.PureWindowsPath(entry["to"]).as_posix()) for entry in listed}
+    it runs. What a script imports is listed too, in the same folder under the name it imports, each
+    `to` written with `/`: a backslash is a folder's mark on one system only."""
+    places = {(entry["from"], posixpath.normpath(entry["to"])) for entry in listed}
     found = []
     for source, to in sorted(places):
         if not (source.startswith("web/") and source.endswith(".js")):
