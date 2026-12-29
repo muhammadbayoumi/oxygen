@@ -204,7 +204,7 @@ def test_problems_come_in_the_declaration_s_order(product):
                              f"check: {NOTICE}: is missing; run {BOOTSTRAP} sync\n")
 
 
-@pytest.mark.parametrize("source", ["packs/supabase.light.tokens.json", "registry"])
+@pytest.mark.parametrize("source", ["packs/supabase.light.tokens.json", "registry", "web/x.ts"])
 def test_an_output_oxygen_writes_no_header_for_fails(product, source):
     _declare(product, lambda declaration: declaration["outputs"].append({"from": source, "to": "extra"}))
     _refused(run(product, "check", "--offline"),
@@ -267,3 +267,64 @@ def test_a_declaration_that_cannot_be_read_fails(product):
 def test_check_without_a_mode_is_a_usage_error(product):
     result = run(product, "check")
     assert result.returncode == 2, result.stdout + result.stderr
+
+
+# A web file (oxygen#134). CSS has no line comment, so each line of its header has an end too.
+
+BUTTON = "web/controls/button.css"
+SHEET = "src/Page/button.css"
+SHEET_BODY = ".button { color: var(--color-foreground); }\n"
+
+
+@pytest.fixture
+def web_product(product):
+    _declare(product, lambda declaration: declaration["outputs"].append({"from": BUTTON, "to": SHEET}))
+    header = _bootstrap().render_header(".css", BOOTSTRAP, TAG, COMMIT, BUTTON, SHEET_BODY, {})
+    _write(product / SHEET, header + SHEET_BODY)
+    return product
+
+
+def test_a_correct_style_sheet_passes(web_product):
+    result = run(web_product, "check", "--offline")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout == f"check: 5 outputs match {TAG} at {COMMIT[:12]}\n"
+
+
+def test_a_correct_style_sheet_checked_out_with_crlf_passes(web_product):
+    _write(web_product / SHEET, (web_product / SHEET).read_bytes().decode("utf-8"), newline="\r\n")
+    assert b"\r\n" in (web_product / SHEET).read_bytes()
+    result = run(web_product, "check", "--offline")
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("old, new, said", [
+    (SHEET_BODY, SHEET_BODY + "/* edited */\n", "its body does not hash to its header; it was edited by hand"),
+    ("---- body ---- */", "---- body ----", f"has no Oxygen header; run {BOOTSTRAP} sync"),
+    (build.digest(SHEET_BODY) + " */", build.digest(SHEET_BODY), "its header is not the one sync writes"),
+    (f"output {BUTTON}", "output web/controls/input.css",
+     f"its header names output web/controls/input.css, not {BUTTON}"),
+    (f"commit {COMMIT}", "commit 89abcdef0123456789abcdef0123456789abcdef",
+     f"its header names {TAG} at 89abcdef0123, but the declaration pins {TAG} at {COMMIT[:12]}"),
+], ids=["body", "marker-line-end", "hash-line-end", "output", "pin"])
+def test_a_style_sheet_that_sync_did_not_write_fails(web_product, old, new, said):
+    text = (web_product / SHEET).read_bytes().decode("utf-8")
+    assert text.count(old) == 1
+    _write(web_product / SHEET, text.replace(old, new))
+    result = run(web_product, "check", "--offline")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stderr == f"check: {SHEET}: {said}\n"
+
+
+@pytest.mark.parametrize("suffix, marker", [(".css", "/* ---- body ---- */"), (".js", "// ---- body ----")])
+def test_a_web_file_is_checked_to_its_last_line_end(suffix, marker):
+    """An empty body is the marker line and nothing after it, and a script's body is checked too."""
+    pin, output = _bootstrap(), "web/controls/button" + suffix
+
+    def problems(text):
+        return pin.file_problems("button", text.encode("utf-8"), suffix, BOOTSTRAP, TAG, COMMIT, output, {})
+
+    empty = pin.render_header(suffix, BOOTSTRAP, TAG, COMMIT, output, "", {})
+    assert empty.endswith(marker + "\n")
+    assert problems(empty) == []
+    assert problems(empty[:-1]) == ["button: its header is not the one sync writes"]
+    assert problems(empty + "\n") == ["button: its body does not hash to its header; it was edited by hand"]

@@ -9,7 +9,8 @@ import json
 
 import pytest
 
-from oxygen import build, emit, repo
+from oxygen import build, emit, repo, scratch
+from test_web import PROBE, write_probe
 
 ROOT = repo.ROOT
 FIXTURES = ROOT / "tests" / "fixtures" / "declarations"
@@ -133,3 +134,52 @@ def test_an_output_it_cannot_have_is_refused(output):
         emit.outputs(declaration, ROOT)
     assert str(refused.value).startswith(
         f"outputs names {output['from']!r}, which is no output this declaration can have")
+
+
+# The web files (oxygen#134): offered whatever the platform is, and a script with what it imports.
+
+ONE, TWO = "web/probe/one.js", "web/probe/two.js"
+
+
+@pytest.fixture(scope="module")
+def web_tree(tmp_path_factory):
+    tree = scratch.copy_tracked(ROOT, tmp_path_factory.mktemp("web") / "copy")
+    write_probe(tree)
+    return tree
+
+
+def _listing(*outputs) -> dict:
+    declaration = copy.deepcopy(BASE)
+    declaration["outputs"] += [{"from": source, "to": to} for source, to in outputs]
+    return declaration
+
+
+def test_emit_offers_a_web_file_to_a_winforms_product(web_tree):
+    declaration = _listing(("web/probe/one.css", "page/one.css"))
+    assert declaration["platform"] == "winforms-net48"
+    assert emit.outputs(declaration, web_tree)["web/probe/one.css"] == build.outputs(web_tree)["web/probe/one.css"]
+
+
+def test_an_unknown_web_file_is_refused(web_tree):
+    with pytest.raises(emit.EmitError) as refused:
+        emit.outputs(_listing(("web/probe/three.css", "page/three.css")), web_tree)
+    assert str(refused.value).startswith(
+        "outputs names 'web/probe/three.css', which is no output this declaration can have")
+
+
+@pytest.mark.parametrize("beside", [[], [(TWO, "page/other/two.js")], [(TWO, "page/second.js")], [(TWO, "page/Two.js")],
+                                    [(TWO, "page\\two.js")]],
+                         ids=["not-listed", "another-folder", "another-name", "another-case", "a-backslash"])
+def test_a_script_without_what_it_imports_is_refused(web_tree, beside):
+    with pytest.raises(emit.EmitError) as refused:
+        emit.outputs(_listing((ONE, "page/one.js"), *beside), web_tree)
+    assert str(refused.value) == f"{ONE} imports ./two.js, and outputs does not put {TWO} beside it"
+
+
+@pytest.mark.parametrize("listed", [[(ONE, "page/one.js"), (TWO, "page/two.js")],
+                                    [(TWO, "page/two.js"), (ONE, "page/1.js")],
+                                    [(ONE, "./page/one.js"), (TWO, "page/two.js")]],
+                         ids=["after", "before", "a-dot"])
+def test_a_script_with_what_it_imports_beside_it_is_written(web_tree, listed):
+    made = emit.outputs(_listing(*listed), web_tree)
+    assert made[ONE].endswith(PROBE[ONE]) and made[TWO].endswith(PROBE[TWO])

@@ -19,6 +19,7 @@ import pytest
 
 from conftest import FIRST_RELEASE, History
 from oxygen import build, emit, repo
+from test_web import PROBE, write_probe
 
 pytestmark = pytest.mark.process
 
@@ -221,3 +222,65 @@ def test_sync_writes_nothing_when_one_output_has_no_header_to_replace(pin_produc
     assert not (pin_product / NOTICE).exists()
     assert not (pin_product / TOKENS).exists()
     assert (pin_product / BOOTSTRAP).read_bytes() == before
+
+
+# The web files (oxygen#134).
+
+PLACES = {source: source.replace("web/probe", "src/Page") for source in PROBE}
+
+
+def list_web_files(product) -> None:
+    """Put the probe's web files into the remote's released commit, and into the product's
+    declaration at that pin."""
+    remote = product.parent / "remote"
+    write_probe(remote)
+    for args in (("add", "-A"), ("commit", "-q", "-m", "web files"), ("tag", "-f", "-a", "v0.1.0", "-m", "v0.1.0")):
+        subprocess.run(["git", *History.IDENTITY, *args], cwd=remote, capture_output=True, check=True)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=remote, capture_output=True, text=True,
+                            check=True).stdout.strip()
+
+    def change(declaration):
+        declaration["oxygen"]["commit"] = commit
+        declaration["outputs"] += [{"from": source, "to": to} for source, to in PLACES.items()]
+    _declare(product, change)
+
+
+def _files(product) -> dict[str, bytes]:
+    return {path.relative_to(product).as_posix(): path.read_bytes() for path in product.rglob("*") if path.is_file()}
+
+
+def test_sync_writes_the_web_files_and_a_second_sync_changes_nothing(pin_product, oxygen_remote):
+    remote, _ = oxygen_remote
+    list_web_files(pin_product)
+    _passed(run(pin_product, remote, "sync"))
+    for source, to in PLACES.items():
+        text = (pin_product / to).read_bytes().decode("utf-8")
+        marker = "/* ---- body ---- */\n" if to.endswith(".css") else "// ---- body ----\n"
+        assert text.split(marker) == [text[:text.index(marker)], PROBE[source]]
+    _passed(run(pin_product, remote, "check", "--offline"))
+    before = _files(pin_product)
+    _passed(run(pin_product, remote, "sync"))
+    assert _files(pin_product) == before
+
+
+def test_a_web_file_carries_no_notice_hash(pin_product, oxygen_remote):
+    list_web_files(pin_product)
+
+    def change(declaration):
+        declaration["offers"]["clay"] = {"themes": ["light", "dark"], "palettes": []}
+        declaration["outputs"].append({"from": "notices/clay-NOTICE.txt", "to": "src/clay-NOTICE.txt"})
+    _declare(pin_product, change)
+    _passed(run(pin_product, oxygen_remote[0], "sync"))
+    assert "clay-notice-sha256" in (pin_product / TOKENS).read_text(encoding="utf-8")
+    for source, to in PLACES.items():
+        start, end = ("/* ", " */") if to.endswith(".css") else ("// ", "")
+        line = (pin_product / to).read_text(encoding="utf-8").split("\n")[3]
+        assert line == f"{start}body-sha256: {build.digest(PROBE[source])}{end}"
+
+
+def test_a_product_with_web_files_alone_needs_no_notice(pin_product, oxygen_remote):
+    list_web_files(pin_product)
+    _declare(pin_product, lambda declaration: declaration.update(
+        outputs=[output for output in declaration["outputs"] if output["from"].startswith(("web/", "tools/"))]))
+    _passed(run(pin_product, oxygen_remote[0], "sync"))
+    _passed(run(pin_product, oxygen_remote[0], "check", "--offline"))

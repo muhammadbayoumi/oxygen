@@ -5,7 +5,8 @@
   "type": "object",
   "required": [
     "$comment",
-    "csharp"
+    "csharp",
+    "css"
   ],
   "additionalProperties": false,
   "properties": {
@@ -38,6 +39,23 @@
           "additionalProperties": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z]*\\.[A-Z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "css": {
+      "type": "object",
+      "required": [
+        "examples"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "examples": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^--[a-z]+(-[a-z0-9]+)+$"
           }
         }
       }

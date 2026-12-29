@@ -66,3 +66,8 @@ def csharp_name(role_id: str, names: dict) -> str:
     family, _, rest = role_id.partition(".")
     grammar = names["csharp"]
     return f"{grammar['classes'][family]}.{pascal(rest)}"
+
+
+def css_name(role_id: str) -> str:
+    """The CSS custom property of a role: `color.muted-foreground` -> `--color-muted-foreground`."""
+    return "--" + role_id.replace(".", "-")

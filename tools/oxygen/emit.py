@@ -4,16 +4,35 @@
 `outputs` is what a product's `sync` runs at its pin: it refuses a declaration that fails its
 schema or promises what Oxygen cannot do, then returns the text of every output the declaration
 lists, by its `from`. The C# comes from the same generator as `dist/`, given only the offered packs
-and the declaration's default; the adapter, the NOTICEs and the tools are `dist/`'s own text.
+and the declaration's default; the adapter, the NOTICEs, the web files and the tools are `dist/`'s
+own text.
 """
 from __future__ import annotations
 
-from oxygen import build, emit_csharp, jsonsubset, repo
+import posixpath
+
+from oxygen import build, emit_csharp, jsonsubset, repo, web
 from oxygen import declaration as declaration_rules
 
 
 class EmitError(Exception):
     """A declaration refused; the message says why."""
+
+
+def _unmet(listed: list[dict], available: dict[str, str]) -> list[str]:
+    """Every import of a listed script that the product would not find: a page fails on one only when
+    it runs. What a script imports is listed too, in the same folder under the name it imports, each
+    `to` written with `/`: a backslash is a folder's mark on one system only."""
+    places = {(entry["from"], posixpath.normpath(entry["to"])) for entry in listed}
+    found = []
+    for source, to in sorted(places):
+        if not (source.startswith("web/") and source.endswith(".js")):
+            continue
+        for name in web.imports(available[source]):
+            needed = web.imported(source, name)
+            if (needed, web.imported(to, name)) not in places:
+                found.append(f"{source} imports {name}, and outputs does not put {needed} beside it")
+    return found
 
 
 def outputs(the_declaration: dict, root) -> dict[str, str]:
@@ -41,10 +60,13 @@ def outputs(the_declaration: dict, root) -> dict[str, str]:
     for system in offers:
         key = f"notices/{system}-NOTICE.txt"
         available[key] = written[key]
-    available.update({key: text for key, text in written.items() if key.startswith("tools/")})
+    available.update({key: text for key, text in written.items() if key.startswith(("tools/", "web/"))})
 
     for entry in the_declaration["outputs"]:
         if entry["from"] not in available:
             raise EmitError(f"outputs names {entry['from']!r}, which is no output this declaration can have; "
                             f"it can have {sorted(available)}")
+    unmet = _unmet(the_declaration["outputs"], available)
+    if unmet:
+        raise EmitError("; ".join(unmet))
     return {entry["from"]: available[entry["from"]] for entry in the_declaration["outputs"]}

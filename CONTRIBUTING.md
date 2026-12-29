@@ -30,7 +30,7 @@ the standard library only, and the tests need pytest.
 | `python -I tools/oxygen.py intent --verify --base origin/main` | CI's check of a pull request | the pull request adds no entry, or two, or its version is not the one main's version and its kind make |
 | `python -I tools/oxygen.py release --dry-run [--notes <file>] [--github-output <file>]` | what a release of this commit would tag | an entry arrived after its version was tagged; the version is below an existing tag |
 | `python -I tools/break_guards.py [--jobs <n>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
-| `python -I tools/oxygen.py build [--check]` | writes `dist/` from the contract, the systems, the mandates and the palettes, in that order; `--check` writes nothing | the build refuses a system, a mandate or a palette, and says why; with `--check`, a `dist/` that differs from what the build writes |
+| `python -I tools/oxygen.py build [--check]` | writes `dist/` from the contract, the systems, the mandates, the palettes and the web files, in that order; `--check` writes nothing | the build refuses a system, a mandate, a palette or a web file, and says why; with `--check`, a `dist/` that differs from what the build writes |
 | `python -I tools/oxygen.py emit --declaration <file> --out <dir>` | writes, under `<dir>`, each output the declaration lists in `outputs`, by its `from`, holding only the packs it offers; what a product's `sync` runs at its pin | the declaration cannot be read, fails `schemas/oxygen/declaration.schema.json`, or promises what Oxygen cannot do (a look it does not hold, a default it does not offer, a switch class the platform lacks); an output it lists is none it can have |
 | `python -I tools/oxygen.py contrast [--pack <id>]` | measures every pair the contract declares in every pack (or one), with its class, its floor and the colours compared | a pair falls under its class's floor; no pack of that id |
 | `python -I tools/oxygen.py scaffold mandate --system <id> --theme <id> --role <color.name>` | appends to `sources/mandates.json` a row that replaces the role's value as the system gives it, and stays red until the owner's choice, decision and reason fill it | the role is not in the contract; a row for that system, theme and role exists |
@@ -87,6 +87,19 @@ Re-reading a source that cannot be pinned is a re-pin: only on the owner's word,
 request shows every value that moved. A role neither source has is a gap fill: a row of
 `sources/gaps.json` scoped to the system, and its value in `fills.tokens.json`. The build refuses a
 fill for a role the map maps. Clay (`systems/clay/`) is the first.
+
+## A web file
+
+`web/` holds the CSS and JavaScript a product's page loads as they stand (oxygen#132). The build puts
+each file in `dist/web/` at the path it has here, under a header, and a product lists that path in
+`outputs`. A web file holds no system's value, so it carries no NOTICE and one file serves every pack:
+it names a role by its CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the
+product gives those names their values. `tools/oxygen/web.py` holds what a web file may contain, and
+the build refuses a tree that breaks any of it: no colour value, function or name; no role's name that
+is not one, and no fallback for a role; no address, no `@import`, nothing of a host, no text put in as
+HTML; and a script imports only files of its own folder. A product that lists a script lists what it
+imports too, in the same folder under the same name. A web file removed or renamed is a major
+change; one added is a minor.
 
 ## A pull request's fields
 
