@@ -631,6 +631,10 @@ def _web_file_with_a_colour(copy):
     _write(copy, PROBE_SHEET, ".probe { color: #fff; }\n")
 
 
+def _browser_tests_not_run(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "        run: dotnet test tests/web/", "        # run: dotnet test tests/web/")
+
+
 def _script_without_its_import_let_through(copy):
     _replaced(copy, "tools/oxygen/emit.py", "    if unmet:\n", "    if False:\n")
 
@@ -822,6 +826,8 @@ CASES = [
      "test_every_web_file_keeps_the_rules"),
     ("a script written without what it imports", _script_without_its_import_let_through,
      "test_a_script_without_what_it_imports_is_refused"),
+    ("CI no longer runs the browser tests", _browser_tests_not_run,
+     "test_ci_runs_the_browser_tests_on_windows"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 
