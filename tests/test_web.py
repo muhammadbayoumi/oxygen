@@ -149,7 +149,7 @@ def test_a_looks_file_has_one_rule_for_each_pack_it_names():
     for path, text in web.files(ROOT).items():
         if not path.startswith(web.LOOKS):
             continue
-        selectors = [selector for _, selector in web.selectors(text)]
+        selectors = [selector for _, selector, _ in web.looks(text)]
         seen += len(selectors)
         assert set(selectors) <= allowed, f"{path}: {sorted(set(selectors) - allowed)}"
         assert len(selectors) == len(set(selectors)), f"{path}: a selector twice in {selectors}"
@@ -157,10 +157,10 @@ def test_a_looks_file_has_one_rule_for_each_pack_it_names():
 
 
 @pytest.mark.parametrize("text, named", [
-    ('/* :root[data-theme="gone.light"] { } */ :root[data-theme="supabase.light"] { top: 0; }', ["supabase"]),
-    (':root[data-theme^="supabase."] { top: 0; } :root[data-theme="clay.dark"] { top: 0; }', ["clay", "supabase"]),
-    (":root { top: 0; }", ["clay"]),  # what a page draws that names no pack is Clay's
-    (':root[data-theme="contrast"] { top: 0; }', []),
+    ('/* :root[data-theme="gone.light"] { } */ :root[data-theme="supabase.light"] { --a: 0; }', ["supabase"]),
+    (':root[data-theme^="supabase."] { --a: 0; } :root[data-theme="clay.dark"] { --a: 0; }', ["clay", "supabase"]),
+    (":root { --a: 0; }", ["clay"]),  # what a page draws that names no pack is Clay's
+    (':root[data-theme="contrast"] {\n  --a: -4px;   /* it\'s "b" */\n  --b: calc(var(--a) * .5);\n}\n', []),
 ])
 def test_the_systems_of_a_looks_file_are_those_its_selectors_name(text, named):
     assert web.systems(LOOK, text) == named
@@ -177,6 +177,8 @@ def problems(path: str, text: str) -> list[str]:
 
 CSS, JS, LOOK = "web/probe/a.css", "web/probe/a.js", "web/looks/a.css"
 NO_LOOK = 'is no look; a looks file names :root alone, or with [data-theme="<pack>"] or [data-theme^="<system>."]'
+NO_VARIABLES = "holds more than variables; a looks file gives each as --<name>: <value>; with no text, address or escape"
+HIDDEN = ':root[data-theme="supabase.dark"] { --a: 0; } /* */'
 VALUE, FUNCTION, NAME = ("is a colour value; a web file names a role", "is a colour function; a web file names a role",
                          "is a colour name; a web file names a role")
 NO_ROLE = "is not the CSS name of a role"
@@ -233,13 +235,23 @@ AS_HTML = "puts text in as HTML"
     *[(JS, f"a.{name}(b);", f"{name} {AS_HTML}")
       for name in ("innerHTML", "outerHTML", "insertAdjacentHTML", "createContextualFragment")],
     (JS, "document.write(b);", f"document.write {AS_HTML}"),
-    (CSS, '.a[data-theme="clay.light"] { top: 0; }', "data-theme is a look's; what one pack draws goes in web/looks/"),
+    *[(CSS, f".a{of} {{ top: 0; }}", f"{of} is a look's; what one pack draws goes in web/looks/")
+      for of in ('[data-theme="clay.light"]', "[ data-theme ]", '[*|data-theme^="clay."]')],
     # Each of these is good CSS, and the NOTICE it needs would not be asked for.
-    *[(LOOK, f"{selector} {{ top: 0; }}", f"{selector} {NO_LOOK}") for selector in (
+    *[(LOOK, f"{selector} {{ --a: 0; }}", f"{selector} {NO_LOOK}") for selector in (
         ":root[data-theme='supabase.dark']", ":root[data-theme=supabase]", ':root [data-theme="supabase.dark"]',
         ':root[ data-theme="supabase.dark"]', ':root[data-theme="supabase.dark"], .a', ':root[data-theme*="base.d"]',
-        ':root[data-theme="supabase"]', "html", ".a")],
-    (LOOK, "@media print { :root { top: 0; } }", f"@media print {NO_LOOK}"),
+        ':root[data-theme="supabase"]', "html", ".a", "@layer a; :root", r"@layer a\'; :root",
+        r':root[data-theme="supabase.dark"], .x\;:root')],
+    (LOOK, "@media print { :root { --a: 0; } }", f"@media print {NO_LOOK}"),
+    (LOOK, r':root[data-theme="supabase.dark"], .x\}:root { --a: 0; }', f':root[data-theme="supabase.dark"], .x\\ {NO_LOOK}'),
+    # What hides a rule from a reader hides it in one of these: a text, an address, an escape, a rule in a rule.
+    *[(LOOK, f":root {{ {body} }} {HIDDEN}", f":root {NO_VARIABLES}") for body in (
+        r"--a: \';", r"--a: url(a\)/*b);", "--a: url(a/*b);", "--a: URL(a/*b);", '--a: "/*;', '--a: "b;', "--a: 0; & .a { --b: 0; }",
+        "top: 0;", "--a: 0", "--a: 0;;")],
+    (LOOK, ":root { --a: 0; } }", f"}} {NO_LOOK}"),
+    (LOOK, ":root { --a: 0;", f":root {NO_VARIABLES}"),
+    (LOOK, ":root { --a: 0; } /* b", f"/* b {NO_LOOK}"),
 ])
 def test_a_broken_rule_is_refused_with_its_reason(path, text, said):
     assert problems(path, "/* first */\n" + text) == [f"{path}:2: {said}"]
@@ -257,6 +269,7 @@ def test_a_broken_rule_is_refused_with_its_reason(path, text, said):
     (JS, "const a = Array.from('abc'); const b = import.meta; const innerHTMLLabel = a;"),
     (JS, "await import(/* why */ './two.js'); await import('./two.js', {}); import('./two.js' // why\n);"),
     (JS, "const a = /^--color-input$/;"),
+    (CSS, ".metadata-theme { top: 0; } .a { content: '[data-theme]'; } /* [data-theme] */"),
     (JS, "import { two } from './two.js'; const id = '#words'; const said = 'the red one'; // from the list"),
     (JS, "/** @type {import('./two.js').Two} */ const a = 0; export * from \"./two.js\";"),
     (JS, "const a = 'transparent'; const b = 'CanvasText'; document.createTextNode(a);"),

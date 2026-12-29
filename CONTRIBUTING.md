@@ -109,7 +109,8 @@ element as `data-theme`, or `contrast` while a contrast theme of the computer is
 its source beside it, here as anywhere. Such a file holds what a system gave it, so a product that lists
 it lists the NOTICE of every system it names too, offered or not, and `emit` refuses one that does not.
 `:root` alone is Clay's, for a page that names no pack. The build refuses any selector it could not read a
-system from, so only `:root`, `:root[data-theme="<pack>"]` and `:root[data-theme^="<system>."]` stand there.
+system from, so only `:root`, `:root[data-theme="<pack>"]` and `:root[data-theme^="<system>."]` stand there,
+and each holds variables alone, with no text, address or escape in their values.
 What came from a file no reader reads is named in that system's `NOTICE.txt`.
 
 A web file's tests run in an Edge with no window: `dotnet test tests/web/Oxygen.Web.Tests.csproj -c

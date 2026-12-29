@@ -4,9 +4,8 @@ SUPABASE DESIGN SYSTEM: ATTRIBUTION AND STATEMENT OF CHANGES
 WHAT THIS FILE IS FOR
 
 Oxygen derives colour values from Supabase's design system, and a few measures of
-its button. This notice travels with those values into every product that loads
-them, beside the files that carry them, so the attribution is never separated from
-what it covers.
+its button. This notice goes with those values into every product that loads them,
+beside the files that carry them. A product that takes the values takes the notice.
 
 
 WHAT WAS TAKEN, AND FROM WHERE
