@@ -44,20 +44,33 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
     action from the pack, and 0034 set each pack's source: Supabase for Mint, Claude for Clay, Fluent
     where Claude has none; 0036 drew the table editor's delete cell flat and its row roles as the
     text's colour. 0037 wrote the one rule outside the window pattern: RebarX's content in the
-    window takes its concept page v26 as its floor."""
+    window takes its concept page v26 as its floor. 0039 wrote five for the states of its controls,
+    0040 one for mbi, the third look, 0041 one for the lap of a drawing, and 0042 one that keeps
+    mbi from white to black."""
     found = sorted((row["scope"], row["id"], row["decision"]) for row in RULES)
-    assert found == [("app-window", "app-window-count-sign-at-row-end", "0032-app-window-owner-drawn-exceptions"),
-                     ("app-window", "app-window-drawn-switch", "0032-app-window-owner-drawn-exceptions"),
-                     ("app-window", "app-window-draws-its-title-bar", "0028-app-window-draws-its-title-bar"),
-                     ("app-window", "app-window-follows-claude", "0029-app-window-follows-claude"),
-                     ("app-window", "app-window-loading-skeleton", "0032-app-window-owner-drawn-exceptions"),
-                     ("app-window", "app-window-main-action-from-the-pack", "0033-app-window-main-action-from-the-pack"),
-                     ("app-window", "app-window-source-per-pack", "0034-app-window-source-per-pack"),
-                     ("app-window", "app-window-table-delete-flat", "0036-app-window-table-editor"),
-                     ("app-window", "app-window-table-row-roles-as-text", "0036-app-window-table-editor"),
-                     ("app-window", "app-window-widths-from-fluent", "0031-app-window-widths-from-fluent"),
-                     ("rebarx-content", "rebarx-content-follows-concept-v26",
-                      "0037-rebarx-content-follows-concept-v26")], found
+    assert found == [
+        ("app-window", "app-window-chosen-button-as-claudes", "0039-app-window-control-states"),
+        ("app-window", "app-window-count-sign-at-row-end", "0032-app-window-owner-drawn-exceptions"),
+        ("app-window", "app-window-current-row-bar", "0039-app-window-control-states"),
+        ("app-window", "app-window-drawn-switch", "0032-app-window-owner-drawn-exceptions"),
+        ("app-window", "app-window-draws-its-title-bar", "0028-app-window-draws-its-title-bar"),
+        ("app-window", "app-window-follows-claude", "0029-app-window-follows-claude"),
+        ("app-window", "app-window-loading-skeleton", "0032-app-window-owner-drawn-exceptions"),
+        ("app-window", "app-window-main-action-from-the-pack",
+         "0033-app-window-main-action-from-the-pack"),
+        ("app-window", "app-window-mbi-third-look", "0040-mbi-look"),
+        ("app-window", "app-window-mbi-white-to-black", "0042-mbi-white-to-black"),
+        ("app-window", "app-window-no-divider-lines", "0039-app-window-control-states"),
+        ("app-window", "app-window-pressed-button-quieter", "0039-app-window-control-states"),
+        ("app-window", "app-window-source-per-pack", "0034-app-window-source-per-pack"),
+        ("app-window", "app-window-table-delete-flat", "0036-app-window-table-editor"),
+        ("app-window", "app-window-table-row-roles-as-text", "0036-app-window-table-editor"),
+        ("app-window", "app-window-title-one-weight", "0039-app-window-control-states"),
+        ("app-window", "app-window-widths-from-fluent", "0031-app-window-widths-from-fluent"),
+        ("drawing", "drawing-lap-grey", "0041-drawing-lap-grey"),
+        ("rebarx-content", "rebarx-content-follows-concept-v26",
+         "0037-rebarx-content-follows-concept-v26"),
+    ], found
 
 
 def test_a_rule_moves_no_value():

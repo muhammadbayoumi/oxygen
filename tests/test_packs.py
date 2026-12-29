@@ -26,12 +26,12 @@ DECISIONS = {path.stem for path in (ROOT / "decisions").glob("*.json")}
 SYSTEMS = sorted(path.parent.name for path in (ROOT / "systems").glob("*/system.json"))
 KEY = build.EXTENSION_KEY
 
-FLOOR_PACKS = 4
+FLOOR_PACKS = 6
 
 
 def test_the_build_sees_every_pack():
     assert len(COMPOSED.packs) >= FLOOR_PACKS, (
-        f"the build composed {len(COMPOSED.packs)} packs; v0.1 has Supabase's light and dark and Clay's light and dark")
+        f"the build composed {len(COMPOSED.packs)} packs; Supabase, Clay and mbi each have a light and a dark")
     assert len(PACK_FILES) >= FLOOR_PACKS, f"dist/packs/ holds {len(PACK_FILES)} packs"
 
 
@@ -70,7 +70,7 @@ def test_every_generated_file_says_it_is_generated():
 def test_every_notice_equals_its_system_s_file():
     folder = DIST / "notices"
     present = {path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()}
-    assert len(SYSTEMS) >= 2, SYSTEMS
+    assert len(SYSTEMS) >= 3, SYSTEMS
     assert present == {f"{system}-NOTICE.txt" for system in SYSTEMS}, present
     for system in SYSTEMS:
         copied = (folder / f"{system}-NOTICE.txt").read_bytes()

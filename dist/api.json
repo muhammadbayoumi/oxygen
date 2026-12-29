@@ -79,6 +79,10 @@
       "dark",
       "light"
     ],
+    "mbi": [
+      "dark",
+      "light"
+    ],
     "supabase": [
       "dark",
       "light"
@@ -88,6 +92,8 @@
   "packs": [
     "clay.dark",
     "clay.light",
+    "mbi.dark",
+    "mbi.light",
     "supabase.dark",
     "supabase.light"
   ],

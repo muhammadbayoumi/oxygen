@@ -1,0 +1,22 @@
+{
+  "id": "0042-mbi-white-to-black",
+  "kind": "ruling",
+  "date": "2026-12-29",
+  "title": "mbi plays from white to black, with no blue anywhere",
+  "question": "Which of the open points of the window he takes as recommended; the blue of mbi, which marked what acts or is chosen, was one of the answers before it",
+  "words": [
+    "اوافق على كل التوصيات عدا mbi حيث mbi الووانه ابيض واسود لا اريد لون ازرق حتى اللون الازرق فى اى مكان اخر غيره فهو يلعب فى الوان من الابيض الىى الاسود"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#2932 issuecomment-8195858834 (2026-12-29)",
+  "ruled": "mbi has no blue and no other hue: its colours run from white to black. What acts or is chosen (the main action, a link, the focus ring, the selection, the account's mark) and the informative status take Fluent's strongest neutral, TextFillColorPrimary: #1B1B1B in light, #FFFFFF in dark. An error, a warning and a success keep Clay's colours, which carry a meaning: that is the sessions' reading of his words, which name blue, and he is told so. A state that a hue alone told is told by a fill, a weight, an edge or an underline. The main action's fill is at 90 % under the pointer and at 80 % while pressed, as Fluent's is: the departure of ruling 0040 was for a fill that is gone. Clay and Mint do not change.",
+  "changes": [
+    "sources/mandates.json gains the rule app-window-mbi-white-to-black, and app-window-mbi-third-look and drawing-lap-grey say what mbi does now",
+    "sources/gaps.json and sources/precedence.json lose mbi's blue",
+    "systems/mbi/ maps the ten roles that were blue, and info, to TextFillColorPrimary"
+  ],
+  "supersedes": [
+    "0040-mbi-look (the blue of its own, and the account's mark in it)",
+    "0041-drawing-lap-grey (in mbi alone, a selected lap filled with the selection's colour)"
+  ],
+  "status": "in force"
+}

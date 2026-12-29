@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-29
+
+### Added
+
+- mbi, a third look from white to black: Fluent's greys at a commit, Clay's colours for an error, a warning and a success, and no other hue, with its light and dark packs (rulings 0040 and 0042); five rules for the states of the window's controls (ruling 0039); and one grey for a lap in a drawing (ruling 0041)
+
 ## [0.1.7] - 2026-12-28
 
 ### Added

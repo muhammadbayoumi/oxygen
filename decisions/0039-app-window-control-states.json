@@ -1,0 +1,21 @@
+{
+  "id": "0039-app-window-control-states",
+  "kind": "ruling",
+  "date": "2026-12-29",
+  "title": "The window's control states: a bar beside the open row, the chosen button as Claude draws it, a quieter pressed button, one weight in the title and no divider lines",
+  "question": "The states of the window's controls, each with the sources side by side and the recommended choice first: the open page's row in the sidebar; the chosen button of a few; an icon button while pressed; the project and the page in the title; the lines under the title, above the status line and above the account",
+  "words": [
+    "أ شريط صغير جنبه",
+    "وشكل الزراير عاوزه مطابق لكلود",
+    "ب لون أهدى",
+    "ب الاتنين بنفس الوزن",
+    "ب تتشال"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#3043 (2026-12-29), docs/rebarx/pages/2026-12-29-open-questions/README.md, questions 5, 6, 7 and 8; the chosen button: muhammadbayoumi/Xadd-in#2937 issuecomment-8185506653 (2026-12-29), relayed with his picture of Claude's Theme row",
+  "ruled": "Five rules for the app window, in every pack. The open page's row has a bar beside it, as Fluent draws it. The chosen button of a few takes the form of Claude's own Theme row, whose plate reads 1.14:1 to 1.40:1 on its track, under decision 0008's 3:1. A pressed button takes Fluent's weaker fill and quieter icon: this is his choice against the recommendation, which was a line inside the button. The project and the page in the title have one weight, against the recommendation, which was a quieter project name. The three divider lines go: this too is his choice against the recommendation, which was to keep them, because the status line can be taken for the last row of a table; space parts the two instead. A contrast theme takes the platform's own colours.",
+  "changes": [
+    "sources/mandates.json gains the rules app-window-current-row-bar, app-window-chosen-button-as-claudes, app-window-pressed-button-quieter, app-window-title-one-weight and app-window-no-divider-lines",
+    "sources/register.json gains ms-navigationview-selection-indicator, ms-appbarbutton-states and ms-breadcrumbbar-items"
+  ],
+  "status": "in force"
+}

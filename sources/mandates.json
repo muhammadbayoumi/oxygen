@@ -287,6 +287,70 @@
       "rule": "RebarX's content inside the app window takes the module's concept page v26 as its floor: Xadd-in@565a9affb49930ae28214f0d468cb49be3487101:docs/rebarx/pages/2026-12-16-piles-module-concept-v26/v26.html. The content is the module's tables, data entry, drawings and results, and its words; a part that is both content and the window's shell, or a state v26 does not draw, is divided and measured as decision 0037 records. That content is like v26 or better, and the owner judges \"better\", side by side. A value v26 draws for that content is not a departure from the base, and the checklist decision 0037 names is its measure. For that content, this rule holds over rules app-window-follows-claude and app-window-source-per-pack, except for colour, which still follows the packs. A value the owner named before this rule for a part holds over v26 where the two differ: Cage's data entry (mock A, #1291 Q1 A) and #1626's check box, approved for now. Colour still comes from the packs' tokens: where a pack holds the role a colour of v26's plays (its grey note is the pack's muted), that role's token is used, not v26's hex. v26's green is the role color.success (decision 0038). A tone no pack holds stays the owner's choice, shown side by side, and gets a gap row if he takes it. The typeface is the window's shell and is not taken from v26; its sizes, weights and hierarchy are floor values. Every other rule still holds: native controls stay native (principle P5) unless the owner lets the product draw one, and WCAG 2.2 AA is not set aside, so a value v26 draws that fails it is not taken. The bar is set aside for v26 and for RebarX's content alone: every other concept page still governs nothing; the window's shell (its look, its layout, its main buttons and the way the user works with it) follows rule app-window-follows-claude and the app-window pattern's other rules; another module's content and the ribbon are outside this rule.",
       "decision": "0037-rebarx-content-follows-concept-v26",
       "why": "The owner holds every RebarX window piece to its concept, v26: like it or better. He takes from Claude only the window's look, its layout, its main buttons and the way of working with it; the windows' content, in his words, differs and needs creativity."
+    },
+    {
+      "id": "app-window-current-row-bar",
+      "scope": "app-window",
+      "replaces": "The fill alone marks the open page's row, as in Claude's window and in Supabase's sidebar.",
+      "rule": "The row of the open page has a bar at its start edge, over its fill: 3 wide, 16 high, radius 2, in ring, and its name in semibold. The bar keeps 3:1 or more on the row's fill in every pack; it reads 4.06:1 to 13.30:1. It is drawn on the row of the open page only, never on a row under the pointer or on a row that is off. In a contrast theme the bar is HighlightText on Highlight.",
+      "decision": "0039-app-window-control-states",
+      "why": "The fill alone reads 1.12:1 to 1.41:1 against the sidebar, so nothing says which page is open with the 3:1 that WCAG 2.2 asks of a mark (1.4.11)."
+    },
+    {
+      "id": "app-window-chosen-button-as-claudes",
+      "scope": "app-window",
+      "replaces": "Decision 0008's 3:1 for a mark that says a state, on the button chosen in a group.",
+      "rule": "A choice of a few that an icon or a short word names, such as the theme, is one track with no gap between its buttons. The chosen button is a plate as high as the track with an edge 1 wide in border; the others have no fill. In light the plate is secondary and the track tertiary; in dark the plate is tertiary over the track's muted, so the plate is the lighter one in both. The plate reads 1.14:1 to 1.40:1 on the track, under 3:1 by the owner's word. The icon or word on it keeps 4.5:1 or more. The role and the checked state for a screen reader, the arrow keys and a focus ring of 3:1 or more all stay. In a contrast theme the chosen button is HighlightText on Highlight. Where the buttons have no room, the choice is a list.",
+      "decision": "0039-app-window-control-states",
+      "why": "The owner wants the buttons' form identical to Claude's own Theme row."
+    },
+    {
+      "id": "app-window-pressed-button-quieter",
+      "scope": "app-window",
+      "replaces": "Mint has no pressed state of its own, and the window drew a pressed button as it draws one under the pointer.",
+      "rule": "An icon button or a plain button, while it is pressed, takes accent at 67 % of its alpha and draws its icon and words in muted-foreground, in every pack. The icon keeps 4.5:1 or more on that fill; it reads 5.88:1 to 9.73:1. The state lasts while the button is down and the press can still act. The main action keeps rule app-window-main-action-from-the-pack. In a contrast theme a pressed button is HighlightText on Highlight.",
+      "decision": "0039-app-window-control-states",
+      "why": "Fluent draws a pressed command button this way: a weaker fill, #06000000 after #09000000 in light and #0AFFFFFF after #0FFFFFFF in dark, and its icon in the secondary text. The change is slight, 1.05:1 to 1.12:1 for the fill on the page: the owner chose it over the line inside the button that was recommended."
+    },
+    {
+      "id": "app-window-title-one-weight",
+      "scope": "app-window",
+      "replaces": "Supabase's breadcrumb draws the parent's name quieter than the page's.",
+      "rule": "The title shows the project's name and the page's name in foreground and at one weight, semibold. They read 14.39:1 to 20.28:1 on background.",
+      "decision": "0039-app-window-control-states",
+      "why": "Fluent draws every name of a breadcrumb alike, and the owner chose it."
+    },
+    {
+      "id": "app-window-no-divider-lines",
+      "scope": "app-window",
+      "replaces": "A line stood under the title, above the status line and above the account at the foot of the sidebar.",
+      "rule": "No line is drawn under the title, above the status line or above the account, in any pack. A table keeps its own frame. Where two parts would run together without the line, space parts them: never a line, and never a fill added for it. A contrast theme draws none either.",
+      "decision": "0039-app-window-control-states",
+      "why": "The owner chose the quieter window over the recommendation to keep the lines."
+    },
+    {
+      "id": "app-window-mbi-third-look",
+      "scope": "app-window",
+      "replaces": "Rule app-window-source-per-pack names two packs, Mint and Clay.",
+      "rule": "mbi is a third look the user picks in Settings, beside Clay and Mint. Clay stays the look a product opens in, and a saved choice stays as it is. mbi takes its greys from Fluent, at the commit sources/register.json names; its error, warning and success are Clay's, so each reads the same in both; it has no other hue (rule app-window-mbi-white-to-black). A value the window needs that Fluent does not give goes to the owner. It draws every control as the other looks do: it brings values, and no rule of its own for a control. Its main action is primary-foreground on primary; the fill is at 90 % under the pointer, which reads 12.82:1 to 17.30:1, and at 80 % while pressed, as Fluent's is, which reads 9.00:1 to 13.89:1.",
+      "decision": "0040-mbi-look",
+      "why": "The owner's answer: a third choice, not a new default; and of the two sources offered for its greys, Fluent."
+    },
+    {
+      "id": "app-window-mbi-white-to-black",
+      "scope": "app-window",
+      "replaces": "One blue marked what acts or is chosen in mbi (ruling 0040).",
+      "rule": "mbi plays from white to black: no blue, and no hue but on an error, a warning and a success. What acts or is chosen takes the strongest neutral, foreground's own: the main action, a link, the focus ring, the chosen state, what is selected in a drawing, and the letter in the account's mark, which is primary-foreground on primary in every pack and reads 5.90:1 to 21.00:1. Because no hue tells a state there, each one is told by something that is not a colour: a link in running text is underlined, the open page and the open row have a bar and heavier words, a switch moves its knob and a check box shows its mark, a selected line in a drawing is drawn wider with a halo, and the focus ring stands off a filled button. The informative sign is told by its shape. What a product draws in mbi outside the pack keeps to the same rule; a colour the user chose stays as chosen.",
+      "decision": "0042-mbi-white-to-black",
+      "why": "The owner's words: mbi's colours are white and black, and blue is not wanted in any other place in it."
+    },
+    {
+      "id": "drawing-lap-grey",
+      "scope": "drawing",
+      "replaces": "One blue for a lap in every look (decision 0035, for Clay).",
+      "rule": "A lap in a drawing is one grey in every look, light and dark: #707070, laid at the 35 % a drawing's areas have, with no line at its ends. It is a tint under the steel, not a line, so its floors are its own: against the concrete it reads 1.45:1 to 1.49:1, 1.40:1 or more, and the spiral drawn over it reads 2.14:1 to 2.74:1, 2:1 or more, because a darker grey would hide the spiral. A selected lap takes the look's selection colour, brand-link, at the same 35 %. In mbi, whose selection has no hue, it keeps its grey and takes that colour on its edge alone, 8.21:1 to 12.27:1 over the lap: filled with it, the spiral would read 1.26:1 to 1.50:1. A print and a CAD file are black and take none of it. A contrast theme takes the platform's own colours.",
+      "decision": "0041-drawing-lap-grey",
+      "why": "The colour in a drawing marks what is selected. A lap that is not selected needs none, and a blue lap stood beside the blue mbi's selection had then at 1.08:1."
     }
   ]
 }

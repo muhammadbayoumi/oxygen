@@ -1,0 +1,22 @@
+{
+  "id": "0041-drawing-lap-grey",
+  "kind": "ruling",
+  "date": "2026-12-29",
+  "title": "A lap is grey, and takes the look's colour when it is selected",
+  "question": "The colour of the selected steel in mbi, whose blue stood beside a blue lap; then, from a picture of the grey in all six packs, a thin line at the lap's start and end, which was recommended, or the grey alone",
+  "words": [
+    "خلى لون الوصله رمادى ولما يتحدد يبان بنفس لون theme",
+    "ب: رمادي بس"
+  ],
+  "where": "muhammadbayoumi/Xadd-in#2932 issuecomment-8188109792 (2026-12-29)",
+  "ruled": "A lap is one grey in every look, light and dark, #707070, laid at the 35 % a drawing's areas have, and a selected lap takes the look's own selection colour. He chose the grey alone against the recommendation, which was a thin line at the lap's two ends. This answer replaces his first one of the same day, a colour of its own in each look, and the blue decision 0035 gave a lap. Decision 0035 stands for everything else it holds.",
+  "changes": [
+    "sources/mandates.json gains the rule drawing-lap-grey",
+    "sources/gaps.json gains the row drawing-lap-grey",
+    "sources/precedence.json gains the part it governs"
+  ],
+  "supersedes": [
+    "0035-drawing-roles (the blue it gave a lap, #1F5FBF in light and #256EDC in dark)"
+  ],
+  "status": "in force"
+}

@@ -10,6 +10,7 @@ import json
 import subprocess
 import sys
 
+import break_guards
 import pytest
 
 from conftest import entry
@@ -93,6 +94,12 @@ def test_break_guards_exits_non_zero_when_a_guard_is_blind():
     result = run(BREAK_GUARDS, "--blind-probe")
     assert result.returncode != 0, result.stdout + result.stderr
     assert "THE GUARD IS BLIND" in result.stdout
+
+
+def test_break_guards_reads_what_its_guards_write():
+    """A failure can print a rule's own text, and decision 0036's holds a "×"."""
+    result = subprocess.run([*break_guards.GUARDS_PYTHON, "-c", "print(chr(0xD7))"], capture_output=True)
+    assert result.stdout.decode("utf-8").strip() == "×", result.stderr
 
 
 def test_build_check_exits_non_zero_on_an_edited_pack_and_build_restores_it(tmp_path):

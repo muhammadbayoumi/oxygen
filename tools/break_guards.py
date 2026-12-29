@@ -549,6 +549,69 @@ def _clay_canvas_mandate_dropped(copy):
         mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
 
 
+def _mbi_grey_edited(copy):
+    """A grey of mbi's reading moves, and Fluent's own text beside it does not."""
+    def change(data):
+        data["dark"]["SystemFillColorSolidNeutral"]["$value"].update(components=[0.6, 0.6, 0.6], hex="#999999")
+    _edit(copy, "systems/mbi/published.tokens.json", change)
+
+
+def _mbi_status_moved(copy):
+    """mbi's warning rests on another of the theme's colours, so it no longer reads as Clay's."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.warning")
+        row["upstream"] = "color-border-warning"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-warning"]
+    _edit(copy, "systems/mbi/map.json", change)
+
+
+def _mbi_blue_back(copy):
+    """The blue comes back: the selection takes the one mbi had, in light."""
+    _edit(copy, "systems/mbi/map.json", lambda data: data.update(
+        rows=[row for row in data["rows"] if row["role"] != "color.brand-link"]))
+
+    def change(data):
+        for theme, hex_, parts in (("light", "#155bb5", [0.082353, 0.356863, 0.709804]), ("dark", "#ffffff", [1.0, 1.0, 1.0])):
+            colours = data[theme]["color"]
+            colours["brand-link"] = json.loads(json.dumps(colours["background"]))
+            colours["brand-link"]["$value"] = {"colorSpace": "srgb", "components": parts, "hex": hex_}
+    _edit(copy, "systems/mbi/fills.tokens.json", change)
+
+
+def _mbi_licence_dropped(copy):
+    path = copy / "systems/mbi/NOTICE.txt"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text[:text.index("The licence of the first source")], encoding="utf-8", newline="\n")
+
+
+def _rule_edited(copy, rule: str, old: str, new: str):
+    def change(data):
+        row = next(row for row in data["rules"] if row["id"] == rule)
+        assert old in row["rule"], (rule, old)
+        row["rule"] = row["rule"].replace(old, new)
+    _edit(copy, MANDATES, change)
+
+
+def _bar_ratio_raised(copy):
+    _rule_edited(copy, "app-window-current-row-bar", "4.06:1 to", "5.06:1 to")
+
+
+def _lap_too_dark(copy):
+    """A lap dark enough to hide the spiral drawn over it, named the same everywhere."""
+    _rule_edited(copy, "drawing-lap-grey", "#707070", "#303030")
+    _edit(copy, "decisions/0041-drawing-lap-grey.json",
+          lambda data: data.update(ruled=data["ruled"].replace("#707070", "#303030")))
+    _edit(copy, "drafts/mbi-window/2026-12-29-mbi-look/steel.json",
+          lambda data: [row.update(lap="#303030") for row in data.values()])
+
+
+def _pressed_icon_faint(copy):
+    """Clay's muted-foreground pack value is too faint for a pressed button's icon."""
+    def change(data):
+        data["color"]["muted-foreground"]["$value"] = {"colorSpace": "srgb", "components": [0.6, 0.6, 0.6], "hex": "#999999"}
+    _edit(copy, "dist/packs/clay.light.tokens.json", change)
+
+
 def _rule_without_its_decision(copy):
     _edit(copy, MANDATES, lambda data: data["rules"][0].update(decision="0999-no-such-decision"))
 
@@ -808,6 +871,20 @@ CASES = [
      "test_the_window_pattern_s_rules_are_the_owner_s"),
     ("Clay's dark pressed ratio raised in decision 0033", _clay_pressed_ratio_raised,
      "test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word"),
+    ("a grey of mbi's reading edited, Fluent's text not", _mbi_grey_edited,
+     "test_every_grey_is_what_fluent_writes"),
+    ("mbi's warning mapped to another of the theme's colours", _mbi_status_moved,
+     "test_the_statuses_are_clay_s"),
+    ("a blue back in mbi", _mbi_blue_back,
+     "test_mbi_plays_from_white_to_black"),
+    ("the MIT licence cut from mbi's notice", _mbi_licence_dropped,
+     "test_the_notice_carries_the_mit_licence_and_names_both_sources"),
+    ("the open row's bar said to read more than it does", _bar_ratio_raised,
+     "test_a_control_rule_says_the_ratio_the_packs_give"),
+    ("a lap in a drawing too dark for the spiral over it", _lap_too_dark,
+     "test_a_lap_keeps_its_own_two_floors"),
+    ("a pressed button's icon under its floor", _pressed_icon_faint,
+     "test_every_control_state_keeps_its_floor"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
     ("a generated C# file the harness does not compile", _harness_drops_a_file,
@@ -832,11 +909,16 @@ CASES = [
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 
 
+# The guards' own Python, told to write UTF-8, because `run_guards` reads UTF-8. Without it Windows
+# writes its ANSI code page, and one "×" from a rule's text in a failure ends the reading.
+GUARDS_PYTHON = (sys.executable, "-I", "-X", "utf8")
+
+
 def run_guards(copy: pathlib.Path) -> tuple[int, list[str]]:
     # A file that fails at collection stops pytest before any guard runs, its own or any other
     # file's; with this flag the other files still run, and that file is reported by its path.
     result = subprocess.run(
-        [sys.executable, "-I", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
+        [*GUARDS_PYTHON, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
          "-m", "not process", "--tb=no", "-rfE", "--continue-on-collection-errors"],
         cwd=copy, capture_output=True, text=True, encoding="utf-8")
     caught = []
