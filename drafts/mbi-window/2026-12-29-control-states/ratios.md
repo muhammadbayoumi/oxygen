@@ -3,8 +3,10 @@
 |---|---|---|---|---|---|
 | 1. Current row: its fill on the sidebar | none | 1.17 | 1.41 | 1.12 | 1.17 |
 | 1. Current row: the bar in ring on the fill | 3:1 | 6.13 | 5.66 | 4.06 | 6.76 |
-| 2. Chosen button: its fill on the group | none | 1.16 | 1.03 | 1.00 | 1.06 |
-| 2. Chosen button: the edge in ring on the group | 3:1 | 6.41 | 6.84 | 4.39 | 7.60 |
+| 2. Chosen button, the owner's answer: its plate on the track | none | 1.23 | 1.40 | 1.14 | 1.18 |
+| 2. Chosen button, the owner's answer: its hairline on the track | none | 1.11 | 1.98 | 1.05 | 1.47 |
+| 2. Chosen button, not taken: its fill on the group | none | 1.16 | 1.03 | 1.00 | 1.06 |
+| 2. Chosen button, not taken: the edge in ring on the group | 3:1 | 6.41 | 6.84 | 4.39 | 7.60 |
 | 3. Pressed: the line in border-control-hover on the pointer's fill, on the page | 3:1 | 4.16 | 4.56 | 4.95 | 5.84 |
 | 3. Pressed: the same on the sidebar | 3:1 | 4.01 | 4.23 | 4.82 | 5.64 |
 | 4. Title: the project's name in muted-foreground | 4.5:1 | 10.34 | 8.31 | 9.28 | 9.80 |
