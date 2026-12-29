@@ -345,12 +345,12 @@
       "why": "One colour with one meaning. The owner chose mbi's blue for the mark over the green."
     },
     {
-      "id": "drawing-lap-per-look",
+      "id": "drawing-lap-grey",
       "scope": "drawing",
       "replaces": "One blue for a lap in every look (decision 0035, for Clay).",
-      "rule": "A lap in a drawing takes a colour of its own in each look: Clay #1F5FBF in light and #256EDC in dark; Mint #7F56FB in light and #6B47FA in dark; mbi #078854 in light and #03860E in dark. It reads 3.10:1 or more on the paper, and on the concrete, laid at 35 % over the paper, 3:1 or more in light and 3.60:1 or more in dark. Its hue stands 90 degrees or more from the selection's in OKLCH, so that a selected bar and a lap are never two shades of one colour, and 20 degrees or more from the lap of every other look. A print and a CAD file are black and take none of it. A contrast theme takes the platform's own colours.",
-      "decision": "0041-drawing-lap-per-look",
-      "why": "The selection takes the look's own accent, which is blue in mbi, and a blue lap beside it read 1.08:1. The owner kept the selection and changed the lap."
+      "rule": "A lap in a drawing is one grey in every look, light and dark: #707070, laid at the 35 % a drawing's areas have, with no line at its ends. It is a tint under the steel, not a line, so its floors are its own: against the concrete it reads 1.45:1 to 1.49:1, 1.40:1 or more, and the spiral drawn over it reads 2.05:1 to 2.48:1, 2:1 or more, because a darker grey would hide the spiral. A selected lap takes the look's selection colour, brand-link, at the same 35 %. A print and a CAD file are black and take none of it. A contrast theme takes the platform's own colours.",
+      "decision": "0041-drawing-lap-grey",
+      "why": "The colour in a drawing marks what is selected. A lap that is not selected needs none, and a blue lap stood beside mbi's blue selection at 1.08:1."
     }
   ]
 }

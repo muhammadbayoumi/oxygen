@@ -52,7 +52,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-quiet-grey-in-light",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:13 (tertiary-foreground)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:13 (tertiary-foreground)"
           }
         }
       },
@@ -70,7 +70,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:14 (primary)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:14 (primary)"
           }
         }
       },
@@ -124,7 +124,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:18 (border-info)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:18 (border-info)"
           }
         }
       },
@@ -142,7 +142,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:19 (border-brand)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:19 (border-brand)"
           }
         }
       },
@@ -178,7 +178,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-quiet-grey-in-light",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:22 (border-control-hover)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:22 (border-control-hover)"
           }
         }
       },
@@ -196,7 +196,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:23 (ring)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:23 (ring)"
           }
         }
       },
@@ -214,7 +214,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:24 (brand-link)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:24 (brand-link)"
           }
         }
       },
@@ -232,7 +232,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:25 (brand-default)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:25 (brand-default)"
           }
         }
       },
@@ -250,7 +250,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:29 (brand-500)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:29 (brand-500)"
           }
         }
       },
@@ -268,7 +268,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:30 (brand-400)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:30 (brand-400)"
           }
         }
       },
@@ -286,7 +286,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:31 (brand-300)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:31 (brand-300)"
           }
         }
       },
@@ -304,7 +304,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:32 (brand-200)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:32 (brand-200)"
           }
         }
       }
@@ -380,7 +380,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:46 (primary)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:46 (primary)"
           }
         }
       },
@@ -434,7 +434,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:50 (border-info)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:50 (border-info)"
           }
         }
       },
@@ -452,7 +452,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:51 (border-brand)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:51 (border-brand)"
           }
         }
       },
@@ -506,7 +506,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:55 (ring)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:55 (ring)"
           }
         }
       },
@@ -524,7 +524,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:56 (brand-link)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:56 (brand-link)"
           }
         }
       },
@@ -542,7 +542,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:57 (brand-default)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:57 (brand-default)"
           }
         }
       },
@@ -560,7 +560,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:61 (brand-500)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:61 (brand-500)"
           }
         }
       },
@@ -578,7 +578,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:62 (brand-400)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:62 (brand-400)"
           }
         }
       },
@@ -596,7 +596,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:63 (brand-300)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:63 (brand-300)"
           }
         }
       },
@@ -614,7 +614,7 @@
         "$extensions": {
           "io.github.muhammadbayoumi.oxygen": {
             "gap": "mbi-blue",
-            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:64 (brand-200)"
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:64 (brand-200)"
           }
         }
       }

@@ -45,7 +45,7 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
     where Claude has none; 0036 drew the table editor's delete cell flat and its row roles as the
     text's colour. 0037 wrote the one rule outside the window pattern: RebarX's content in the
     window takes its concept page v26 as its floor. 0039 wrote five for the states of its controls,
-    0040 two for mbi, the third look, and 0041 one for the lap of a drawing in each look."""
+    0040 two for mbi, the third look, and 0041 one for the lap of a drawing."""
     found = sorted((row["scope"], row["id"], row["decision"]) for row in RULES)
     assert found == [
         ("app-window", "app-window-chosen-button-as-claudes", "0039-app-window-control-states"),
@@ -66,7 +66,7 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
         ("app-window", "app-window-table-row-roles-as-text", "0036-app-window-table-editor"),
         ("app-window", "app-window-title-one-weight", "0039-app-window-control-states"),
         ("app-window", "app-window-widths-from-fluent", "0031-app-window-widths-from-fluent"),
-        ("drawing", "drawing-lap-per-look", "0041-drawing-lap-per-look"),
+        ("drawing", "drawing-lap-grey", "0041-drawing-lap-grey"),
         ("rebarx-content", "rebarx-content-follows-concept-v26",
          "0037-rebarx-content-follows-concept-v26"),
     ], found

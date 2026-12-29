@@ -94,7 +94,7 @@
     {
       "part": "the colour of a lap in an engineering drawing",
       "scope": "oxygen",
-      "governed_by": "drawing-lap-per-look"
+      "governed_by": "drawing-lap-grey"
     }
   ]
 }

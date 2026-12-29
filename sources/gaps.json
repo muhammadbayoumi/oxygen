@@ -307,9 +307,9 @@
       "status": "adopted"
     },
     {
-      "id": "drawing-lap-per-look",
+      "id": "drawing-lap-grey",
       "scope": "oxygen",
-      "part": "the colour of a lap in an engineering drawing, one in each look",
+      "part": "the colour of a lap in an engineering drawing, one grey in every look",
       "silence": {
         "searched": "Claude's theme, Supabase and Fluent publish no colour for an engineering drawing; the gap row drawing-roles holds Clay's alone",
         "at": "sources/gaps.json, row drawing-roles"
@@ -320,11 +320,11 @@
       "snippets": [
         {
           "source": "mbi-look-draft",
-          "words": "\"lap\": \"#078854\"",
+          "words": "\"lap\": \"#707070\"",
           "at": "drafts/mbi-window/2026-12-29-mbi-look/steel.json:6"
         }
       ],
-      "decided_by": "0041-drawing-lap-per-look",
+      "decided_by": "0041-drawing-lap-grey",
       "status": "adopted"
     }
   ]

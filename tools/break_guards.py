@@ -591,11 +591,13 @@ def _bar_ratio_raised(copy):
     _rule_edited(copy, "app-window-current-row-bar", "3.11:1 to", "4.11:1 to")
 
 
-def _lap_blue_in_mbi(copy):
-    """mbi's lap goes back to the blue its selection has."""
-    _rule_edited(copy, "drawing-lap-per-look", "#078854", "#1F5FBF")
-    _edit(copy, "decisions/0041-drawing-lap-per-look.json",
-          lambda data: data.update(ruled=data["ruled"].replace("#078854", "#1F5FBF")))
+def _lap_too_dark(copy):
+    """A lap dark enough to hide the spiral drawn over it, named the same everywhere."""
+    _rule_edited(copy, "drawing-lap-grey", "#707070", "#303030")
+    _edit(copy, "decisions/0041-drawing-lap-grey.json",
+          lambda data: data.update(ruled=data["ruled"].replace("#707070", "#303030")))
+    _edit(copy, "drafts/mbi-window/2026-12-29-mbi-look/steel.json",
+          lambda data: [row.update(lap="#303030") for row in data.values()])
 
 
 def _pressed_icon_faint(copy):
@@ -874,8 +876,8 @@ CASES = [
      "test_the_notice_carries_the_mit_licence_and_names_both_sources"),
     ("the open row's bar said to read more than it does", _bar_ratio_raised,
      "test_a_control_rule_says_the_ratio_the_packs_give"),
-    ("mbi's lap in the blue of its selection", _lap_blue_in_mbi,
-     "test_a_lap_keeps_its_floors_and_its_distance"),
+    ("a lap in a drawing too dark for the spiral over it", _lap_too_dark,
+     "test_a_lap_keeps_its_own_two_floors"),
     ("a pressed button's icon under its floor", _pressed_icon_faint,
      "test_every_control_state_keeps_its_floor"),
     ("a rule carrying a role", _rule_carrying_a_role,

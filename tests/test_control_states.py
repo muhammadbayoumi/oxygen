@@ -1,14 +1,16 @@
-"""The control states of decision 0039, the mark of 0040 and the laps of 0041, held to their floors.
+"""The control states of decision 0039, the mark of 0040 and the lap of 0041, held to their floors.
 
 Every ratio a rule or a decision quotes is computed here from the packs, so a pack that moves a
 role fails until the words say the new ratio; and every mark that has a floor keeps it.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
 
 import control_states as states
-from oxygen import contrast, repo
+from oxygen import color, contrast, repo
 
 RULES = {row["id"]: row["rule"] + " " + row["why"]
          for row in repo.load_json(states.ROOT / "sources" / "mandates.json")["rules"]}
@@ -57,21 +59,25 @@ def test_mbi_s_main_action_keeps_its_floor_in_every_state():
     assert states.said(states.main_action(.9)) in rule and f"reads {pressed:.2f}:1 in light" in rule, rule
 
 
-LAPS = states.laps_in(RULES["drawing-lap-per-look"])
+def test_a_lap_is_one_grey_and_the_rule_the_decision_and_the_study_name_the_same():
+    said = {found.lower() for text in (RULES["drawing-lap-grey"], RULED["0041-drawing-lap-grey"])
+            for found in re.findall(r"#[0-9A-F]{6}", text)}
+    assert said == {row["lap"] for row in states.STEEL.values()} == {states.GREY}, said
+    assert set(states.STEEL) == set(states.PACKS)
+    assert states.GREY[1:3] == states.GREY[3:5] == states.GREY[5:7], "a lap that is not selected has no hue"
 
 
-def test_each_look_has_a_lap_and_the_decision_says_the_same():
-    assert set(LAPS) == set(states.PACKS), LAPS
-    assert states.laps_in(RULED["0041-drawing-lap-per-look"]) == LAPS
+@pytest.mark.parametrize("what, ratios, floor", [
+    ("a lap against the concrete", states.lap_step(states.GREY), 1.40),
+    ("the spiral over a lap", states.spiral_on_lap(states.GREY), 2.0)])
+def test_a_lap_keeps_its_own_two_floors(what, ratios, floor):
+    """A tint under the steel: it must show, and the spiral over it must still read (decision 0041)."""
+    under = {".".join(pack): round(value, 2) for pack, value in ratios.items() if value < floor}
+    assert not under, f"{what} is under {floor}:1 in {under}"
+    assert f"{states.said(ratios)}, {floor:.2f}:1 or more".replace("2.00:1", "2:1") in RULES["drawing-lap-grey"], what
 
 
 @pytest.mark.parametrize("pack", states.PACKS, ids=".".join)
-def test_a_lap_keeps_its_floors_and_its_distance(pack):
-    """Decision 0035's floors on the paper and the concrete; its hue apart from the selection's,
-    which is the look's brand-link, and from every other look's lap (decision 0041)."""
-    lap = LAPS[pack]
-    assert contrast.ratio(lap, states.laid(pack, "background")) >= 3.10, pack
-    assert contrast.ratio(lap, states.concrete(pack)) >= {"light": 3.0, "dark": 3.6}[pack[1]], pack
-    assert states.apart(lap, states.laid(pack, "brand-link")) >= 90, pack
-    others = {other: round(states.apart(lap, LAPS[other])) for other in LAPS if other[1] == pack[1] and other != pack}
-    assert all(gap >= 20 for gap in others.values()), (pack, others)
+def test_a_selected_lap_shows_by_its_hue(pack):
+    """The selection, the look's brand-link, has a hue; the grey of a lap has none."""
+    assert color.srgb_to_oklch(*states.srgb(states.laid(pack, "brand-link")).components)[1] >= .1, pack

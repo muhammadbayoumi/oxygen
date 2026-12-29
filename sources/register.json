@@ -278,12 +278,12 @@
     },
     {
       "id": "mbi-look-draft",
-      "location": "muhammadbayoumi/oxygen@f5f1a84b7a82c26cb1da7bb588d28a94f4977082:drafts/mbi-window/2026-12-29-mbi-look/values.json",
-      "records": "f5f1a84b7a82c26cb1da7bb588d28a94f4977082",
+      "location": "muhammadbayoumi/oxygen@113761fb76cfa26a64bde1287a4308fb26bd4f74:drafts/mbi-window/2026-12-29-mbi-look/values.json",
+      "records": "113761fb76cfa26a64bde1287a4308fb26bd4f74",
       "licence": "The owner's own work, in Oxygen, public with no licence, so every right stays his (decisions 0015 and 0030)",
-      "read_at": "values.json, the blues #317FDD and #155BB5 in light and #75B2FF in dark, and the grey #6F6F6F in light; steel.json beside it, the lap of each look",
+      "read_at": "values.json, the blues #317FDD and #155BB5 in light and #75B2FF in dark, and the grey #6F6F6F in light; steel.json beside it, the lap, one grey in every look",
       "read_on": "2026-12-29",
-      "governs": "mbi's blue and its one grey darker than Fluent's (gaps mbi-blue and mbi-quiet-grey-in-light), and the lap of each look (gap drawing-lap-per-look)"
+      "governs": "mbi's blue and its one grey darker than Fluent's (gaps mbi-blue and mbi-quiet-grey-in-light), and the grey of a lap (gap drawing-lap-grey)"
     }
   ]
 }

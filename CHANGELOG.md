@@ -14,7 +14,7 @@ made before the first release are released as 0.1.0.
 
 ### Added
 
-- mbi, a third look: Fluent's greys at a commit, Clay's statuses and a blue of its own, with its light and dark packs (ruling 0040); five rules for the states of the window's controls (ruling 0039); and a colour for a lap in each look (ruling 0041)
+- mbi, a third look: Fluent's greys at a commit, Clay's statuses and a blue of its own, with its light and dark packs (ruling 0040); five rules for the states of the window's controls (ruling 0039); and one grey for a lap in a drawing (ruling 0041)
 
 ## [0.1.7] - 2026-12-28
 

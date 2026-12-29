@@ -6,7 +6,6 @@ the words and the packs are held to each other by one reader (tests/test_control
 from __future__ import annotations
 
 import pathlib
-import re
 
 from oxygen import color, contrast, repo
 
@@ -70,43 +69,32 @@ def said(ratios: dict) -> str:
     return f"{min(ratios.values()):.2f}:1 to {max(ratios.values()):.2f}:1"
 
 
-def draft_laps() -> dict[tuple[str, str], str]:
-    rows = repo.load_json(ROOT / "drafts" / "mbi-window" / "2026-12-29-mbi-look" / "steel.json")
-    return {tuple(name.split(".")): row["lap"] for name, row in rows.items()}
+STEEL = {tuple(name.split(".")): row for name, row in repo.load_json(
+    ROOT / "drafts" / "mbi-window" / "2026-12-29-mbi-look" / "steel.json").items()}
 
 
-NAMES = {"clay": "Clay", "supabase": "Mint", "mbi": "mbi"}
-LAP = re.compile(r"(Clay|Mint|mbi) (#[0-9A-F]{6}) in light and (#[0-9A-F]{6}) in dark")
-
-
-def laps_said(laps: dict) -> str:
-    return "; ".join(f"{NAMES[look]} {laps[look, 'light'].upper()} in light and {laps[look, 'dark'].upper()} in dark"
-                     for look in LOOKS)
-
-
-def laps_in(text: str) -> dict[tuple[str, str], str]:
-    """The laps a rule or a decision names, by look and theme."""
-    back = {name: look for look, name in NAMES.items()}
-    return {(back[name], theme): value.lower() for name, light, dark in LAP.findall(text)
-            for theme, value in (("light", light), ("dark", dark))}
+GREY = STEEL["mbi", "light"]["lap"]
 
 
 def concrete(pack: tuple[str, str]) -> str:
     return color.composite(srgb(CONCRETE[pack[1]], CONCRETE_SHARE), srgb(laid(pack, "background"))).hex
 
 
-def hue(text: str) -> float:
-    return color.srgb_to_oklch(*(int(text[at:at + 2], 16) / 255 for at in (1, 3, 5)))[2]
+def on_lap(pack: tuple[str, str], lap: str) -> str:
+    """A lap as the eye sees it: its colour laid on the concrete at the share a drawing's areas have."""
+    return color.composite(srgb(lap, CONCRETE_SHARE), srgb(concrete(pack))).hex
 
 
-def apart(one: str, two: str) -> float:
-    """The degrees between two hues, the short way round."""
-    gap = abs(hue(one) - hue(two)) % 360
-    return min(gap, 360 - gap)
+def lap_step(lap: str) -> dict[tuple[str, str], float]:
+    return {pack: contrast.ratio(on_lap(pack, lap), concrete(pack)) for pack in PACKS}
+
+
+def spiral_on_lap(lap: str) -> dict[tuple[str, str], float]:
+    return {pack: contrast.ratio(STEEL[pack]["spiral"], on_lap(pack, lap)) for pack in PACKS}
 
 
 def numbers() -> dict[str, str]:
     return {"BAR": said(BAR), "FILL": said(FILL), "PLATE": said(CHOSEN), "PRESS": said(PRESS),
             "PRESSFILL": said(PRESS_FILL), "TITLE": said(TITLE), "LETTER": said(LETTER),
             "MAIN": said(main_action(.9)), "MAIN80": f"{main_action(.8)['mbi', 'light']:.2f}:1",
-            "LAPS": laps_said(draft_laps())}
+            "LAP": GREY.upper(), "LAPSTEP": said(lap_step(GREY)), "LAPSPIRAL": said(spiral_on_lap(GREY))}
