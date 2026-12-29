@@ -18,9 +18,9 @@ SOURCES = {row["id"]: row for row in REGISTER}
 DECISIONS = {path.stem for path in (ROOT / "decisions").glob("*.json")}
 DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 
-FLOOR_SOURCES = 27
-FLOOR_GAPS = 6
-FLOOR_PARTS = 15
+FLOOR_SOURCES = 33
+FLOOR_GAPS = 11
+FLOOR_PARTS = 19
 
 
 def test_the_register_guards_see_the_registers():

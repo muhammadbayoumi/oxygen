@@ -1,0 +1,237 @@
+{
+  "$comment": "The name that fills each role of mbi, with the register row of the source that publishes it. The neutral greys are Fluent's; the statuses are the rows of systems/clay/map.json, so that a warning reads the same in both looks (rule mbi-statuses-are-clays). A role with no row is a gap fill (fills.tokens.json).",
+  "system": "mbi",
+  "rows": [
+    {
+      "role": "color.foreground",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.foreground-contrast",
+      "upstream": "TextFillColorInverse",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorInverse"
+      ]
+    },
+    {
+      "role": "color.card",
+      "upstream": "SolidBackgroundFillColorQuarternary",
+      "rests_on": [
+        "ms-common-theme-resources#SolidBackgroundFillColorQuarternary"
+      ]
+    },
+    {
+      "role": "color.popover",
+      "upstream": "SolidBackgroundFillColorQuarternary",
+      "rests_on": [
+        "ms-common-theme-resources#SolidBackgroundFillColorQuarternary"
+      ]
+    },
+    {
+      "role": "color.secondary",
+      "upstream": "SolidBackgroundFillColorQuarternary",
+      "rests_on": [
+        "ms-common-theme-resources#SolidBackgroundFillColorQuarternary"
+      ]
+    },
+    {
+      "role": "color.tertiary",
+      "upstream": "ControlAltFillColorQuarternary",
+      "rests_on": [
+        "ms-common-theme-resources#ControlAltFillColorQuarternary"
+      ]
+    },
+    {
+      "role": "color.accent",
+      "upstream": "SubtleFillColorSecondary",
+      "rests_on": [
+        "ms-common-theme-resources#SubtleFillColorSecondary"
+      ]
+    },
+    {
+      "role": "color.muted-foreground",
+      "upstream": "TextFillColorSecondary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorSecondary"
+      ]
+    },
+    {
+      "role": "color.primary-foreground",
+      "upstream": "TextOnAccentFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextOnAccentFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.warning",
+      "upstream": "color-text-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-warning"
+      ]
+    },
+    {
+      "role": "color.destructive",
+      "upstream": "color-text-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-danger"
+      ]
+    },
+    {
+      "role": "color.info",
+      "upstream": "color-text-info",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-info"
+      ]
+    },
+    {
+      "role": "color.success",
+      "upstream": "color-text-success",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-success"
+      ]
+    },
+    {
+      "role": "color.warning-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.destructive-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.info-foreground",
+      "upstream": "color-text-inverse",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-inverse"
+      ]
+    },
+    {
+      "role": "color.border-destructive",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.border-warning",
+      "upstream": "color-border-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-warning"
+      ]
+    },
+    {
+      "role": "color.input",
+      "upstream": "SystemFillColorSolidNeutral",
+      "rests_on": [
+        "ms-common-theme-resources#SystemFillColorSolidNeutral"
+      ]
+    },
+    {
+      "role": "color.brand-600",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-fill-foreground",
+      "upstream": "TextOnAccentFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextOnAccentFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-fill-icon",
+      "upstream": "TextOnAccentFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextOnAccentFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.warning-600",
+      "upstream": "color-text-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-warning"
+      ]
+    },
+    {
+      "role": "color.warning-500",
+      "upstream": "color-border-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-warning"
+      ]
+    },
+    {
+      "role": "color.warning-400",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.warning-300",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.warning-200",
+      "upstream": "color-background-warning",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-warning"
+      ]
+    },
+    {
+      "role": "color.destructive-default",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-600",
+      "upstream": "color-text-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-text-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-500",
+      "upstream": "color-border-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-border-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-400",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-300",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    },
+    {
+      "role": "color.destructive-200",
+      "upstream": "color-background-danger",
+      "rests_on": [
+        "claude-mcp-apps-theme#color-background-danger"
+      ]
+    }
+  ]
+}

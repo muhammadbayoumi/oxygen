@@ -1,0 +1,623 @@
+{
+  "$description": "mbi's gap fills, each with its row of sources/gaps.json: the greys no single Fluent name gives in both themes, the one grey that is darker than Fluent's, and mbi's own blue.",
+  "light": {
+    "color": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:284 (SolidBackgroundFillColorQuarternary)"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.952941,
+            0.952941,
+            0.952941
+          ],
+          "hex": "#f3f3f3"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:281 (SolidBackgroundFillColorBase)"
+          }
+        }
+      },
+      "tertiary-foreground": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.435294,
+            0.435294,
+            0.435294
+          ],
+          "hex": "#6f6f6f"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-quiet-grey-in-light",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:13 (tertiary-foreground)"
+          }
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.082353,
+            0.356863,
+            0.709804
+          ],
+          "hex": "#155bb5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:14 (primary)"
+          }
+        }
+      },
+      "field": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.952941,
+            0.952941,
+            0.952941
+          ],
+          "hex": "#f3f3f3"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:281 (SolidBackgroundFillColorBase)"
+          }
+        }
+      },
+      "control-raised": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:284 (SolidBackgroundFillColorQuarternary)"
+          }
+        }
+      },
+      "border-info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:18 (border-info)"
+          }
+        }
+      },
+      "border-brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:19 (border-brand)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.921569,
+            0.921569,
+            0.921569
+          ],
+          "hex": "#ebebeb"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:257 (CardStrokeColorDefaultSolid)"
+          }
+        }
+      },
+      "border-control-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.435294,
+            0.435294,
+            0.435294
+          ],
+          "hex": "#6f6f6f"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-quiet-grey-in-light",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:22 (border-control-hover)"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:23 (ring)"
+          }
+        }
+      },
+      "brand-link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.082353,
+            0.356863,
+            0.709804
+          ],
+          "hex": "#155bb5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:24 (brand-link)"
+          }
+        }
+      },
+      "brand-default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:25 (brand-default)"
+          }
+        }
+      },
+      "brand-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:29 (brand-500)"
+          }
+        }
+      },
+      "brand-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.082353,
+            0.356863,
+            0.709804
+          ],
+          "hex": "#155bb5"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:30 (brand-400)"
+          }
+        }
+      },
+      "brand-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:31 (brand-300)"
+          }
+        }
+      },
+      "brand-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.192157,
+            0.498039,
+            0.866667
+          ],
+          "hex": "#317fdd"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:32 (brand-200)"
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549,
+            0.12549,
+            0.12549
+          ],
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:71 (SolidBackgroundFillColorBase)"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.156863,
+            0.156863,
+            0.156863
+          ],
+          "hex": "#282828"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:73 (SolidBackgroundFillColorTertiary)"
+          }
+        }
+      },
+      "tertiary-foreground": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.615686,
+            0.615686,
+            0.615686
+          ],
+          "hex": "#9d9d9d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:83 (SystemFillColorSolidNeutral)"
+          }
+        }
+      },
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:46 (primary)"
+          }
+        }
+      },
+      "field": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "hex": "#333333"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:75 (SolidBackgroundFillColorQuinary)"
+          }
+        }
+      },
+      "control-raised": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "hex": "#333333"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:75 (SolidBackgroundFillColorQuinary)"
+          }
+        }
+      },
+      "border-info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:50 (border-info)"
+          }
+        }
+      },
+      "border-brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:51 (border-brand)"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.239216,
+            0.239216,
+            0.239216
+          ],
+          "hex": "#3d3d3d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:53 (DividerStrokeColorDefault)"
+          }
+        }
+      },
+      "border-control-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.615686,
+            0.615686,
+            0.615686
+          ],
+          "hex": "#9d9d9d"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-greys-named-per-theme",
+            "formula": "microsoft-ui-xaml/controls/dev/CommonStyles/Common_themeresources_any.xaml@32788e80db68:83 (SystemFillColorSolidNeutral)"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:55 (ring)"
+          }
+        }
+      },
+      "brand-link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:56 (brand-link)"
+          }
+        }
+      },
+      "brand-default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:57 (brand-default)"
+          }
+        }
+      },
+      "brand-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:61 (brand-500)"
+          }
+        }
+      },
+      "brand-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:62 (brand-400)"
+          }
+        }
+      },
+      "brand-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:63 (brand-300)"
+          }
+        }
+      },
+      "brand-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.458824,
+            0.698039,
+            1.0
+          ],
+          "hex": "#75b2ff"
+        },
+        "$extensions": {
+          "io.github.muhammadbayoumi.oxygen": {
+            "gap": "mbi-blue",
+            "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@f5f1a84b7a82:64 (brand-200)"
+          }
+        }
+      }
+    }
+  }
+}

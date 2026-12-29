@@ -1,10 +1,15 @@
-# Four control states of the window: a proposal
+# Four control states of the window: the study behind decision 0039
 
-**Not ruled.** The owner ordered on 2026-12-29 that the design of two pull requests of the window goes
-to Oxygen, with rules (muhammadbayoumi/Xadd-in#2952 quotes him). Four of their states leave a pack's own
-source, or the sources differ, so he chooses from `page.png` first. After his answers a file in
-`decisions/` quotes them, and the rules he takes go into `sources/mandates.json`, each with a test that
-computes its ratios from the packs and a case in `tools/break_guards.py`.
+**Ruled on 2026-12-29** (`decisions/0039-app-window-control-states.json`). The rules are in
+`sources/mandates.json`, and `tests/test_control_states.py` computes their ratios from the packs. This page
+keeps what the owner chose from; the table below holds the recommendations as they stood before his answers.
+
+| state | his answer | against the recommendation |
+|---|---|---|
+| Current row of the sidebar | the bar beside the row | |
+| Chosen button in a group | the form of Claude's own Theme row | yes: it reads under 3:1 |
+| Pressed button with no edge | Fluent's weaker fill and quieter icon | yes |
+| Project's name in the title | both names at one weight | yes |
 
 `build.py` draws the page from the packs, writes `ratios.md`, and fails when a mark that has a floor reads
 under it. The floors are WCAG 2.2 AA (decision 0008): 3:1 for a mark that says a state (1.4.11),
@@ -30,7 +35,5 @@ The owner, 2026-12-29, with a picture of the Theme row in Claude's window, relay
   least 3:1, and Highlight with HighlightText in a Windows contrast theme.
 - No token is new: every value is a role that the packs hold today, so this state needs no release of its own.
 - muhammadbayoumi/Xadd-in#2937 draws it, for every such group in the window, and a test there holds the form.
-
-The other three states are open.
 
 `page.png` is `page.html` in Edge, 1300 wide.

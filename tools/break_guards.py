@@ -549,6 +549,62 @@ def _clay_canvas_mandate_dropped(copy):
         mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
 
 
+def _mbi_grey_edited(copy):
+    """A grey of mbi's reading moves, and Fluent's own text beside it does not."""
+    def change(data):
+        data["dark"]["SystemFillColorSolidNeutral"]["$value"].update(components=[0.6, 0.6, 0.6], hex="#999999")
+    _edit(copy, "systems/mbi/published.tokens.json", change)
+
+
+def _mbi_status_moved(copy):
+    """mbi's warning rests on another of the theme's colours, so it no longer reads as Clay's."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.warning")
+        row["upstream"] = "color-border-warning"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-warning"]
+    _edit(copy, "systems/mbi/map.json", change)
+
+
+def _mbi_edge_in_green(copy):
+    """The green mark comes back: a role that marks what acts takes another colour than mbi's blue."""
+    def change(data):
+        token = data["light"]["color"]["brand-default"]
+        token["$value"] = {"colorSpace": "srgb", "components": [0.098039, 0.486275, 0.403922], "hex": "#197c67"}
+    _edit(copy, "systems/mbi/fills.tokens.json", change)
+
+
+def _mbi_licence_dropped(copy):
+    path = copy / "systems/mbi/NOTICE.txt"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text[:text.index("The licence of the first source")], encoding="utf-8", newline="\n")
+
+
+def _rule_edited(copy, rule: str, old: str, new: str):
+    def change(data):
+        row = next(row for row in data["rules"] if row["id"] == rule)
+        assert old in row["rule"], (rule, old)
+        row["rule"] = row["rule"].replace(old, new)
+    _edit(copy, MANDATES, change)
+
+
+def _bar_ratio_raised(copy):
+    _rule_edited(copy, "app-window-current-row-bar", "3.11:1 to", "4.11:1 to")
+
+
+def _lap_blue_in_mbi(copy):
+    """mbi's lap goes back to the blue its selection has."""
+    _rule_edited(copy, "drawing-lap-per-look", "#078854", "#1F5FBF")
+    _edit(copy, "decisions/0041-drawing-lap-per-look.json",
+          lambda data: data.update(ruled=data["ruled"].replace("#078854", "#1F5FBF")))
+
+
+def _pressed_icon_faint(copy):
+    """Clay's muted-foreground pack value is too faint for a pressed button's icon."""
+    def change(data):
+        data["color"]["muted-foreground"]["$value"] = {"colorSpace": "srgb", "components": [0.6, 0.6, 0.6], "hex": "#999999"}
+    _edit(copy, "dist/packs/clay.light.tokens.json", change)
+
+
 def _rule_without_its_decision(copy):
     _edit(copy, MANDATES, lambda data: data["rules"][0].update(decision="0999-no-such-decision"))
 
@@ -808,6 +864,20 @@ CASES = [
      "test_the_window_pattern_s_rules_are_the_owner_s"),
     ("Clay's dark pressed ratio raised in decision 0033", _clay_pressed_ratio_raised,
      "test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word"),
+    ("a grey of mbi's reading edited, Fluent's text not", _mbi_grey_edited,
+     "test_every_grey_is_what_fluent_writes"),
+    ("mbi's warning mapped to another of the theme's colours", _mbi_status_moved,
+     "test_the_statuses_are_clay_s"),
+    ("a green among mbi's blues", _mbi_edge_in_green,
+     "test_one_blue_and_no_other_colour"),
+    ("the MIT licence cut from mbi's notice", _mbi_licence_dropped,
+     "test_the_notice_carries_the_mit_licence_and_names_both_sources"),
+    ("the open row's bar said to read more than it does", _bar_ratio_raised,
+     "test_a_control_rule_says_the_ratio_the_packs_give"),
+    ("mbi's lap in the blue of its selection", _lap_blue_in_mbi,
+     "test_a_lap_keeps_its_floors_and_its_distance"),
+    ("a pressed button's icon under its floor", _pressed_icon_faint,
+     "test_every_control_state_keeps_its_floor"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
     ("a generated C# file the harness does not compile", _harness_drops_a_file,

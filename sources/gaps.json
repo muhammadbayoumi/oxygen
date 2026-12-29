@@ -242,6 +242,90 @@
       ],
       "decided_by": "0035-drawing-roles",
       "status": "adopted"
+    },
+    {
+      "id": "mbi-greys-named-per-theme",
+      "scope": "system:mbi",
+      "part": "the page, the sidebar, a field, a raised control, the border and, in dark, the quiet grey: Fluent has each grey, under one name in light and another in dark",
+      "silence": {
+        "searched": "Fluent has no one name that gives these roles in both themes: its solid backgrounds run from the darkest up in dark and from the grey up to white in light, so the page is SolidBackgroundFillColorQuarternary in light and SolidBackgroundFillColorBase in dark",
+        "at": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Common_themeresources_any.xaml"
+      },
+      "sources": [
+        "ms-common-theme-resources"
+      ],
+      "snippets": [
+        {
+          "source": "ms-common-theme-resources",
+          "words": "<Color x:Key=\"SolidBackgroundFillColorBase\">#202020</Color>",
+          "at": "controls/dev/CommonStyles/Common_themeresources_any.xaml:71"
+        }
+      ],
+      "decided_by": "0040-mbi-look",
+      "status": "adopted"
+    },
+    {
+      "id": "mbi-quiet-grey-in-light",
+      "scope": "system:mbi",
+      "part": "the quiet text and a control's edge under the pointer, in light: #6F6F6F",
+      "silence": {
+        "searched": "Fluent's tertiary text, #72000000, is #8D8D8D on white and reads 3.32:1, under decision 0008's 4.5:1 for text; its SystemFillColorSolidNeutral, #8A8A8A, reads 3.45:1. #6F6F6F is the lightest grey that holds 4.5:1 on the field, #F3F3F3",
+        "at": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Common_themeresources_any.xaml:217"
+      },
+      "sources": [
+        "mbi-look-draft"
+      ],
+      "snippets": [
+        {
+          "source": "mbi-look-draft",
+          "words": "\"tertiary-foreground\": \"#6F6F6F\"",
+          "at": "drafts/mbi-window/2026-12-29-mbi-look/values.json:13"
+        }
+      ],
+      "decided_by": "0040-mbi-look",
+      "status": "adopted"
+    },
+    {
+      "id": "mbi-blue",
+      "scope": "system:mbi",
+      "part": "the blue of what acts or is chosen: the main action, a link, the focus ring, the brand's edges and the letter in the account's mark",
+      "silence": {
+        "searched": "Fluent takes its accent from the colour the user set in Windows (SystemAccentColorDark1 in light, SystemAccentColorLight2 in dark), so it publishes no accent of its own",
+        "at": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Common_themeresources_any.xaml:128 and :338"
+      },
+      "sources": [
+        "mbi-look-draft"
+      ],
+      "snippets": [
+        {
+          "source": "mbi-look-draft",
+          "words": "\"primary\": \"#155BB5\"",
+          "at": "drafts/mbi-window/2026-12-29-mbi-look/values.json:14"
+        }
+      ],
+      "decided_by": "0040-mbi-look",
+      "status": "adopted"
+    },
+    {
+      "id": "drawing-lap-per-look",
+      "scope": "oxygen",
+      "part": "the colour of a lap in an engineering drawing, one in each look",
+      "silence": {
+        "searched": "Claude's theme, Supabase and Fluent publish no colour for an engineering drawing; the gap row drawing-roles holds Clay's alone",
+        "at": "sources/gaps.json, row drawing-roles"
+      },
+      "sources": [
+        "mbi-look-draft"
+      ],
+      "snippets": [
+        {
+          "source": "mbi-look-draft",
+          "words": "\"lap\": \"#078854\"",
+          "at": "drafts/mbi-window/2026-12-29-mbi-look/steel.json:6"
+        }
+      ],
+      "decided_by": "0041-drawing-lap-per-look",
+      "status": "adopted"
     }
   ]
 }

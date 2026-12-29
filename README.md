@@ -2,7 +2,7 @@
 
 The one reference every product reads for how it looks, and why: the closed vocabulary of
 **roles** a component may name, the **design systems** mapped onto them (Supabase, read at a pinned
-commit, and Clay, published as literal values), the **packs** a product loads, the native-first **patterns**, and the
+commit, and Clay and mbi, published as literal values), the **packs** a product loads, the native-first **patterns**, and the
 **registers** behind every value: its source, its licence as read and where it was read, the
 reason, and the owner's decision.
 
@@ -26,6 +26,7 @@ owner merges.
 | `contract/` | the contract: the closed list of roles a component may name, each with its meaning and the line its name comes from, and the contrast pairs it is drawn in, each with its class and floor (`roles.json`); what a switch may change on each platform (`families.json`); the C# and CSS names the roles generate (`names.json`); and the order in which a product's signals choose a pack (`signals.json`) |
 | `systems/supabase/` | Supabase, the first system: its pin, the files read, where its root and themes are declared, its licences as read and the decisions that admitted it (`system.json`); the reading of those files at the pin, every declaration with its line (`upstream/`); the upstream name that fills each role (`map.json`); and the `NOTICE.txt` that travels with its values |
 | `systems/clay/` | Clay, the second system, published as literal values rather than read at a pin: its sources and licences as read (`system.json`); every colour its two sources publish, each beside the source's own words (`published.tokens.json`); the name that fills each role, with the source it rests on (`map.json`); the roles neither source has, each naming its gap row (`fills.tokens.json`); and its `NOTICE.txt` |
+| `systems/mbi/` | mbi, the third system, published as Clay is: Fluent's greys at a commit, Clay's statuses, and a blue of its own; a look a user picks in Settings, never the one a product opens in (decision 0040) |
 | `sources/` | the registers: every outside source with its licence as the source writes it and where and when that was read (`register.json`); every rule a system is silent on, with the evidence and the source chosen (`gaps.json`); the one source that governs each part (`precedence.json`); and the owner's mandates, each moving one value of one theme by his decision (`mandates.json`) |
 | `web/` | the CSS and JavaScript a product's page loads as they stand, which name roles and hold no system's value (oxygen#132); it is absent until the first control moves in |
 | `dist/` | what the build writes, and nothing else writes: one pack per system and theme (`packs/`), the pack index (`registry.json`), the public API a release is compared by (`api.json`), every pack as C# data a WinForms product compiles and its adapter to `System.Drawing.Color` (`csharp/`), each system's NOTICE, byte for byte (`notices/`), every file of `web/` under its header (`web/`), and the bootstrap every product carries, standard library only (`tools/oxygen_pin.py`) |
