@@ -9,7 +9,7 @@
     "أ أزرق mbi"
   ],
   "where": "muhammadbayoumi/Xadd-in#3043 (2026-12-29), docs/rebarx/pages/2026-12-29-open-questions/README.md, questions 10 and 11; the third choice: muhammadbayoumi/Xadd-in#2932 issuecomment-8179581009 (2026-12-29), his answer as relayed there, without his own words",
-  "ruled": "Oxygen admits the system mbi, light and dark. Its greys are Fluent's common theme resources at a commit, its statuses are Clay's, and its blue is its own: #317FDD for an edge and #155BB5 for a fill and words in light, #75B2FF in dark. One grey departs from Fluent: the quiet text in light is #6F6F6F, since Fluent's own reads 3.32:1 on white, under decision 0008's 4.5:1. Every pair of the contract holds its floor in both themes. Clay stays the default look, Mint stays, and a saved choice stays. The account's mark is mbi's blue, as it is each other pack's primary.",
+  "ruled": "Oxygen admits the system mbi, light and dark. Its greys are Fluent's common theme resources at a commit, against the recommendation, which was the greys it had; its statuses are Clay's, and its blue is its own: #317FDD for an edge and #155BB5 for a fill and words in light, #75B2FF in dark. One grey departs from Fluent: the quiet text in light is #6F6F6F, since Fluent's own reads 3.32:1 on white, under decision 0008's 4.5:1. Every pair of the contract holds its floor in both themes. Clay stays the default look, Mint stays, and a saved choice stays. The account's mark is mbi's blue, as it is each other pack's primary.",
   "changes": [
     "systems/mbi/ is admitted, with the packs mbi.light and mbi.dark",
     "sources/mandates.json gains the rules app-window-mbi-third-look and app-window-mbi-blue-marks-what-acts",

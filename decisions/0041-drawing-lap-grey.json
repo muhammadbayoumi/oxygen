@@ -15,5 +15,8 @@
     "sources/gaps.json gains the row drawing-lap-grey",
     "sources/precedence.json gains the part it governs"
   ],
+  "supersedes": [
+    "0035-drawing-roles (the blue it gave a lap, #1F5FBF in light and #256EDC in dark)"
+  ],
   "status": "in force"
 }
