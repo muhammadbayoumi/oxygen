@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.7",
+  "date": "2026-12-29",
+  "summary": "A page and its measurements for four control states of the app window, which the owner chooses from; no rule and no value changes",
+  "changes": {
+    "Added": [
+      "A page and its measurements for four control states of the app window, which the owner chooses from; no rule and no value changes"
+    ]
+  }
+}
