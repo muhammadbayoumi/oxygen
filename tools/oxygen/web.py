@@ -1,7 +1,7 @@
 """The web files a product's page loads as they stand: the CSS and JavaScript under `web/`
 (oxygen#132, oxygen#134).
 
-A web file holds no value of a system, only the names of roles, so one file serves every pack and
+A web file holds no colour of a system, only the names of roles, so one file serves every pack and
 carries no NOTICE. `problems` holds what such a file may contain; the build refuses a tree with
 any. The rules are those a product's own page keeps
 (Xadd-in@bb085abe6feaa912b82ded354efa4b52a86fa46c:tests/Web.Tests/PageRuleTests.cs:129-153).

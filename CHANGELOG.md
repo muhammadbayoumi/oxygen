@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-29
+
+### Added
+
+- The button for a web page: its kinds and its states, and what each pack draws of it in a way of its own
+
 ## [0.1.7] - 2026-12-28
 
 ### Added

@@ -198,7 +198,11 @@
       "color.destructive-200": "--color-destructive-200"
     }
   },
-  "web": [],
+  "web": [
+    "web/controls/button.css",
+    "web/controls/button.js",
+    "web/looks/button.css"
+  ],
   "declaration": {
     "contrast": "optional",
     "default": "required",

@@ -631,6 +631,10 @@ def _web_file_with_a_colour(copy):
     _write(copy, PROBE_SHEET, ".probe { color: #fff; }\n")
 
 
+def _look_of_a_pack_that_is_not_there(copy):
+    _replaced(copy, "web/looks/button.css", '[data-theme="supabase.dark"]', '[data-theme="supabase.drak"]')
+
+
 def _browser_tests_not_run(copy):
     _replaced(copy, ".github/workflows/ci.yml", "        run: dotnet test tests/web/", "        # run: dotnet test tests/web/")
 
@@ -824,6 +828,8 @@ CASES = [
      "test_the_css_names_are_unique_and_follow_the_grammar"),
     ("a colour value in a web file", _web_file_with_a_colour,
      "test_every_web_file_keeps_the_rules"),
+    ("a look of a pack that is not there", _look_of_a_pack_that_is_not_there,
+     "test_every_pack_a_web_file_names_is_one"),
     ("a script written without what it imports", _script_without_its_import_let_through,
      "test_a_script_without_what_it_imports_is_refused"),
     ("CI no longer runs the browser tests", _browser_tests_not_run,

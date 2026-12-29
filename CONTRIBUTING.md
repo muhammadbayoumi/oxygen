@@ -92,7 +92,7 @@ fill for a role the map maps. Clay (`systems/clay/`) is the first.
 
 `web/` holds the CSS and JavaScript a product's page loads as they stand (oxygen#132). The build puts
 each file in `dist/web/` at the path it has here, under a header, and a product lists that path in
-`outputs`. A web file holds no system's value, so it carries no NOTICE and one file serves every pack:
+`outputs`. A web file holds no system's colour, so it carries no NOTICE and one file serves every pack:
 it names a role by its CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the
 product gives those names their values. `tools/oxygen/web.py` holds what a web file may contain, and
 the build refuses a tree that breaks any of it: no colour value, function or name; no role's name that
@@ -100,6 +100,12 @@ is not one, and no fallback for a role; no address, no `@import`, nothing of a h
 HTML; and a script imports only files of its own folder. A product that lists a script lists what it
 imports too, in the same folder under the same name. A web file removed or renamed is a major
 change; one added is a minor.
+
+A control is `web/controls/<name>.css`, with `<name>.js` beside it when the browser's own element lacks
+something. What a pack draws of it in a way of its own, such as a corner or the role its main button
+takes, is in `web/looks/<name>.css`, as variables under that pack's id: the page puts the id on its root
+element as `data-theme`, or `contrast` while a contrast theme of the computer is on. Each number names
+its source beside it, here as anywhere.
 
 A web file's tests run in an Edge with no window: `dotnet test tests/web/Oxygen.Web.Tests.csproj -c
 Release`, on Windows, with .NET 8 or later and Microsoft Edge. Each `tests/web/js/<name>.test.js`

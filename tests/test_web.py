@@ -7,6 +7,7 @@ committed under `web/`.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 
 import pytest
@@ -130,11 +131,21 @@ def test_a_web_file_added_is_minor_and_one_removed_or_renamed_is_major(tree):
 # ---- what a web file may hold -----------------------------------------------------------------
 
 def test_every_web_file_keeps_the_rules():
-    """No floor yet: the first web file brings it (oxygen#132, M3). Until then `break_guards.py`
-    shows that this test sees a file."""
     texts = web.files(ROOT)
+    assert len(texts) >= 3, f"only {sorted(texts)}; the button alone has three files (oxygen#132, M3)"
     problems = [problem for path, text in texts.items() for problem in web.problems(path, text, CONTRACT, texts)]
     assert not problems, problems
+
+
+def test_every_pack_a_web_file_names_is_one():
+    """A pack's id in a selector is only text: with one letter wrong, that pack draws what is meant for none."""
+    packs = json.loads((ROOT / "dist/registry.json").read_text(encoding="utf-8"))["packs"]
+    ids = [pack["id"] for pack in packs] + ["contrast"]
+    named = [(path, selector) for path, text in web.files(ROOT).items() if path.endswith(".css")
+             for selector in re.findall(r"\[data-theme[^\]]*\]", text)]
+    assert len(named) >= 5, f"only {named}; the button's looks alone name five"
+    known = [f'[data-theme="{one}"]' for one in ids] + [f'[data-theme^="{one.split(".")[0]}."]' for one in ids[:-1]]
+    assert not [each for each in named if each[1] not in known]
 
 
 def problems(path: str, text: str) -> list[str]:
