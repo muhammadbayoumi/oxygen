@@ -8,7 +8,7 @@ to be quoted here before a decision is recorded.
 `values.json` holds the 30 roles `mbi` sets itself, light and dark. Every other role is Clay's,
 unchanged (the statuses). `measure.py` holds all of them to the contract's own pairs and to the
 marks of `../2026-12-29-control-states/`, writes `ratios.md`, and fails when one reads under its
-floor.
+floor. `steel.json` holds the greys a drawing's steel takes in each look (rule 6).
 
 ## Where the values come from
 
@@ -34,6 +34,26 @@ Three light values were under a floor, and differ here from the ones in that pul
 3. **The statuses are Clay's**, so a warning reads the same in both looks.
 4. **It draws controls as the other looks do.** It brings values and no control rule of its own.
 5. **It holds every contrast pair of the contract**, and the marks of the four control states.
+
+6. **The steel in a drawing is grey, and each look has its own three greys** (`steel.json`): the
+   bars, the ring and the spiral, in that order from strong to faint. The bars take
+   `muted-foreground` and the ring `tertiary-foreground`. The spiral has no role: it is the
+   faintest grey that still holds 3.1:1 on the paper and on the band over a selected zone, and
+   on the concrete 3:1 in light and 3.6:1 in dark. `measure.py` holds all three looks to it.
+   The greys of Clay and Mint are drawn today from Xadd-in#2945.
+7. **The selection must not look like something the drawing already says in colour.** `mbi`
+   breaks this today: see the open questions.
+
+## Open questions
+
+- **The source of the surfaces**, above.
+- **A lap is blue, and so is what is selected.** In `mbi` light the selection is `#155BB5` and a
+  lap is `#1F5FBF`: 1.08:1 and one hue, so a selected bar and a lap cannot be told apart by
+  colour. In dark they are `#75B2FF` and `#256EDC`, 2.20:1. Clay selects in orange and Mint in
+  green, so neither has the question.
+- **The account's letter mark.** Xadd-in#2950 draws it green, `#197C67`, in `mbi` alone. White
+  on it reads 5.10:1. No source is given, and rule 2 says that nothing else has a colour of its
+  own. Clay and Mint draw it in the brand's fill.
 
 ## What it takes to become a pack
 

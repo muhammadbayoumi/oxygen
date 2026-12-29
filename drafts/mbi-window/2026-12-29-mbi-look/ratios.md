@@ -135,3 +135,26 @@ Clay's values, unchanged: border-destructive, border-warning, destructive, destr
 | 4. Title: the project's name in muted-foreground | 4.5:1 | 7.92 |
 
 Clay's values, unchanged: border-destructive, border-warning, destructive, destructive-200, destructive-300, destructive-400, destructive-500, destructive-600, destructive-default, destructive-foreground, info, info-foreground, success, warning, warning-200, warning-300, warning-400, warning-500, warning-600, warning-foreground.
+
+## The drawing's greys
+
+| look | line | paper, floor 3.1 | concrete, floor 3 light and 3.6 dark | selected band, floor 3.1 |
+|---|---|---|---|---|
+| clay.light | bar `#3d3d3a` | 10.34 | 7.35 | 8.14 |
+| clay.light | ring `#73726c` | 4.58 | 3.25 | 3.60 |
+| clay.light | spiral `#76756f` | 4.39 | 3.12 | 3.45 |
+| clay.dark | bar `#c2c0b6` | 8.31 | 9.65 | 9.29 |
+| clay.dark | ring `#9c9a92` | 5.38 | 6.25 | 6.01 |
+| clay.dark | spiral `#737169` | 3.10 | 3.60 | 3.47 |
+| supabase.light | bar `#464646` | 9.28 | 6.50 | 7.27 |
+| supabase.light | ring `#696969` | 5.40 | 3.78 | 4.23 |
+| supabase.light | spiral `#767676` | 4.47 | 3.13 | 3.50 |
+| supabase.dark | bar `#bcbdbc` | 9.80 | 10.33 | 8.96 |
+| supabase.dark | ring `#989a99` | 6.52 | 6.88 | 5.96 |
+| supabase.dark | spiral `#696b6a` | 3.44 | 3.63 | 3.15 |
+| mbi.light | bar `#636363` | 6.01 | 4.21 | 4.55 |
+| mbi.light | ring `#6f6f6f` | 5.02 | 3.52 | 3.80 |
+| mbi.light | spiral `#7a7a7a` | 4.29 | 3.01 | 3.25 |
+| mbi.dark | bar `#aeaeae` | 7.92 | 8.58 | 7.41 |
+| mbi.dark | ring `#a1a1a1` | 6.80 | 7.36 | 6.36 |
+| mbi.dark | spiral `#6c6c6c` | 3.35 | 3.62 | 3.13 |
