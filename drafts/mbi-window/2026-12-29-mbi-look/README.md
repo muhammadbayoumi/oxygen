@@ -51,6 +51,11 @@ Three light values were under a floor, and differ here from the ones in that pul
   lap is `#1F5FBF`: 1.08:1 and one hue, so a selected bar and a lap cannot be told apart by
   colour. In dark they are `#75B2FF` and `#256EDC`, 2.20:1. Clay selects in orange and Mint in
   green, so neither has the question.
+  Proposed for the drawing's selection in `mbi` alone: Mint's green, `#0A844E` and `#00C573`.
+  It reads 3.30:1 on the concrete in light and 8.37 in dark, and stands CIEDE2000 45 or more
+  from the lap's line and 23.9 or more from the ochre, teal and magenta a user may give the
+  steel (Xadd-in#2920). Clay's orange, `#AE5630` and `#D97757`, also passes, at 20.7 from the
+  ochre, but it is 11 to 12 from the red `#CC0000` and `#FF6B6B`. The other choice is to keep the blue.
 - **The account's letter mark.** Xadd-in#2950 draws it green, `#197C67`, in `mbi` alone. White
   on it reads 5.10:1. No source is given, and rule 2 says that nothing else has a colour of its
   own. Clay and Mint draw it in the brand's fill.
