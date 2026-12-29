@@ -116,9 +116,11 @@
   color: var(--button-danger-words, var(--color-destructive-600));
 }
 
+/* The edge alone answers the pointer: with the accent over it, Clay's dark fill reads 3.89:1 against its words, under the 4.5:1
+   of decision 0008. A pack whose words are stronger sets --button-danger-lit. */
 .button[data-kind="danger"]:is(:hover, [aria-expanded="true"]) {
-  border-color: var(--button-danger-edge, transparent);
-  background: linear-gradient(var(--color-accent), var(--color-accent)) var(--button-danger, var(--color-destructive-300));
+  border-color: var(--button-danger-edge, var(--color-border-destructive));
+  background: linear-gradient(var(--button-danger-lit, transparent), var(--button-danger-lit, transparent)) var(--button-danger, var(--color-destructive-300));
   color: var(--button-danger-words, var(--color-destructive-600));
 }
 
@@ -201,8 +203,8 @@
   color: var(--button-off-words, var(--color-tertiary-foreground));
 }
 
-.button[aria-disabled="true"][data-kind="main"],
-.button[aria-disabled="true"][data-kind="main"]:hover {
+.button[aria-disabled="true"]:is([data-kind="main"], [data-kind="danger"]),
+.button[aria-disabled="true"]:is([data-kind="main"], [data-kind="danger"]):hover {
   border-color: var(--button-off-edge, var(--color-border-control-hover));
   background: var(--color-card);
   color: var(--button-off-words, var(--color-tertiary-foreground));

@@ -21,6 +21,7 @@
   --button-main-words: var(--color-foreground);
   --button-main-hover: var(--color-brand-default);
   --button-danger-edge: var(--color-border-destructive);    /* Button.tsx:81-83, with --button-danger in the dark */
+  --button-danger-lit: var(--color-accent);
   --button-danger-words: var(--color-foreground);
   --button-danger-ring: var(--color-ring);
 }

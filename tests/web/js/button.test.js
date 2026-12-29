@@ -121,6 +121,8 @@ test('The button that destroys has its colours', async () => {
     'supabase.dark': [roles['destructive-400'], roles['border-destructive'], roles.foreground, roles.ring],
   };
   for (const [look, [fill, edge, words, ring]] of Object.entries(wanted)) {
+    // Clay's red words on a fill the accent darkens read under 4.5:1 in the dark, so there the edge alone answers the pointer.
+    const lit = look.startsWith('clay') ? clear : roles.accent;
     const { page, get, style, over } = await openButtons(look);
     const seen = () => [style('danger').backgroundColor, style('danger').backgroundImage, style('danger').borderTopColor, style('danger').color];
     equal([look, ...seen()], [look, fill, 'none', edge, words]);
@@ -128,7 +130,7 @@ test('The button that destroys has its colours', async () => {
     await press('Tab');
     equal([look, page.document.activeElement.id, style('danger').outlineColor], [look, 'danger', ring]);
     await over('danger');
-    equal([look, ...seen()], [look, fill, `linear-gradient(${roles.accent}, ${roles.accent})`, edge, words]);
+    equal([look, ...seen()], [look, fill, `linear-gradient(${lit}, ${lit})`, roles['border-destructive'], words]);
   }
 });
 
@@ -157,6 +159,12 @@ test('A button that is off stays plain in every kind', async () => {
   equal(['page', 'main', 'danger', 'quiet', 'add'].map((id) => style(id).borderTopColor), [edge, edge, edge, clear, clear]);
   equal(page.getComputedStyle(get('icon').firstElementChild).opacity, '0.5');
   equal([style('main', '::before').content, style('main', '::after').content], ['none', 'none']);
+  // The same with a menu that is open, and no pointer over it.
+  await mouse('mouseMoved', 1, 1);
+  for (const [id, plate] of Object.entries(plates)) {
+    get(id).setAttribute('aria-expanded', 'true');
+    equal([id, style(id).backgroundColor, style(id).backgroundImage, style(id).color], [id, plate, 'none', roles['tertiary-foreground']]);
+  }
 });
 
 test('A button that is off keeps the focus, not a press', async () => {
