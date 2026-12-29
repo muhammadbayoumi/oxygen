@@ -909,11 +909,16 @@ CASES = [
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
 
 
+# The guards' own Python, told to write UTF-8, because `run_guards` reads UTF-8. Without it Windows
+# writes its ANSI code page, and one "×" from a rule's text in a failure ends the reading.
+GUARDS_PYTHON = (sys.executable, "-I", "-X", "utf8")
+
+
 def run_guards(copy: pathlib.Path) -> tuple[int, list[str]]:
     # A file that fails at collection stops pytest before any guard runs, its own or any other
     # file's; with this flag the other files still run, and that file is reported by its path.
     result = subprocess.run(
-        [sys.executable, "-I", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
+        [*GUARDS_PYTHON, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
          "-m", "not process", "--tb=no", "-rfE", "--continue-on-collection-errors"],
         cwd=copy, capture_output=True, text=True, encoding="utf-8")
     caught = []
