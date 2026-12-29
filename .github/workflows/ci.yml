@@ -112,3 +112,6 @@ jobs:
         run: dotnet build tests/csharp/net48/Oxygen.Net48.csproj -c Release
       - name: net8.0
         run: dotnet build tests/csharp/net8/Oxygen.Net8.csproj -c Release
+      # The runner of a web file's tests: real keys in an Edge with no window (oxygen#134).
+      - name: The web files, in a hidden Edge
+        run: dotnet test tests/web/Oxygen.Web.Tests.csproj -c Release

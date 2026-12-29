@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.7",
+  "date": "2026-12-28",
+  "summary": "The web files' own tests run in an Edge with no window, here and in CI",
+  "changes": {
+    "Added": [
+      "The web files' own tests run in an Edge with no window, here and in CI"
+    ]
+  }
+}

@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-28
+
+### Added
+
+- The web files' own tests run in an Edge with no window, here and in CI
+
 ## [0.1.6] - 2026-12-28
 
 ### Added
