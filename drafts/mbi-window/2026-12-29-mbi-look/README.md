@@ -1,12 +1,12 @@
 # mbi: the study behind decisions 0040 and 0041
 
 **Ruled on 2026-12-29.** The look is `systems/mbi/`; its rules are in `sources/mandates.json`
-(app-window-mbi-third-look, app-window-mbi-blue-marks-what-acts, drawing-lap-per-look), and
+(app-window-mbi-third-look, app-window-mbi-blue-marks-what-acts, drawing-lap-grey), and
 `tests/test_mbi.py` and `tests/test_control_states.py` hold them. What stays here:
 
 - `values.json`: the 30 roles `mbi` sets itself, light and dark, which `systems/mbi/` was written from.
   Its blues, and its one grey darker than Fluent's, are cited from here at a commit.
-- `steel.json`: the greys a drawing's steel takes in each look, and the lap of each look.
+- `steel.json`: the greys a drawing's steel takes in each look, and the one grey of a lap.
 - `measure.py`: holds the values to the contract's pairs and the greys to their grounds, and writes `ratios.md`.
 
 ## What Fluent's greys changed
@@ -21,4 +21,5 @@
 The steel is grey and each look has its own three greys: the bars, the ring and the spiral, from strong to
 faint. The bars take `muted-foreground` and the ring `tertiary-foreground`. The spiral is the faintest grey
 that still holds 3.1:1 on the paper and on the band over a selected zone, and on the concrete 3:1 in light and
-3.6:1 in dark. A lap's line drawn over by a spiral reads about 2:1 to 2.6:1, as it did before in every look.
+3.6:1 in dark. A lap is a tint under the steel, `#707070` at 35 % in every look: a spiral over it reads about 2:1 to 2.5:1, as over the
+blue it had.
