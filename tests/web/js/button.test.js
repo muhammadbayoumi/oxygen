@@ -274,10 +274,13 @@ test('A contrast theme gives every button an edge', async () => {
 });
 
 test('Contrast shows what destroys as Windows selection', async () => {
-  const { page, style, over } = await openButtons('contrast');
+  const { page, get, style, over } = await openButtons('contrast');
   const seen = () => [style('danger').backgroundColor, style('danger').borderTopColor, style('danger').color];
   const selected = [page.system('Highlight'), roles.border, page.system('HighlightText')];
   equal(seen(), selected);
+  get('main').focus();
+  await press('Tab');
+  equal([page.document.activeElement.id, style('danger').outlineColor], ['danger', roles.ring]);
   await over('danger');
   equal(seen(), selected);
 });
