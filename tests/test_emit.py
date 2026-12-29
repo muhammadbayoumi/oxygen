@@ -183,3 +183,33 @@ def test_a_script_without_what_it_imports_is_refused(web_tree, beside):
 def test_a_script_with_what_it_imports_beside_it_is_written(web_tree, listed):
     made = emit.outputs(_listing(*listed), web_tree)
     assert made[ONE].endswith(PROBE[ONE]) and made[TWO].endswith(PROBE[TWO])
+
+
+# What each pack draws in a way of its own, in one file for all of them (oxygen#139).
+
+LOOKS = "web/looks/button.css"
+NOTICES = ("notices/clay-NOTICE.txt", NOTICE)
+
+
+def _looks(*notices) -> dict:
+    declaration = _listing((LOOKS, "page/looks.css"), *((notice, notice) for notice in notices))
+    declaration["outputs"] = [entry for entry in declaration["outputs"] if entry["from"] in {LOOKS, *notices}]
+    return declaration
+
+
+@pytest.mark.parametrize("missing", NOTICES)
+def test_a_look_without_the_notice_of_what_it_holds_is_refused(missing):
+    """Offered or not: the file holds what every system gave it, so each one's NOTICE goes with it."""
+    declaration = _looks(*(notice for notice in NOTICES if notice != missing))
+    with pytest.raises(emit.EmitError) as refused:
+        emit.outputs(declaration, ROOT)
+    system = missing.removeprefix("notices/").removesuffix("-NOTICE.txt")
+    assert str(refused.value) == (f"{LOOKS} holds what {system} gave it, and outputs does not carry {missing}; "
+                                  f"the NOTICE travels with the values it covers")
+
+
+def test_a_look_with_every_notice_is_written_to_a_product_that_offers_one_system():
+    declaration = _looks(*NOTICES)
+    assert list(declaration["offers"]) == ["supabase"]
+    written = build.outputs(ROOT)
+    assert emit.outputs(declaration, ROOT) == {source: written[source] for source in (LOOKS, *NOTICES)}

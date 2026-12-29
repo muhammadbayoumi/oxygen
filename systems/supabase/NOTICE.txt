@@ -3,9 +3,10 @@ SUPABASE DESIGN SYSTEM: ATTRIBUTION AND STATEMENT OF CHANGES
 
 WHAT THIS FILE IS FOR
 
-Oxygen derives colour values from Supabase's design system. This notice travels
-with those values into every product that loads them, beside the files that carry
-them, so the attribution is never separated from what it covers.
+Oxygen derives colour values from Supabase's design system, and a few measures of
+its button. This notice travels with those values into every product that loads
+them, beside the files that carry them, so the attribution is never separated from
+what it covers.
 
 
 WHAT WAS TAKEN, AND FROM WHERE
@@ -22,10 +23,18 @@ WHAT WAS TAKEN, AND FROM WHERE
   These are exactly the files systems/supabase/system.json lists and the reader
   reads, and a test holds the lists equal.
 
-  What came across: colour values only. The stepped scales are their HSL literals,
-  converted to hex; the semantic colours are the results of evaluating their own
-  OKLCH expressions with the inputs their theme files declare. No code was copied,
-  and no file of theirs is redistributed.
+  What came across from them: colour values only. The stepped scales are their HSL
+  literals, converted to hex; the semantic colours are the results of evaluating
+  their own OKLCH expressions with the inputs their theme files declare.
+
+  Read by hand, for the web files that draw Supabase's packs (web/looks/):
+    packages/ui/src/components/Button/Button.tsx
+
+  What came across from it: the button's corner, which colour each of its parts
+  takes at rest and under the pointer, and how much of that colour shows. Each value
+  names its line beside it.
+
+  No code was copied, and no file of theirs is redistributed.
 
 
 THE TWO LICENCES, AND WHY BOTH ARE NAMED
@@ -33,7 +42,7 @@ THE TWO LICENCES, AND WHY BOTH ARE NAMED
 Their repository declares Apache-2.0 at its root: LICENSE, under "Copyright 2024
 Supabase" (LICENSE:189), and "license": "Apache-2.0" in package.json (:6).
 
-packages/ui, which holds all three files, declares "license": "MIT" in its own
+packages/ui, which holds all of these files, declares "license": "MIT" in its own
 package.json (:6), as packages/config does (:5); neither ships licence text of its
 own. There is no NOTICE file in their repository.
 

@@ -10,7 +10,8 @@
    aria-pressed="true" is an open panel's button, aria-expanded="true" one whose menu is open, and aria-disabled="true" one
    that is off: it keeps the focus and says why in aria-description, and button.js stops its press.
    An icon inside is any SVG drawn in currentColor.
-   What each pack draws in a way of its own is in looks/button.css, loaded beside this file. Alone, this one is Clay's.
+   What each pack draws in a way of its own is in looks/button.css, loaded beside this file. Alone, this one is Clay's button but
+   for two things: the main button's words are primary-foreground, and pressed it stays as it is under the pointer.
    "Frame" and a number is a line of the drawn frame of 2026-12-26 that the sizes come from:
    Xadd-in@867c3e97dca1f3b4d9700b4df0c7266565dc87c8:docs/platform/pages/2026-12-26-web-window-frame/frame.css:113
    A page may set --button-height, and every --button name that looks/button.css sets. */
@@ -23,7 +24,7 @@
   height: var(--button-height, 30px);        /* frame 113; a page sets 28 in a card, frame 155 */
   margin: 0;
   padding: 0 12px;                           /* frame 113 */
-  border: 1px solid var(--button-edge, var(--color-border-control-hover));
+  border: 1px solid var(--button-edge, var(--color-border-control-hover)); /* frame 113 */
   border-radius: var(--button-corner, 8px);  /* as looks/button.css has it for Clay */
   background: var(--color-card);
   color: var(--color-foreground);
@@ -47,7 +48,7 @@
 }
 
 .button:focus-visible {
-  outline: 1px solid var(--color-ring);      /* frame 115 */
+  outline: 1px solid var(--color-ring);      /* frame 115, with its offset */
   outline-offset: 2px;
 }
 
@@ -61,7 +62,7 @@
 }
 
 .button[data-kind="plain"] {
-  height: 28px;                              /* frame 39 */
+  height: 28px;                              /* frame 39, with its sides */
   padding: 0 10px;
   border: 0;
   background: none;
@@ -78,7 +79,7 @@
 }
 
 .button[data-kind="add"] {
-  height: 26px;                              /* frame 120 */
+  height: 26px;                              /* frame 120, with its sides */
   padding: 0 8px;
   border-color: var(--button-quiet-edge, transparent);
   background: none;
@@ -108,8 +109,9 @@
   color: var(--button-on-accent, var(--color-foreground));
 }
 
-/* Clay's colours are Claude's Delete, as measured for
-   Xadd-in@a21b8bd649e4df535dbb7b36edf82eadbf6e69ec:platform/mbi.platform/Window/AlertCard.cs:655 */
+/* Clay's fill and words are the two roles that Claude's own Delete was measured to have, which that window's desktop button
+   takes too: Xadd-in@a21b8bd649e4df535dbb7b36edf82eadbf6e69ec:platform/mbi.platform/Window/AlertCard.cs:655. What each role is
+   worth comes from systems/clay/map.json. */
 .button[data-kind="danger"] {
   border-color: var(--button-danger-edge, transparent);
   background: var(--button-danger, var(--color-destructive-300));
@@ -150,7 +152,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -1px;
+  inset: -1px;                               /* over the button's own edge, which is 1 wide */
   border: 1px solid transparent;
   border-radius: inherit;
 }

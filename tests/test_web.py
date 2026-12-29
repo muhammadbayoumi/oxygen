@@ -137,15 +137,33 @@ def test_every_web_file_keeps_the_rules():
     assert not problems, problems
 
 
-def test_every_pack_a_web_file_names_is_one():
-    """A pack's id in a selector is only text: with one letter wrong, that pack draws what is meant for none."""
+def test_a_looks_file_has_one_rule_for_each_pack_it_names():
+    """A pack's id in a selector is only text: with one letter wrong, or on an element under the root, that pack draws what is
+    meant for none. So a looks file's selectors are these and no others, each once, and only a looks file has them."""
     packs = json.loads((ROOT / "dist/registry.json").read_text(encoding="utf-8"))["packs"]
-    ids = [pack["id"] for pack in packs] + ["contrast"]
-    named = [(path, selector) for path, text in web.files(ROOT).items() if path.endswith(".css")
-             for selector in re.findall(r"\[data-theme[^\]]*\]", text)]
-    assert len(named) >= 5, f"only {named}; the button's looks alone name five"
-    known = [f'[data-theme="{one}"]' for one in ids] + [f'[data-theme^="{one.split(".")[0]}."]' for one in ids[:-1]]
-    assert not [each for each in named if each[1] not in known]
+    allowed = {":root", ':root[data-theme="contrast"]'}
+    for pack in packs:
+        allowed |= {f':root[data-theme="{pack["id"]}"]', f':root[data-theme^="{pack["system"]}."]'}
+    seen = 0
+    for path, text in web.files(ROOT).items():
+        if not path.endswith(".css"):
+            continue
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+        if not path.startswith("web/looks/"):
+            assert "data-theme" not in text, f"{path}: what one pack draws goes in web/looks/"
+            continue
+        selectors = [part.split("{")[0].strip() for part in text.split("}") if part.strip()]
+        seen += len(selectors)
+        assert set(selectors) <= allowed, f"{path}: {sorted(set(selectors) - allowed)}"
+        assert len(selectors) == len(set(selectors)), f"{path}: a selector twice in {selectors}"
+    assert seen >= 6, f"only {seen} rules; the button's looks alone are six"
+
+
+def test_the_systems_a_web_file_draws_are_those_its_selectors_name():
+    text = ('/* [data-theme="gone.light"] */ :root[data-theme="clay.light"] { top: 0; } '
+            ':root[data-theme^="supabase."] { top: 0; } :root[data-theme="contrast"] { top: 0; }')
+    assert web.systems(text) == ["clay", "supabase"]
+    assert web.systems(".a { top: 0; }") == []
 
 
 def problems(path: str, text: str) -> list[str]:

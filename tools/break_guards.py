@@ -635,6 +635,18 @@ def _look_of_a_pack_that_is_not_there(copy):
     _replaced(copy, "web/looks/button.css", '[data-theme="supabase.dark"]', '[data-theme="supabase.drak"]')
 
 
+def _look_under_the_root(copy):
+    _replaced(copy, "web/looks/button.css", ':root[data-theme="supabase.dark"]', ':root [data-theme="supabase.dark"]')
+
+
+def _look_without_its_notice_let_through(copy):
+    _replaced(copy, "tools/oxygen/emit.py", "for system in web.systems(available[source]):", "for system in ():")
+
+
+def _web_file_taken_away(copy):
+    (copy / "web/controls/button.js").unlink()
+
+
 def _browser_tests_not_run(copy):
     _replaced(copy, ".github/workflows/ci.yml", "        run: dotnet test tests/web/", "        # run: dotnet test tests/web/")
 
@@ -829,7 +841,13 @@ CASES = [
     ("a colour value in a web file", _web_file_with_a_colour,
      "test_every_web_file_keeps_the_rules"),
     ("a look of a pack that is not there", _look_of_a_pack_that_is_not_there,
-     "test_every_pack_a_web_file_names_is_one"),
+     "test_a_looks_file_has_one_rule_for_each_pack_it_names"),
+    ("a look on an element under the root", _look_under_the_root,
+     "test_a_looks_file_has_one_rule_for_each_pack_it_names"),
+    ("a look written without its system's NOTICE", _look_without_its_notice_let_through,
+     "test_a_look_without_the_notice_of_what_it_holds_is_refused"),
+    ("a web file taken away", _web_file_taken_away,
+     "test_every_web_file_keeps_the_rules"),
     ("a script written without what it imports", _script_without_its_import_let_through,
      "test_a_script_without_what_it_imports_is_refused"),
     ("CI no longer runs the browser tests", _browser_tests_not_run,

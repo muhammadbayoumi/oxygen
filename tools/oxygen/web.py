@@ -1,9 +1,10 @@
 """The web files a product's page loads as they stand: the CSS and JavaScript under `web/`
 (oxygen#132, oxygen#134).
 
-A web file holds no colour of a system, only the names of roles, so one file serves every pack and
-carries no NOTICE. `problems` holds what such a file may contain; the build refuses a tree with
-any. The rules are those a product's own page keeps
+A web file holds no colour, only the names of roles, so one file serves every pack. What a system
+gave it besides, such as a corner or a share, is under that system's packs in `web/looks/`, and such
+a file goes to a product with each of those systems' NOTICE (`systems`, `emit`). `problems` holds
+what a web file may contain; the build refuses a tree with any. The rules are those a product's own page keeps
 (Xadd-in@bb085abe6feaa912b82ded354efa4b52a86fa46c:tests/Web.Tests/PageRuleTests.cs:129-153).
 """
 from __future__ import annotations
@@ -68,6 +69,13 @@ _OUTSIDE = (
     (r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|document\s*\.\s*write(?:ln)?)\b",
      "puts text in as HTML"),
 )
+
+_LOOK = re.compile(r'\[data-theme\^?="([a-z0-9-]+)\.')
+
+
+def systems(text: str) -> list[str]:
+    """The systems whose packs a style sheet's selectors name, which are those it holds something of."""
+    return sorted(set(_LOOK.findall(re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL))))
 
 
 def files(root: pathlib.Path) -> dict[str, str | None]:

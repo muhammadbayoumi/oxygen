@@ -239,6 +239,23 @@
       "read_at": "model.py, lines 313-319 and 464-471: the dark roles' 3.10:1 margin and how each role is raised to it",
       "read_on": "2026-12-18",
       "governs": "the gap row drawing-roles: the drawing roles' colours, whose values the owner chose (decision 0035)"
+    },
+    {
+      "id": "css-system-colors",
+      "location": "https://www.w3.org/TR/css-color-4/#css-system-colors",
+      "licence": "\"W3C® liability, trademark and permissive document license rules apply\", as the row css-color-4 has it",
+      "read_at": "section 6.2, System Colors, of the \"W3C Candidate Recommendation Draft, 17 December 2026\": what each keyword means, and the pairs \"expected to form legible background-foreground colors\"",
+      "read_on": "2026-12-29",
+      "governs": "the system colours a web file names in a contrast theme: HighlightText on Highlight, and GrayText for what is off"
+    },
+    {
+      "id": "tailwind-radius",
+      "location": "tailwindlabs/tailwindcss@69ad7cc5ec091125842aba783c5bfce536e9c234:packages/tailwindcss/theme.css:399",
+      "url": "https://github.com/tailwindlabs/tailwindcss/blob/69ad7cc5ec091125842aba783c5bfce536e9c234/packages/tailwindcss/theme.css",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Tailwind Labs, Inc.\"",
+      "read_at": "theme.css at the commit, tag v4.2.4: the version Supabase resolves (supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:pnpm-lock.yaml:16553); --radius-md: 0.375rem, 6 px at the browser's own 16 px",
+      "read_on": "2026-12-29",
+      "governs": "the corner of Mint's controls, where Supabase writes rounded-md"
     }
   ]
 }

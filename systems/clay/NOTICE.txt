@@ -15,5 +15,10 @@ Clay's colours are read from two sources and filled from a third (sources/regist
 3. The roles neither source has, from the mbi-window mock-up the owner approved:
    muhammadbayoumi/oxygen@8ea6705672b4f8692db2feda47ba2b8c6fdbe0a0:drafts/mbi-window/mock-up/index.html:33
 
+Beside its colours, the web files that draw Clay's packs (web/looks/) hold two shares of Microsoft's
+accent button, how much of its fill shows under the pointer and pressed:
+   microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Button_themeresources.xaml:6-7
+   Licensed under the MIT License. Copyright (c) Microsoft Corporation. All rights reserved.
+
 "Claude" and "Anthropic" are trademarks of Anthropic. Clay is not made, endorsed or reviewed by
 Anthropic, and no product shows either name or a logo as part of Clay.

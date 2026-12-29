@@ -4,8 +4,9 @@
 /* What each pack and a Windows contrast theme draw in a way of their own, as variables for controls/button.css. The page puts
    the id of its pack on the root element as data-theme, such as "clay.light", or "contrast" while such a theme is on. With no
    data-theme, or another one, the button is Clay's.
-   The main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, which names the source of each
-   share. "Button.tsx" below is Supabase's own button, copyright 2024 Supabase, whose licences systems/supabase/NOTICE.txt gives:
+   Each pack's main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, which names the source of
+   each role and share. "Button.tsx" below is Supabase's own button, copyright 2024 Supabase. The NOTICE of each system named
+   here goes with this file into every product:
    supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/ui/src/components/Button/Button.tsx:22 */
 :root {
   --button-corner: 8px;                      /* Claude's window, measured 2026-12-26:
@@ -20,7 +21,7 @@
 }
 
 :root[data-theme^="supabase."] {
-  --button-corner: 6px;                      /* Button.tsx:22, rounded-md, which is 6 px in Tailwind */
+  --button-corner: 6px;                      /* Button.tsx:22, rounded-md: tailwind-radius in sources/register.json */
   --button-main-words: var(--color-foreground);
   --button-main-hover: var(--color-brand-default);
   --button-danger-edge: var(--color-border-destructive);    /* Button.tsx:81-83, with --button-danger in the dark */
@@ -46,8 +47,8 @@
   --button-main-hover-edge: var(--color-brand-default);
 }
 
-/* The system colours of css-color-4 (sources/register.json) come in pairs, HighlightText on Highlight, and GrayText is what is
-   off. A plate is the ground itself in a contrast theme, so an edge is what shows a button. */
+/* The system colours come in pairs, HighlightText on Highlight, and GrayText is what is off (css-system-colors in
+   sources/register.json). A plate is the ground itself in a contrast theme, so an edge is what shows a button. */
 :root[data-theme="contrast"] {
   --button-on-accent: HighlightText;
   --button-on-accent-ring: -4px;             /* at -2 it melts into the ground around the fill */

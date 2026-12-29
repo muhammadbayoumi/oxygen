@@ -94,17 +94,18 @@ test('An open panel is stronger than the pointer', async () => {
 
 test('The main button has its colours in each look', async () => {
   const wanted = {
-    'clay.light': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '0.8'],
-    'clay.dark': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '0.9'],
-    'supabase.light': [roles['brand-400'], roles.foreground, roles['brand-500'], '0.75', roles['brand-default'], '0.8', roles['brand-600'], '0.8'],
-    'supabase.dark': [roles['brand-500'], roles.foreground, roles['brand-default'], '0.3', roles['brand-default'], '0.5', roles['brand-default'], '0.5'],
+    'clay.light': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.8'],
+    'clay.dark': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.9'],
+    'supabase.light': [roles['brand-400'], roles.foreground, roles['brand-500'], '0.75', roles['brand-default'], '0.8', roles['brand-600'], '1', '0.8'],
+    'supabase.dark': [roles['brand-500'], roles.foreground, roles['brand-default'], '0.3', roles['brand-default'], '0.5', roles['brand-default'], '1', '0.5'],
   };
   for (const [look, colours] of Object.entries(wanted)) {
     const { get, style, over } = await openButtons(look);
     const fill = style('main', '::before'), edge = style('main', '::after');
+    equal([look, fill.content, edge.content], [look, '""', '""']);   // with no content there is no layer to see
     const seen = [fill.backgroundColor, style('main').color, edge.borderTopColor, edge.opacity];
     await over('main');
-    seen.push(fill.backgroundColor, fill.opacity, edge.borderTopColor);
+    seen.push(fill.backgroundColor, fill.opacity, edge.borderTopColor, edge.opacity);
     const at = get('main').getBoundingClientRect();
     await mouse('mousePressed', at.x + 4, at.y + 4, { button: 'left', buttons: 1, clickCount: 1 });
     seen.push(fill.opacity);
@@ -182,9 +183,16 @@ test('A button that is off keeps the focus, not a press', async () => {
   equal([presses, page.document.activeElement.id], [[], 'off']);
   await click(get('page'));
   equal(presses, ['page']);
-  back();
+  // One that listens on the same root, before the button itself, hears no more than the button does.
+  page.document.addEventListener('click', (event) => presses.push('root ' + event.target.id), true);
+  presses = [];
   await click(get('off'));
-  equal(presses, ['page', 'off']);
+  await click(get('page'));
+  equal(presses, ['root page', 'page']);
+  back();
+  presses = [];
+  await click(get('off'));
+  equal(presses, ['root off', 'off']);
 });
 
 test('An off button cancels the default click action', async () => {
