@@ -640,7 +640,11 @@ def _look_under_the_root(copy):
 
 
 def _look_without_its_notice_let_through(copy):
-    _replaced(copy, "tools/oxygen/emit.py", "for system in web.systems(available[source]):", "for system in ():")
+    _replaced(copy, "tools/oxygen/emit.py", "for system in web.systems(source, available[source]):", "for system in ():")
+
+
+def _notice_without_a_moved_value(copy):
+    _replaced(copy, "systems/supabase/NOTICE.txt", "       color.warning, light: #ca8a10 is #c08100 (decisions/0019)\n", "")
 
 
 def _web_file_taken_away(copy):
@@ -843,9 +847,11 @@ CASES = [
     ("a look of a pack that is not there", _look_of_a_pack_that_is_not_there,
      "test_a_looks_file_has_one_rule_for_each_pack_it_names"),
     ("a look on an element under the root", _look_under_the_root,
-     "test_a_looks_file_has_one_rule_for_each_pack_it_names"),
+     "test_every_web_file_keeps_the_rules"),
     ("a look written without its system's NOTICE", _look_without_its_notice_let_through,
      "test_a_look_without_the_notice_of_what_it_holds_is_refused"),
+    ("a value a mandate moved, not in the NOTICE", _notice_without_a_moved_value,
+     "test_the_notice_lists_every_value_a_mandate_moved"),
     ("a web file taken away", _web_file_taken_away,
      "test_every_web_file_keeps_the_rules"),
     ("a script written without what it imports", _script_without_its_import_let_through,

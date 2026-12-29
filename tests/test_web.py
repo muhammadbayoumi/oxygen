@@ -138,39 +138,45 @@ def test_every_web_file_keeps_the_rules():
 
 
 def test_a_looks_file_has_one_rule_for_each_pack_it_names():
-    """A pack's id in a selector is only text: with one letter wrong, or on an element under the root, that pack draws what is
-    meant for none. So a looks file's selectors are these and no others, each once, and only a looks file has them."""
+    """A pack's id in a selector is only text: with one letter wrong, that pack draws what is meant for none. The build holds
+    how such a selector is written; what it names, and that it is there once, is held here."""
     packs = json.loads((ROOT / "dist/registry.json").read_text(encoding="utf-8"))["packs"]
     allowed = {":root", ':root[data-theme="contrast"]'}
     for pack in packs:
         allowed |= {f':root[data-theme="{pack["id"]}"]', f':root[data-theme^="{pack["system"]}."]'}
+    assert web.DEFAULT_SYSTEM in {pack["system"] for pack in packs}
     seen = 0
     for path, text in web.files(ROOT).items():
-        if not path.endswith(".css"):
+        if not path.startswith(web.LOOKS):
             continue
-        text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
-        if not path.startswith("web/looks/"):
-            assert "data-theme" not in text, f"{path}: what one pack draws goes in web/looks/"
-            continue
-        selectors = [part.split("{")[0].strip() for part in text.split("}") if part.strip()]
+        selectors = [selector for _, selector in web.selectors(text)]
         seen += len(selectors)
         assert set(selectors) <= allowed, f"{path}: {sorted(set(selectors) - allowed)}"
         assert len(selectors) == len(set(selectors)), f"{path}: a selector twice in {selectors}"
     assert seen >= 6, f"only {seen} rules; the button's looks alone are six"
 
 
-def test_the_systems_a_web_file_draws_are_those_its_selectors_name():
-    text = ('/* [data-theme="gone.light"] */ :root[data-theme="clay.light"] { top: 0; } '
-            ':root[data-theme^="supabase."] { top: 0; } :root[data-theme="contrast"] { top: 0; }')
-    assert web.systems(text) == ["clay", "supabase"]
-    assert web.systems(".a { top: 0; }") == []
+@pytest.mark.parametrize("text, named", [
+    ('/* :root[data-theme="gone.light"] { } */ :root[data-theme="supabase.light"] { top: 0; }', ["supabase"]),
+    (':root[data-theme^="supabase."] { top: 0; } :root[data-theme="clay.dark"] { top: 0; }', ["clay", "supabase"]),
+    (":root { top: 0; }", ["clay"]),  # what a page draws that names no pack is Clay's
+    (':root[data-theme="contrast"] { top: 0; }', []),
+])
+def test_the_systems_of_a_looks_file_are_those_its_selectors_name(text, named):
+    assert web.systems(LOOK, text) == named
+    assert problems(LOOK, text) == []
+
+
+def test_only_a_looks_file_draws_a_system():
+    assert web.systems(CSS, ":root { top: 0; }") == []
 
 
 def problems(path: str, text: str) -> list[str]:
     return web.problems(path, text, CONTRACT, {**PROBE, path: text})
 
 
-CSS, JS = "web/probe/a.css", "web/probe/a.js"
+CSS, JS, LOOK = "web/probe/a.css", "web/probe/a.js", "web/looks/a.css"
+NO_LOOK = 'is no look; a looks file names :root alone, or with [data-theme="<pack>"] or [data-theme^="<system>."]'
 VALUE, FUNCTION, NAME = ("is a colour value; a web file names a role", "is a colour function; a web file names a role",
                          "is a colour name; a web file names a role")
 NO_ROLE = "is not the CSS name of a role"
@@ -227,6 +233,13 @@ AS_HTML = "puts text in as HTML"
     *[(JS, f"a.{name}(b);", f"{name} {AS_HTML}")
       for name in ("innerHTML", "outerHTML", "insertAdjacentHTML", "createContextualFragment")],
     (JS, "document.write(b);", f"document.write {AS_HTML}"),
+    (CSS, '.a[data-theme="clay.light"] { top: 0; }', "data-theme is a look's; what one pack draws goes in web/looks/"),
+    # Each of these is good CSS, and the NOTICE it needs would not be asked for.
+    *[(LOOK, f"{selector} {{ top: 0; }}", f"{selector} {NO_LOOK}") for selector in (
+        ":root[data-theme='supabase.dark']", ":root[data-theme=supabase]", ':root [data-theme="supabase.dark"]',
+        ':root[ data-theme="supabase.dark"]', ':root[data-theme="supabase.dark"], .a', ':root[data-theme*="base.d"]',
+        ':root[data-theme="supabase"]', "html", ".a")],
+    (LOOK, "@media print { :root { top: 0; } }", f"@media print {NO_LOOK}"),
 ])
 def test_a_broken_rule_is_refused_with_its_reason(path, text, said):
     assert problems(path, "/* first */\n" + text) == [f"{path}:2: {said}"]

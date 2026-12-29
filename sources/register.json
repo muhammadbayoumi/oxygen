@@ -6,7 +6,7 @@
       "licence": "Apache-2.0 at the root: LICENSE, \"Copyright 2024 Supabase\" (LICENSE:189), and \"license\": \"Apache-2.0\" (package.json:6). \"license\": \"MIT\" in packages/ui/package.json:6 and packages/config/package.json:5, which ship no licence text. Both are named, the conservative reading.",
       "read_at": "LICENSE, package.json, packages/ui/package.json and packages/config/package.json, at the commit",
       "read_on": "2026-12-01",
-      "governs": "systems/supabase: every value read or derived from the files its system.json lists"
+      "governs": "systems/supabase: every value read or derived from the files its system.json lists; web/looks: what was read by hand from packages/ui/src/components/Button/Button.tsx, as its NOTICE.txt says"
     },
     {
       "id": "oklab",

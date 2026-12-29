@@ -34,7 +34,7 @@ def _unmet(listed: list[dict], available: dict[str, str]) -> list[str]:
     for source in sorted(froms):
         if not source.startswith("web/"):
             continue
-        for system in web.systems(available[source]):
+        for system in web.systems(source, available[source]):
             if _notice(system) not in froms:
                 found.append(f"{source} holds what {system} gave it, and outputs does not carry {_notice(system)}; "
                              f"the NOTICE travels with the values it covers")
@@ -72,7 +72,7 @@ def outputs(the_declaration: dict, root) -> dict[str, str]:
     }
     available.update({key: text for key, text in written.items() if key.startswith(("tools/", "web/"))})
     looks = {entry["from"] for entry in the_declaration["outputs"] if entry["from"].startswith("web/")} & set(available)
-    drawn = {system for source in looks for system in web.systems(available[source])}
+    drawn = {system for source in looks for system in web.systems(source, available[source])}
     available.update({_notice(system): written[_notice(system)] for system in {*offers, *drawn}})
 
     for entry in the_declaration["outputs"]:

@@ -208,6 +208,15 @@ def test_a_look_without_the_notice_of_what_it_holds_is_refused(missing):
                                   f"the NOTICE travels with the values it covers")
 
 
+def test_a_look_of_no_named_pack_needs_the_notice_of_the_default_system(web_tree):
+    probe = "web/looks/probe.css"
+    write_probe(web_tree, {probe: ":root { --button-corner: 8px; }\n"})
+    with pytest.raises(emit.EmitError) as refused:
+        emit.outputs(_listing((probe, "page/probe.css")), web_tree)
+    assert str(refused.value) == (f"{probe} holds what clay gave it, and outputs does not carry {NOTICES[0]}; "
+                                  f"the NOTICE travels with the values it covers")
+
+
 def test_a_look_with_every_notice_is_written_to_a_product_that_offers_one_system():
     declaration = _looks(*NOTICES)
     assert list(declaration["offers"]) == ["supabase"]

@@ -70,12 +70,36 @@ _OUTSIDE = (
      "puts text in as HTML"),
 )
 
-_LOOK = re.compile(r'\[data-theme\^?="([a-z0-9-]+)\.')
+LOOKS = f"{FOLDER}/looks/"
+DEFAULT_SYSTEM = "clay"  # what a looks file gives under `:root` alone, for a page that names no pack
+# The only forms a looks file's selector has, so that every system it draws can be read from it.
+_LOOK = re.compile(r""":root(?P<of>\[data-theme(?:="(?:(?P<pack>[a-z0-9-]+)\.[a-z0-9-]+|contrast)"
+                                              |\^="(?P<all>[a-z0-9-]+)\.")\])?""", re.VERBOSE)
+_NO_LOOK = 'is no look; a looks file names :root alone, or with [data-theme="<pack>"] or [data-theme^="<system>."]'
+_MARK = re.compile(_NO_VALUE.pattern + r"| (?P<mark>[{};])", _NO_VALUE.flags)
 
 
-def systems(text: str) -> list[str]:
-    """The systems whose packs a style sheet's selectors name, which are those it holds something of."""
-    return sorted(set(_LOOK.findall(re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL))))
+def selectors(text: str) -> list[tuple[int, str]]:
+    """What stands before each `{` of a style sheet, a rule's inside another one too, with where it
+    stands. A comment in it is left out; a brace in a text or a comment opens nothing."""
+    found, start = [], 0
+    for match in _MARK.finditer(text):
+        if match["mark"] == "{":
+            before = re.sub(r"/\*.*?\*/", lambda left: " " * len(left.group()), text[start:match.start()], flags=re.DOTALL)
+            found.append((start + len(before) - len(before.lstrip()), before.strip()))
+        if match["mark"]:
+            start = match.end()
+    return found
+
+
+def systems(path: str, text: str) -> list[str]:
+    """The systems a web file holds something of: those a looks file's selectors name, and none for
+    any other file."""
+    if not path.startswith(LOOKS):
+        return []
+    named = [_LOOK.fullmatch(selector) for _, selector in selectors(text)]
+    return sorted({look["pack"] or look["all"] or DEFAULT_SYSTEM for look in named
+                   if look and (look["pack"] or look["all"] or not look["of"])})
 
 
 def files(root: pathlib.Path) -> dict[str, str | None]:
@@ -97,15 +121,19 @@ def imported(path: str, name: str) -> str:
     return posixpath.normpath(posixpath.join(posixpath.dirname(path), name))
 
 
+def _bare(text: str) -> str:
+    """A style sheet without its texts, addresses and comments, each turned into spaces so that what
+    follows it keeps its place."""
+    return _NO_VALUE.sub(lambda left: re.sub(r"[^\n]", " ", left.group()), text)
+
+
 def _colour_names(path: str, text: str):
     """Each colour name used as a colour, with where it stands: in CSS inside a declaration's value,
     in JavaScript as a whole text in quotes."""
     if path.endswith(".js"):
         yield from ((match.start(), match.group()) for match in _JS_NAME.finditer(text))
         return
-    # What is left out becomes spaces, so what follows it keeps its place.
-    bare = _NO_VALUE.sub(lambda left: re.sub(r"[^\n]", " ", left.group()), text)
-    for declared in _DECLARED.finditer(bare):
+    for declared in _DECLARED.finditer(_bare(text)):
         yield from ((declared.start(1) + match.start(), match.group()) for match in _CSS_NAME.finditer(declared[1]))
 
 
@@ -151,6 +179,11 @@ def problems(path: str, text: str | None, contract: contract_module.Contract, fi
                   for match in re.finditer(r"@import\b", text, re.IGNORECASE)]
         found += [(match.start(), "@charset; it counts only as a file's first bytes, and the header is there")
                   for match in re.finditer(r"@charset\b", text, re.IGNORECASE)]
+        if path.startswith(LOOKS):
+            found += [(at, f"{selector} {_NO_LOOK}") for at, selector in selectors(text) if not _LOOK.fullmatch(selector)]
+        else:
+            found += [(match.start(), f"data-theme is a look's; what one pack draws goes in {LOOKS}")
+                      for match in re.finditer(r"data-theme", _bare(text), re.IGNORECASE)]
     else:
         found += _imports_problems(path, text, files)
     found += said(_OUTSIDE)
