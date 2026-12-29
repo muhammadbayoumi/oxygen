@@ -87,7 +87,7 @@ def main() -> int:
         marks.PACKS["mbi"] = {role[6:]: {"$value": {"hex": value.hex[:7], "alpha": value.alpha}} for role, value in values.items()}
         lines += ["", "| control state | floor | reads |", "|---|---|---|"]
         for what, mark, on, floor in marks.MARKS:
-            reads = contrast.ratio(marks.laid("mbi", *mark), marks.laid("mbi", *on))
+            reads = contrast.ratio(marks.laid("mbi", *marks.of(mark, mode == "dark")), marks.laid("mbi", *marks.of(on, mode == "dark")))
             lines.append(f"| {what} | {'none' if floor is None else f'{floor:g}:1'} | {reads:.2f} |")
             if floor is not None and reads < floor:
                 under.append(f"{mode}: {what} reads {reads:.2f}, floor {floor:g}")

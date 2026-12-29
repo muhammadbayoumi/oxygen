@@ -4,25 +4,25 @@
 
 | role | on | class | floor | reads | |
 |---|---|---|---|---|---|
-| color.foreground | color.background | text | 4.5:1 | 16.29 |  |
-| color.foreground | color.card | text | 4.5:1 | 16.29 |  |
-| color.foreground | color.popover | text | 4.5:1 | 16.29 |  |
-| color.foreground | color.secondary | text | 4.5:1 | 16.29 |  |
-| color.foreground | color.accent over color.secondary | text | 4.5:1 | 14.55 |  |
-| color.foreground | color.field over color.background | text | 4.5:1 | 14.68 |  |
-| color.foreground | color.destructive-300 | text | 4.5:1 | 14.09 |  |
-| color.foreground | color.warning-300 | text | 4.5:1 | 14.13 |  |
-| color.foreground | color.destructive-200 | text | 4.5:1 | 14.09 |  |
-| color.foreground | color.warning-200 | text | 4.5:1 | 14.13 |  |
-| color.foreground | color.accent over color.background | text | 4.5:1 | 14.55 |  |
-| color.foreground-contrast | color.foreground | text | 4.5:1 | 16.29 |  |
+| color.foreground | color.background | text | 4.5:1 | 17.22 |  |
+| color.foreground | color.card | text | 4.5:1 | 17.22 |  |
+| color.foreground | color.popover | text | 4.5:1 | 17.22 |  |
+| color.foreground | color.secondary | text | 4.5:1 | 17.22 |  |
+| color.foreground | color.accent over color.secondary | text | 4.5:1 | 15.94 |  |
+| color.foreground | color.field over color.background | text | 4.5:1 | 15.52 |  |
+| color.foreground | color.destructive-300 | text | 4.5:1 | 14.90 |  |
+| color.foreground | color.warning-300 | text | 4.5:1 | 14.94 |  |
+| color.foreground | color.destructive-200 | text | 4.5:1 | 14.90 |  |
+| color.foreground | color.warning-200 | text | 4.5:1 | 14.94 |  |
+| color.foreground | color.accent over color.background | text | 4.5:1 | 15.94 |  |
+| color.foreground-contrast | color.foreground | text | 4.5:1 | 17.22 |  |
 | color.foreground-contrast | color.tertiary-foreground | non-text | 3:1 | 5.02 |  |
-| color.muted-foreground | color.background | text | 4.5:1 | 6.01 |  |
-| color.muted-foreground | color.card | text | 4.5:1 | 6.01 |  |
-| color.muted-foreground | color.secondary | text | 4.5:1 | 6.01 |  |
-| color.muted-foreground | color.field over color.background | text | 4.5:1 | 5.41 |  |
-| color.muted-foreground | color.destructive-200 | text | 4.5:1 | 5.20 |  |
-| color.muted-foreground | color.warning-200 | text | 4.5:1 | 5.21 |  |
+| color.muted-foreground | color.background | text | 4.5:1 | 6.19 |  |
+| color.muted-foreground | color.card | text | 4.5:1 | 6.19 |  |
+| color.muted-foreground | color.secondary | text | 4.5:1 | 6.19 |  |
+| color.muted-foreground | color.field over color.background | text | 4.5:1 | 5.58 |  |
+| color.muted-foreground | color.destructive-200 | text | 4.5:1 | 5.36 |  |
+| color.muted-foreground | color.warning-200 | text | 4.5:1 | 5.37 |  |
 | color.tertiary-foreground | color.background | text | 4.5:1 | 5.02 |  |
 | color.tertiary-foreground | color.card | text | 4.5:1 | 5.02 |  |
 | color.tertiary-foreground | color.secondary | text | 4.5:1 | 5.02 |  |
@@ -38,9 +38,9 @@
 | color.warning-foreground | color.warning | text | 4.5:1 | 8.85 |  |
 | color.destructive-foreground | color.destructive | text | 4.5:1 | 9.16 |  |
 | color.info-foreground | color.info | text | 4.5:1 | 5.77 |  |
-| color.border | color.background | decorative | measured only | 1.26 |  |
-| color.input | color.field over color.background | non-text | 3:1 | 3.03 |  |
-| color.input | color.control-raised over color.background | non-text | 3:1 | 3.03 |  |
+| color.border | color.background | decorative | measured only | 1.19 |  |
+| color.input | color.field over color.background | non-text | 3:1 | 3.45 |  |
+| color.input | color.control-raised over color.background | non-text | 3:1 | 3.45 |  |
 | color.border-control-hover | color.field over color.background | non-text | 3:1 | 5.02 |  |
 | color.border-control-hover | color.background | decorative | measured only | 5.02 |  |
 | color.ring | color.background | focus | 3:1 | 4.03 |  |
@@ -48,7 +48,7 @@
 | color.ring | color.secondary | focus | 3:1 | 4.03 |  |
 | color.ring | color.popover | focus | 3:1 | 4.03 |  |
 | color.brand-link | color.background | text | 4.5:1 | 6.57 |  |
-| color.brand-600 | color.background | text | 4.5:1 | 16.29 |  |
+| color.brand-600 | color.background | text | 4.5:1 | 17.22 |  |
 | color.brand-fill-foreground | color.brand-400 | text | 4.5:1 | 6.57 |  |
 | color.brand-fill-icon | color.brand-400 | non-text | 3:1 | 6.57 |  |
 | color.warning-600 | color.background | non-text | 3:1 | 8.85 |  |
@@ -58,13 +58,16 @@
 
 | control state | floor | reads |
 |---|---|---|
-| 1. Current row: its fill on the sidebar | none | 1.25 |
-| 1. Current row: the bar in ring on the fill | 3:1 | 3.08 |
-| 2. Chosen button: its fill on the group | none | 1.11 |
-| 2. Chosen button: the edge in ring on the group | 3:1 | 3.63 |
-| 3. Pressed: the line in border-control-hover on the pointer's fill, on the page | 3:1 | 4.49 |
-| 3. Pressed: the same on the sidebar | 3:1 | 4.29 |
-| 4. Title: the project's name in muted-foreground | 4.5:1 | 6.01 |
+| 1. Current row: its fill on the sidebar | none | 1.24 |
+| 1. Current row: the bar in ring on the fill | 3:1 | 3.11 |
+| 2. Chosen button, the owner's answer: its plate on the track | none | 1.24 |
+| 2. Chosen button, the owner's answer: its hairline on the track | none | 1.04 |
+| 2. Chosen button, not taken: its fill on the group | none | 1.11 |
+| 2. Chosen button, not taken: the edge in ring on the group | 3:1 | 3.63 |
+| 3. Pressed, the owner's answer: the quieter icon in muted-foreground on its fill | 3:1 | 5.88 |
+| 3. Pressed, the owner's answer: its fill on the page | none | 1.05 |
+| 3. Pressed, not taken: the line in border-control-hover on the pointer's fill | 3:1 | 4.65 |
+| 4. Title, the owner's answer: both names in foreground | 4.5:1 | 17.22 |
 
 Clay's values, unchanged: border-destructive, border-warning, destructive, destructive-200, destructive-300, destructive-400, destructive-500, destructive-600, destructive-default, destructive-foreground, info, info-foreground, success, warning, warning-200, warning-300, warning-400, warning-500, warning-600, warning-foreground.
 
@@ -72,67 +75,70 @@ Clay's values, unchanged: border-destructive, border-warning, destructive, destr
 
 | role | on | class | floor | reads | |
 |---|---|---|---|---|---|
-| color.foreground | color.background | text | 4.5:1 | 15.71 |  |
-| color.foreground | color.card | text | 4.5:1 | 13.69 |  |
-| color.foreground | color.popover | text | 4.5:1 | 13.69 |  |
-| color.foreground | color.secondary | text | 4.5:1 | 13.69 |  |
-| color.foreground | color.accent over color.secondary | text | 4.5:1 | 10.96 |  |
-| color.foreground | color.field over color.background | text | 4.5:1 | 11.79 |  |
-| color.foreground | color.destructive-400 | text | 4.5:1 | 10.09 |  |
-| color.foreground | color.warning-400 | text | 4.5:1 | 9.94 |  |
-| color.foreground | color.destructive-200 | text | 4.5:1 | 10.09 |  |
-| color.foreground | color.warning-200 | text | 4.5:1 | 9.94 |  |
-| color.foreground | color.accent over color.background | text | 4.5:1 | 12.82 |  |
-| color.foreground-contrast | color.foreground | text | 4.5:1 | 15.71 |  |
-| color.foreground-contrast | color.tertiary-foreground | non-text | 3:1 | 6.80 |  |
-| color.muted-foreground | color.background | text | 4.5:1 | 7.92 |  |
-| color.muted-foreground | color.card | text | 4.5:1 | 6.91 |  |
-| color.muted-foreground | color.secondary | text | 4.5:1 | 6.91 |  |
-| color.muted-foreground | color.field over color.background | text | 4.5:1 | 5.95 |  |
-| color.muted-foreground | color.destructive-200 | text | 4.5:1 | 5.09 |  |
-| color.muted-foreground | color.warning-200 | text | 4.5:1 | 5.01 |  |
-| color.tertiary-foreground | color.background | text | 4.5:1 | 6.80 |  |
-| color.tertiary-foreground | color.card | text | 4.5:1 | 5.93 |  |
-| color.tertiary-foreground | color.secondary | text | 4.5:1 | 5.93 |  |
-| color.tertiary-foreground | color.field over color.background | text | 4.5:1 | 5.11 |  |
-| color.tertiary-foreground | color.control-raised over color.background | text | 4.5:1 | 5.56 |  |
-| color.primary-foreground | color.primary | text | 4.5:1 | 8.67 |  |
-| color.warning | color.background | non-text | 3:1 | 7.38 |  |
+| color.foreground | color.background | text | 4.5:1 | 16.29 |  |
+| color.foreground | color.card | text | 4.5:1 | 13.97 |  |
+| color.foreground | color.popover | text | 4.5:1 | 13.97 |  |
+| color.foreground | color.secondary | text | 4.5:1 | 13.97 |  |
+| color.foreground | color.accent over color.secondary | text | 4.5:1 | 11.73 |  |
+| color.foreground | color.field over color.background | text | 4.5:1 | 12.63 |  |
+| color.foreground | color.destructive-400 | text | 4.5:1 | 11.30 |  |
+| color.foreground | color.warning-400 | text | 4.5:1 | 11.12 |  |
+| color.foreground | color.destructive-200 | text | 4.5:1 | 11.30 |  |
+| color.foreground | color.warning-200 | text | 4.5:1 | 11.12 |  |
+| color.foreground | color.accent over color.background | text | 4.5:1 | 13.77 |  |
+| color.foreground-contrast | color.foreground | text | 4.5:1 | 17.22 |  |
+| color.foreground-contrast | color.tertiary-foreground | non-text | 3:1 | 6.35 |  |
+| color.muted-foreground | color.background | text | 4.5:1 | 10.15 |  |
+| color.muted-foreground | color.card | text | 4.5:1 | 8.70 |  |
+| color.muted-foreground | color.secondary | text | 4.5:1 | 8.70 |  |
+| color.muted-foreground | color.field over color.background | text | 4.5:1 | 7.87 |  |
+| color.muted-foreground | color.destructive-200 | text | 4.5:1 | 7.03 |  |
+| color.muted-foreground | color.warning-200 | text | 4.5:1 | 6.93 |  |
+| color.tertiary-foreground | color.background | text | 4.5:1 | 6.01 |  |
+| color.tertiary-foreground | color.card | text | 4.5:1 | 5.15 |  |
+| color.tertiary-foreground | color.secondary | text | 4.5:1 | 5.15 |  |
+| color.tertiary-foreground | color.field over color.background | text | 4.5:1 | 4.66 |  |
+| color.tertiary-foreground | color.control-raised over color.background | text | 4.5:1 | 4.66 |  |
+| color.primary-foreground | color.primary | text | 4.5:1 | 9.57 |  |
+| color.warning | color.background | non-text | 3:1 | 6.84 |  |
 | color.warning | color.warning-400 | non-text | 3:1 | 4.67 |  |
-| color.destructive | color.background | text | 4.5:1 | 7.11 |  |
+| color.destructive | color.background | text | 4.5:1 | 6.59 |  |
 | color.destructive | color.destructive-400 | non-text | 3:1 | 4.57 |  |
-| color.info | color.background | text | 4.5:1 | 7.29 |  |
-| color.success | color.background | text | 4.5:1 | 7.42 |  |
+| color.info | color.background | text | 4.5:1 | 6.76 |  |
+| color.success | color.background | text | 4.5:1 | 6.87 |  |
 | color.warning-foreground | color.warning | text | 4.5:1 | 7.74 |  |
 | color.destructive-foreground | color.destructive | text | 4.5:1 | 7.45 |  |
 | color.info-foreground | color.info | text | 4.5:1 | 7.65 |  |
-| color.border | color.background | decorative | measured only | 1.33 |  |
-| color.input | color.field over color.background | non-text | 3:1 | 3.87 |  |
-| color.input | color.control-raised over color.background | non-text | 3:1 | 3.87 |  |
-| color.border-control-hover | color.field over color.background | non-text | 3:1 | 6.80 |  |
-| color.border-control-hover | color.background | decorative | measured only | 6.80 |  |
-| color.ring | color.background | focus | 3:1 | 8.01 |  |
-| color.ring | color.card | focus | 3:1 | 6.98 |  |
-| color.ring | color.secondary | focus | 3:1 | 6.98 |  |
-| color.ring | color.popover | focus | 3:1 | 6.98 |  |
-| color.brand-link | color.background | text | 4.5:1 | 8.01 |  |
-| color.brand-600 | color.background | text | 4.5:1 | 15.71 |  |
-| color.brand-fill-foreground | color.brand-500 | text | 4.5:1 | 8.67 |  |
-| color.brand-fill-icon | color.brand-500 | non-text | 3:1 | 8.67 |  |
-| color.warning-600 | color.background | non-text | 3:1 | 7.38 |  |
+| color.border | color.background | decorative | measured only | 1.50 |  |
+| color.input | color.field over color.background | non-text | 3:1 | 6.01 |  |
+| color.input | color.control-raised over color.background | non-text | 3:1 | 6.01 |  |
+| color.border-control-hover | color.field over color.background | non-text | 3:1 | 6.01 |  |
+| color.border-control-hover | color.background | decorative | measured only | 6.01 |  |
+| color.ring | color.background | focus | 3:1 | 7.42 |  |
+| color.ring | color.card | focus | 3:1 | 6.36 |  |
+| color.ring | color.secondary | focus | 3:1 | 6.36 |  |
+| color.ring | color.popover | focus | 3:1 | 6.36 |  |
+| color.brand-link | color.background | text | 4.5:1 | 7.42 |  |
+| color.brand-600 | color.background | text | 4.5:1 | 16.29 |  |
+| color.brand-fill-foreground | color.brand-500 | text | 4.5:1 | 9.57 |  |
+| color.brand-fill-icon | color.brand-500 | non-text | 3:1 | 9.57 |  |
+| color.warning-600 | color.background | non-text | 3:1 | 6.84 |  |
 | color.warning-200 | color.warning-600 | non-text | 3:1 | 4.67 |  |
-| color.destructive-600 | color.background | non-text | 3:1 | 7.11 |  |
+| color.destructive-600 | color.background | non-text | 3:1 | 6.59 |  |
 | color.destructive-200 | color.destructive-600 | non-text | 3:1 | 4.57 |  |
 
 | control state | floor | reads |
 |---|---|---|
-| 1. Current row: its fill on the sidebar | none | 1.59 |
-| 1. Current row: the bar in ring on the fill | 3:1 | 4.72 |
-| 2. Chosen button: its fill on the group | none | 1.03 |
-| 2. Chosen button: the edge in ring on the group | 3:1 | 6.72 |
-| 3. Pressed: the line in border-control-hover on the pointer's fill, on the page | 3:1 | 5.56 |
-| 3. Pressed: the same on the sidebar | 3:1 | 5.11 |
-| 4. Title: the project's name in muted-foreground | 4.5:1 | 7.92 |
+| 1. Current row: its fill on the sidebar | none | 1.24 |
+| 1. Current row: the bar in ring on the fill | 3:1 | 5.76 |
+| 2. Chosen button, the owner's answer: its plate on the track | none | 1.24 |
+| 2. Chosen button, the owner's answer: its hairline on the track | none | 1.36 |
+| 2. Chosen button, not taken: its fill on the group | none | 1.17 |
+| 2. Chosen button, not taken: the edge in ring on the group | 3:1 | 6.72 |
+| 3. Pressed, the owner's answer: the quieter icon in muted-foreground on its fill | 3:1 | 9.06 |
+| 3. Pressed, the owner's answer: its fill on the page | none | 1.12 |
+| 3. Pressed, not taken: the line in border-control-hover on the pointer's fill | 3:1 | 5.08 |
+| 4. Title, the owner's answer: both names in foreground | 4.5:1 | 16.29 |
 
 Clay's values, unchanged: border-destructive, border-warning, destructive, destructive-200, destructive-300, destructive-400, destructive-500, destructive-600, destructive-default, destructive-foreground, info, info-foreground, success, warning, warning-200, warning-300, warning-400, warning-500, warning-600, warning-foreground.
 
@@ -152,9 +158,9 @@ Clay's values, unchanged: border-destructive, border-warning, destructive, destr
 | supabase.dark | bar `#bcbdbc` | 9.80 | 10.33 | 8.96 |
 | supabase.dark | ring `#989a99` | 6.52 | 6.88 | 5.96 |
 | supabase.dark | spiral `#696b6a` | 3.44 | 3.63 | 3.15 |
-| mbi.light | bar `#636363` | 6.01 | 4.21 | 4.55 |
+| mbi.light | bar `#616161` | 6.19 | 4.34 | 4.69 |
 | mbi.light | ring `#6f6f6f` | 5.02 | 3.52 | 3.80 |
 | mbi.light | spiral `#7a7a7a` | 4.29 | 3.01 | 3.25 |
-| mbi.dark | bar `#aeaeae` | 7.92 | 8.58 | 7.41 |
-| mbi.dark | ring `#a1a1a1` | 6.80 | 7.36 | 6.36 |
-| mbi.dark | spiral `#6c6c6c` | 3.35 | 3.62 | 3.13 |
+| mbi.dark | bar `#cccccc` | 10.15 | 11.37 | 10.22 |
+| mbi.dark | ring `#9d9d9d` | 6.01 | 6.73 | 6.05 |
+| mbi.dark | spiral `#707070` | 3.29 | 3.69 | 3.31 |

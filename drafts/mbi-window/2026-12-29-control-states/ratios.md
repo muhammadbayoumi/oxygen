@@ -7,6 +7,7 @@
 | 2. Chosen button, the owner's answer: its hairline on the track | none | 1.11 | 1.98 | 1.05 | 1.47 |
 | 2. Chosen button, not taken: its fill on the group | none | 1.16 | 1.03 | 1.00 | 1.06 |
 | 2. Chosen button, not taken: the edge in ring on the group | 3:1 | 6.41 | 6.84 | 4.39 | 7.60 |
-| 3. Pressed: the line in border-control-hover on the pointer's fill, on the page | 3:1 | 4.16 | 4.56 | 4.95 | 5.84 |
-| 3. Pressed: the same on the sidebar | 3:1 | 4.01 | 4.23 | 4.82 | 5.64 |
-| 4. Title: the project's name in muted-foreground | 4.5:1 | 10.34 | 8.31 | 9.28 | 9.80 |
+| 3. Pressed, the owner's answer: the quieter icon in muted-foreground on its fill | 3:1 | 9.73 | 7.46 | 8.73 | 9.17 |
+| 3. Pressed, the owner's answer: its fill on the page | none | 1.06 | 1.11 | 1.06 | 1.07 |
+| 3. Pressed, not taken: the line in border-control-hover on the pointer's fill | 3:1 | 4.16 | 4.56 | 4.95 | 5.84 |
+| 4. Title, the owner's answer: both names in foreground | 4.5:1 | 17.50 | 14.39 | 20.28 | 15.99 |

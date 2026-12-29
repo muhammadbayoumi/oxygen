@@ -1,8 +1,8 @@
 {
-  "clay.light": {"paper": "#faf9f5", "concrete": "#938e81", "selection": "#ae5630", "bar": "#3d3d3a", "ring": "#73726c", "spiral": "#76756f"},
-  "clay.dark": {"paper": "#262624", "concrete": "#000000", "selection": "#d97757", "bar": "#c2c0b6", "ring": "#9c9a92", "spiral": "#737169"},
-  "supabase.light": {"paper": "#fdfdfd", "concrete": "#938e81", "selection": "#0a844e", "bar": "#464646", "ring": "#696969", "spiral": "#767676"},
-  "supabase.dark": {"paper": "#131413", "concrete": "#000000", "selection": "#00c573", "bar": "#bcbdbc", "ring": "#989a99", "spiral": "#696b6a"},
-  "mbi.light": {"paper": "#ffffff", "concrete": "#938e81", "selection": "#155bb5", "bar": "#636363", "ring": "#6f6f6f", "spiral": "#7a7a7a"},
-  "mbi.dark": {"paper": "#191919", "concrete": "#000000", "selection": "#75b2ff", "bar": "#aeaeae", "ring": "#a1a1a1", "spiral": "#6c6c6c"}
+  "clay.light": {"paper": "#faf9f5", "concrete": "#938e81", "selection": "#ae5630", "bar": "#3d3d3a", "ring": "#73726c", "spiral": "#76756f", "lap": "#1f5fbf"},
+  "clay.dark": {"paper": "#262624", "concrete": "#000000", "selection": "#d97757", "bar": "#c2c0b6", "ring": "#9c9a92", "spiral": "#737169", "lap": "#256edc"},
+  "supabase.light": {"paper": "#fdfdfd", "concrete": "#938e81", "selection": "#0a844e", "bar": "#464646", "ring": "#696969", "spiral": "#767676", "lap": "#7f56fb"},
+  "supabase.dark": {"paper": "#131413", "concrete": "#000000", "selection": "#00c573", "bar": "#bcbdbc", "ring": "#989a99", "spiral": "#696b6a", "lap": "#6b47fa"},
+  "mbi.light": {"paper": "#ffffff", "concrete": "#938e81", "selection": "#155bb5", "bar": "#616161", "ring": "#6f6f6f", "spiral": "#7a7a7a", "lap": "#078854"},
+  "mbi.dark": {"paper": "#202020", "concrete": "#000000", "selection": "#75b2ff", "bar": "#cccccc", "ring": "#9d9d9d", "spiral": "#707070", "lap": "#03860e"}
 }
