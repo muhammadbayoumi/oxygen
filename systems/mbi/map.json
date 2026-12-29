@@ -1,5 +1,5 @@
 {
-  "$comment": "The name that fills each role of mbi, with the register row of the source that publishes it. The neutral greys are Fluent's; the statuses are the rows of systems/clay/map.json, so that a warning reads the same in both looks (rule mbi-statuses-are-clays). A role with no row is a gap fill (fills.tokens.json).",
+  "$comment": "The name that fills each role of mbi, with the register row of the source that publishes it. The neutral greys are Fluent's, and the strongest of them, TextFillColorPrimary, is on what acts or is chosen (rule app-window-mbi-white-to-black). An error, a warning and a success are the rows of systems/clay/map.json, so that a warning reads the same in both looks (rule app-window-mbi-third-look). A role with no row is a gap fill (fills.tokens.json).",
   "system": "mbi",
   "rows": [
     {
@@ -59,6 +59,13 @@
       ]
     },
     {
+      "role": "color.primary",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
       "role": "color.primary-foreground",
       "upstream": "TextOnAccentFillColorPrimary",
       "rests_on": [
@@ -81,9 +88,9 @@
     },
     {
       "role": "color.info",
-      "upstream": "color-text-info",
+      "upstream": "TextFillColorPrimary",
       "rests_on": [
-        "claude-mcp-apps-theme#color-text-info"
+        "ms-common-theme-resources#TextFillColorPrimary"
       ]
     },
     {
@@ -109,9 +116,9 @@
     },
     {
       "role": "color.info-foreground",
-      "upstream": "color-text-inverse",
+      "upstream": "TextOnAccentFillColorPrimary",
       "rests_on": [
-        "claude-mcp-apps-theme#color-text-inverse"
+        "ms-common-theme-resources#TextOnAccentFillColorPrimary"
       ]
     },
     {
@@ -129,10 +136,45 @@
       ]
     },
     {
+      "role": "color.border-info",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.border-brand",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
       "role": "color.input",
       "upstream": "SystemFillColorSolidNeutral",
       "rests_on": [
         "ms-common-theme-resources#SystemFillColorSolidNeutral"
+      ]
+    },
+    {
+      "role": "color.ring",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-link",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-default",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
       ]
     },
     {
@@ -154,6 +196,34 @@
       "upstream": "TextOnAccentFillColorPrimary",
       "rests_on": [
         "ms-common-theme-resources#TextOnAccentFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-500",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-400",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-300",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
+      ]
+    },
+    {
+      "role": "color.brand-200",
+      "upstream": "TextFillColorPrimary",
+      "rests_on": [
+        "ms-common-theme-resources#TextFillColorPrimary"
       ]
     },
     {

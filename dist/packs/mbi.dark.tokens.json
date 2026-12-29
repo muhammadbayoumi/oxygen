@@ -218,17 +218,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:46 (primary)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -329,16 +328,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.501961,
-          0.666667,
-          0.866667
+          1,
+          1,
+          1
         ],
-        "hex": "#80aadd"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
           "provenance": "published",
-          "formula": "claude-mcp-apps-theme#color-text-info"
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -401,16 +400,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.078431,
-          0.078431,
-          0.07451
+          0,
+          0,
+          0
         ],
-        "hex": "#141413"
+        "hex": "#000000"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
           "provenance": "published",
-          "formula": "claude-mcp-apps-theme#color-text-inverse"
+          "formula": "ms-common-theme-resources#TextOnAccentFillColorPrimary"
         }
       }
     },
@@ -455,17 +454,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:50 (border-info)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -474,17 +472,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:51 (border-brand)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -549,17 +546,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:55 (ring)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -568,17 +564,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:56 (brand-link)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -587,17 +582,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:57 (brand-default)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -660,17 +654,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:61 (brand-500)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -679,17 +672,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:62 (brand-400)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -698,17 +690,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:63 (brand-300)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },
@@ -717,17 +708,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.458824,
-          0.698039,
+          1,
+          1,
           1
         ],
-        "hex": "#75b2ff"
+        "hex": "#ffffff"
       },
       "$extensions": {
         "io.github.muhammadbayoumi.oxygen": {
-          "provenance": "fill",
-          "gap": "mbi-blue",
-          "formula": "oxygen/drafts/mbi-window/2026-12-29-mbi-look/values.json@113761fb76cf:64 (brand-200)"
+          "provenance": "published",
+          "formula": "ms-common-theme-resources#TextFillColorPrimary"
         }
       }
     },

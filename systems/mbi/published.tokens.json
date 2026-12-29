@@ -273,24 +273,6 @@
         }
       }
     },
-    "color-text-info": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.196078,
-          0.4,
-          0.678431
-        ],
-        "hex": "#3266ad"
-      },
-      "$extensions": {
-        "io.github.muhammadbayoumi.oxygen": {
-          "source": "claude-mcp-apps-theme",
-          "as_written": "#3266AD"
-        }
-      }
-    },
     "color-text-success": {
       "$type": "color",
       "$value": {
@@ -670,24 +652,6 @@
         "io.github.muhammadbayoumi.oxygen": {
           "source": "claude-mcp-apps-theme",
           "as_written": "#EE8884"
-        }
-      }
-    },
-    "color-text-info": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.501961,
-          0.666667,
-          0.866667
-        ],
-        "hex": "#80aadd"
-      },
-      "$extensions": {
-        "io.github.muhammadbayoumi.oxygen": {
-          "source": "claude-mcp-apps-theme",
-          "as_written": "#80AADD"
         }
       }
     },

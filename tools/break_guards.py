@@ -565,11 +565,16 @@ def _mbi_status_moved(copy):
     _edit(copy, "systems/mbi/map.json", change)
 
 
-def _mbi_edge_in_green(copy):
-    """The green mark comes back: a role that marks what acts takes another colour than mbi's blue."""
+def _mbi_blue_back(copy):
+    """The blue comes back: the selection takes the one mbi had, in light."""
+    _edit(copy, "systems/mbi/map.json", lambda data: data.update(
+        rows=[row for row in data["rows"] if row["role"] != "color.brand-link"]))
+
     def change(data):
-        token = data["light"]["color"]["brand-default"]
-        token["$value"] = {"colorSpace": "srgb", "components": [0.098039, 0.486275, 0.403922], "hex": "#197c67"}
+        for theme, hex_, parts in (("light", "#155bb5", [0.082353, 0.356863, 0.709804]), ("dark", "#ffffff", [1.0, 1.0, 1.0])):
+            colours = data[theme]["color"]
+            colours["brand-link"] = json.loads(json.dumps(colours["background"]))
+            colours["brand-link"]["$value"] = {"colorSpace": "srgb", "components": parts, "hex": hex_}
     _edit(copy, "systems/mbi/fills.tokens.json", change)
 
 
@@ -588,7 +593,7 @@ def _rule_edited(copy, rule: str, old: str, new: str):
 
 
 def _bar_ratio_raised(copy):
-    _rule_edited(copy, "app-window-current-row-bar", "3.11:1 to", "4.11:1 to")
+    _rule_edited(copy, "app-window-current-row-bar", "4.06:1 to", "5.06:1 to")
 
 
 def _lap_too_dark(copy):
@@ -870,8 +875,8 @@ CASES = [
      "test_every_grey_is_what_fluent_writes"),
     ("mbi's warning mapped to another of the theme's colours", _mbi_status_moved,
      "test_the_statuses_are_clay_s"),
-    ("a green among mbi's blues", _mbi_edge_in_green,
-     "test_one_blue_and_no_other_colour"),
+    ("a blue back in mbi", _mbi_blue_back,
+     "test_mbi_plays_from_white_to_black"),
     ("the MIT licence cut from mbi's notice", _mbi_licence_dropped,
      "test_the_notice_carries_the_mit_licence_and_names_both_sources"),
     ("the open row's bar said to read more than it does", _bar_ratio_raised,

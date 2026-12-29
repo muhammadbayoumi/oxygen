@@ -1,4 +1,4 @@
-"""The control states of decision 0039, the mark of 0040 and the lap of 0041, held to their floors.
+"""The control states of decision 0039, the mark of 0040 and 0042 and the lap of 0041, held to their floors.
 
 Every ratio a rule or a decision quotes is computed here from the packs, so a pack that moves a
 role fails until the words say the new ratio; and every mark that has a floor keeps it.
@@ -23,7 +23,7 @@ TEXT, MARK = 4.5, 3.0
     ("app-window-current-row-bar", states.BAR), ("app-window-current-row-bar", states.FILL),
     ("app-window-chosen-button-as-claudes", states.CHOSEN), ("app-window-pressed-button-quieter", states.PRESS),
     ("app-window-pressed-button-quieter", states.PRESS_FILL), ("app-window-title-one-weight", states.TITLE),
-    ("app-window-mbi-blue-marks-what-acts", states.LETTER)])
+    ("app-window-mbi-white-to-black", states.LETTER)])
 def test_a_control_rule_says_the_ratio_the_packs_give(rule, ratios):
     assert states.said(ratios) in RULES[rule], f"{rule} does not say {states.said(ratios)}: {RULES[rule]}"
 
@@ -50,13 +50,12 @@ def test_the_plate_is_the_lighter_one_in_every_pack():
 
 
 def test_mbi_s_main_action_keeps_its_floor_in_every_state():
-    """At rest and at 90 % it meets 4.5:1; Fluent's 80 % does not in light, so the rule leaves it out."""
+    """At rest, at 90 % under the pointer and at Fluent's 80 % while pressed."""
     rule = RULES["app-window-mbi-third-look"]
-    for share in (1, .9):
+    for share in (1, .9, .8):
         assert min(states.main_action(share).values()) >= TEXT, share
-    pressed = states.main_action(.8)["mbi", "light"]
-    assert pressed < TEXT, f"80 % now reads {pressed:.2f}:1: the rule's departure from Fluent is spent"
-    assert states.said(states.main_action(.9)) in rule and f"reads {pressed:.2f}:1 in light" in rule, rule
+    for share in (.9, .8):
+        assert f"at {share:.0%}".replace("%", " %") in rule and states.said(states.main_action(share)) in rule, rule
 
 
 def test_a_lap_is_one_grey_and_the_rule_the_decision_and_the_study_name_the_same():
@@ -77,7 +76,15 @@ def test_a_lap_keeps_its_own_two_floors(what, ratios, floor):
     assert f"{states.said(ratios)}, {floor:.2f}:1 or more".replace("2.00:1", "2:1") in RULES["drawing-lap-grey"], what
 
 
-@pytest.mark.parametrize("pack", states.PACKS, ids=".".join)
+def test_mbi_s_selected_lap_shows_by_its_edge():
+    """mbi's selection has no hue (decision 0042): the edge meets 3:1, and a fill would hide the spiral."""
+    rule = RULES["drawing-lap-grey"]
+    assert min(states.lap_edge().values()) >= MARK, states.lap_edge()
+    assert max(states.spiral_on_filled().values()) < 2, "a filled lap now leaves the spiral to read: the exception is spent"
+    assert states.said(states.lap_edge()) in rule and states.said(states.spiral_on_filled()) in rule, rule
+
+
+@pytest.mark.parametrize("pack", [pack for pack in states.PACKS if pack[0] != "mbi"], ids=".".join)
 def test_a_selected_lap_shows_by_its_hue(pack):
     """The selection, the look's brand-link, has a hue; the grey of a lap has none."""
     assert color.srgb_to_oklch(*states.srgb(states.laid(pack, "brand-link")).components)[1] >= .1, pack

@@ -1,5 +1,5 @@
-"""mbi: the third look, admitted by decision 0040. Its greys are Fluent's at a commit, its statuses
-Clay's, and its blue its own. Every value keeps the source's own text beside it, so the reading can
+"""mbi: the third look, admitted by decision 0040. Its greys are Fluent's at a commit, and its
+error, warning and success are Clay's: no other role has a hue (decision 0042). Every value keeps the source's own text beside it, so the reading can
 be checked against itself.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ THEMES = ("light", "dark")
 FLUENT, CLAUDE = "ms-common-theme-resources", "claude-mcp-apps-theme"
 FLOOR_FLUENT = 13  # the names mbi takes from Fluent's file
 WRITTEN = re.compile(r"#(?P<alpha>[0-9A-F]{2})?(?P<hex>[0-9A-F]{6})(?: on #(?P<under>[0-9A-F]{6}))?")
-STATUSES = {"warning", "destructive", "info", "success"}
+STATUSES = {"warning", "destructive", "success"}
 
 
 def of(source: str, theme: str) -> dict:
@@ -77,21 +77,27 @@ def test_every_fill_has_a_gap_and_a_grey_of_fluent_s_is_the_one_it_names(theme):
             assert token["$value"] == PUBLISHED[theme][name]["$value"], (theme, role, name)
             pin = REGISTER[FLUENT]["location"].split("@")[1][:12]
             assert f"@{pin}:" in own["formula"], own
-    assert set(gaps) <= {"mbi-greys-named-per-theme", "mbi-quiet-grey-in-light", "mbi-blue"}, gaps
+    assert set(gaps) <= {"mbi-greys-named-per-theme", "mbi-quiet-grey-in-light"}, gaps
     assert ("mbi-quiet-grey-in-light" in gaps) == (theme == "light"), gaps
 
 
-def test_one_blue_and_no_other_colour():
-    """Rule app-window-mbi-blue-marks-what-acts: the blue is on what acts or is chosen, and every
-    other role that is not a status is grey."""
-    acts = {"primary", "ring", "border-info", "border-brand", "brand-link", "brand-default",
-            "brand-500", "brand-400", "brand-300", "brand-200"}
-    for theme, blues in (("light", {"#317fdd", "#155bb5"}), ("dark", {"#75b2ff"})):
-        values = {role.split(".")[1]: value.hex[:7] for role, value in build.system_values(ROOT, "mbi", theme).items()}
-        status = {row["role"].split(".")[1] for row in MAP if CLAUDE in row["rests_on"][0]}
-        coloured = {role for role, text in values.items() if len(set(channels(text[1:]))) > 1} - status
-        assert coloured == acts, (theme, coloured ^ acts)
-        assert {values[role] for role in acts} == blues, theme
+@pytest.mark.parametrize("theme", THEMES)
+def test_mbi_plays_from_white_to_black(theme):
+    """Rule app-window-mbi-white-to-black: only an error, a warning and a success have a hue. A name
+    says which role is one of the three, so a role added later is held too."""
+    hued = {}
+    for role, value in build.system_values(ROOT, "mbi", theme).items():
+        name = role.split(".")[1]
+        if len(set(channels(value.hex[1:7]))) > 1 and name.removeprefix("border-").split("-")[0] not in STATUSES:
+            hued[name] = value.hex
+    assert not hued, f"mbi {theme} has a hue on {hued}"
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_what_acts_or_is_chosen_is_the_strongest_neutral(theme):
+    values = {role.split(".")[1]: value.hex for role, value in build.system_values(ROOT, "mbi", theme).items()}
+    strongest = {values[role] for role in ("foreground", "primary", "ring", "brand-link", "border-brand", "info")}
+    assert strongest == {PUBLISHED[theme]["TextFillColorPrimary"]["$value"]["hex"]}, strongest
 
 
 def test_mbi_is_never_the_look_a_product_opens_in():

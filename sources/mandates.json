@@ -292,7 +292,7 @@
       "id": "app-window-current-row-bar",
       "scope": "app-window",
       "replaces": "The fill alone marks the open page's row, as in Claude's window and in Supabase's sidebar.",
-      "rule": "The row of the open page has a bar at its start edge, over its fill: 3 wide, 16 high, radius 2, in ring, and its name in semibold. The bar keeps 3:1 or more on the row's fill in every pack; it reads 3.11:1 to 6.76:1. It is drawn on the row of the open page only, never on a row under the pointer or on a row that is off. In a contrast theme the bar is HighlightText on Highlight.",
+      "rule": "The row of the open page has a bar at its start edge, over its fill: 3 wide, 16 high, radius 2, in ring, and its name in semibold. The bar keeps 3:1 or more on the row's fill in every pack; it reads 4.06:1 to 13.30:1. It is drawn on the row of the open page only, never on a row under the pointer or on a row that is off. In a contrast theme the bar is HighlightText on Highlight.",
       "decision": "0039-app-window-control-states",
       "why": "The fill alone reads 1.12:1 to 1.41:1 against the sidebar, so nothing says which page is open with the 3:1 that WCAG 2.2 asks of a mark (1.4.11)."
     },
@@ -332,25 +332,25 @@
       "id": "app-window-mbi-third-look",
       "scope": "app-window",
       "replaces": "Rule app-window-source-per-pack names two packs, Mint and Clay.",
-      "rule": "mbi is a third look the user picks in Settings, beside Clay and Mint. Clay stays the look a product opens in, and a saved choice stays as it is. mbi takes its greys from Fluent, at the commit sources/register.json names; its statuses are Clay's, so a warning reads the same in both; its blue is its own. A value the window needs that Fluent does not give goes to the owner. It draws every control as the other looks do: it brings values, and no rule of its own for a control. Its main action is primary-foreground on primary; under the pointer and pressed the fill is at 90 %, which reads 5.33:1 to 8.07:1, since Fluent's 80 % for a pressed button reads 4.26:1 in light, under decision 0008's floor.",
+      "rule": "mbi is a third look the user picks in Settings, beside Clay and Mint. Clay stays the look a product opens in, and a saved choice stays as it is. mbi takes its greys from Fluent, at the commit sources/register.json names; its error, warning and success are Clay's, so each reads the same in both; it has no other hue (rule app-window-mbi-white-to-black). A value the window needs that Fluent does not give goes to the owner. It draws every control as the other looks do: it brings values, and no rule of its own for a control. Its main action is primary-foreground on primary; the fill is at 90 % under the pointer, which reads 12.82:1 to 17.30:1, and at 80 % while pressed, as Fluent's is, which reads 9.00:1 to 13.89:1.",
       "decision": "0040-mbi-look",
       "why": "The owner's answer: a third choice, not a new default; and of the two sources offered for its greys, Fluent."
     },
     {
-      "id": "app-window-mbi-blue-marks-what-acts",
+      "id": "app-window-mbi-white-to-black",
       "scope": "app-window",
-      "replaces": "The account's mark was green in mbi alone.",
-      "rule": "In mbi one blue marks what acts or is chosen, and nothing else: the main action, a link, the focus ring, the chosen state, what is selected in a drawing, and the letter in the account's mark, which is primary-foreground on primary in every pack and reads 5.90:1 to 10.19:1. Every other surface, edge and word is grey, and the statuses keep their own colours.",
-      "decision": "0040-mbi-look",
-      "why": "One colour with one meaning. The owner chose mbi's blue for the mark over the green."
+      "replaces": "One blue marked what acts or is chosen in mbi (ruling 0040).",
+      "rule": "mbi plays from white to black: no blue, and no hue but on an error, a warning and a success. What acts or is chosen takes the strongest neutral, foreground's own: the main action, a link, the focus ring, the chosen state, what is selected in a drawing, and the letter in the account's mark, which is primary-foreground on primary in every pack and reads 5.90:1 to 21.00:1. Because no hue tells a state there, each one is told by something that is not a colour: a link in running text is underlined, the open page and the open row have a bar and heavier words, a switch moves its knob and a check box shows its mark, a selected line in a drawing is drawn wider with a halo, and the focus ring stands off a filled button. The informative sign is told by its shape. What a product draws in mbi outside the pack keeps to the same rule; a colour the user chose stays as chosen.",
+      "decision": "0042-mbi-white-to-black",
+      "why": "The owner's words: mbi's colours are white and black, and blue is not wanted in any other place in it."
     },
     {
       "id": "drawing-lap-grey",
       "scope": "drawing",
       "replaces": "One blue for a lap in every look (decision 0035, for Clay).",
-      "rule": "A lap in a drawing is one grey in every look, light and dark: #707070, laid at the 35 % a drawing's areas have, with no line at its ends. It is a tint under the steel, not a line, so its floors are its own: against the concrete it reads 1.45:1 to 1.49:1, 1.40:1 or more, and the spiral drawn over it reads 2.05:1 to 2.48:1, 2:1 or more, because a darker grey would hide the spiral. A selected lap takes the look's selection colour, brand-link, at the same 35 %. A print and a CAD file are black and take none of it. A contrast theme takes the platform's own colours.",
+      "rule": "A lap in a drawing is one grey in every look, light and dark: #707070, laid at the 35 % a drawing's areas have, with no line at its ends. It is a tint under the steel, not a line, so its floors are its own: against the concrete it reads 1.45:1 to 1.49:1, 1.40:1 or more, and the spiral drawn over it reads 2.14:1 to 2.74:1, 2:1 or more, because a darker grey would hide the spiral. A selected lap takes the look's selection colour, brand-link, at the same 35 %. In mbi, whose selection has no hue, it keeps its grey and takes that colour on its edge alone, 8.21:1 to 12.27:1 over the lap: filled with it, the spiral would read 1.26:1 to 1.50:1. A print and a CAD file are black and take none of it. A contrast theme takes the platform's own colours.",
       "decision": "0041-drawing-lap-grey",
-      "why": "The colour in a drawing marks what is selected. A lap that is not selected needs none, and a blue lap stood beside mbi's blue selection at 1.08:1."
+      "why": "The colour in a drawing marks what is selected. A lap that is not selected needs none, and a blue lap stood beside the blue mbi's selection had then at 1.08:1."
     }
   ]
 }

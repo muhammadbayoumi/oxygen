@@ -87,11 +87,6 @@
       "governed_by": "claude-mcp-apps-theme"
     },
     {
-      "part": "the accent",
-      "scope": "system:mbi",
-      "governed_by": "mbi-blue"
-    },
-    {
       "part": "the colour of a lap in an engineering drawing",
       "scope": "oxygen",
       "governed_by": "drawing-lap-grey"

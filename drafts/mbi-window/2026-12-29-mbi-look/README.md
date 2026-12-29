@@ -1,11 +1,12 @@
-# mbi: the study behind decisions 0040 and 0041
+# mbi: the study behind decisions 0040, 0041 and 0042
 
 **Ruled on 2026-12-29.** The look is `systems/mbi/`; its rules are in `sources/mandates.json`
-(app-window-mbi-third-look, app-window-mbi-blue-marks-what-acts, drawing-lap-grey), and
+(app-window-mbi-third-look, app-window-mbi-white-to-black, drawing-lap-grey), and
 `tests/test_mbi.py` and `tests/test_control_states.py` hold them. What stays here:
 
 - `values.json`: the 30 roles `mbi` sets itself, light and dark, which `systems/mbi/` was written from.
-  Its blues, and its one grey darker than Fluent's, are cited from here at a commit.
+  Its one grey darker than Fluent's is cited from here at a commit. The commit still shows the blue it had
+  first, which decision 0042 took out.
 - `steel.json`: the greys a drawing's steel takes in each look, and the one grey of a lap.
 - `measure.py`: holds the values to the contract's pairs and the greys to their grounds, and writes `ratios.md`.
 

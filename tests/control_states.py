@@ -1,6 +1,6 @@
 """The marks of the app window's control states and of a drawing's lap, measured from the packs.
 
-`numbers()` writes each ratio the way decisions 0039, 0040 and 0041 and their rules quote it, so
+`numbers()` writes each ratio the way decisions 0039 to 0042 and their rules quote it, so
 the words and the packs are held to each other by one reader (tests/test_control_states.py).
 """
 from __future__ import annotations
@@ -93,8 +93,19 @@ def spiral_on_lap(lap: str) -> dict[tuple[str, str], float]:
     return {pack: contrast.ratio(STEEL[pack]["spiral"], on_lap(pack, lap)) for pack in PACKS}
 
 
+def lap_edge() -> dict[tuple[str, str], float]:
+    """mbi's selected lap: its edge in the selection's colour, over the lap's own grey (decision 0042)."""
+    return {pack: contrast.ratio(laid(pack, "brand-link"), on_lap(pack, GREY)) for pack in PACKS if pack[0] == "mbi"}
+
+
+def spiral_on_filled() -> dict[tuple[str, str], float]:
+    """The spiral over a selected lap, were it filled with mbi's selection as a lap is with its grey."""
+    return {pack: contrast.ratio(STEEL[pack]["spiral"], on_lap(pack, laid(pack, "brand-link")))
+            for pack in PACKS if pack[0] == "mbi"}
+
+
 def numbers() -> dict[str, str]:
     return {"BAR": said(BAR), "FILL": said(FILL), "PLATE": said(CHOSEN), "PRESS": said(PRESS),
             "PRESSFILL": said(PRESS_FILL), "TITLE": said(TITLE), "LETTER": said(LETTER),
-            "MAIN": said(main_action(.9)), "MAIN80": f"{main_action(.8)['mbi', 'light']:.2f}:1",
+            "MAIN": said(main_action(.9)), "MAIN80": said(main_action(.8)), "LAPEDGE": said(lap_edge()), "LAPFILLED": said(spiral_on_filled()),
             "LAP": GREY.upper(), "LAPSTEP": said(lap_step(GREY)), "LAPSPIRAL": said(spiral_on_lap(GREY))}

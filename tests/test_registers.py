@@ -19,8 +19,8 @@ DECISIONS = {path.stem for path in (ROOT / "decisions").glob("*.json")}
 DTCG_FORMAT = "https://www.designtokens.org/schemas/2025.10/format.json"
 
 FLOOR_SOURCES = 33
-FLOOR_GAPS = 11
-FLOOR_PARTS = 19
+FLOOR_GAPS = 10
+FLOOR_PARTS = 18
 
 
 def test_the_register_guards_see_the_registers():

@@ -3,6 +3,6 @@
   "clay.dark": {"paper": "#262624", "concrete": "#000000", "selection": "#d97757", "bar": "#c2c0b6", "ring": "#9c9a92", "spiral": "#737169", "lap": "#707070"},
   "supabase.light": {"paper": "#fdfdfd", "concrete": "#938e81", "selection": "#0a844e", "bar": "#464646", "ring": "#696969", "spiral": "#767676", "lap": "#707070"},
   "supabase.dark": {"paper": "#131413", "concrete": "#000000", "selection": "#00c573", "bar": "#bcbdbc", "ring": "#989a99", "spiral": "#696b6a", "lap": "#707070"},
-  "mbi.light": {"paper": "#ffffff", "concrete": "#938e81", "selection": "#155bb5", "bar": "#616161", "ring": "#6f6f6f", "spiral": "#7a7a7a", "lap": "#707070"},
-  "mbi.dark": {"paper": "#202020", "concrete": "#000000", "selection": "#75b2ff", "bar": "#cccccc", "ring": "#9d9d9d", "spiral": "#707070", "lap": "#707070"}
+  "mbi.light": {"paper": "#ffffff", "concrete": "#938e81", "selection": "#1b1b1b", "bar": "#616161", "ring": "#6f6f6f", "spiral": "#777777", "lap": "#707070"},
+  "mbi.dark": {"paper": "#202020", "concrete": "#000000", "selection": "#ffffff", "bar": "#cccccc", "ring": "#9d9d9d", "spiral": "#777777", "lap": "#707070"}
 }

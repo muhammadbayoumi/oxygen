@@ -3,7 +3,8 @@
   "label_key": "system.mbi",
   "status": "admitted",
   "admitted_by": [
-    "0040-mbi-look"
+    "0040-mbi-look",
+    "0042-mbi-white-to-black"
   ],
   "published": "published.tokens.json",
   "published_from": [
@@ -32,12 +33,12 @@
     },
     {
       "licence": "None stated. The page states no licence; the site's Commercial and Consumer Terms apply. As in Clay.",
-      "governs": "the status colours (published.tokens.json, source claude-mcp-apps-theme)",
+      "governs": "the colours of an error, a warning and a success (published.tokens.json, source claude-mcp-apps-theme)",
       "read_at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, read on 2026-12-13; the page shows no date and no licence or terms text"
     },
     {
       "licence": "The owner's own work, in Oxygen, public with no licence, so every right stays his (decisions 0015 and 0030)",
-      "governs": "the blue, and the one grey darker than Fluent's (fills.tokens.json, gaps mbi-blue and mbi-quiet-grey-in-light)",
+      "governs": "the one grey darker than Fluent's (fills.tokens.json, gap mbi-quiet-grey-in-light)",
       "read_at": "decisions/0040-mbi-look.json"
     }
   ],

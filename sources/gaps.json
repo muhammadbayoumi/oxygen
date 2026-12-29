@@ -286,27 +286,6 @@
       "status": "adopted"
     },
     {
-      "id": "mbi-blue",
-      "scope": "system:mbi",
-      "part": "the blue of what acts or is chosen: the main action, a link, the focus ring, the brand's edges and the letter in the account's mark",
-      "silence": {
-        "searched": "Fluent takes its accent from the colour the user set in Windows (SystemAccentColorDark1 in light, SystemAccentColorLight2 in dark), so it publishes no accent of its own",
-        "at": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Common_themeresources_any.xaml:128 and :338"
-      },
-      "sources": [
-        "mbi-look-draft"
-      ],
-      "snippets": [
-        {
-          "source": "mbi-look-draft",
-          "words": "\"primary\": \"#155BB5\"",
-          "at": "drafts/mbi-window/2026-12-29-mbi-look/values.json:14"
-        }
-      ],
-      "decided_by": "0040-mbi-look",
-      "status": "adopted"
-    },
-    {
       "id": "drawing-lap-grey",
       "scope": "oxygen",
       "part": "the colour of a lap in an engineering drawing, one grey in every look",

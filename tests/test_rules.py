@@ -45,7 +45,8 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
     where Claude has none; 0036 drew the table editor's delete cell flat and its row roles as the
     text's colour. 0037 wrote the one rule outside the window pattern: RebarX's content in the
     window takes its concept page v26 as its floor. 0039 wrote five for the states of its controls,
-    0040 two for mbi, the third look, and 0041 one for the lap of a drawing."""
+    0040 one for mbi, the third look, 0041 one for the lap of a drawing, and 0042 one that keeps
+    mbi from white to black."""
     found = sorted((row["scope"], row["id"], row["decision"]) for row in RULES)
     assert found == [
         ("app-window", "app-window-chosen-button-as-claudes", "0039-app-window-control-states"),
@@ -57,8 +58,8 @@ def test_the_window_pattern_s_rules_are_the_owner_s():
         ("app-window", "app-window-loading-skeleton", "0032-app-window-owner-drawn-exceptions"),
         ("app-window", "app-window-main-action-from-the-pack",
          "0033-app-window-main-action-from-the-pack"),
-        ("app-window", "app-window-mbi-blue-marks-what-acts", "0040-mbi-look"),
         ("app-window", "app-window-mbi-third-look", "0040-mbi-look"),
+        ("app-window", "app-window-mbi-white-to-black", "0042-mbi-white-to-black"),
         ("app-window", "app-window-no-divider-lines", "0039-app-window-control-states"),
         ("app-window", "app-window-pressed-button-quieter", "0039-app-window-control-states"),
         ("app-window", "app-window-source-per-pack", "0034-app-window-source-per-pack"),
