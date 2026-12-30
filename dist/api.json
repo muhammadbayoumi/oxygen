@@ -205,6 +205,9 @@
     }
   },
   "web": [
+    "web/dropdown/dropdown.css",
+    "web/dropdown/dropdown.js",
+    "web/dropdown/held.js",
     "web/dropdown/list.css",
     "web/dropdown/list.js",
     "web/dropdown/place.js"

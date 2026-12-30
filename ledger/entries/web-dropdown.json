@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.1.10",
+  "date": "2026-12-30",
+  "summary": "Web dropdowns on buttons and editable fields open the shared list with search, keyboard navigation and a text-coloured check.",
+  "changes": {
+    "Added": [
+      "Web dropdowns on buttons and editable fields open the shared list with search, keyboard navigation and a text-coloured check."
+    ]
+  }
+}
