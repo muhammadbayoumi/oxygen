@@ -204,7 +204,11 @@
       "color.destructive-200": "--color-destructive-200"
     }
   },
-  "web": [],
+  "web": [
+    "web/dropdown/list.css",
+    "web/dropdown/list.js",
+    "web/dropdown/place.js"
+  ],
   "declaration": {
     "contrast": "optional",
     "default": "required",

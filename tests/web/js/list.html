@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/source/dropdown/list.css">
+<style>
+  :root {
+    --color-popover: Canvas;
+    --color-foreground: CanvasText;
+    --color-ring: LinkText;
+    --color-accent: color-mix(in srgb, CanvasText 6%, transparent);
+    --color-tertiary: color-mix(in srgb, CanvasText 10%, transparent);
+    --color-border: GrayText;
+    --color-border-control-hover: GrayText;
+    --list-time: 0s;
+  }
+  button { position: absolute; right: 16px; top: 12px; width: 70px; height: 28px; }
+</style>
+<button role="combobox" aria-label="View">Last</button>
+<div class="list" aria-label="View"></div>
+<script type="module">
+  import { putListOn } from '/source/dropdown/list.js';
+  const owner = document.querySelector('button'), popup = document.querySelector('.list');
+  window.list = putListOn(owner, popup, {
+    standalone: true,
+    pick(index) {
+      owner.textContent = popup.querySelectorAll('[role="option"]')[index].textContent;
+      window.list.close();
+    },
+  });
+  owner.addEventListener('click', (event) => window.list.open(window.chosen, undefined, event.detail === 0));
+</script>
