@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-30
+
+### Added
+
+- Web dropdowns on buttons and editable fields open the shared list with search, keyboard navigation and a text-coloured check.
+
 ## [0.1.9] - 2026-12-30
 
 ### Added

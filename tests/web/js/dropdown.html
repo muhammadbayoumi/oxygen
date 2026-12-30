@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/source/dropdown/list.css">
+<link rel="stylesheet" href="/source/dropdown/dropdown.css">
+<style>
+  /* Distinct test colours make an accidental change of the check to the ring's colour visible. */
+  :root {
+    --color-popover: Canvas;
+    --color-foreground: CanvasText;
+    --color-ring: LinkText;
+    --color-accent: color-mix(in srgb, CanvasText 6%, transparent);
+    --color-tertiary: color-mix(in srgb, CanvasText 10%, transparent);
+    --color-border: GrayText;
+    --color-border-control-hover: GrayText;
+    --list-time: 0s;
+  }
+  .dropdown { position: absolute; right: 24px; top: 16px; width: 76px; height: 28px; }
+  .dropdown-box { display: inline-flex; margin: 16px; }
+  .dropdown-box input { width: 90px; }
+</style>
+<button class="button dropdown" data-kind="plain" aria-label="View"><span dir="auto">Last</span></button>
+<label class="input dropdown-box">
+  <input value="Last" aria-label="Entry">
+  <button class="dropdown-chevron" tabindex="-1" aria-hidden="true">⌄</button>
+</label>
+<div class="list" aria-label="View"></div>
+<div class="list" aria-label="Entry"></div>
+<script type="module">
+  import { putDropDownOn, putListOnBox } from '/source/dropdown/dropdown.js';
+
+  const button = document.querySelector('.dropdown'), input = document.querySelector('input');
+  const [menu, choices] = document.querySelectorAll('.list');
+  window.texts = ['First', 'Middle', 'Last'];
+  putDropDownOn(button, menu, {
+    read: () => ({ texts: window.texts, value: button.firstElementChild.textContent }),
+    choose: (text) => { button.firstElementChild.textContent = text; },
+    words: { search: 'Search', none: 'None', left: (count) => String(count) },
+  });
+  putListOnBox(input, document.querySelector('.dropdown-chevron'), choices, {
+    read: () => window.texts,
+    pick: (text) => { input.value = text; },
+  });
+</script>
