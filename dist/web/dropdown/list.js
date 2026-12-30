@@ -44,13 +44,8 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
     });
   };
 
-  // The last row that is seen fades while more follow, so the list shows that it goes on. The current one is read, and stays.
-  const fade = () => {
-    const end = rows.scrollTop + rows.clientHeight, more = end < rows.scrollHeight - 1;
-    [...rows.children].forEach((each, index) => {
-      const { offsetTop, offsetHeight } = /** @type {HTMLElement} */ (each);
-      each.toggleAttribute('data-fades', more && index !== current && offsetTop < end && offsetTop + offsetHeight >= end);
-    });
+  const showOverflow = () => {
+    rows.toggleAttribute('data-more', rows.scrollTop + rows.clientHeight < rows.scrollHeight - 1);
   };
 
   /** @param {number} index @param {boolean} [byKeys] @param {boolean} [reveal] */
@@ -64,7 +59,7 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
       keeper.setAttribute('aria-activedescendant', next.id);
       if (reveal) next.scrollIntoView({ block: 'nearest' });
     } else keeper.removeAttribute('aria-activedescendant');
-    fade();
+    showOverflow();
   };
 
   const close = () => {
@@ -99,7 +94,7 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
   popup.addEventListener('focusout', left, { signal });
   // The scrollbar too: a press there must not take the focus from who has it. In the search box a press puts the caret.
   popup.addEventListener('mousedown', (event) => { if (event.target !== keeper) event.preventDefault(); }, { signal });
-  rows.addEventListener('scroll', fade, { signal });
+  rows.addEventListener('scroll', showOverflow, { signal });
   rows.addEventListener('click', (event) => {
     const index = indexOf(event);
     if (index >= 0) pick(index);
@@ -145,7 +140,11 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
       if (rows.children.length === 0) return false;
       if (!isOpen()) {
         // Read each time: the page may have named it anew.
-        rows.setAttribute('aria-label', popup.getAttribute('aria-label') ?? '');
+        for (const name of ['aria-label', 'aria-labelledby']) {
+          const value = popup.getAttribute(name);
+          if (value === null) rows.removeAttribute(name);
+          else rows.setAttribute(name, value);
+        }
         popup.showPopover();
         position();
         wide = popup.getBoundingClientRect().width;

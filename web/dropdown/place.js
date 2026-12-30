@@ -1,7 +1,7 @@
 // Puts a box that stands in the browser's top layer beside an element or at a point, inside the window, and says when it has to
 // close. What the keys do and where the focus goes are the caller's.
 
-/** Keep the same margin as the list's max-width in list.css. */
+/** Margin on each side of the box, inside any page scrollbar. */
 const EDGE = 8;
 
 /**
@@ -35,8 +35,10 @@ export function place(box, at, placing = {}) {
   const px = (/** @type {number | (() => number) | undefined} */ value) =>
     value === undefined ? '' : `${typeof value === 'function' ? value() : value}px`;
   box.style.width = px(width);
+  const available = px(Math.max(0, clientWidth - 2 * EDGE));
+  box.style.setProperty('--available-width', available);
   // A minimum takes precedence over max-width in CSS, even on a page narrower than a short list.
-  box.style.minWidth = atLeast === undefined ? '' : `min(${px(atLeast)}, ${Math.max(0, clientWidth - 2 * EDGE)}px)`;
+  box.style.minWidth = atLeast === undefined ? '' : `min(${px(atLeast)}, ${available})`;
   box.style.maxHeight = '';
   // Not getBoundingClientRect: while the box slides in, that gives a place that is some pixels off.
   const high = box.offsetHeight;
@@ -85,8 +87,10 @@ export function watchToClose(box, at, leave) {
   const placeOf = (/** @type {Element} */ { scrollLeft, scrollTop }) => `${scrollLeft} ${scrollTop}`;
   for (const each of page.querySelectorAll(':not(svg *)')) if (each.scrollLeft || each.scrollTop) stood.set(each, placeOf(each));
   page.addEventListener('scroll', (event) => {
-    const { target } = event;
-    if (!inside(event) && !(target instanceof Element && (stood.get(target) ?? '0 0') === placeOf(target))) leave();
+    // A caret moving through a long value scrolls the input without moving the field.
+    if (inside(event, event.target instanceof HTMLInputElement)) return;
+    const scrolled = event.target === page ? page.scrollingElement : event.target;
+    if (!(scrolled instanceof Element) || (stood.get(scrolled) ?? '0 0') !== placeOf(scrolled)) leave();
   }, { signal, capture: true });
   view?.addEventListener('blur', () => leave(), { signal });
   view?.addEventListener('resize', () => leave(), { signal });

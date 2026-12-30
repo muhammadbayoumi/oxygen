@@ -1,4 +1,4 @@
-import { test, equal, open, click, mouse, until } from './run.js';
+import { test, equal, open, click, mouse, until, insert } from './run.js';
 
 async function show(width = 400, texts = ['First', 'Middle', 'Last']) {
   const page = await open('list.html', width, 360);
@@ -20,20 +20,100 @@ test('The list has room without crossing the edge', async () => {
   }
 });
 
+function expectCheck(chosen, words) {
+  const check = getComputedStyle(chosen, '::after');
+  equal([chosen.getAttribute('aria-selected'), check.content, check.width, check.height], ['true', '""', '7px', '14px']);
+  for (const side of ['Right', 'Bottom']) {
+    const edge = 'border' + side;
+    equal([check[edge + 'Width'], check[edge + 'Style'], check[edge + 'Color']], ['2px', 'solid', words]);
+  }
+}
+
 test('A check stays on the value as focus moves', async () => {
   const { owner, list, rows: [first, middle, chosen] } = await show();
-  const check = getComputedStyle(chosen, '::after'), words = getComputedStyle(chosen).color;
-  equal([check.content, check.borderRightColor, check.borderBottomColor], ['""', words, words]);
-  equal([check.width, check.height, getComputedStyle(chosen).outlineStyle], ['7px', '14px', 'none']);
+  const words = getComputedStyle(chosen).color;
+  expectCheck(chosen, words);
+  equal(getComputedStyle(chosen).outlineStyle, 'none');
   list.move(-1);
   equal([owner.getAttribute('aria-activedescendant'), getComputedStyle(middle).outlineStyle], [middle.id, 'solid']);
+  expectCheck(chosen, words);
   await mouse('mouseMoved', box(middle).left + 12, box(middle).top + 12);
   equal(getComputedStyle(middle).outlineStyle, 'none');
   const fills = [first, middle, chosen].map((row) => getComputedStyle(row).backgroundColor);
   equal(new Set(fills).size, 3);
-  equal([chosen.getAttribute('aria-selected'), check.borderRightColor], ['true', words]);
+  expectCheck(chosen, words);
   await click(first);
   equal([owner.textContent, owner.getAttribute('aria-expanded'), owner.hasAttribute('aria-activedescendant')], ['First', 'false', false]);
+});
+
+test('The eighth row is readable above more choices', async () => {
+  const { list, popup } = await show();
+  list.fill(Array.from({ length: 9 }, (_, i) => String(i)), 0);
+  list.open(0);
+  const viewport = popup.querySelector('.list-rows'), eighth = viewport.children[7];
+  equal([box(eighth).bottom, box(viewport.children[8]).top], [box(viewport).bottom, box(viewport).bottom]);
+  equal(getComputedStyle(eighth).maskImage, 'none');
+  equal(getComputedStyle(viewport).boxShadow !== 'none', true);
+  list.to(8);
+  await until(() => getComputedStyle(viewport).boxShadow === 'none');
+});
+
+test('The listbox follows a change of label', async () => {
+  const { list, owner, popup } = await show();
+  const rows = popup.querySelector('[role="listbox"]');
+  const names = () => ['aria-label', 'aria-labelledby'].map((name) => rows.getAttribute(name));
+  equal(names(), ['View', null]);
+  list.close();
+  owner.id = 'view-name';
+  popup.removeAttribute('aria-label');
+  popup.setAttribute('aria-labelledby', owner.id);
+  list.open(0);
+  equal(names(), [null, owner.id]);
+  list.close();
+  popup.removeAttribute('aria-labelledby');
+  popup.setAttribute('aria-label', 'Layout');
+  list.open(0);
+  equal(names(), ['Layout', null]);
+});
+
+test('Long choices leave space for the scrollbar', async () => {
+  const { list, popup, page } = await show(480, []);
+  page.document.body.style.height = '2200px';
+  list.fill(['Long choice '.repeat(20), 'Short']);
+  list.open(0);
+  const right = page.document.documentElement.clientWidth - 8;
+  equal([box(popup).left, box(popup).right], [8, right]);
+  list.only((value) => value === 'Short');
+  equal([box(popup).left, box(popup).right], [8, right]);
+});
+
+test('Only a new page scroll dismisses the list', async () => {
+  const { page, list, owner } = await show(480, []);
+  page.document.body.style.height = '2200px';
+  owner.style.top = '425px';
+  list.fill(['First', 'Last']);
+  const scrolled = new Promise((done) => page.document.addEventListener('scroll', done, { once: true }));
+  page.scrollTo(0, 400);
+  owner.focus();
+  owner.click();
+  await scrolled;
+  equal([page.scrollY, list.isOpen()], [400, true]);
+  page.scrollTo(0, 410);
+  await until(() => !list.isOpen());
+});
+
+test('Caret scrolling keeps the input list open', async () => {
+  const page = await open('list.html', 480, 360);
+  const input = page.document.querySelector('input'), list = page.matchesList;
+  input.parentElement.hidden = false;
+  input.focus();
+  const long = 'A long matching choice in a narrow field';
+  list.fill([long]);
+  list.open(0);
+  const scrolled = new Promise((done) => input.addEventListener('scroll', done, { once: true }));
+  await insert(long);
+  await scrolled;
+  equal([input.scrollLeft > 0, list.isOpen(), list.current()], [true, true, 0]);
 });
 
 test('A filter keeps the width and skips hidden rows', async () => {
