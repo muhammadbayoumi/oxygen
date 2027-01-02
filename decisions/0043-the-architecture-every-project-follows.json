@@ -1,0 +1,21 @@
+{
+  "id": "0043-the-architecture-every-project-follows",
+  "kind": "ruling",
+  "date": "2027-01-02",
+  "title": "Every agent reads the owner's platform architecture first",
+  "question": "Whether the pointer to the one architecture document goes into AGENTS.md and CLAUDE.md in the four projects. The owner was told that in Oxygen a yes covers an exception for this one address, because it holds a product's name",
+  "words": [
+    "يكون فى مسار واضح بين كل مشاريعى مش كل مشروع انبه",
+    "أضفها في الأربعة"
+  ],
+  "where": "muhammadbayoumi/mbi-skills#236 issuecomment-8304313375 (2027-01-02)",
+  "ruled": "An agent that works in Oxygen reads the platform architecture before it plans or builds. AGENTS.md gives its address, CLAUDE.md imports AGENTS.md, and nothing here copies the document. The address may stand in AGENTS.md although it holds a product's name; the name by itself, or any other address that holds it, stays refused there as elsewhere.",
+  "changes": [
+    "AGENTS.md is new, and CLAUDE.md imports it",
+    "tools/oxygen/repo.py lets this one address through, in AGENTS.md alone"
+  ],
+  "points_to": [
+    "https://github.com/muhammadbayoumi/Xadd-in/blob/main/docs/platform/architecture.md"
+  ],
+  "status": "in force"
+}

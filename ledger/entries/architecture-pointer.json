@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.11",
+  "date": "2027-01-02",
+  "summary": "Every agent that works in Oxygen is sent to the owner's platform architecture first: AGENTS.md gives its address, and CLAUDE.md imports it (decision 0043).",
+  "changes": {
+    "Added": [
+      "Every agent that works in Oxygen is sent to the owner's platform architecture first: AGENTS.md gives its address, and CLAUDE.md imports it (decision 0043)."
+    ]
+  }
+}
