@@ -14,8 +14,8 @@ still holds.
   pull requests (`decisions/0044`); every other session opens its pull request and stops there. A
   head is merged once CI has passed on it and someone who did not write it has read it and found
   nothing left to mend. The owner is asked first when the pull request changes how anything looks, or
-  anything a product takes, which is whatever changes in `dist/`. Each product has its own rule on
-  who merges there.
+  anything a product takes, which is what changes in `dist/` or in what `emit` writes from it. Each
+  product has its own rule on who merges there.
 - Write the failing test first, and watch it fail. Every new guard gets a case in
   `tools/break_guards.py`, so it is seen to fail too.
 - Every pull request adds exactly one ledger entry, with `python -I tools/oxygen.py intent`. Never
