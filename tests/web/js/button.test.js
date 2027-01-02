@@ -41,7 +41,8 @@ test('Each kind has its size, plate and words', async () => {
 
 test('The corner follows the look', async () => {
   const clay = ['8px', '8px', '7px', '7px'], mint = ['6px', '6px', '5px', '5px'];
-  for (const [look, corners] of Object.entries({ 'clay.light': clay, 'clay.dark': clay, 'supabase.light': mint, 'supabase.dark': mint })) {
+  for (const [look, corners] of Object.entries({ 'clay.light': clay, 'clay.dark': clay, 'mbi.light': clay, 'mbi.dark': clay,
+    'supabase.light': mint, 'supabase.dark': mint })) {
     const { page, get, style } = await openButtons(look);
     equal([look, style('page').borderTopLeftRadius, page.getComputedStyle(get('split')).borderTopLeftRadius, style('first').borderTopLeftRadius,
       style('second').borderTopRightRadius], [look, ...corners]);
@@ -66,6 +67,73 @@ test('A page button stays lit while its menu is open', async () => {
   equal([style('page').backgroundImage, style('page').backgroundColor], [`linear-gradient(${roles.accent}, ${roles.accent})`, roles.card]);
   get('page').setAttribute('aria-expanded', 'false');
   equal(style('page').backgroundImage, 'none');
+});
+
+// The fill of an icon or a plain button that is pressed is a layer behind it: two thirds of the accent, and quieter words.
+const layer = (style, id) => [style(id).backgroundColor, style(id, '::before').backgroundColor, style(id, '::before').opacity, style(id).color];
+const quieter = [clear, roles.accent, '0.67', roles['muted-foreground']], lit = [roles.accent, roles.accent, '0', roles.foreground];
+
+test('A pressed icon or plain button grows quieter', async () => {
+  for (const look of ['clay.light', 'clay.dark', 'mbi.light', 'mbi.dark', 'supabase.light', 'supabase.dark']) {
+    const { page, get, style, over } = await openButtons(look);
+    get('icon').setAttribute('aria-pressed', 'true');        // the press shows on an open panel's button too
+    for (const id of ['icon', 'plain', 'first', 'second']) {
+      await over(id);
+      equal([look, id, ...layer(style, id)], [look, id, id === 'icon' ? roles.tertiary : lit[0], ...lit.slice(1)]);
+      const at = get(id).getBoundingClientRect(), fill = style(id, '::before');
+      await mouse('mousePressed', at.x + 4, at.y + 4, { button: 'left', buttons: 1, clickCount: 1 });
+      equal([look, id, ...layer(style, id)], [look, id, ...quieter]);
+      equal([id, fill.content, fill.position, fill.inset, fill.zIndex, style(id).isolation, fill.borderTopLeftRadius],
+        [id, '""', 'absolute', '0px', '-1', 'isolate', style(id).borderTopLeftRadius]);
+      // Away from the button the press no longer acts, so it no longer shows.
+      await mouse('mouseMoved', 1, 1, { button: 'left', buttons: 1 });
+      equal([look, id, style(id, '::before').opacity, style(id).color], [look, id, '0', roles.foreground]);
+      await mouse('mouseReleased', 1, 1, { button: 'left', clickCount: 1 });
+    }
+    equal(page.getSelection().toString(), '');
+  }
+});
+
+test('The held space key shows as a press', async () => {
+  const { get, style, over } = await openButtons();
+  await over('main');
+  await press('Tab');                        // a focus after a key shows as one from the keyboard
+  const space = { key: ' ', code: 'Space', windowsVirtualKeyCode: 32 };
+  const held = async (id) => {
+    get(id).focus();
+    await browser('Input.dispatchKeyEvent', { type: 'keyDown', text: ' ', ...space });
+    const seen = [id, get(id).matches(':active:focus-visible:not(:hover)'), ...layer(style, id)];
+    await browser('Input.dispatchKeyEvent', { type: 'keyUp', ...space });
+    return seen;
+  };
+  for (const id of ['icon', 'plain']) {
+    equal(await held(id), [id, true, ...quieter]);
+    get(id).setAttribute('aria-disabled', 'true');
+    equal(await held(id), [id, true, clear, roles.accent, '0', roles['tertiary-foreground']]);
+  }
+});
+
+test('Only an icon or plain button shows such a press', async () => {
+  const { page, get, style, over } = await openButtons();
+  const held = async (id) => {
+    await over(id);
+    const at = get(id).getBoundingClientRect();
+    await mouse('mousePressed', at.x + 4, at.y + 4, { button: 'left', buttons: 1, clickCount: 1 });
+    const seen = [id, style(id).color, style(id, '::before').content === 'none' ? 'none' : style(id, '::before').opacity];
+    await mouse('mouseReleased', at.x + 4, at.y + 4, { button: 'left', clickCount: 1 });
+    return seen;
+  };
+  for (const id of ['page', 'quiet']) equal(await held(id), [id, roles.foreground, 'none']);
+  equal(await held('danger'), ['danger', roles['destructive-600'], 'none']);
+  // One of a group of choices has states of its own, and one that is off has none.
+  get('icon').setAttribute('role', 'radio');
+  equal(await held('icon'), ['icon', roles.foreground, '0']);
+  get('plain').setAttribute('aria-disabled', 'true');
+  equal(await held('plain'), ['plain', roles['tertiary-foreground'], '0']);
+  // The layer finds its place in the button, and a page can still give the button a place of its own.
+  equal(style('first').position, 'relative');
+  page.document.head.insertAdjacentHTML('beforeend', '<style>#first { position: absolute } button { position: sticky }</style>');
+  equal([style('first').position, style('second').position], ['absolute', 'sticky']);
 });
 
 test('Reduced motion turns off button transitions', async () => {
@@ -96,6 +164,8 @@ test('The main button has its colours in each look', async () => {
   const wanted = {
     'clay.light': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.8'],
     'clay.dark': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.9'],
+    'mbi.light': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.8'],
+    'mbi.dark': [roles.primary, roles['brand-fill-foreground'], clear, '1', roles.primary, '0.9', clear, '1', '0.8'],
     'supabase.light': [roles['brand-400'], roles.foreground, roles['brand-500'], '0.75', roles['brand-default'], '0.8', roles['brand-600'], '1', '0.8'],
     'supabase.dark': [roles['brand-500'], roles.foreground, roles['brand-default'], '0.3', roles['brand-default'], '0.5', roles['brand-default'], '1', '0.5'],
   };
@@ -118,12 +188,15 @@ test('The button that destroys has its colours', async () => {
   const wanted = {
     'clay.light': [roles['destructive-300'], clear, roles['destructive-600'], roles['destructive-600']],
     'clay.dark': [roles['destructive-300'], clear, roles['destructive-600'], roles['destructive-600']],
+    'mbi.light': [roles['destructive-300'], clear, roles['destructive-600'], roles['destructive-600']],
+    'mbi.dark': [roles['destructive-300'], clear, roles['destructive-600'], roles['destructive-600']],
     'supabase.light': [roles['destructive-300'], roles['border-destructive'], roles.foreground, roles.ring],
     'supabase.dark': [roles['destructive-400'], roles['border-destructive'], roles.foreground, roles.ring],
   };
   for (const [look, [fill, edge, words, ring]] of Object.entries(wanted)) {
-    // Clay's red words on a fill the accent darkens read under 4.5:1 in the dark, so there the edge alone answers the pointer.
-    const lit = look.startsWith('clay') ? clear : roles.accent;
+    // Clay's red words, which are mbi's too, read under 4.5:1 in the dark on a fill the accent lightens: there the edge alone
+    // answers the pointer.
+    const lit = look.startsWith('supabase') ? roles.accent : clear;
     const { page, get, style, over } = await openButtons(look);
     const seen = () => [style('danger').backgroundColor, style('danger').backgroundImage, style('danger').borderTopColor, style('danger').color];
     equal([look, ...seen()], [look, fill, 'none', edge, words]);
@@ -299,6 +372,27 @@ test('Contrast shows what destroys as Windows selection', async () => {
   equal([page.document.activeElement.id, style('danger').outlineColor], ['danger', roles.ring]);
   await over('danger');
   equal(seen(), selected);
+});
+
+test('Contrast shows a press as Windows selection', async () => {
+  const { page, get, style, over } = await openButtons('contrast');
+  const selected = [clear, roles.accent, '1', page.system('HighlightText')];
+  for (const id of ['icon', 'plain']) {
+    await over(id);
+    const at = get(id).getBoundingClientRect();
+    await mouse('mousePressed', at.x + 4, at.y + 4, { button: 'left', buttons: 1, clickCount: 1 });
+    equal([id, ...layer(style, id)], [id, ...selected]);
+    await mouse('mouseReleased', at.x + 4, at.y + 4, { button: 'left', clickCount: 1 });
+  }
+  // Held by the space key there is no pointer over it, and the ring still stands on that fill.
+  await mouse('mouseMoved', 1, 1);
+  get('page').focus();
+  await press('Tab');
+  const space = { key: ' ', code: 'Space', windowsVirtualKeyCode: 32 };
+  await browser('Input.dispatchKeyEvent', { type: 'keyDown', text: ' ', ...space });
+  equal([page.document.activeElement.id, ...layer(style, 'icon'), style('icon').outlineColor, style('icon').outlineOffset],
+    ['icon', ...selected, page.system('HighlightText'), '-4px']);
+  await browser('Input.dispatchKeyEvent', { type: 'keyUp', ...space });
 });
 
 test('A contrast theme shows the ring on a filled button', async () => {

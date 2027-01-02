@@ -153,7 +153,7 @@ def test_a_looks_file_has_one_rule_for_each_pack_it_names():
         seen += len(selectors)
         assert set(selectors) <= allowed, f"{path}: {sorted(set(selectors) - allowed)}"
         assert len(selectors) == len(set(selectors)), f"{path}: a selector twice in {selectors}"
-    assert seen >= 6, f"only {seen} rules; the button's looks alone are six"
+    assert seen >= 7, f"only {seen} rules; the button's looks alone are seven"
 
 
 @pytest.mark.parametrize("text, named", [

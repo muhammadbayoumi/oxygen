@@ -188,7 +188,7 @@ def test_a_script_with_what_it_imports_beside_it_is_written(web_tree, listed):
 # What each pack draws in a way of its own, in one file for all of them (oxygen#139).
 
 LOOKS = "web/looks/button.css"
-NOTICES = ("notices/clay-NOTICE.txt", NOTICE)
+NOTICES = ("notices/clay-NOTICE.txt", "notices/mbi-NOTICE.txt", NOTICE)
 
 
 def _looks(*notices) -> dict:

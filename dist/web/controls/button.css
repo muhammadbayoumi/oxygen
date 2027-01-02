@@ -11,7 +11,8 @@
    plain    the top row's words: no plate and no edge
    Two plain buttons in a <span class="button-split"> are one split button: what is done, and the menu of its other ways.
    aria-pressed="true" is an open panel's button, aria-expanded="true" one whose menu is open, and aria-disabled="true" one
-   that is off: it keeps the focus and says why in aria-description, and button.js stops its press.
+   that is off: it keeps the focus and says why in aria-description, and button.js stops its press. One with a role of its own,
+   such as a choice in a group, draws no press here.
    An icon inside is any SVG drawn in currentColor.
    What each pack draws in a way of its own is in looks/button.css, loaded beside this file. Alone, this one is Clay's button but
    for two things: the main button's words are primary-foreground, and pressed it stays as it is under the pointer.
@@ -112,6 +113,33 @@
   color: var(--button-on-accent, var(--color-foreground));
 }
 
+/* While an icon or a plain button is down and its press can still act, it grows quieter: the accent at 67 % and quieter words,
+   the rule app-window-pressed-button-quieter of sources/mandates.json. That fill is a layer behind the words, so it is let
+   through by a share without a mixed colour, and the two fills change into each other. A page's own place for the button wins. */
+:where(.button:is([data-kind="icon"], [data-kind="plain"])) {
+  position: relative;
+  isolation: isolate;
+}
+
+.button:is([data-kind="icon"], [data-kind="plain"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+  opacity: 0;
+}
+
+.button:is([data-kind="icon"], [data-kind="plain"]):where(:not([role], [aria-disabled="true"])):active:is(:hover, :focus-visible) {
+  background: none;
+  color: var(--button-on-accent, var(--color-muted-foreground));
+}
+
+.button:is([data-kind="icon"], [data-kind="plain"]):where(:not([role], [aria-disabled="true"])):active:is(:hover, :focus-visible)::before {
+  opacity: var(--button-pressed-share, .67);
+}
+
 /* Clay's fill and words are the two roles that Claude's own Delete was measured to have, which that window's desktop button
    takes too: Xadd-in@a21b8bd649e4df535dbb7b36edf82eadbf6e69ec:platform/mbi.platform/Window/AlertCard.cs:655. What each role is
    worth comes from systems/clay/map.json. */
@@ -134,7 +162,7 @@
 }
 
 /* The inner ring stands on that fill, so where the fill needs words of its own the ring takes their colour. */
-.button:is([data-kind="icon"], [data-kind="plain"]):not([aria-disabled="true"]):is(:hover, [aria-expanded="true"]):focus-visible,
+.button:is([data-kind="icon"], [data-kind="plain"]):not([aria-disabled="true"]):is(:hover, :active, [aria-expanded="true"]):focus-visible,
 .button[data-kind="icon"][aria-pressed="true"]:not([aria-disabled="true"]):focus-visible {
   outline-color: var(--button-on-accent, var(--color-ring));
   outline-offset: var(--button-on-accent-ring, -2px);

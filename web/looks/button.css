@@ -17,6 +17,12 @@
   --button-main-pressed-share: .8;
 }
 
+/* The rest of mbi's button is Clay's: the rule app-window-mbi-third-look, which gives this share too, has the look bring values
+   and no way of its own to draw a control. */
+:root[data-theme^="mbi."] {
+  --button-main-pressed-share: .8;
+}
+
 :root[data-theme^="supabase."] {
   --button-corner: 6px;                      /* Button.tsx:22, rounded-md: tailwind-radius in sources/register.json */
   --button-main-words: var(--color-foreground);
@@ -49,6 +55,7 @@
 :root[data-theme="contrast"] {
   --button-on-accent: HighlightText;
   --button-on-accent-ring: -4px;             /* at -2 it melts into the ground around the fill */
+  --button-pressed-share: 1;
   --button-off-words: GrayText;
   --button-off-icon-share: 1;
   --button-off-edge: GrayText;
