@@ -5,8 +5,8 @@
    the id of its pack on the root element as data-theme, such as "clay.light", or "contrast" while such a theme is on. With no
    data-theme, or another one, the button is Clay's.
    Each pack's main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, and mbi's the rule
-   app-window-mbi-third-look there. Each names the source of its roles and shares. "Button.tsx" below is Supabase's own button, copyright 2024 Supabase. The NOTICE of each system named
-   here goes with this file into every product:
+   app-window-mbi-third-look there. Each names the source of its roles and shares. "Button.tsx" below is Supabase's own button,
+   copyright 2024 Supabase. The NOTICE of each system named here goes with this file into every product:
    supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/ui/src/components/Button/Button.tsx:22 */
 :root {
   --button-corner: 8px;                      /* Claude's window, measured 2026-12-26:

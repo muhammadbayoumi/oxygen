@@ -34,8 +34,8 @@ WHAT WAS TAKEN, AND FROM WHERE
   web/looks/button.css the corner and the button that destroys name their lines beside
   them (:22, :81-83). The main button's colours and shares are from :30-37, as the rule
   app-window-main-action-from-the-pack of Oxygen's sources/mandates.json sets out.
-  One colour there is not theirs: the accent over the button that destroys while the
-  pointer is on it.
+  What the button that destroys does under the pointer is not theirs: it takes the accent
+  over its fill and keeps its edge, where theirs changes both.
 
   No code was copied, and no file of theirs is redistributed.
 

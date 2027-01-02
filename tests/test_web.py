@@ -199,7 +199,9 @@ AS_HTML = "puts text in as HTML"
     *[(CSS, f".a {{ color: color-mix({mix}); }}", f"color-mix( {FUNCTION}") for mix in (
         "in srgb, var(--color-accent) 67%, var(--color-card)", "in srgb, var(--a) 67%, transparent",
         "in oklab, var(--color-accent) 67%, transparent", "in srgb, var(--color-accent), transparent",
-        "in srgb, currentColor 67%, transparent", "in srgb, var(--color-accent) 67%, transparent 10%")],
+        "in srgb, currentColor 67%, transparent", "in srgb, var(--color-accent) 67%, transparent 10%",
+        # No role has a capital letter, so a name with one is a page's own variable.
+        "in srgb, var(--COLOR-accent) 67%, transparent")],
     (CSS, ".a { color: color-mix(in srgb, var(--color-nowhere) 67%, transparent); }", f"--color-nowhere {NO_ROLE}"),
     (CSS, ".a { border: 1px solid white; }", f"white {NAME}"),
     (CSS, ".a { color: Grey }", f"Grey {NAME}"),

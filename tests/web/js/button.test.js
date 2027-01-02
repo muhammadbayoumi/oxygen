@@ -90,7 +90,7 @@ test('A pressed icon or plain button grows quieter', async () => {
       equal(seen(), lit);
       const at = get(id).getBoundingClientRect();
       await mouse('mousePressed', at.x + 4, at.y + 4, { button: 'left', buttons: 1, clickCount: 1 });
-      equal(seen(), [look, id, ...quieter]);
+      equal([...seen(), style(id).backgroundClip], [look, id, ...quieter, 'border-box']);   // under a split button's line too
       // Away from the button the press no longer acts, so it no longer shows.
       await mouse('mouseMoved', 1, 1, { button: 'left', buttons: 1 });
       equal(seen(), id === 'icon' || id === 'second' ? lit : [look, id, clear, roles.foreground]);
@@ -397,17 +397,19 @@ test('Contrast shows a press as Windows selection', async () => {
   }
   // Held by the space key with no pointer over it, the ring stands on that fill. One of a group of choices has no such fill.
   await mouse('mouseMoved', 1, 1);
-  const held = async () => {
-    get('page').focus();
-    await press('Tab');
+  await press('Tab');                        // a focus after a key shows as one from the keyboard
+  const held = async (id) => {
+    get(id).focus();
     await browser('Input.dispatchKeyEvent', { type: 'keyDown', text: ' ', ...space });
-    const seen = [page.document.activeElement.id, style('icon').backgroundColor, style('icon').outlineColor, style('icon').outlineOffset];
+    const seen = [page.document.activeElement.id, style(id).backgroundColor, style(id).outlineColor, style(id).outlineOffset];
     await browser('Input.dispatchKeyEvent', { type: 'keyUp', ...space });
     return seen;
   };
-  equal(await held(), ['icon', ...selected, '-4px']);
-  get('icon').setAttribute('role', 'radio');
-  equal(await held(), ['icon', clear, roles.ring, '-2px']);
+  for (const id of ['icon', 'plain']) {
+    equal(await held(id), [id, ...selected, '-4px']);
+    get(id).setAttribute('role', 'radio');
+    equal(await held(id), [id, clear, roles.ring, '-2px']);
+  }
 });
 
 test('A contrast theme shows the ring on a filled button', async () => {
