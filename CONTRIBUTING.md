@@ -15,7 +15,7 @@ reads them at the Oxygen release its product pins, never from a newer clone.
    waits. **The merge session merges it, and no other session does** (`decisions/0044`): once CI has
    passed on the head, and someone who did not write it has read it and found nothing left to mend.
    The owner is asked first when it changes how anything looks, or what a product takes: a file in
-   `dist/`, or what `emit` writes from it. Nothing auto-merges.
+   `dist/`, or what `emit` writes from it or refuses. Nothing auto-merges.
 6. When CI passes on `main`, `.github/workflows/release.yml` tags the version the ledger names on the
    exact commit CI passed. The session then re-pins the product to that tag in the product's own
    pull request.
