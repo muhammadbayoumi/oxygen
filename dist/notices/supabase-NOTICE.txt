@@ -30,6 +30,7 @@ WHAT WAS TAKEN, AND FROM WHERE
   Read by hand, for the web files that draw Supabase's packs (web/looks/):
     packages/ui/src/components/Button/Button.tsx
     packages/config/css/animations.css
+    packages/ui/src/components/shadcn/ui/input.tsx
 
   Button.tsx gives the button's corner, which colour each of its parts takes
   at rest and under the pointer, and how much of that colour shows. In
@@ -41,6 +42,11 @@ WHAT WAS TAKEN, AND FROM WHERE
 
   In web/looks/list.css, --list-time and --list-curve come from the opening time
   and curve of the overlay in animations.css:21.
+
+  In web/looks/input.css the 6 px corner comes from rounded-md in input.tsx:14.
+  A wrong value's box is not theirs: input.tsx:16 gives it a red ground and a
+  destructive-400 edge, which falls short of 3:1 on the page. Ours keeps its ground
+  and takes destructive-600.
 
   No code was copied, and no file of theirs is redistributed.
 

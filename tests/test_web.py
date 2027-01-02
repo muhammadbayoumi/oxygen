@@ -132,7 +132,7 @@ def test_a_web_file_added_is_minor_and_one_removed_or_renamed_is_major(tree):
 
 def test_every_web_file_keeps_the_rules():
     texts = web.files(ROOT)
-    assert len(texts) >= 7, f"only {sorted(texts)}; the button has three files and the list four (oxygen#132, M3 and M5)"
+    assert len(texts) >= 9, f"only {sorted(texts)}; the button has three files, the input two and the list four"
     problems = [problem for path, text in texts.items() for problem in web.problems(path, text, CONTRACT, texts)]
     assert not problems, problems
 
@@ -153,7 +153,7 @@ def test_a_looks_file_has_one_rule_for_each_pack_it_names():
         seen += len(selectors)
         assert set(selectors) <= allowed, f"{path}: {sorted(set(selectors) - allowed)}"
         assert len(selectors) == len(set(selectors)), f"{path}: a selector twice in {selectors}"
-    assert seen >= 9, f"only {seen} rules; the button's looks are seven and the list's two"
+    assert seen >= 15, f"only {seen} rules; the button has seven rules, the input six and the list two"
 
 
 @pytest.mark.parametrize("text, named", [

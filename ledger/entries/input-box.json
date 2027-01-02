@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.1.12",
+  "date": "2027-01-02",
+  "summary": "The input box is a control: the box round an input for a text or a number, in every look, alone and in a table's cell",
+  "changes": {
+    "Added": [
+      "The input box is a control: the box round an input for a text or a number, in every look, alone and in a table's cell"
+    ]
+  }
+}

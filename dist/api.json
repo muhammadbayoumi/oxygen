@@ -207,10 +207,12 @@
   "web": [
     "web/controls/button.css",
     "web/controls/button.js",
+    "web/controls/input.css",
     "web/controls/list.css",
     "web/controls/list.js",
     "web/controls/place.js",
     "web/looks/button.css",
+    "web/looks/input.css",
     "web/looks/list.css"
   ],
   "declaration": {

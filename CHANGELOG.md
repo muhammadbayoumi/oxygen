@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.12] - 2027-01-02
+
+### Added
+
+- The input box is a control: the box round an input for a text or a number, in every look, alone and in a table's cell
+
 ## [0.1.11] - 2027-01-02
 
 ### Added
