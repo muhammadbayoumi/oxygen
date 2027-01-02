@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.11] - 2027-01-02
+
+### Added
+
+- A shared web list keeps the check in the text colour and distinguishes the keyboard focus from the chosen row.
+
 ## [0.1.10] - 2027-01-02
 
 ### Added

@@ -22,5 +22,11 @@ accent button, how much of its fill shows under the pointer (90 %) and pressed (
    In dark the pressed fill stays at 90 %, because 80 % reads too faint there (decisions/0033).
    Licensed under the MIT License. Copyright (c) Microsoft Corporation. All rights reserved.
 
+In web/controls/list.css the list takes its 400 ms opening time, curve and 10 px slide from Fluent's menu.
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/react-components/react-menu/library/src/components/Menu/MenuSurfaceMotion.ts:9-10,21
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/durations.ts:10
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/curves.ts:8
+   Licensed under the MIT License (LICENSE at that commit). Copyright (c) Microsoft Corporation.
+
 "Claude" and "Anthropic" are trademarks of Anthropic. Clay is not made, endorsed or reviewed by
 Anthropic, and no product shows either name or a logo as part of Clay.

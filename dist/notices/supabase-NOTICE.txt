@@ -3,9 +3,10 @@ SUPABASE DESIGN SYSTEM: ATTRIBUTION AND STATEMENT OF CHANGES
 
 WHAT THIS FILE IS FOR
 
-Oxygen derives colour values from Supabase's design system, and a few measures of
-its button. This notice goes with those values into every product that loads them,
-beside the files that carry them. A product that takes the values takes the notice.
+Oxygen takes colours, a few measures of the button and the time and curve of the
+list's opening animation from Supabase's design system. This notice goes with those
+values into every product that loads them, beside the files that carry them.
+A product that takes the values takes the notice.
 
 
 WHAT WAS TAKEN, AND FROM WHERE
@@ -28,14 +29,18 @@ WHAT WAS TAKEN, AND FROM WHERE
 
   Read by hand, for the web files that draw Supabase's packs (web/looks/):
     packages/ui/src/components/Button/Button.tsx
+    packages/config/css/animations.css
 
-  What came across from it: the button's corner, which colour each of its parts
-  takes at rest and under the pointer, and how much of that colour shows. In
+  Button.tsx gives the button's corner, which colour each of its parts takes
+  at rest and under the pointer, and how much of that colour shows. In
   web/looks/button.css the corner and the button that destroys name their lines beside
   them (:22, :81-83). The main button's colours and shares are from :30-37, as the rule
   app-window-main-action-from-the-pack of Oxygen's sources/mandates.json sets out.
   What the button that destroys does under the pointer is not theirs: it takes the accent
   over its fill and keeps its edge, where theirs changes both.
+
+  In web/looks/list.css, --list-time and --list-curve come from the opening time
+  and curve of the overlay in animations.css:21.
 
   No code was copied, and no file of theirs is redistributed.
 
@@ -45,9 +50,10 @@ THE TWO LICENCES, AND WHY BOTH ARE NAMED
 Their repository declares Apache-2.0 at its root: LICENSE, under "Copyright 2024
 Supabase" (LICENSE:189), and "license": "Apache-2.0" in package.json (:6).
 
-packages/ui, which holds all of these files, declares "license": "MIT" in its own
-package.json (:6), as packages/config does (:5); neither ships licence text of its
-own. There is no NOTICE file in their repository.
+packages/ui holds the colour and button files. packages/config holds animations.css.
+Both declare "license": "MIT" in package.json (line 6 in packages/ui and line 5 in
+packages/config). Neither ships licence text of its own. There is no NOTICE file
+in their repository.
 
 Which licence governs these files is therefore ambiguous, and it is cheaper to
 satisfy both than to argue it. Nothing here is a legal opinion; it is the
@@ -94,8 +100,8 @@ MIT LICENSE
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
-Reproduced from their package.json declaration; packages/ui ships no licence file
-of its own, so no copyright line of theirs exists to copy verbatim.
+The text above follows the MIT declaration in both packages. Neither ships a
+licence file with a copyright line to copy verbatim.
 
 
 STATEMENT OF CHANGES (Apache License 2.0, section 4(b))
