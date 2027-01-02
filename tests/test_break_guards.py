@@ -14,17 +14,41 @@ import pytest
 
 from conftest import workflow_job
 
-COMMAND = "python -I tools/break_guards.py"
-PART = "--part ${{ matrix.part }}/${{ strategy.job-total }}"
+# Each job whole. A line added to one of them, such as an `if:`, a second list in the matrix or a
+# limit on the machines beside each other, can leave it green with cases that never ran.
+STEPS = """\
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: The test dependencies, pinned
+        run: python -m pip install --disable-pip-version-check pytest==9.1.1 jsonschema==4.26.0
+"""
+ON_UBUNTU = f"""\
+    runs-on: ubuntu-24.04
+{STEPS}\
+      - name: Every guard broken on purpose
+        run: python -I tools/break_guards.py"""
+# The total is the number of machines GitHub starts, so the two cannot differ.
+ON_WINDOWS = f"""\
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [PARTS]
+    runs-on: windows-2022
+{STEPS}\
+      - name: One part of the guards broken on purpose
+        run: python -I tools/break_guards.py --part ${{{{ matrix.part }}}}/${{{{ strategy.job-total }}}}"""
 
 
-def _commands(job: str) -> list[str]:
-    return [line for line in re.findall(r"^        run: (.+)$", job, re.MULTILINE) if "break_guards" in line]
-
-
-def _may_be_skipped(job: str) -> list[str]:
-    """What lets a job or a step be green without having run, or after it failed."""
-    return re.findall(r"^\s*(?:- )?(if|continue-on-error|exclude|include):", job, re.MULTILINE)
+def _lines(job: str) -> str:
+    return "\n".join(line for line in job.split("\n") if line.strip())
 
 
 @pytest.mark.parametrize("total", [1, 2, 3, 8, len(break_guards.CASES), len(break_guards.CASES) + 1])
@@ -48,28 +72,20 @@ def test_a_part_that_does_not_exist_is_refused(text):
 
 
 def test_ci_breaks_every_guard_on_ubuntu():
-    job = workflow_job("broken-on-ubuntu")
-    assert re.search(r"^    runs-on: ubuntu-", job, re.MULTILINE)
-    assert _commands(job) == [COMMAND]
-    assert "strategy:" not in job
-    assert _may_be_skipped(job) == []
+    assert _lines(workflow_job("broken-on-ubuntu")) == ON_UBUNTU
 
 
 def test_ci_breaks_every_guard_on_windows():
-    job = workflow_job("broken-on-windows")
-    assert re.search(r"^    runs-on: windows-", job, re.MULTILINE)
-    # The total is the number of machines GitHub starts, so the two cannot differ.
-    assert _commands(job) == [f"{COMMAND} {PART}"]
-    assert _may_be_skipped(job) == []
-    matrix = re.search(r"^      matrix:\n((?:        .*\n)+)", job, re.MULTILINE)
-    assert matrix is not None, "broken-on-windows has no matrix"
-    keys = re.fullmatch(r"        part: \[([0-9, ]+)\]\n", matrix[1])
-    assert keys is not None, f"the matrix holds more than the parts: {matrix[1]!r}"
-    parts = [int(number) for number in keys[1].split(",")]
+    job = _lines(workflow_job("broken-on-windows"))
+    listed = re.search(r"^        part: \[([0-9, ]+)\]$", job, re.MULTILINE)
+    assert listed is not None, "broken-on-windows lists no parts"
+    parts = [int(number) for number in listed[1].split(",")]
     assert parts == list(range(1, len(parts) + 1)), f"the parts are {parts}"
+    assert job == ON_WINDOWS.replace("PARTS", listed[1])
 
 
-def test_a_run_breaks_its_own_part_only(monkeypatch, capsys):
+@pytest.mark.parametrize(("argv", "chosen"), [([], (1, 1)), (["--part", "2/8"], (2, 8))])
+def test_a_run_breaks_the_cases_it_is_asked_for(monkeypatch, capsys, argv, chosen):
     ran = []
 
     def run_case(folder, number, case):
@@ -79,6 +95,7 @@ def test_a_run_breaks_its_own_part_only(monkeypatch, capsys):
     monkeypatch.setattr(break_guards, "run_case", run_case)
     monkeypatch.setattr(break_guards, "run_guards", lambda copy: (0, []))
     monkeypatch.setattr(break_guards.scratch, "copy_tracked", lambda root, target: target)
-    assert break_guards.main(["--part", "2/8", "--jobs", "1"]) == 0
-    assert ran == [case[0] for case in break_guards.in_part(break_guards.CASES, (2, 8))]
-    assert f"part 2 of 8: {len(ran)} of {len(break_guards.CASES)} cases" in capsys.readouterr().out
+    assert break_guards.main([*argv, "--jobs", "1"]) == 0
+    assert ran == [case[0] for case in break_guards.in_part(break_guards.CASES, chosen)]
+    said = f"part {chosen[0]} of {chosen[1]}: {len(ran)} of {len(break_guards.CASES)} cases"
+    assert (said in capsys.readouterr().out) == (argv != [])

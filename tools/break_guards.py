@@ -713,6 +713,20 @@ def _part_not_given_to_the_run(copy):
     _replaced(copy, "tools/break_guards.py", "in_part(CASES, " + "args.part)", "in_part(CASES, (1, args.part[1]))")
 
 
+def _first_part_when_none_is_named(copy):
+    _replaced(copy, "tools/break_guards.py", "type=part, " + "default=(1, 1)", "type=part, default=(1, 8)")
+
+
+def _machine_that_skips_its_part(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "      - name: One part of the guards broken on purpose\n",
+              '      - name: One part of the guards broken on purpose\n        "if": matrix.part != 8\n')
+
+
+def _more_machines_than_parts(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "        part: [1, 2, 3, 4, 5, 6, 7, 8]\n",
+              "        part: [1, 2, 3, 4, 5, 6, 7, 8]\n\n        replica: [1, 2]\n")
+
+
 def _part_without_a_machine(copy):
     _replaced(copy, ".github/workflows/ci.yml", "part: [1, 2, 3, 4, 5, 6, 7, 8]", "part: [1, 2, 3, 4, 5, 6, 7, 7]")
 
@@ -933,7 +947,13 @@ CASES = [
     ("a part that does not exist, let through", _part_that_does_not_exist_let_through,
      "test_a_part_that_does_not_exist_is_refused"),
     ("every machine running the first part", _part_not_given_to_the_run,
-     "test_a_run_breaks_its_own_part_only"),
+     "test_a_run_breaks_the_cases_it_is_asked_for"),
+    ("a run without a part that takes the first one", _first_part_when_none_is_named,
+     "test_a_run_breaks_the_cases_it_is_asked_for"),
+    ("a Windows machine that skips its part", _machine_that_skips_its_part,
+     "test_ci_breaks_every_guard_on_windows"),
+    ("more Windows machines than parts", _more_machines_than_parts,
+     "test_ci_breaks_every_guard_on_windows"),
     ("a part that no Windows machine runs", _part_without_a_machine,
      "test_ci_breaks_every_guard_on_windows"),
     ("CI no longer breaks the guards on Ubuntu", _guards_not_broken_on_ubuntu,
