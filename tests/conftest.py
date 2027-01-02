@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,14 @@ def pytest_configure(config):
     # broken on purpose is caught by the file guards, and the scratch copies would recurse.
     config.addinivalue_line(
         "markers", "process: runs a command as a process in a scratch copy (slow)")
+
+
+def workflow_job(name: str) -> str:
+    """The lines of one job of CI's workflow, its comments left out."""
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    found = re.search(rf"^  {name}:\n((?:    .*\n|\n)+)", text, re.MULTILINE)
+    assert found is not None, f"ci.yml has no job {name}"
+    return "\n".join(line for line in found[1].split("\n") if not line.lstrip().startswith("#"))
 
 
 class History:

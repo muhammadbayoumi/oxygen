@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.9] - 2027-01-02
+
+### Changed
+
+- CI breaks every guard on eight Windows machines beside each other, one part of the cases on each, and break_guards.py --part runs one part
+
 ## [0.1.8] - 2026-12-29
 
 ### Added
