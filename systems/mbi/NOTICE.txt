@@ -13,6 +13,11 @@ mbi's colours are read from two sources and completed with one grey of its own (
 
 3. The one grey darker than Fluent's is the work of mbi's own owner.
 
+Beside its colours, the web files that draw mbi's packs (web/looks/) hold two shares of Microsoft's
+accent button, how much of its fill shows under the pointer (90 %) and pressed (80 %), from the same commit:
+   controls/dev/CommonStyles/Button_themeresources.xaml:6-7 names the two brushes, and
+   Common_themeresources_any.xaml:129-130,339-340 beside it gives their shares.
+
 "Microsoft", "Windows" and "Fluent" are trademarks of the Microsoft group of companies. "Claude" and
 "Anthropic" are trademarks of Anthropic. mbi is not made, endorsed or reviewed by Microsoft or by
 Anthropic, and no product shows any of these names or a logo as part of mbi.

@@ -128,6 +128,20 @@ def test_the_notice_lists_exactly_the_files_read():
     assert listed == SYSTEM["reads"] == [entry["path"] for entry in FIXTURE["files"]]
 
 
+def _in_eight_digits(colour: str, alpha: float = 1) -> str:
+    return colour if len(colour) == 9 or alpha == 1 else f"{colour}{round(alpha * 255):02x}"
+
+
+def test_the_notice_lists_every_value_a_mandate_moved():
+    """Apache-2.0, section 4(b): what was changed is said where the values go."""
+    mandates = [row for row in json.loads(repo.read_text(ROOT / "sources" / "mandates.json"))["mandates"]
+                if row["system"] == "supabase"]
+    assert len(mandates) >= 8, f"found {len(mandates)} mandates on Supabase's colours"
+    wanted = [f'{row["role"]}, {row["theme"]}: {row["replaces"]} is {_in_eight_digits(row["value"]["hex"], row["value"].get("alpha", 1))} '
+              f'(decisions/{row["decision"][:4]})' for row in mandates]
+    assert re.findall(r"^ +(color\.\S+, \w+: .*)$", NOTICE, re.M) == wanted
+
+
 def test_the_reading_is_whole_and_sorted():
     assert [entry["path"] for entry in FIXTURE["files"]] == SYSTEM["reads"]
     for entry in FIXTURE["files"]:

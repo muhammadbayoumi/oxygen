@@ -19,12 +19,25 @@ class EmitError(Exception):
     """A declaration refused; the message says why."""
 
 
+def _notice(system: str) -> str:
+    return f"notices/{system}-NOTICE.txt"
+
+
 def _unmet(listed: list[dict], available: dict[str, str]) -> list[str]:
-    """Every import of a listed script that the product would not find: a page fails on one only when
-    it runs. What a script imports is listed too, in the same folder under the name it imports, each
-    `to` written with `/`: a backslash is a folder's mark on one system only."""
+    """What a listed web file needs beside it and the product would not have. A style sheet that holds
+    what a system gave it needs that system's NOTICE. A script needs what it imports, in the same
+    folder under the name it imports, since a page fails on a missing one only when it runs; each `to`
+    is written with `/`, because a backslash is a folder's mark on one system only."""
     places = {(entry["from"], posixpath.normpath(entry["to"])) for entry in listed}
+    froms = {source for source, _ in places}
     found = []
+    for source in sorted(froms):
+        if not source.startswith("web/"):
+            continue
+        for system in web.systems(source, available[source]):
+            if _notice(system) not in froms:
+                found.append(f"{source} holds what {system} gave it, and outputs does not carry {_notice(system)}; "
+                             f"the NOTICE travels with the values it covers")
     for source, to in sorted(places):
         if not (source.startswith("web/") and source.endswith(".js")):
             continue
@@ -57,10 +70,10 @@ def outputs(the_declaration: dict, root) -> dict[str, str]:
                                                        default=the_declaration["default"]),
         "csharp/OxygenTokens.WinForms.g.cs": written["csharp/OxygenTokens.WinForms.g.cs"],
     }
-    for system in offers:
-        key = f"notices/{system}-NOTICE.txt"
-        available[key] = written[key]
     available.update({key: text for key, text in written.items() if key.startswith(("tools/", "web/"))})
+    looks = {entry["from"] for entry in the_declaration["outputs"] if entry["from"].startswith("web/")} & set(available)
+    drawn = {system for source in looks for system in web.systems(source, available[source])}
+    available.update({_notice(system): written[_notice(system)] for system in {*offers, *drawn}})
 
     for entry in the_declaration["outputs"]:
         if entry["from"] not in available:

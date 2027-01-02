@@ -1,0 +1,72 @@
+/* What each pack and a Windows contrast theme draw in a way of their own, as variables for controls/button.css. The page puts
+   the id of its pack on the root element as data-theme, such as "clay.light", or "contrast" while such a theme is on. With no
+   data-theme, or another one, the button is Clay's.
+   Each pack's main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, and mbi's the rule
+   app-window-mbi-third-look there. Each names the source of its roles and shares. "Button.tsx" below is Supabase's own button,
+   copyright 2024 Supabase. The NOTICE of each system named here goes with this file into every product:
+   supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/ui/src/components/Button/Button.tsx:22 */
+:root {
+  --button-corner: 8px;                      /* Claude's window, measured 2026-12-26:
+                                                Xadd-in@867c3e97dca1f3b4d9700b4df0c7266565dc87c8:docs/platform/pages/2026-12-26-web-window-frame/README.md:23 */
+  --button-main: var(--color-primary);
+  --button-main-words: var(--color-brand-fill-foreground);
+  --button-main-hover-share: .9;
+}
+
+:root[data-theme="clay.light"] {
+  --button-main-pressed-share: .8;
+}
+
+/* The rest of mbi's button is Clay's, since that rule has the look bring values and no way of its own to draw a control. */
+:root[data-theme^="mbi."] {
+  --button-main-words: var(--color-primary-foreground);
+  --button-main-pressed-share: .8;
+}
+
+:root[data-theme^="supabase."] {
+  --button-corner: 6px;                      /* Button.tsx:22, rounded-md: tailwind-radius in sources/register.json */
+  --button-main-words: var(--color-foreground);
+  --button-main-hover: var(--color-brand-default);
+  --button-danger-edge: var(--color-border-destructive);    /* Button.tsx:81-83, with --button-danger in the dark */
+  --button-danger-lit: var(--color-accent);                 /* not theirs: oxygen issue 141 */
+  --button-danger-words: var(--color-foreground);
+  --button-danger-ring: var(--color-ring);
+}
+
+:root[data-theme="supabase.light"] {
+  --button-main: var(--color-brand-400);
+  --button-main-edge: var(--color-brand-500);
+  --button-main-edge-share: .75;
+  --button-main-hover-share: .8;
+  --button-main-hover-edge: var(--color-brand-600);
+}
+
+:root[data-theme="supabase.dark"] {
+  --button-main: var(--color-brand-500);
+  --button-main-edge: var(--color-brand-default);
+  --button-main-edge-share: .3;
+  --button-main-hover-share: .5;
+  --button-danger: var(--color-destructive-400);
+  --button-main-hover-edge: var(--color-brand-default);
+}
+
+/* The system colours come in pairs, HighlightText on Highlight, and GrayText is what is off (css-system-colors in
+   sources/register.json). A plate is the ground itself in a contrast theme, so an edge is what shows a button. */
+:root[data-theme="contrast"] {
+  --button-on-accent: HighlightText;
+  --button-on-accent-ring: -4px;             /* at -2 it melts into the ground around the fill */
+  --button-pressed: Highlight;
+  --button-off-words: GrayText;
+  --button-off-icon-share: 1;
+  --button-off-edge: GrayText;
+  --button-edge: var(--color-border);
+  --button-quiet-edge: var(--color-border);
+  --button-hover-edge: var(--color-border-control-hover);
+  --button-main-edge: var(--color-border);
+  --button-main-hover-edge: var(--color-border-control-hover);
+  --button-main-hover-share: 1;
+  --button-danger: Highlight;
+  --button-danger-edge: var(--color-border);
+  --button-danger-words: HighlightText;
+  --button-danger-ring: var(--color-ring);
+}
