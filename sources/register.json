@@ -6,7 +6,7 @@
       "licence": "Apache-2.0 at the root: LICENSE, \"Copyright 2024 Supabase\" (LICENSE:189), and \"license\": \"Apache-2.0\" (package.json:6). \"license\": \"MIT\" in packages/ui/package.json:6 and packages/config/package.json:5, which ship no licence text. Both are named, the conservative reading.",
       "read_at": "LICENSE, package.json, packages/ui/package.json and packages/config/package.json, at the commit",
       "read_on": "2026-12-01",
-      "governs": "systems/supabase: every value read or derived from the files its system.json lists"
+      "governs": "systems/supabase: every value read or derived from the files its system.json lists; web/looks: what was read by hand from packages/ui/src/components/Button/Button.tsx, as its NOTICE.txt says"
     },
     {
       "id": "oklab",
@@ -284,6 +284,23 @@
       "read_at": "values.json, the grey #6F6F6F in light; steel.json beside it, the lap, one grey in every look",
       "read_on": "2026-12-29",
       "governs": "mbi's one grey darker than Fluent's (gap mbi-quiet-grey-in-light), and the grey of a lap (gap drawing-lap-grey)"
+    },
+    {
+      "id": "css-system-colors",
+      "location": "https://www.w3.org/TR/css-color-4/#css-system-colors",
+      "licence": "\"W3C® liability, trademark and permissive document license rules apply\", as the row css-color-4 has it",
+      "read_at": "section 6.2, System Colors, of the \"W3C Candidate Recommendation Draft, 17 December 2026\": what each keyword means, and the pairs \"expected to form legible background-foreground colors\"",
+      "read_on": "2026-12-29",
+      "governs": "the system colours a web file names in a contrast theme: HighlightText on Highlight, and GrayText for what is off"
+    },
+    {
+      "id": "tailwind-radius",
+      "location": "tailwindlabs/tailwindcss@69ad7cc5ec091125842aba783c5bfce536e9c234:packages/tailwindcss/theme.css:399",
+      "url": "https://github.com/tailwindlabs/tailwindcss/blob/69ad7cc5ec091125842aba783c5bfce536e9c234/packages/tailwindcss/theme.css",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Tailwind Labs, Inc.\"",
+      "read_at": "theme.css at the commit, tag v4.2.4: the version Supabase resolves (supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:pnpm-lock.yaml:16553); --radius-md: 0.375rem, 6 px at the browser's own 16 px",
+      "read_on": "2026-12-29",
+      "governs": "the corner of Mint's controls, where Supabase writes rounded-md"
     }
   ]
 }

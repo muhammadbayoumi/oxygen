@@ -1,9 +1,10 @@
 """The web files a product's page loads as they stand: the CSS and JavaScript under `web/`
 (oxygen#132, oxygen#134).
 
-A web file holds no value of a system, only the names of roles, so one file serves every pack and
-carries no NOTICE. `problems` holds what such a file may contain; the build refuses a tree with
-any. The rules are those a product's own page keeps
+A web file holds no colour, only the names of roles, so one file serves every pack. What a system
+gave it besides, such as a corner or a share, is under that system's packs in `web/looks/`, and such
+a file goes to a product with each of those systems' NOTICE (`systems`, `emit`). `problems` holds
+what a web file may contain; the build refuses a tree with any. The rules are those a product's own page keeps
 (Xadd-in@bb085abe6feaa912b82ded354efa4b52a86fa46c:tests/Web.Tests/PageRuleTests.cs:129-153).
 """
 from __future__ import annotations
@@ -56,10 +57,14 @@ _PATH = re.compile(r"[A-Za-z0-9._/-]+")  # schemas/oxygen/api.schema.json, and a
 _OWN = re.compile(r"\./[\w.-]+\.js")
 _OWN_ONLY = "a script imports only ./<file>.js from its own folder"
 
+# The one mix a web file holds: a role let through by a share. It has no colour of its own. A role's name has no
+# capital letter, so the form is taken as it is written.
+_SHARED = r"(?-i:color-mix\(in srgb, var\(--color-[\w-]+\) \d{1,2}%, transparent\))"
 # Each of these is refused wherever it stands, in a comment too, by what it says after the text found.
 _ANYWHERE = (
     (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})(?![\w-])", "is a colour value; a web file names a role"),
-    (r"\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(", "is a colour function; a web file names a role"),
+    (rf"\b(?!{_SHARED})(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(",
+     "is a colour function; a web file names a role"),
 )
 _OUTSIDE = (
     (r"https?:", "is an address; a web file holds none"),
@@ -68,6 +73,52 @@ _OUTSIDE = (
     (r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|createContextualFragment|document\s*\.\s*write(?:ln)?)\b",
      "puts text in as HTML"),
 )
+
+LOOKS = f"{FOLDER}/looks/"
+DEFAULT_SYSTEM = "clay"  # what a looks file gives under `:root` alone, for a page that names no pack
+# The only forms a looks file's selector has, so that every system it draws can be read from it.
+_LOOK = re.compile(r""":root(?P<of>\[data-theme(?:="(?:(?P<pack>[a-z0-9-]+)\.[a-z0-9-]+|contrast)"
+                                              |\^="(?P<all>[a-z0-9-]+)\.")\])?""", re.VERBOSE)
+_NO_LOOK = 'is no look; a looks file names :root alone, or with [data-theme="<pack>"] or [data-theme^="<system>."]'
+_NO_VARIABLES = "holds more than variables; a looks file gives each as --<name>: <value>; with no text, address or escape"
+_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+_PART = re.compile(r"(?P<selector>[^{}]*)(?:\{(?P<body>[^{}]*)(?P<end>\})?)?")
+# A value holds no quote, no backslash and no address: with none of those in the file, a comment and
+# a brace are what they look like, and no rule can hide from the reading of `looks`.
+_VARIABLES = re.compile(r"(?:\s*--[\w-]+\s*:(?:(?!url\()[\w\s.,()%+*-])*;)*\s*", re.ASCII | re.IGNORECASE)
+# An attribute's selector on data-theme, in a sheet whose texts are spaces.
+_THEMED = re.compile(r"\[[^\[\]]*(?<![\w-])data-theme(?![\w-])[^\[\]]*\]", re.IGNORECASE)
+
+
+def _spaces(left: re.Match) -> str:
+    """As many spaces as the text left out, so that what follows it keeps its place."""
+    return re.sub(r"[^\n]", " ", left.group())
+
+
+def looks(text: str) -> list[tuple[int, str, bool]]:
+    """Each rule of a looks file: where it stands, its selector, and whether it holds variables and
+    nothing else. The reading ends at a rule that holds another one or does not close."""
+    bare = _COMMENT.sub(_spaces, text)
+    found, at = [], 0
+    while left := bare[at:].lstrip():
+        at = len(bare) - len(left)
+        part = _PART.match(bare, at)
+        found.append((at, part["selector"].strip() or bare[at],
+                      part["end"] is not None and _VARIABLES.fullmatch(part["body"]) is not None))
+        if part["end"] is None:
+            break
+        at = part.end()
+    return found
+
+
+def systems(path: str, text: str) -> list[str]:
+    """The systems a web file holds something of: those a looks file's selectors name, and none for
+    any other file."""
+    if not path.startswith(LOOKS):
+        return []
+    named = [_LOOK.fullmatch(selector) for _, selector, _ in looks(text)]
+    return sorted({look["pack"] or look["all"] or DEFAULT_SYSTEM for look in named
+                   if look and (look["pack"] or look["all"] or not look["of"])})
 
 
 def files(root: pathlib.Path) -> dict[str, str | None]:
@@ -95,9 +146,7 @@ def _colour_names(path: str, text: str):
     if path.endswith(".js"):
         yield from ((match.start(), match.group()) for match in _JS_NAME.finditer(text))
         return
-    # What is left out becomes spaces, so what follows it keeps its place.
-    bare = _NO_VALUE.sub(lambda left: re.sub(r"[^\n]", " ", left.group()), text)
-    for declared in _DECLARED.finditer(bare):
+    for declared in _DECLARED.finditer(_NO_VALUE.sub(_spaces, text)):
         yield from ((declared.start(1) + match.start(), match.group()) for match in _CSS_NAME.finditer(declared[1]))
 
 
@@ -143,6 +192,15 @@ def problems(path: str, text: str | None, contract: contract_module.Contract, fi
                   for match in re.finditer(r"@import\b", text, re.IGNORECASE)]
         found += [(match.start(), "@charset; it counts only as a file's first bytes, and the header is there")
                   for match in re.finditer(r"@charset\b", text, re.IGNORECASE)]
+        if path.startswith(LOOKS):
+            for at, selector, variables in looks(text):
+                if not _LOOK.fullmatch(selector):
+                    found.append((at, f"{selector} {_NO_LOOK}"))
+                elif not variables:
+                    found.append((at, f"{selector} {_NO_VARIABLES}"))
+        else:
+            found += [(match.start(), f"{text[match.start():match.end()]} is a look's; what one pack draws goes in {LOOKS}")
+                      for match in _THEMED.finditer(_NO_VALUE.sub(_spaces, text))]
     else:
         found += _imports_problems(path, text, files)
     found += said(_OUTSIDE)

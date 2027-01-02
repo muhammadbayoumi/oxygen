@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.1.10",
+  "date": "2027-01-02",
+  "summary": "The button for a web page: its kinds and its states, and what each pack draws of it in a way of its own",
+  "changes": {
+    "Added": [
+      "The button for a web page: its kinds and its states, and what each pack draws of it in a way of its own"
+    ]
+  }
+}

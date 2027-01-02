@@ -29,7 +29,7 @@ the standard library only, and the tests need pytest.
 | `python -I tools/oxygen.py intent --kind <patch\|minor\|major> --summary "<one line>" [--section <Added\|Changed\|Deprecated\|Removed\|Fixed\|Security>] [--to <0.1.0\|1.0.0>] [--slug <name>] [--base origin/main]` | writes `ledger/entries/<slug>.json`, sets `ledger/version.json` from main's version, and re-renders `CHANGELOG.md` | `--to 0.1.0` from any version but 0.0.0; `--to 1.0.0` without adding a second product; an existing entry of that name |
 | `python -I tools/oxygen.py intent --verify --base origin/main` | CI's check of a pull request | the pull request adds no entry, or two, or its version is not the one main's version and its kind make |
 | `python -I tools/oxygen.py release --dry-run [--notes <file>] [--github-output <file>]` | what a release of this commit would tag | an entry arrived after its version was tagged; the version is below an existing tag |
-| `python -I tools/break_guards.py [--jobs <n>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
+| `python -I tools/break_guards.py [--jobs <n>] [--part <n>/<m>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it; with `--part`, one of `m` parts that together hold every case once | any break is caught by nothing, or not by the guard written for it |
 | `python -I tools/oxygen.py build [--check]` | writes `dist/` from the contract, the systems, the mandates, the palettes and the web files, in that order; `--check` writes nothing | the build refuses a system, a mandate, a palette or a web file, and says why; with `--check`, a `dist/` that differs from what the build writes |
 | `python -I tools/oxygen.py emit --declaration <file> --out <dir>` | writes, under `<dir>`, each output the declaration lists in `outputs`, by its `from`, holding only the packs it offers; what a product's `sync` runs at its pin | the declaration cannot be read, fails `schemas/oxygen/declaration.schema.json`, or promises what Oxygen cannot do (a look it does not hold, a default it does not offer, a switch class the platform lacks); an output it lists is none it can have |
 | `python -I tools/oxygen.py contrast [--pack <id>]` | measures every pair the contract declares in every pack (or one), with its class, its floor and the colours compared | a pair falls under its class's floor; no pack of that id |
@@ -92,14 +92,27 @@ fill for a role the map maps. Clay (`systems/clay/`) is the first, and mbi (`sys
 
 `web/` holds the CSS and JavaScript a product's page loads as they stand (oxygen#132). The build puts
 each file in `dist/web/` at the path it has here, under a header, and a product lists that path in
-`outputs`. A web file holds no system's value, so it carries no NOTICE and one file serves every pack:
-it names a role by its CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the
-product gives those names their values. `tools/oxygen/web.py` holds what a web file may contain, and
-the build refuses a tree that breaks any of it: no colour value, function or name; no role's name that
+`outputs`. A web file holds no colour of its own, so one file serves every pack: it names a role by its
+CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the product gives those names
+their values. `tools/oxygen/web.py` holds what a web file may contain, and the build refuses a tree that
+breaks any of it: no colour value, function or name, but for `transparent`, `currentColor`, the
+system colours, such as `Highlight`, which a contrast theme needs, and a role let through by a share,
+written `color-mix(in srgb, var(--color-accent) 67%, transparent)`; no role's name that
 is not one, and no fallback for a role; no address, no `@import`, nothing of a host, no text put in as
 HTML; and a script imports only files of its own folder. A product that lists a script lists what it
 imports too, in the same folder under the same name. A web file removed or renamed is a major
 change; one added is a minor.
+
+A control is `web/controls/<name>.css`, with `<name>.js` beside it when the browser's own element lacks
+something. What a pack draws of it in a way of its own, such as a corner or the role its main button
+takes, is in `web/looks/<name>.css`, as variables under that pack's id: the page puts the id on its root
+element as `data-theme`, or `contrast` while a contrast theme of the computer is on. Each number names
+its source beside it, here as anywhere. Such a file holds what a system gave it, so a product that lists
+it lists the NOTICE of every system it names too, offered or not, and `emit` refuses one that does not.
+`:root` alone is Clay's, for a page that names no pack. The build refuses any selector it could not read a
+system from, so only `:root`, `:root[data-theme="<pack>"]` and `:root[data-theme^="<system>."]` stand there,
+and each holds variables alone, with no text, address or escape in their values.
+What came from a file no reader reads is named in that system's `NOTICE.txt`.
 
 A web file's tests run in an Edge with no window: `dotnet test tests/web/Oxygen.Web.Tests.csproj -c
 Release`, on Windows, with .NET 8 or later and Microsoft Edge. Each `tests/web/js/<name>.test.js`
@@ -118,12 +131,14 @@ the `decisions/` file that quotes him.
 
 ## What CI runs
 
-`.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then `break_guards.py`, then
+`.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then
 `release --dry-run`, and on a pull request `intent --verify` against main; last, it runs
 the bootstrap's command tests (`tests/test_pin_offline.py`, `test_pin_remote.py`, `test_pin_sync.py`,
 `test_pin_online.py`) with the bootstrap on Python 3.12 (`OXYGEN_PIN_PYTHON`).
 It installs pytest 9.1.1
-and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Two separate
+and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Beside that,
+`break_guards.py` runs every case on both systems: on one Ubuntu machine, and on eight Windows
+machines that take one part each, because one of them took 3 h 42 min (oxygen#101). Two separate
 jobs need the network: `upstream` runs `read-upstream supabase --check` and `validate-dtcg`, and
 `csharp`, on Windows, restores packages to compile `dist/csharp/` for net48 at C# 7.3 and for net8.0,
 and then runs the web files' tests in a hidden Edge.

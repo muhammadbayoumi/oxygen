@@ -205,9 +205,12 @@
     }
   },
   "web": [
+    "web/controls/button.css",
+    "web/controls/button.js",
     "web/dropdown/list.css",
     "web/dropdown/list.js",
-    "web/dropdown/place.js"
+    "web/dropdown/place.js",
+    "web/looks/button.css"
   ],
   "declaration": {
     "contrast": "optional",
