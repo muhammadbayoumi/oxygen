@@ -74,6 +74,22 @@ def _product_in_readme(copy):
     readme.write_text(readme.read_text(encoding="utf-8") + f"\nUsed by {name}.\n", encoding="utf-8")
 
 
+def _agents_without_the_architecture(copy):
+    agents = copy / repo.ARCHITECTURE_POINTER
+    agents.write_text(repo.architecture_address(copy).sub("the address", agents.read_text(encoding="utf-8")),
+                      encoding="utf-8")
+
+
+def _rules_without_the_import(copy):
+    _replaced(copy, "CLAUDE.md", "@AGENTS.md\n", "")
+
+
+def _product_beside_the_architecture(copy):
+    agents = copy / repo.ARCHITECTURE_POINTER
+    agents.write_text(agents.read_text(encoding="utf-8") + f"\nBuilt for {repo.product_names(copy)[0]}.\n",
+                      encoding="utf-8")
+
+
 def _empty_registry(copy):
     _edit(copy, "consumers/registry.json", lambda data: data.update(products=[]))
 
@@ -779,6 +795,12 @@ CASES = [
      "test_nothing_outside_drafts_names_a_path_on_one_machine"),
     ("a product named in the README", _product_in_readme,
      "test_no_product_is_named_outside_its_exemptions"),
+    ("a product named in AGENTS.md beside the one address", _product_beside_the_architecture,
+     "test_no_product_is_named_outside_its_exemptions"),
+    ("AGENTS.md without the architecture's address", _agents_without_the_architecture,
+     "test_every_agent_is_sent_to_the_platform_architecture"),
+    ("CLAUDE.md without its import of AGENTS.md", _rules_without_the_import,
+     "test_every_agent_is_sent_to_the_platform_architecture"),
     ("the registry names no product", _empty_registry,
      "test_no_product_is_named_outside_its_exemptions"),
     ("a JSON file no schema governs", _loose_json,

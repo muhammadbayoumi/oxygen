@@ -20,6 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # stand (Decision 11). A pinned citation `Name@<40-hex sha>:path` is allowed anywhere.
 PORTABILITY_EXEMPT = ("consumers/registry.json", "decisions", "drafts")
 PINNED_AFTER_NAME = re.compile(r"@[0-9a-f]{40}:")
+# The decision that sends every agent to the platform architecture, and the one file that gives
+# its address, which holds a product's name.
+ARCHITECTURE_DECISION = "decisions/0043-the-architecture-every-project-follows.json"
+ARCHITECTURE_POINTER = "AGENTS.md"
 
 
 def tracked_files(root: pathlib.Path = ROOT) -> list[str]:
@@ -90,6 +94,12 @@ def product_names(root: pathlib.Path = ROOT) -> list[str]:
 
 def portability_exempt(path: str) -> bool:
     return any(under(path, exempt) for exempt in PORTABILITY_EXEMPT)
+
+
+def architecture_address(root: pathlib.Path = ROOT) -> re.Pattern:
+    """The address the decision points to, whole: a longer one that starts with it is another."""
+    address = load_json(pathlib.Path(root) / ARCHITECTURE_DECISION)["points_to"][0]
+    return re.compile(re.escape(address) + r"(?![\w/-]|\.\w)")
 
 
 def product_mentions(text: str, names: list[str]) -> list[str]:

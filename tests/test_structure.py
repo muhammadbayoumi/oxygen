@@ -80,8 +80,8 @@ def test_no_product_is_named_outside_its_exemptions():
     """Oxygen holds references, never a product's facts (blueprint 2.5): a product's name in
     a portable file is true in that product and false in the next. The names come from
     `consumers/registry.json`, the one file that names products. Exempt: the registry,
-    `decisions/` (they quote where the owner spoke), `drafts/` (Decision 11), and a pinned
-    citation `Name@<sha>:path`, which stays true wherever it is read."""
+    `decisions/` (they quote where the owner spoke), `drafts/` (Decision 11), the one address
+    decision 0043 lets stand in AGENTS.md, and a pinned citation `Name@<sha>:path`, which stays true wherever it is read."""
     names = repo.product_names(ROOT)
     assert names, ("consumers/registry.json names no product, so this guard has nothing to "
                    "look for and would pass silently")
@@ -91,12 +91,24 @@ def test_no_product_is_named_outside_its_exemptions():
         f"pass silently")
     found = {}
     for path, text in scanned.items():
+        if path == repo.ARCHITECTURE_POINTER:
+            text = repo.architecture_address(ROOT).sub("", text)
         hits = repo.product_mentions(text, names)
         if hits:
             found[path] = hits
     assert not found, (
         f"{found}: a product named in a portable file. Say what the product needs in generic "
         f"words, or cite it pinned (Name@<40-hex sha>:path:line)")
+
+
+def test_every_agent_is_sent_to_the_platform_architecture():
+    """Decision 0043: AGENTS.md gives the address, for the agents that read that name, and
+    CLAUDE.md imports it, because Claude Code does not read AGENTS.md beside a CLAUDE.md."""
+    def rules(name):
+        return re.sub(r"<!--.*?-->|^```.*?^```", "", TEXT.get(name, ""), flags=re.S | re.M)
+    assert repo.architecture_address(ROOT).search(rules(repo.ARCHITECTURE_POINTER)), (
+        f"{repo.ARCHITECTURE_POINTER} does not give the address {repo.ARCHITECTURE_DECISION} points to")
+    assert re.search(r"^@AGENTS\.md\r?$", rules("CLAUDE.md"), re.M), "CLAUDE.md has no line `@AGENTS.md`"
 
 
 def test_every_json_file_is_governed_by_exactly_one_schema():

@@ -1,5 +1,7 @@
 # Rules for a session working inside Oxygen
 
+@AGENTS.md
+
 Read `README.md` and `CONTRIBUTING.md` first. The plan is `drafts/oxygen-design/OXYGEN-BLUEPRINT.md`;
 the owner's rulings on it are the `kind: ruling` files in `decisions/` from 0006 on, and where a
 ruling and the blueprint disagree, the ruling wins. A ruling's `supersedes` and `status` say what
@@ -18,7 +20,8 @@ still holds.
 
 ## What may be written here
 
-- No product is named outside `consumers/registry.json`, `decisions/` and `drafts/`. A product's
+- No product is named outside `consumers/registry.json`, `decisions/` and `drafts/`, but for the one
+  address in `AGENTS.md` (`decisions/0043`). A product's
   fact belongs to that product; cite it pinned (`Name@<40-hex sha>:path:line`) when Oxygen needs it.
 - No path from one machine, no secret, no BOM. Text is UTF-8 with LF.
 - Every value names its source; every source names its licence as read and where it was read; every
