@@ -95,8 +95,9 @@ each file in `dist/web/` at the path it has here, under a header, and a product 
 `outputs`. A web file holds no colour of its own, so one file serves every pack: it names a role by its
 CSS name (`names.css` in `dist/api.json`, `--color-muted-foreground`), and the product gives those names
 their values. `tools/oxygen/web.py` holds what a web file may contain, and the build refuses a tree that
-breaks any of it: no colour value, function or name, but for `transparent`, `currentColor` and the
-system colours, such as `Highlight`, which a contrast theme needs; no role's name that
+breaks any of it: no colour value, function or name, but for `transparent`, `currentColor`, the
+system colours, such as `Highlight`, which a contrast theme needs, and a role let through by a share,
+written `color-mix(in srgb, var(--color-accent) 67%, transparent)`; no role's name that
 is not one, and no fallback for a role; no address, no `@import`, nothing of a host, no text put in as
 HTML; and a script imports only files of its own folder. A product that lists a script lists what it
 imports too, in the same folder under the same name. A web file removed or renamed is a major

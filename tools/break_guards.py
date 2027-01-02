@@ -704,6 +704,18 @@ def _look_under_the_root(copy):
     _replaced(copy, "web/looks/button.css", ':root[data-theme="supabase.dark"]', ':root [data-theme="supabase.dark"]')
 
 
+def _mix_of_two_roles(copy):
+    _replaced(copy, "web/controls/button.css", "var(--color-accent) 67%, transparent)", "var(--color-accent) 67%, var(--color-card))")
+
+
+def _look_that_holds_more_than_variables(copy):
+    _replaced(copy, "web/looks/button.css", "  --button-corner: 8px; ", "  border-radius: 8px; ")
+
+
+def _look_drawn_in_a_control(copy):
+    _replaced(copy, "web/controls/button.css", ".button svg {", ':root[data-theme="clay.dark"] .button svg {')
+
+
 def _look_without_its_notice_let_through(copy):
     _replaced(copy, "tools/oxygen/emit.py", "for system in web.systems(source, available[source]):", "for system in ():")
 
@@ -958,6 +970,12 @@ CASES = [
     ("a CSS name the grammar does not give", _css_name_of_another_grammar,
      "test_the_css_names_are_unique_and_follow_the_grammar"),
     ("a colour value in a web file", _web_file_with_a_colour,
+     "test_every_web_file_keeps_the_rules"),
+    ("a mix of two roles in a web file", _mix_of_two_roles,
+     "test_every_web_file_keeps_the_rules"),
+    ("a looks file that holds more than variables", _look_that_holds_more_than_variables,
+     "test_every_web_file_keeps_the_rules"),
+    ("a look drawn in a control's own sheet", _look_drawn_in_a_control,
      "test_every_web_file_keeps_the_rules"),
     ("a look of a pack that is not there", _look_of_a_pack_that_is_not_there,
      "test_a_looks_file_has_one_rule_for_each_pack_it_names"),

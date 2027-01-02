@@ -195,6 +195,12 @@ AS_HTML = "puts text in as HTML"
     *[(CSS, f".a {{ top: {name}(0 0 0); }}", f"{name}( {FUNCTION}")
       for name in ("rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix")],
     (JS, "const a = 'RGB(0 0 0)';", f"RGB( {FUNCTION}"),
+    # A role let through by a share is the one mix, in the one form that holds no colour of its own.
+    *[(CSS, f".a {{ color: color-mix({mix}); }}", f"color-mix( {FUNCTION}") for mix in (
+        "in srgb, var(--color-accent) 67%, var(--color-card)", "in srgb, var(--a) 67%, transparent",
+        "in oklab, var(--color-accent) 67%, transparent", "in srgb, var(--color-accent), transparent",
+        "in srgb, currentColor 67%, transparent", "in srgb, var(--color-accent) 67%, transparent 10%")],
+    (CSS, ".a { color: color-mix(in srgb, var(--color-nowhere) 67%, transparent); }", f"--color-nowhere {NO_ROLE}"),
     (CSS, ".a { border: 1px solid white; }", f"white {NAME}"),
     (CSS, ".a { color: Grey }", f"Grey {NAME}"),
     (CSS, ".a { --a-edge: rebeccapurple; }", f"rebeccapurple {NAME}"),
@@ -259,6 +265,8 @@ def test_a_broken_rule_is_refused_with_its_reason(path, text, said):
 
 @pytest.mark.parametrize("path, text", [
     (CSS, "#words, .tan, .a:hover .red { color: var(--color-foreground); }"),
+    (CSS, ".a { background: var(--a, color-mix(in srgb, var(--color-accent) 67%, transparent)); }"),
+    (LOOK, ":root { --a: color-mix(in srgb, var(--color-accent) 5%, transparent); }"),
     (CSS, "a:not(.red) { top: 0; } @media (min-width: 700px) { .tan { top: 0; } }"),
     (CSS, ".a { color: transparent; fill: currentColor; outline-color: Highlight; border-color: CanvasText; }"),
     (CSS, ".a { border: 1px solid var(--button-edge, var(--color-input)); --window--color-x: 0; }"),

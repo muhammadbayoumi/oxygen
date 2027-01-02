@@ -57,10 +57,13 @@ _PATH = re.compile(r"[A-Za-z0-9._/-]+")  # schemas/oxygen/api.schema.json, and a
 _OWN = re.compile(r"\./[\w.-]+\.js")
 _OWN_ONLY = "a script imports only ./<file>.js from its own folder"
 
+# The one mix a web file holds: a role let through by a share. It has no colour of its own.
+_SHARED = r"color-mix\(in srgb, var\(--color-[\w-]+\) \d{1,2}%, transparent\)"
 # Each of these is refused wherever it stands, in a comment too, by what it says after the text found.
 _ANYWHERE = (
     (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})(?![\w-])", "is a colour value; a web file names a role"),
-    (r"\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(", "is a colour function; a web file names a role"),
+    (rf"\b(?!{_SHARED})(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(",
+     "is a colour function; a web file names a role"),
 )
 _OUTSIDE = (
     (r"https?:", "is an address; a web file holds none"),

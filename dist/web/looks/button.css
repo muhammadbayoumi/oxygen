@@ -4,8 +4,8 @@
 /* What each pack and a Windows contrast theme draw in a way of their own, as variables for controls/button.css. The page puts
    the id of its pack on the root element as data-theme, such as "clay.light", or "contrast" while such a theme is on. With no
    data-theme, or another one, the button is Clay's.
-   Each pack's main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, which names the source of
-   each role and share. "Button.tsx" below is Supabase's own button, copyright 2024 Supabase. The NOTICE of each system named
+   Each pack's main button is the rule app-window-main-action-from-the-pack of sources/mandates.json, and mbi's the rule
+   app-window-mbi-third-look there. Each names the source of its roles and shares. "Button.tsx" below is Supabase's own button, copyright 2024 Supabase. The NOTICE of each system named
    here goes with this file into every product:
    supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/ui/src/components/Button/Button.tsx:22 */
 :root {
@@ -20,9 +20,9 @@
   --button-main-pressed-share: .8;
 }
 
-/* The rest of mbi's button is Clay's: the rule app-window-mbi-third-look, which gives this share too, has the look bring values
-   and no way of its own to draw a control. */
+/* The rest of mbi's button is Clay's, since that rule has the look bring values and no way of its own to draw a control. */
 :root[data-theme^="mbi."] {
+  --button-main-words: var(--color-primary-foreground);
   --button-main-pressed-share: .8;
 }
 
@@ -31,7 +31,7 @@
   --button-main-words: var(--color-foreground);
   --button-main-hover: var(--color-brand-default);
   --button-danger-edge: var(--color-border-destructive);    /* Button.tsx:81-83, with --button-danger in the dark */
-  --button-danger-lit: var(--color-accent);
+  --button-danger-lit: var(--color-accent);                 /* not theirs: oxygen issue 141 */
   --button-danger-words: var(--color-foreground);
   --button-danger-ring: var(--color-ring);
 }
@@ -58,7 +58,7 @@
 :root[data-theme="contrast"] {
   --button-on-accent: HighlightText;
   --button-on-accent-ring: -4px;             /* at -2 it melts into the ground around the fill */
-  --button-pressed-share: 1;
+  --button-pressed: Highlight;
   --button-off-words: GrayText;
   --button-off-icon-share: 1;
   --button-off-edge: GrayText;
