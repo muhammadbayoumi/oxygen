@@ -4,10 +4,7 @@
   "date": "2027-01-02",
   "title": "One session merges in Oxygen, and asks the owner first where a look or a product changes",
   "question": "Who merges Oxygen's pull requests from here on, since the written rule said that the owner merges each one; and, because every merge here makes a release, whether that session asks before every merge or only where the pull request touches the look or the programs",
-  "chose": [
-    "جلسة الدمج (موصى به): تدمج بعد مراجعة نضيفة واختبارات ناجحة. أي تغيير في الشكل أو إصدار جديد يجيلك الأول كسؤال. القاعدة المكتوبة تتعدل.",
-    "الشكل والبرامج بس (موصى به): تسألك قبل أي دمج بيغيّر شكل حاجة، أو بيضيف أو يشيل حاجة البرامج بتستخدمها. تعديلات التوثيق والاختبارات تتدمج من غير سؤال."
-  ],
+  "chose": "First, as offered: «جلسة الدمج (موصى به): تدمج بعد مراجعة نضيفة واختبارات ناجحة. أي تغيير في الشكل أو إصدار جديد يجيلك الأول كسؤال. القاعدة المكتوبة تتعدل.» Then, as offered: «الشكل والبرامج بس (موصى به): تسألك قبل أي دمج بيغيّر شكل حاجة، أو بيضيف أو يشيل حاجة البرامج بتستخدمها. تعديلات التوثيق والاختبارات تتدمج من غير سؤال.»",
   "words": [
     "الشكل والبرامج بس"
   ],
