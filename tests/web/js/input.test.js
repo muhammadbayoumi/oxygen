@@ -155,6 +155,10 @@ test('The quiet kind is a ground with no edge', async () => {
   get('search').removeAttribute('aria-invalid');
   get('search').readOnly = true;
   equal(seen(), [clear, roles.border]);
+  // A value that is only to be read can be wrong too, and it still shows so.
+  get('search').setAttribute('aria-invalid', 'true');
+  equal(seen(), [clear, roles['border-destructive']]);
+  get('search').removeAttribute('aria-invalid');
   get('search').setAttribute('aria-disabled', 'true');
   equal([...seen(), style(get('search'), '::placeholder').color], [roles.muted, clear, roles['tertiary-foreground']]);
 });
