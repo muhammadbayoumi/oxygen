@@ -1,0 +1,140 @@
+/* A label wraps the browser's own input for text or a number. No script is needed.
+     <label class="input"><input type="text" inputmode="decimal"><span class="input-unit">mm</span></label>
+     <span class="input-message" id="wrong"></span>
+   Pressing the unit or the space beside the text focuses the input. A screen reader says the unit after the name
+   given by a separate label.
+   The usual box has an edge. For settings and search, data-kind="quiet" gives it a filled ground and hides the
+   edge until hover or focus unless the look supplies a quiet edge.
+   The input describes its own state.
+   With inputmode="decimal", the number sits on the right and all digits have the same width. Keep type="text"
+   because type="number" changes on a wheel turn and hides text it cannot parse.
+   With dir="auto", the first strong letter sets the direction of the text.
+   With aria-invalid="true", aria-describedby names the message below the box with its sign and reason.
+   When the value is right again, the empty message takes no room.
+   A readonly value can still be copied. Set aria-disabled="true" together with readonly to turn the box off.
+   It keeps focus so the user can hear the reason in aria-description.
+   Text is cut when scrollWidth exceeds clientWidth.
+   A page may set --input-height, --input-corner, --input-ring and the names in looks/input.css.
+   A table can use a height of 28px and a page that draws its own ring can set the ring to 0 (line 18).
+   Set --input-unit-width to align the ends of numbers in a column (line 19).
+   Line numbers below refer to the window's sheet at
+   Xadd-in@a0848074f5702af508483b91052d03724b6448a0:platform/mbi.window.web/app/src/controls/input.css:1 */
+.input {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;                                  /* The gap, height and corner are the button's (web/controls/button.css). */
+  height: var(--input-height, 30px);
+  padding: 0 8px;                            /* Lines 26 and 27 give the inset and edge. */
+  border: 1px solid var(--input-edge, var(--color-input));
+  border-radius: var(--input-corner, 8px);
+  background: var(--color-field);
+  color: var(--color-foreground);
+  font-size: 13px;                           /* Lines 31 and 32 give the text size and line height. */
+  line-height: 20px;
+  cursor: text;
+}
+
+.input > input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-overflow: ellipsis;                   /* The browser hides the ellipsis while the caret is inside. */
+}
+
+.input > input[inputmode="decimal"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.input > input::placeholder {
+  color: var(--color-tertiary-foreground);
+  opacity: 1;
+}
+
+.input-unit {
+  flex: none;
+  min-width: var(--input-unit-width, 0);     /* Line 62 leaves the unit its own width by default. */
+  color: var(--color-muted-foreground);
+  user-select: none;
+}
+
+.input[data-kind="quiet"] {
+  border-color: var(--input-quiet-edge, transparent);
+  background: var(--color-muted);            /* Line 69: the search box of Claude's window, seen 2026-12-26. */
+}
+
+/* The other kind's grey is too faint on this ground. */
+.input[data-kind="quiet"] > input::placeholder {
+  color: var(--color-muted-foreground);
+}
+
+.input:is(:hover, :focus-within) {
+  border-color: var(--input-hover-edge, var(--color-border-control-hover));
+}
+
+.input:focus-within {
+  outline: var(--input-ring, 1px) solid var(--color-ring);   /* Lines 82 and 83 give the ring width and offset. */
+  outline-offset: 2px;
+}
+
+.input:has(> input:read-only),
+.input[data-kind="quiet"]:has(> input:read-only) {
+  border-color: var(--color-border);
+  background: none;
+}
+
+.input:has(> input[aria-disabled="true"]) {
+  border-color: var(--input-off-edge, var(--input-edge, var(--color-input)));
+  background: var(--color-field);
+  cursor: default;
+}
+
+.input[data-kind="quiet"]:has(> input[aria-disabled="true"]) {
+  border-color: var(--input-off-edge, var(--input-quiet-edge, transparent));
+  background: var(--color-muted);
+}
+
+.input:has(> input[aria-disabled="true"]) > * {
+  color: var(--input-off-words, var(--color-tertiary-foreground));
+  cursor: default;
+}
+
+.input > input[aria-disabled="true"]::placeholder,
+.input[data-kind="quiet"] > input[aria-disabled="true"]::placeholder {
+  color: var(--input-off-words, var(--color-tertiary-foreground));
+}
+
+/* The wrong edge comes last so it survives hover and focus. Line 118 counts the existing edge
+   in the total width and draws any extra width inside the box so the text stays put. */
+.input:has(> input[aria-invalid="true"]),
+.input[data-kind="quiet"]:has(> input[aria-invalid="true"]) {
+  border-color: var(--input-wrong-edge, var(--color-border-destructive));
+  box-shadow: inset 0 0 0 calc(var(--input-wrong-width, 1px) - 1px) var(--input-wrong-edge, var(--color-border-destructive));
+}
+
+.input-message {
+  display: flex;
+  gap: 6px;                                  /* Lines 123 and 124 separate the sign, words and box. */
+  margin-top: 4px;
+  color: var(--color-destructive-600);
+  font-size: 12px;                           /* Lines 126 and 127 give the message its smaller type. */
+  line-height: 16px;
+}
+
+.input-message:empty {
+  display: none;
+}
+
+.input-message svg {
+  flex: none;
+  width: 16px;                               /* Lines 136 and 137 fit the sign to one line. */
+  height: 16px;
+}
