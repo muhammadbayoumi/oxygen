@@ -1,0 +1,20 @@
+{
+  "id": "0044-who-merges-in-oxygen",
+  "kind": "ruling",
+  "date": "2027-01-02",
+  "title": "One session merges in Oxygen, and asks the owner first where a look or a product changes",
+  "question": "Who merges Oxygen's pull requests from here on, since the written rule said that the owner merges each one; and, because every merge here makes a release, whether that session asks before every merge or only where the pull request touches the look or the programs",
+  "chose": "First, as offered: «جلسة الدمج (موصى به): تدمج بعد مراجعة نضيفة واختبارات ناجحة. أي تغيير في الشكل أو إصدار جديد يجيلك الأول كسؤال. القاعدة المكتوبة تتعدل.» Then, as offered: «الشكل والبرامج بس (موصى به): تسألك قبل أي دمج بيغيّر شكل حاجة، أو بيضيف أو يشيل حاجة البرامج بتستخدمها. تعديلات التوثيق والاختبارات تتدمج من غير سؤال.»",
+  "words": [
+    "الشكل والبرامج بس"
+  ],
+  "where": "muhammadbayoumi/Oxygen#149 issuecomment-8307232973 (2027-01-02)",
+  "ruled": "The merge session merges Oxygen's pull requests, and no other session does. It is the one session that merges Xadd-in's pull requests, which builds and reviews nothing. It merges a head on which CI has passed, and which someone who did not write it has read and found nothing left to mend in. The owner is asked first, as a question with choices, when a pull request changes how anything looks, or adds, changes or removes anything a product takes. A product takes what emit writes from dist/ for its declaration, and nothing else of Oxygen; an output that emit refuses is one the product loses. So a pull request that changes no file in dist/, nothing that emit writes or refuses, and no look merges without a question, although its merge makes a release too. Reading the owner's words by dist/ and emit is the session's own step. What only the owner decides stays as CLAUDE.md lists it, and no workflow and no bot merges. The rule is for Oxygen alone: each product has its own.",
+  "changes": [
+    "CLAUDE.md, CONTRIBUTING.md and README.md say who merges, and when the owner is asked first"
+  ],
+  "supersedes": [
+    "the blueprint's sentences that the owner merges every Oxygen pull request (drafts/oxygen-design/OXYGEN-BLUEPRINT.md:83, :196, :951, :974, :1046, :1064, :1138, :1142, :1203-1204)"
+  ],
+  "status": "in force"
+}

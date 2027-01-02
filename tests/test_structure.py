@@ -212,8 +212,7 @@ SYSTEMS = sorted(path for path in TRACKED if repo.path_matches(path, "systems/*/
 def test_every_system_names_the_decisions_that_admitted_it():
     """Automation makes adding a system cheap, which is exactly why a system needs his decision to
     exist (blueprint 7.3). The guard proves a decision file is named and exists, not that he said
-    it: its value is that every admission becomes a visible, quoted file in the pull request he
-    merges."""
+    it: its value is that every admission becomes a visible, quoted file in a pull request."""
     assert SYSTEMS, "found no systems/*/system.json; the admission guard is parametrised over them"
     known = {load(path)["id"] for path in DECISIONS}
     missing = {path: [ref for ref in load(path)["admitted_by"] if ref not in known] for path in SYSTEMS}

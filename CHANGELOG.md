@@ -10,6 +10,12 @@ made before the first release are released as 0.1.0.
 
 ## [Unreleased]
 
+## [0.1.13] - 2027-01-02
+
+### Changed
+
+- One session merges here, after a clean read and green CI, and the owner is asked first where a look or a file a product takes changes
+
 ## [0.1.12] - 2027-01-02
 
 ### Added
