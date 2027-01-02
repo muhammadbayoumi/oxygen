@@ -1,0 +1,11 @@
+{
+  "kind": "patch",
+  "version": "0.1.9",
+  "date": "2027-01-02",
+  "summary": "CI breaks every guard on eight Windows machines beside each other, one part of the cases on each, and break_guards.py --part runs one part",
+  "changes": {
+    "Changed": [
+      "CI breaks every guard on eight Windows machines beside each other, one part of the cases on each, and break_guards.py --part runs one part"
+    ]
+  }
+}

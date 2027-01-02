@@ -9,23 +9,15 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ElementTree
 
+from conftest import workflow_job
 from oxygen import repo
 
 PROJECT = repo.ROOT / "tests" / "web" / "Oxygen.Web.Tests.csproj"
-WORKFLOW = repo.ROOT / ".github" / "workflows" / "ci.yml"
 COMMAND = "dotnet test tests/web/Oxygen.Web.Tests.csproj -c Release"
 
 
-def _job(name: str) -> str:
-    """The lines of one job of the workflow, its comments left out."""
-    text = repo.read_text(WORKFLOW)
-    found = re.search(rf"^  {name}:\n((?:    .*\n|\n)+)", text, re.MULTILINE)
-    assert found is not None, f"ci.yml has no job {name}"
-    return "\n".join(line for line in found[1].split("\n") if not line.lstrip().startswith("#"))
-
-
 def test_ci_runs_the_browser_tests_on_windows():
-    job = _job("csharp")
+    job = workflow_job("csharp")
     assert re.search(r"^    runs-on: windows-", job, re.MULTILINE)
     commands = re.findall(r"^        run: (.+)$", job, re.MULTILINE)
     assert commands.count(COMMAND) == 1, f"the csharp job runs {commands}, not `{COMMAND}`"
