@@ -28,9 +28,9 @@ In web/controls/list.css the list takes its 400 ms opening time, curve and 10 px
 "Anthropic" are trademarks of Anthropic. mbi is not made, endorsed or reviewed by Microsoft or by
 Anthropic, and no product shows any of these names or a logo as part of mbi.
 
-The MIT licence printed below comes from the first source's LICENSE. It also covers the menu values
-with the copyright line given above for Fluent's menu. Fluent's LICENSE sets separate terms for
-fonts and icons. The list takes neither from Fluent.
+The licence of the first source, as its file LICENSE reads at that commit, is printed below. It also
+covers the menu's values, with the copyright line given above for Fluent's menu. Fluent's LICENSE sets
+separate terms for fonts and icons. The list takes neither from Fluent.
 
 MIT License
 
