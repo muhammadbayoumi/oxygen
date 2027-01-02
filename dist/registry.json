@@ -29,6 +29,28 @@
       }
     },
     {
+      "id": "mbi",
+      "label_key": "system.mbi",
+      "status": "admitted",
+      "themes": [
+        {
+          "id": "light",
+          "appearance": "light",
+          "label_key": "theme.light"
+        },
+        {
+          "id": "dark",
+          "appearance": "dark",
+          "label_key": "theme.dark"
+        }
+      ],
+      "default_theme": {
+        "light": "light",
+        "dark": "dark"
+      },
+      "mandated": {}
+    },
+    {
       "id": "supabase",
       "label_key": "system.supabase",
       "status": "admitted",
@@ -83,6 +105,24 @@
       "palette": null,
       "status": "available",
       "file": "packs/clay.light.tokens.json"
+    },
+    {
+      "id": "mbi.dark",
+      "system": "mbi",
+      "theme": "dark",
+      "appearance": "dark",
+      "palette": null,
+      "status": "available",
+      "file": "packs/mbi.dark.tokens.json"
+    },
+    {
+      "id": "mbi.light",
+      "system": "mbi",
+      "theme": "light",
+      "appearance": "light",
+      "palette": null,
+      "status": "available",
+      "file": "packs/mbi.light.tokens.json"
     },
     {
       "id": "supabase.dark",

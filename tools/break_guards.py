@@ -9,6 +9,8 @@ run side by side, each in its own copy, and report in the order below.
 
     python -I tools/break_guards.py                every case
     python -I tools/break_guards.py --jobs 1       every case, one at a time
+    python -I tools/break_guards.py --part 3/8     the third of eight parts, which together hold
+                                                   every case once (CI gives each Windows machine one)
     python -I tools/break_guards.py --blind-probe  one case that breaks nothing, which must be
                                                    reported blind (tests/test_cli.py runs it)
 """
@@ -549,6 +551,69 @@ def _clay_canvas_mandate_dropped(copy):
         mandates=[row for row in data["mandates"] if row["id"] != "clay-light-background"]))
 
 
+def _mbi_grey_edited(copy):
+    """A grey of mbi's reading moves, and Fluent's own text beside it does not."""
+    def change(data):
+        data["dark"]["SystemFillColorSolidNeutral"]["$value"].update(components=[0.6, 0.6, 0.6], hex="#999999")
+    _edit(copy, "systems/mbi/published.tokens.json", change)
+
+
+def _mbi_status_moved(copy):
+    """mbi's warning rests on another of the theme's colours, so it no longer reads as Clay's."""
+    def change(data):
+        row = next(row for row in data["rows"] if row["role"] == "color.warning")
+        row["upstream"] = "color-border-warning"
+        row["rests_on"] = ["claude-mcp-apps-theme#color-border-warning"]
+    _edit(copy, "systems/mbi/map.json", change)
+
+
+def _mbi_blue_back(copy):
+    """The blue comes back: the selection takes the one mbi had, in light."""
+    _edit(copy, "systems/mbi/map.json", lambda data: data.update(
+        rows=[row for row in data["rows"] if row["role"] != "color.brand-link"]))
+
+    def change(data):
+        for theme, hex_, parts in (("light", "#155bb5", [0.082353, 0.356863, 0.709804]), ("dark", "#ffffff", [1.0, 1.0, 1.0])):
+            colours = data[theme]["color"]
+            colours["brand-link"] = json.loads(json.dumps(colours["background"]))
+            colours["brand-link"]["$value"] = {"colorSpace": "srgb", "components": parts, "hex": hex_}
+    _edit(copy, "systems/mbi/fills.tokens.json", change)
+
+
+def _mbi_licence_dropped(copy):
+    path = copy / "systems/mbi/NOTICE.txt"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text[:text.index("The licence of the first source")], encoding="utf-8", newline="\n")
+
+
+def _rule_edited(copy, rule: str, old: str, new: str):
+    def change(data):
+        row = next(row for row in data["rules"] if row["id"] == rule)
+        assert old in row["rule"], (rule, old)
+        row["rule"] = row["rule"].replace(old, new)
+    _edit(copy, MANDATES, change)
+
+
+def _bar_ratio_raised(copy):
+    _rule_edited(copy, "app-window-current-row-bar", "4.06:1 to", "5.06:1 to")
+
+
+def _lap_too_dark(copy):
+    """A lap dark enough to hide the spiral drawn over it, named the same everywhere."""
+    _rule_edited(copy, "drawing-lap-grey", "#707070", "#303030")
+    _edit(copy, "decisions/0041-drawing-lap-grey.json",
+          lambda data: data.update(ruled=data["ruled"].replace("#707070", "#303030")))
+    _edit(copy, "drafts/mbi-window/2026-12-29-mbi-look/steel.json",
+          lambda data: [row.update(lap="#303030") for row in data.values()])
+
+
+def _pressed_icon_faint(copy):
+    """Clay's muted-foreground pack value is too faint for a pressed button's icon."""
+    def change(data):
+        data["color"]["muted-foreground"]["$value"] = {"colorSpace": "srgb", "components": [0.6, 0.6, 0.6], "hex": "#999999"}
+    _edit(copy, "dist/packs/clay.light.tokens.json", change)
+
+
 def _rule_without_its_decision(copy):
     _edit(copy, MANDATES, lambda data: data["rules"][0].update(decision="0999-no-such-decision"))
 
@@ -653,6 +718,42 @@ def _web_file_taken_away(copy):
 
 def _browser_tests_not_run(copy):
     _replaced(copy, ".github/workflows/ci.yml", "        run: dotnet test tests/web/", "        # run: dotnet test tests/web/")
+
+
+def _case_in_no_part(copy):
+    # Built from pieces, because this file is the one the break edits.
+    _replaced(copy, "tools/break_guards.py", "cases[number - 1" + "::total]", "cases[number::total]")
+
+
+def _part_that_does_not_exist_let_through(copy):
+    _replaced(copy, "tools/break_guards.py", " or int(found[1])" + " > int(found[2])", "")
+
+
+def _part_not_given_to_the_run(copy):
+    _replaced(copy, "tools/break_guards.py", "in_part(CASES, " + "args.part)", "in_part(CASES, (1, args.part[1]))")
+
+
+def _first_part_when_none_is_named(copy):
+    _replaced(copy, "tools/break_guards.py", "type=part, " + "default=(1, 1)", "type=part, default=(1, 8)")
+
+
+def _machine_that_skips_its_part(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "      - name: One part of the guards broken on purpose\n",
+              '      - name: One part of the guards broken on purpose\n        "if": matrix.part != 8\n')
+
+
+def _more_machines_than_parts(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "        part: [1, 2, 3, 4, 5, 6, 7, 8]\n",
+              "        part: [1, 2, 3, 4, 5, 6, 7, 8]\n\n        replica: [1, 2]\n")
+
+
+def _part_without_a_machine(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "part: [1, 2, 3, 4, 5, 6, 7, 8]", "part: [1, 2, 3, 4, 5, 6, 7, 7]")
+
+
+def _guards_not_broken_on_ubuntu(copy):
+    _replaced(copy, ".github/workflows/ci.yml", "        run: python -I tools/break_guards.py\n",
+              "        run: python -I tools/break_guards.py --blind-probe || true\n")
 
 
 def _script_without_its_import_let_through(copy):
@@ -828,6 +929,20 @@ CASES = [
      "test_the_window_pattern_s_rules_are_the_owner_s"),
     ("Clay's dark pressed ratio raised in decision 0033", _clay_pressed_ratio_raised,
      "test_clay_s_main_action_states_meet_the_floor_or_the_owner_s_word"),
+    ("a grey of mbi's reading edited, Fluent's text not", _mbi_grey_edited,
+     "test_every_grey_is_what_fluent_writes"),
+    ("mbi's warning mapped to another of the theme's colours", _mbi_status_moved,
+     "test_the_statuses_are_clay_s"),
+    ("a blue back in mbi", _mbi_blue_back,
+     "test_mbi_plays_from_white_to_black"),
+    ("the MIT licence cut from mbi's notice", _mbi_licence_dropped,
+     "test_the_notice_carries_the_mit_licence_and_names_both_sources"),
+    ("the open row's bar said to read more than it does", _bar_ratio_raised,
+     "test_a_control_rule_says_the_ratio_the_packs_give"),
+    ("a lap in a drawing too dark for the spiral over it", _lap_too_dark,
+     "test_a_lap_keeps_its_own_two_floors"),
+    ("a pressed button's icon under its floor", _pressed_icon_faint,
+     "test_every_control_state_keeps_its_floor"),
     ("a rule carrying a role", _rule_carrying_a_role,
      "test_every_governed_file_validates_against_its_schema"),
     ("a generated C# file the harness does not compile", _harness_drops_a_file,
@@ -858,15 +973,35 @@ CASES = [
      "test_a_script_without_what_it_imports_is_refused"),
     ("CI no longer runs the browser tests", _browser_tests_not_run,
      "test_ci_runs_the_browser_tests_on_windows"),
+    ("a case that is in no part", _case_in_no_part, "test_the_parts_hold_every_case_once"),
+    ("a part that does not exist, let through", _part_that_does_not_exist_let_through,
+     "test_a_part_that_does_not_exist_is_refused"),
+    ("every machine running the first part", _part_not_given_to_the_run,
+     "test_a_run_breaks_the_cases_it_is_asked_for"),
+    ("a run without a part that takes the first one", _first_part_when_none_is_named,
+     "test_a_run_breaks_the_cases_it_is_asked_for"),
+    ("a Windows machine that skips its part", _machine_that_skips_its_part,
+     "test_ci_breaks_every_guard_on_windows"),
+    ("more Windows machines than parts", _more_machines_than_parts,
+     "test_ci_breaks_every_guard_on_windows"),
+    ("a part that no Windows machine runs", _part_without_a_machine,
+     "test_ci_breaks_every_guard_on_windows"),
+    ("CI no longer breaks the guards on Ubuntu", _guards_not_broken_on_ubuntu,
+     "test_ci_breaks_every_guard_on_ubuntu"),
 ]
 BLIND_PROBE = ("a change that breaks nothing (the blind probe)", lambda copy: None, None)
+
+
+# The guards' own Python, told to write UTF-8, because `run_guards` reads UTF-8. Without it Windows
+# writes its ANSI code page, and one "×" from a rule's text in a failure ends the reading.
+GUARDS_PYTHON = (sys.executable, "-I", "-X", "utf8")
 
 
 def run_guards(copy: pathlib.Path) -> tuple[int, list[str]]:
     # A file that fails at collection stops pytest before any guard runs, its own or any other
     # file's; with this flag the other files still run, and that file is reported by its path.
     result = subprocess.run(
-        [sys.executable, "-I", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
+        [*GUARDS_PYTHON, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider",
          "-m", "not process", "--tb=no", "-rfE", "--continue-on-collection-errors"],
         cwd=copy, capture_output=True, text=True, encoding="utf-8")
     caught = []
@@ -887,16 +1022,35 @@ def run_case(folder: pathlib.Path, number: int, case) -> tuple[str, str | None, 
     return what, expected, code, caught
 
 
+def part(text: str) -> tuple[int, int]:
+    """`3/8` is the third of eight parts."""
+    found = re.fullmatch(r"([1-9][0-9]*)/([1-9][0-9]*)", text)
+    if found is None or int(found[1]) > int(found[2]):
+        raise argparse.ArgumentTypeError(f"{text!r} is not a part, such as 3/8")
+    return int(found[1]), int(found[2])
+
+
+def in_part(cases: list, chosen: tuple[int, int]) -> list:
+    """Every n-th case: the parts hold each case once, and their sizes differ by one at most."""
+    number, total = chosen
+    return cases[number - 1::total]
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Break each guard on purpose in a scratch copy.")
-    parser.add_argument("--blind-probe", action="store_true",
-                        help="run only a case that breaks nothing; it must be reported blind")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--blind-probe", action="store_true",
+                       help="run only a case that breaks nothing; it must be reported blind")
+    which.add_argument("--part", type=part, default=(1, 1), metavar="N/M",
+                       help="run the N-th of M parts of the cases (default: every case)")
     parser.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
                         help="cases run side by side, each in its own copy (default: the processors, at most 8)")
     args = parser.parse_args(argv)
-    cases = [BLIND_PROBE] if args.blind_probe else CASES
+    cases = [BLIND_PROBE] if args.blind_probe else in_part(CASES, args.part)
+    if args.part[1] > 1:
+        print(f"part {args.part[0]} of {args.part[1]}: {len(cases)} of {len(CASES)} cases", flush=True)
     failures = 0
     with tempfile.TemporaryDirectory(prefix="oxygen-break-", ignore_cleanup_errors=True) as temporary:
         folder = pathlib.Path(temporary)

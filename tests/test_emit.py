@@ -79,7 +79,7 @@ def test_emit_writes_the_bootstrap():
 
 def test_offering_everything_emits_dist_but_the_default():
     declaration = copy.deepcopy(BASE)
-    declaration["offers"] = {system: {"themes": ["light", "dark"], "palettes": []} for system in ("supabase", "clay")}
+    declaration["offers"] = {system: {"themes": ["light", "dark"], "palettes": []} for system in ("supabase", "clay", "mbi")}
     text = emit.outputs(declaration, ROOT)[CSHARP]
     dist = build.outputs(ROOT)[CSHARP]
     ours, theirs = _defaults(text), _defaults(dist)

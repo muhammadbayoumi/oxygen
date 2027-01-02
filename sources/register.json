@@ -241,6 +241,51 @@
       "governs": "the gap row drawing-roles: the drawing roles' colours, whose values the owner chose (decision 0035)"
     },
     {
+      "id": "ms-common-theme-resources",
+      "location": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/Common_themeresources_any.xaml:5-90",
+      "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/32788e80db681b12c12727128afaf9a9f3be588b/controls/dev/CommonStyles/Common_themeresources_any.xaml",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Microsoft Corporation. All rights reserved.\"",
+      "read_at": "LICENSE at the commit's root; Common_themeresources_any.xaml:5-90 (dark) and :214-302 (light), each <Color x:Key> by its name; a colour with an alpha is written #AARRGGBB",
+      "read_on": "2026-12-29",
+      "governs": "the greys of mbi (systems/mbi/published.tokens.json, and the gap mbi-greys-named-per-theme)"
+    },
+    {
+      "id": "ms-navigationview-selection-indicator",
+      "location": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/NavigationView/NavigationView_themeresources.xaml:220-222",
+      "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/32788e80db681b12c12727128afaf9a9f3be588b/controls/dev/NavigationView/NavigationView_themeresources.xaml",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Microsoft Corporation. All rights reserved.\"",
+      "read_at": "LICENSE at the commit's root; NavigationView_themeresources.xaml:220-222, NavigationViewSelectionIndicatorWidth 3, Height 16 and Radius 2; :48 and :114, NavigationViewSelectionIndicatorForeground = \"AccentFillColorDefaultBrush\"",
+      "read_on": "2026-12-29",
+      "governs": "the rule app-window-current-row-bar: the size of the bar beside the open page's row"
+    },
+    {
+      "id": "ms-appbarbutton-states",
+      "location": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/CommonStyles/AppBarButton_themeresources.xaml:6-11",
+      "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/32788e80db681b12c12727128afaf9a9f3be588b/controls/dev/CommonStyles/AppBarButton_themeresources.xaml",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Microsoft Corporation. All rights reserved.\"",
+      "read_at": "LICENSE at the commit's root; AppBarButton_themeresources.xaml:6, AppBarButtonBackgroundPointerOver = \"SubtleFillColorSecondaryBrush\"; :7, AppBarButtonBackgroundPressed = \"SubtleFillColorTertiaryBrush\"; :11, AppBarButtonForegroundPressed = \"TextFillColorSecondaryBrush\"; Common_themeresources_any.xaml:26-27 (dark), #0FFFFFFF and #0AFFFFFF, and :236-237 (light), #09000000 and #06000000",
+      "read_on": "2026-12-29",
+      "governs": "the rule app-window-pressed-button-quieter: an icon button while pressed"
+    },
+    {
+      "id": "ms-breadcrumbbar-items",
+      "location": "microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b:controls/dev/Breadcrumb/BreadcrumbBar_themeresources.xaml:8-14",
+      "url": "https://github.com/microsoft/microsoft-ui-xaml/blob/32788e80db681b12c12727128afaf9a9f3be588b/controls/dev/Breadcrumb/BreadcrumbBar_themeresources.xaml",
+      "licence": "MIT: LICENSE, line 1: \"MIT License\"; line 3: \"Copyright (c) Microsoft Corporation. All rights reserved.\"",
+      "read_at": "LICENSE at the commit's root; BreadcrumbBar_themeresources.xaml:8, BreadcrumbBarItemFontWeight Normal; :9 and :14, BreadcrumbBarNormalForegroundBrush and BreadcrumbBarCurrentNormalForegroundBrush, both \"TextFillColorPrimaryBrush\"",
+      "read_on": "2026-12-29",
+      "governs": "the rule app-window-title-one-weight: every name in the title drawn alike"
+    },
+    {
+      "id": "mbi-look-draft",
+      "location": "muhammadbayoumi/oxygen@113761fb76cfa26a64bde1287a4308fb26bd4f74:drafts/mbi-window/2026-12-29-mbi-look/values.json",
+      "records": "113761fb76cfa26a64bde1287a4308fb26bd4f74",
+      "licence": "The owner's own work, in Oxygen, public with no licence, so every right stays his (decisions 0015 and 0030)",
+      "read_at": "values.json, the grey #6F6F6F in light; steel.json beside it, the lap, one grey in every look",
+      "read_on": "2026-12-29",
+      "governs": "mbi's one grey darker than Fluent's (gap mbi-quiet-grey-in-light), and the grey of a lap (gap drawing-lap-grey)"
+    },
+    {
       "id": "css-system-colors",
       "location": "https://www.w3.org/TR/css-color-4/#css-system-colors",
       "licence": "\"W3C® liability, trademark and permissive document license rules apply\", as the row css-color-4 has it",

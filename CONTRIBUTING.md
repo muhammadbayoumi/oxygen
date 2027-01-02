@@ -29,7 +29,7 @@ the standard library only, and the tests need pytest.
 | `python -I tools/oxygen.py intent --kind <patch\|minor\|major> --summary "<one line>" [--section <Added\|Changed\|Deprecated\|Removed\|Fixed\|Security>] [--to <0.1.0\|1.0.0>] [--slug <name>] [--base origin/main]` | writes `ledger/entries/<slug>.json`, sets `ledger/version.json` from main's version, and re-renders `CHANGELOG.md` | `--to 0.1.0` from any version but 0.0.0; `--to 1.0.0` without adding a second product; an existing entry of that name |
 | `python -I tools/oxygen.py intent --verify --base origin/main` | CI's check of a pull request | the pull request adds no entry, or two, or its version is not the one main's version and its kind make |
 | `python -I tools/oxygen.py release --dry-run [--notes <file>] [--github-output <file>]` | what a release of this commit would tag | an entry arrived after its version was tagged; the version is below an existing tag |
-| `python -I tools/break_guards.py [--jobs <n>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it | any break is caught by nothing, or not by the guard written for it |
+| `python -I tools/break_guards.py [--jobs <n>] [--part <n>/<m>]` | breaks every guard on purpose, each case in its own scratch copy, side by side, and names the test that catches it; with `--part`, one of `m` parts that together hold every case once | any break is caught by nothing, or not by the guard written for it |
 | `python -I tools/oxygen.py build [--check]` | writes `dist/` from the contract, the systems, the mandates, the palettes and the web files, in that order; `--check` writes nothing | the build refuses a system, a mandate, a palette or a web file, and says why; with `--check`, a `dist/` that differs from what the build writes |
 | `python -I tools/oxygen.py emit --declaration <file> --out <dir>` | writes, under `<dir>`, each output the declaration lists in `outputs`, by its `from`, holding only the packs it offers; what a product's `sync` runs at its pin | the declaration cannot be read, fails `schemas/oxygen/declaration.schema.json`, or promises what Oxygen cannot do (a look it does not hold, a default it does not offer, a switch class the platform lacks); an output it lists is none it can have |
 | `python -I tools/oxygen.py contrast [--pack <id>]` | measures every pair the contract declares in every pack (or one), with its class, its floor and the colours compared | a pair falls under its class's floor; no pack of that id |
@@ -86,7 +86,7 @@ under the name its source gives it, with the register row and the source's own w
 Re-reading a source that cannot be pinned is a re-pin: only on the owner's word, and the pull
 request shows every value that moved. A role neither source has is a gap fill: a row of
 `sources/gaps.json` scoped to the system, and its value in `fills.tokens.json`. The build refuses a
-fill for a role the map maps. Clay (`systems/clay/`) is the first.
+fill for a role the map maps. Clay (`systems/clay/`) is the first, and mbi (`systems/mbi/`) the second.
 
 ## A web file
 
@@ -130,12 +130,14 @@ the `decisions/` file that quotes him.
 
 ## What CI runs
 
-`.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then `break_guards.py`, then
+`.github/workflows/ci.yml` runs on Windows and Ubuntu: `check`, then
 `release --dry-run`, and on a pull request `intent --verify` against main; last, it runs
 the bootstrap's command tests (`tests/test_pin_offline.py`, `test_pin_remote.py`, `test_pin_sync.py`,
 `test_pin_online.py`) with the bootstrap on Python 3.12 (`OXYGEN_PIN_PYTHON`).
 It installs pytest 9.1.1
-and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Two separate
+and jsonschema 4.26.0, the second to hold the standard-library validator equal to it. Beside that,
+`break_guards.py` runs every case on both systems: on one Ubuntu machine, and on eight Windows
+machines that take one part each, because one of them took 3 h 42 min (oxygen#101). Two separate
 jobs need the network: `upstream` runs `read-upstream supabase --check` and `validate-dtcg`, and
 `csharp`, on Windows, restores packages to compile `dist/csharp/` for net48 at C# 7.3 and for net8.0,
 and then runs the web files' tests in a hidden Edge.

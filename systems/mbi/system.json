@@ -1,0 +1,52 @@
+{
+  "id": "mbi",
+  "label_key": "system.mbi",
+  "status": "admitted",
+  "admitted_by": [
+    "0040-mbi-look",
+    "0042-mbi-white-to-black"
+  ],
+  "published": "published.tokens.json",
+  "published_from": [
+    "ms-common-theme-resources",
+    "claude-mcp-apps-theme"
+  ],
+  "themes": {
+    "light": {
+      "appearance": "light",
+      "label_key": "theme.light"
+    },
+    "dark": {
+      "appearance": "dark",
+      "label_key": "theme.dark"
+    }
+  },
+  "default_theme": {
+    "light": "light",
+    "dark": "dark"
+  },
+  "licences": [
+    {
+      "licence": "MIT",
+      "governs": "the greys (published.tokens.json, source ms-common-theme-resources), and the greys of fills.tokens.json that name a line of the same file",
+      "read_at": "LICENSE:1-3, at microsoft/microsoft-ui-xaml@32788e80db681b12c12727128afaf9a9f3be588b"
+    },
+    {
+      "licence": "None stated. The page states no licence; the site's Commercial and Consumer Terms apply. As in Clay.",
+      "governs": "the colours of an error, a warning and a success (published.tokens.json, source claude-mcp-apps-theme)",
+      "read_at": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines, read on 2026-12-13; the page shows no date and no licence or terms text"
+    },
+    {
+      "licence": "The owner's own work, in Oxygen, public with no licence, so every right stays his (decisions 0015 and 0030)",
+      "governs": "the one grey darker than Fluent's (fills.tokens.json, gap mbi-quiet-grey-in-light)",
+      "read_at": "decisions/0040-mbi-look.json"
+    }
+  ],
+  "trademark_words": [
+    "Microsoft",
+    "Windows",
+    "Fluent",
+    "Claude",
+    "Anthropic"
+  ]
+}
