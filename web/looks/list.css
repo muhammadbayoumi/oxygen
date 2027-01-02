@@ -1,9 +1,12 @@
 /* Each pack and the system contrast theme supply these variables to controls/list.css. The page puts the pack id or
-   "contrast" on the root element as data-theme. The line numbers below refer to the window's list sheet at
+   "contrast" on the root element as data-theme. The line numbers for the contrast theme refer to the window's list sheet at
    Xadd-in@28b493c9b3f0af7b285334b0ce11130d2c526c23:platform/mbi.window.web/app/src/looks/list.css:1 */
+
+/* "animations.css" below defines how Supabase's overlay opens. Supabase's NOTICE goes with these values.
+   supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/config/css/animations.css:21 */
 :root[data-theme^="supabase."] {
-  --list-time: .3s;                          /* Line 7 gives the time the list takes to open. */
-  --list-curve: cubic-bezier(.16, 1, .3, 1); /* Line 8 gives the curve for the same movement. */
+  --list-time: .3s;                          /* The overlay opens in 300 ms (animations.css:21). */
+  --list-curve: cubic-bezier(.16, 1, .3, 1); /* The list follows the overlay's curve (animations.css:21). */
 }
 
 /* The system pairs HighlightText with Highlight, as css-system-colors in sources/register.json specifies. */

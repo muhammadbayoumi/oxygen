@@ -7,7 +7,7 @@
    What each pack draws in its own way is in looks/list.css and the row corner comes from looks/button.css.
    The page supplies the shadow's colour as --list-shadow because no pack has a role for it.
    The inset, corners and check follow the drawings supplied on 2026-12-30.
-   The row sizes, shadow and opening movement come from the window's list at
+   The row sizes and shadow come from the window's list at
    Xadd-in@28b493c9b3f0af7b285334b0ce11130d2c526c23:platform/mbi.window.web/app/src/controls/list.css:1 */
 .list {
   position: fixed;
@@ -117,6 +117,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Clay and mbi take the opening time and curve from Fluent's menu. Every pack uses its 10 px slide.
+     MenuSurfaceMotion.ts names the duration and curve on lines 9 and 10 and sets the distance on line 21.
+     The two token files give the values of the duration and curve.
+     microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/react-components/react-menu/library/src/components/Menu/MenuSurfaceMotion.ts:9-10,21
+     microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/durations.ts:10
+     microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/curves.ts:8 */
   .list:popover-open {
     animation: list-in var(--list-time, .4s) var(--list-curve, cubic-bezier(0, 0, 0, 1));
   }
