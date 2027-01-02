@@ -10,7 +10,12 @@ still holds.
 ## How work is done here
 
 - Work in a worktree under `.claude/worktrees/`, on its own branch. Never commit to `main`.
-- **Never merge.** The owner merges every pull request, in Oxygen and in every product.
+- **Never merge, unless you are the merge session.** The owner named one session to merge Oxygen's
+  pull requests (`decisions/0044`); every other session opens its pull request and stops there. A
+  head is merged once CI has passed on it and someone who did not write it has read it and found
+  nothing left to mend. The owner is asked first when the pull request changes how anything looks, or
+  anything a product takes, which is whatever changes in `dist/`. Each product has its own rule on
+  who merges there.
 - Write the failing test first, and watch it fail. Every new guard gets a case in
   `tools/break_guards.py`, so it is seen to fail too.
 - Every pull request adds exactly one ledger entry, with `python -I tools/oxygen.py intent`. Never
@@ -33,4 +38,4 @@ still holds.
 Admitting a system, a palette or a hybrid; a mandate on a value; the class and threshold of a
 contrast pair; re-pinning an upstream; creating a repository, a token or a secret. A session may
 draft the `decisions/` file, quoting his words as he wrote them (in Arabic where he wrote Arabic),
-for him to merge. Speak to him in Arabic; files, code and commits stay in English.
+for him to approve before it merges. Speak to him in Arabic; files, code and commits stay in English.

@@ -11,8 +11,8 @@ generates for its platform, and its checks prove those files equal Oxygen at tha
 product shares every value, with no difference between them, even a slight one (`decisions/0009`).
 
 Oxygen is never developed on its own. The product session that meets a need Oxygen lacks designs
-it, records it here in the same work, and the release reaches every product as a pull request the
-owner merges.
+it, records it here in the same work, and the release reaches every product as a pull request there,
+which merges by that product's own rule.
 
 ## Where things are
 

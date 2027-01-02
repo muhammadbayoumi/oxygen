@@ -12,7 +12,10 @@ reads them at the Oxygen release its product pins, never from a newer clone.
 4. It records the pull request's ledger entry with `intent` (below), runs `check`, and commits as the
    identity git is configured with, never writing that configuration.
 5. It opens the pull request from the template, links the product pull request that needs it, and
-   waits. **The owner merges every pull request.** Nothing auto-merges.
+   waits. **The merge session merges it, and no other session does** (`decisions/0044`): once CI has
+   passed on the head, and someone who did not write it has read it and found nothing left to mend.
+   The owner is asked first when it changes how anything looks, or anything in `dist/`, which is what
+   a product takes. Nothing auto-merges.
 6. When CI passes on `main`, `.github/workflows/release.yml` tags the version the ledger names on the
    exact commit CI passed. The session then re-pins the product to that tag in the product's own
    pull request.
