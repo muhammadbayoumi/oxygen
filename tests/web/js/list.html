@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/source/looks/button.css">
+<link rel="stylesheet" href="/source/looks/list.css">
+<link rel="stylesheet" href="/source/controls/list.css">
+<style>
+  :root {
+    --color-popover: Canvas;
+    --color-foreground: CanvasText;
+    --color-ring: LinkText;
+    --color-accent: color-mix(in srgb, CanvasText 6%, transparent);
+    --color-tertiary: color-mix(in srgb, CanvasText 10%, transparent);
+    --color-border: GrayText;
+    --color-border-control-hover: GrayText;
+  }
+  :root:not([data-motion]) .list { animation: none; }
+  body:has(#cell) { margin: 0; height: 100vh; overflow: hidden; font: 14px/20px "Segoe UI", sans-serif; }
+  body > input { position: absolute; box-sizing: border-box; width: 260px; height: 34px; }
+  #scroller { position: absolute; left: 500px; top: 20px; width: 50px; height: 50px; overflow: auto; }
+  button { position: absolute; right: 16px; top: 12px; width: 70px; height: 28px; }
+</style>
+<button role="combobox" aria-label="View">Last</button>
+<div class="list" aria-label="View"></div>
+<label hidden>Find <input size="7"></label>
+<div class="list" aria-label="Matches"></div>
+<template id="fields">
+  <input id="cell" style="left: 30px; top: 20px">
+  <input id="low" style="left: 30px; top: 550px">
+  <input id="side" style="left: 700px; top: 20px; width: 90px">
+  <div id="scroller"><p style="height: 400px"></p></div>
+  <div class="list" id="list" aria-label="Type"></div>
+</template>
+<script type="module">
+  import { putListOn } from '/source/controls/list.js';
+  window.putListOn = putListOn;
+  const owner = document.querySelector('button'), popup = document.querySelector('.list');
+  window.list = putListOn(owner, popup, {
+    standalone: true,
+    pick(index) {
+      owner.textContent = popup.querySelectorAll('[role="option"]')[index].textContent;
+      window.list.close();
+    },
+  });
+  owner.addEventListener('click', (event) => window.list.open(window.chosen, undefined, event.detail === 0));
+  const input = document.querySelector('input');
+  window.matchesList = putListOn(input, document.querySelector('[aria-label="Matches"]'), {
+    at: input.parentElement, pick() {},
+  });
+</script>

@@ -1,0 +1,20 @@
+/* Each pack and the system contrast theme supply these variables to controls/list.css. The page puts the pack id or
+   "contrast" on the root element as data-theme. The line numbers for the contrast theme refer to the window's list sheet at
+   Xadd-in@28b493c9b3f0af7b285334b0ce11130d2c526c23:platform/mbi.window.web/app/src/looks/list.css:1 */
+
+/* "animations.css" below defines how Supabase's overlay opens. Supabase's NOTICE goes with these values.
+   supabase/supabase@86c813ec03e340ffbe4aeb97cd0c5bee7a0ead94:packages/config/css/animations.css:21 */
+:root[data-theme^="supabase."] {
+  --list-time: .3s;                          /* The overlay opens in 300 ms (animations.css:21). */
+  --list-curve: cubic-bezier(.16, 1, .3, 1); /* The list follows the overlay's curve (animations.css:21). */
+}
+
+/* The system pairs HighlightText with Highlight, as css-system-colors in sources/register.json specifies. */
+:root[data-theme="contrast"] {
+  --list-current: Highlight;                 /* Only the current row takes the fill, as in the window's control at line 92.
+                                                Xadd-in@28b493c9b3f0af7b285334b0ce11130d2c526c23:platform/mbi.window.web/app/src/controls/list.css:92 */
+  --list-on-accent: HighlightText;           /* Line 13 gives the words and the check the other half of the pair. */
+  --list-on-accent-ring: -4px;               /* Line 14 brings the ring inside the fill so its edge stays visible. */
+  --list-chosen: none;                       /* As in the control at line 92, the check alone marks a choice away from the current row. */
+  --list-patch: none;                        /* Lines 18 to 20 hide the patch because the system replaces the colour it shows. */
+}

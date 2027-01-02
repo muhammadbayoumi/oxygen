@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القائمة المنسدلة: النهارده والجديد</title>
+<meta name="claude:search" content="A side-by-side drawing of a drop-down list in Arabic: how it looks today and how the new version looks, in light, dark and high-contrast themes, with three choices to decide between.">
+<style>
+body{margin:0;background:#fff;color:#141413;font:17px/1.7 "Segoe UI",Tahoma,sans-serif;color-scheme:light}
+main{max-width:980px;margin:auto;padding:28px 18px 56px}h1{font-size:34px;line-height:1.25;margin:0 0 8px}h2{font-size:24px;line-height:1.35;margin:40px 0 6px}h3{font-size:15px;margin:0 0 10px;font-weight:600}p{margin:6px 0 14px;max-width:66ch}
+.pack{background:var(--color-background);color:var(--color-foreground);padding:18px 20px 22px;border-radius:14px;margin:14px 0;border:1px solid #0000001f}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0;min-width:0}figcaption{font-size:15px;font-weight:600;margin-bottom:8px}
+.stage{position:relative;font:14px/20px "Segoe UI",sans-serif;zoom:1.25}.lab{position:absolute;left:0;top:5px;font-weight:400}
+.list{z-index:1}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:start;padding:9px 10px;border-bottom:1px solid #00000022;vertical-align:top}
+ol{padding-inline-start:24px}li{margin:8px 0}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.stage{zoom:1}table{font-size:14px}}
+.pack .now{--button-corner: 8px;                      
+  --button-main: var(--color-primary);
+  --button-main-words: var(--color-brand-fill-foreground);
+  --button-main-hover-share: .9;}
+.pack[data-theme="clay.light"] .now{--button-main-pressed-share: .8;}
+.pack[data-theme^="mbi."] .now{--button-main-words: var(--color-primary-foreground);
+  --button-main-pressed-share: .8;}
+.pack[data-theme^="supabase."] .now{--button-corner: 6px;                      
+  --button-main-words: var(--color-foreground);
+  --button-main-hover: var(--color-brand-default);
+  --button-danger-edge: var(--color-border-destructive);    
+  --button-danger-lit: var(--color-accent);                 
+  --button-danger-words: var(--color-foreground);
+  --button-danger-ring: var(--color-ring);}
+.pack[data-theme="supabase.light"] .now{--button-main: var(--color-brand-400);
+  --button-main-edge: var(--color-brand-500);
+  --button-main-edge-share: .75;
+  --button-main-hover-share: .8;
+  --button-main-hover-edge: var(--color-brand-600);}
+.pack[data-theme="supabase.dark"] .now{--button-main: var(--color-brand-500);
+  --button-main-edge: var(--color-brand-default);
+  --button-main-edge-share: .3;
+  --button-main-hover-share: .5;
+  --button-danger: var(--color-destructive-400);
+  --button-main-hover-edge: var(--color-brand-default);}
+.pack[data-theme="contrast"] .now{--button-on-accent: #000000;
+  --button-on-accent-ring: -4px;             
+  --button-pressed: #1aebff;
+  --button-off-words: #3ff23f;
+  --button-off-icon-share: 1;
+  --button-off-edge: #3ff23f;
+  --button-edge: var(--color-border);
+  --button-quiet-edge: var(--color-border);
+  --button-hover-edge: var(--color-border-control-hover);
+  --button-main-edge: var(--color-border);
+  --button-main-hover-edge: var(--color-border-control-hover);
+  --button-main-hover-share: 1;
+  --button-danger: #1aebff;
+  --button-danger-edge: var(--color-border);
+  --button-danger-words: #000000;
+  --button-danger-ring: var(--color-ring);}
+.pack .new{--button-corner: 8px;                      
+  --button-main: var(--color-primary);
+  --button-main-words: var(--color-brand-fill-foreground);
+  --button-main-hover-share: .9;}
+.pack[data-theme="clay.light"] .new{--button-main-pressed-share: .8;}
+.pack[data-theme^="mbi."] .new{--button-main-words: var(--color-primary-foreground);
+  --button-main-pressed-share: .8;}
+.pack[data-theme^="supabase."] .new{--button-corner: 6px;                      
+  --button-main-words: var(--color-foreground);
+  --button-main-hover: var(--color-brand-default);
+  --button-danger-edge: var(--color-border-destructive);    
+  --button-danger-lit: var(--color-accent);                 
+  --button-danger-words: var(--color-foreground);
+  --button-danger-ring: var(--color-ring);}
+.pack[data-theme="supabase.light"] .new{--button-main: var(--color-brand-400);
+  --button-main-edge: var(--color-brand-500);
+  --button-main-edge-share: .75;
+  --button-main-hover-share: .8;
+  --button-main-hover-edge: var(--color-brand-600);}
+.pack[data-theme="supabase.dark"] .new{--button-main: var(--color-brand-500);
+  --button-main-edge: var(--color-brand-default);
+  --button-main-edge-share: .3;
+  --button-main-hover-share: .5;
+  --button-danger: var(--color-destructive-400);
+  --button-main-hover-edge: var(--color-brand-default);}
+.pack[data-theme="contrast"] .new{--button-on-accent: #000000;
+  --button-on-accent-ring: -4px;             
+  --button-pressed: #1aebff;
+  --button-off-words: #3ff23f;
+  --button-off-icon-share: 1;
+  --button-off-edge: #3ff23f;
+  --button-edge: var(--color-border);
+  --button-quiet-edge: var(--color-border);
+  --button-hover-edge: var(--color-border-control-hover);
+  --button-main-edge: var(--color-border);
+  --button-main-hover-edge: var(--color-border-control-hover);
+  --button-main-hover-share: 1;
+  --button-danger: #1aebff;
+  --button-danger-edge: var(--color-border);
+  --button-danger-words: #000000;
+  --button-danger-ring: var(--color-ring);}
+.now .button{box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;                                  
+  height: var(--button-height, 30px);        
+  margin: 0;
+  padding: 0 12px;                           
+  border: 1px solid var(--button-edge, var(--color-border-control-hover)); 
+  border-radius: var(--button-corner, 8px);  
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;}
+.now .button svg{flex: none;
+  width: 16px;                               
+  height: 16px;}
+.now .button:hover,.now .button[aria-expanded="true"]{border-color: var(--button-hover-edge, var(--color-border-control-hover));
+  background: linear-gradient(var(--color-accent), var(--color-accent)) var(--color-card);
+  color: var(--button-on-accent, var(--color-foreground));}
+.now .button:focus-visible{outline: 1px solid var(--color-ring);      
+  outline-offset: 2px;}
+.now .button[data-kind="icon"]{flex: none;                                
+  width: 28px;                               
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;}
+.now .button[data-kind="plain"]{height: 28px;                              
+  padding: 0 10px;
+  border: 0;
+  background: none;}
+.now .button:is([data-kind="icon"],.now [data-kind="plain"]):focus-visible{outline-width: 2px;                        
+  outline-offset: -2px;}
+.now .button[data-kind="quiet"]{border-color: var(--button-quiet-edge, transparent);
+  background: var(--color-muted);}
+.now .button[data-kind="add"]{height: 26px;                              
+  padding: 0 8px;
+  border-color: var(--button-quiet-edge, transparent);
+  background: none;
+  color: var(--color-muted-foreground);}
+.now .button:is([data-kind="icon"],.now [data-kind="quiet"],.now [data-kind="add"],.now [data-kind="plain"]):is(:hover,.now [aria-expanded="true"]){background: var(--color-accent);}
+.now .button[data-kind="quiet"]:is(:hover,.now [aria-expanded="true"]){background: linear-gradient(var(--color-accent), var(--color-accent)) var(--color-muted);}
+.now .button:is([data-kind="quiet"],.now [data-kind="add"]):is(:hover,.now [aria-expanded="true"]){border-color: var(--button-hover-edge, transparent);}
+.now .button[data-kind="add"]:is(:hover,.now [aria-expanded="true"]){color: var(--button-on-accent, var(--color-muted-foreground));}
+.now .button[data-kind="icon"][aria-pressed="true"]{background: var(--color-tertiary);         
+  color: var(--button-on-accent, var(--color-foreground));}
+.now .button:is([data-kind="icon"],.now [data-kind="plain"]):where(:not([role],.now [aria-disabled="true"])):active:is(:hover,.now :focus-visible){background: var(--button-pressed, color-mix(in srgb, var(--color-accent) 67%, transparent));
+  color: var(--button-on-accent, var(--color-muted-foreground));}
+.now .button[data-kind="danger"]{border-color: var(--button-danger-edge, transparent);
+  background: var(--button-danger, var(--color-destructive-300));
+  color: var(--button-danger-words, var(--color-destructive-600));}
+.now .button[data-kind="danger"]:is(:hover,.now [aria-expanded="true"]){border-color: var(--button-danger-edge, var(--color-border-destructive));
+  background: linear-gradient(var(--button-danger-lit, transparent), var(--button-danger-lit, transparent)) var(--button-danger, var(--color-destructive-300));
+  color: var(--button-danger-words, var(--color-destructive-600));}
+.now .button[data-kind="danger"]:focus-visible{outline-color: var(--button-danger-ring, var(--color-destructive-600));}
+.now .button:is([data-kind="icon"],.now [data-kind="plain"]):not([aria-disabled="true"]):is(:hover,.now [aria-expanded="true"]):focus-visible,.now .button:is([data-kind="icon"],.now [data-kind="plain"]):where(:not([role],.now [aria-disabled="true"])):active:focus-visible,.now .button[data-kind="icon"][aria-pressed="true"]:not([aria-disabled="true"]):focus-visible{outline-color: var(--button-on-accent, var(--color-ring));
+  outline-offset: var(--button-on-accent-ring, -2px);}
+.now .button[data-kind="main"],.now .button[data-kind="main"]:hover{position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  color: var(--button-main-words, var(--color-primary-foreground));}
+.now .button[data-kind="main"]::before,.now .button[data-kind="main"]::after{content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;                               
+  border: 1px solid transparent;
+  border-radius: inherit;}
+.now .button[data-kind="main"]::before{background: var(--button-main, var(--color-primary));}
+.now .button[data-kind="main"]::after{border-color: var(--button-main-edge, transparent);
+  opacity: var(--button-main-edge-share, 1);}
+.now .button[data-kind="main"]:is(:hover,.now [aria-expanded="true"])::before{background: var(--button-main-hover, var(--button-main, var(--color-primary)));
+  opacity: var(--button-main-hover-share, .9);}
+.now .button[data-kind="main"]:is(:hover,.now [aria-expanded="true"])::after{border-color: var(--button-main-hover-edge, transparent);
+  opacity: 1;}
+.now .button[data-kind="main"]:active::before{opacity: var(--button-main-pressed-share, var(--button-main-hover-share, .9));}
+.now .button[aria-disabled="true"],.now .button[aria-disabled="true"]:hover{border-color: var(--button-off-edge, var(--color-border-control-hover));
+  background: var(--color-card);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.now .button[aria-disabled="true"]:is([data-kind="quiet"],.now [data-kind="add"]),.now .button[aria-disabled="true"]:is([data-kind="quiet"],.now [data-kind="add"]):hover{border-color: var(--button-off-edge, transparent);}
+.now .button[aria-disabled="true"]:is([data-kind="icon"],.now [data-kind="add"],.now [data-kind="plain"]),.now .button[aria-disabled="true"]:is([data-kind="icon"],.now [data-kind="add"],.now [data-kind="plain"]):hover{background: none;
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.now .button[aria-disabled="true"][data-kind="quiet"],.now .button[aria-disabled="true"][data-kind="quiet"]:hover{background: var(--color-muted);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.now .button[aria-disabled="true"]:is([data-kind="main"],.now [data-kind="danger"]),.now .button[aria-disabled="true"]:is([data-kind="main"],.now [data-kind="danger"]):hover{border-color: var(--button-off-edge, var(--color-border-control-hover));
+  background: var(--color-card);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.now .button[aria-disabled="true"][data-kind="main"]::before,.now .button[aria-disabled="true"][data-kind="main"]::after{content: none;}
+.now .button[aria-disabled="true"] svg{opacity: var(--button-off-icon-share, .5);}
+.now .button-split{box-sizing: border-box;
+  display: inline-flex;
+  height: 28px;                              
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-corner, 8px);}
+.now .button-split > .button{height: 26px;
+  border-radius: 0;}
+.now .button-split > .button:first-child{border-start-start-radius: calc(var(--button-corner, 8px) - 1px);
+  border-end-start-radius: calc(var(--button-corner, 8px) - 1px);}
+.now .button-split > .button + .button{width: 27px;                               
+  padding: 0;
+  border-inline-start: 1px solid var(--color-border);
+  border-start-end-radius: calc(var(--button-corner, 8px) - 1px);
+  border-end-end-radius: calc(var(--button-corner, 8px) - 1px);}
+.now .button-split:not(:has(> .button:not([aria-disabled="true"]))),.now .button-split > .button[aria-disabled="true"] + .button[aria-disabled="true"]{border-color: var(--button-off-edge, var(--color-border));}
+.new .button{box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;                                  
+  height: var(--button-height, 30px);        
+  margin: 0;
+  padding: 0 12px;                           
+  border: 1px solid var(--button-edge, var(--color-border-control-hover)); 
+  border-radius: var(--button-corner, 8px);  
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;}
+.new .button svg{flex: none;
+  width: 16px;                               
+  height: 16px;}
+.new .button:hover,.new .button[aria-expanded="true"]{border-color: var(--button-hover-edge, var(--color-border-control-hover));
+  background: linear-gradient(var(--color-accent), var(--color-accent)) var(--color-card);
+  color: var(--button-on-accent, var(--color-foreground));}
+.new .button:focus-visible{outline: 1px solid var(--color-ring);      
+  outline-offset: 2px;}
+.new .button[data-kind="icon"]{flex: none;                                
+  width: 28px;                               
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;}
+.new .button[data-kind="plain"]{height: 28px;                              
+  padding: 0 10px;
+  border: 0;
+  background: none;}
+.new .button:is([data-kind="icon"],.new [data-kind="plain"]):focus-visible{outline-width: 2px;                        
+  outline-offset: -2px;}
+.new .button[data-kind="quiet"]{border-color: var(--button-quiet-edge, transparent);
+  background: var(--color-muted);}
+.new .button[data-kind="add"]{height: 26px;                              
+  padding: 0 8px;
+  border-color: var(--button-quiet-edge, transparent);
+  background: none;
+  color: var(--color-muted-foreground);}
+.new .button:is([data-kind="icon"],.new [data-kind="quiet"],.new [data-kind="add"],.new [data-kind="plain"]):is(:hover,.new [aria-expanded="true"]){background: var(--color-accent);}
+.new .button[data-kind="quiet"]:is(:hover,.new [aria-expanded="true"]){background: linear-gradient(var(--color-accent), var(--color-accent)) var(--color-muted);}
+.new .button:is([data-kind="quiet"],.new [data-kind="add"]):is(:hover,.new [aria-expanded="true"]){border-color: var(--button-hover-edge, transparent);}
+.new .button[data-kind="add"]:is(:hover,.new [aria-expanded="true"]){color: var(--button-on-accent, var(--color-muted-foreground));}
+.new .button[data-kind="icon"][aria-pressed="true"]{background: var(--color-tertiary);         
+  color: var(--button-on-accent, var(--color-foreground));}
+.new .button:is([data-kind="icon"],.new [data-kind="plain"]):where(:not([role],.new [aria-disabled="true"])):active:is(:hover,.new :focus-visible){background: var(--button-pressed, color-mix(in srgb, var(--color-accent) 67%, transparent));
+  color: var(--button-on-accent, var(--color-muted-foreground));}
+.new .button[data-kind="danger"]{border-color: var(--button-danger-edge, transparent);
+  background: var(--button-danger, var(--color-destructive-300));
+  color: var(--button-danger-words, var(--color-destructive-600));}
+.new .button[data-kind="danger"]:is(:hover,.new [aria-expanded="true"]){border-color: var(--button-danger-edge, var(--color-border-destructive));
+  background: linear-gradient(var(--button-danger-lit, transparent), var(--button-danger-lit, transparent)) var(--button-danger, var(--color-destructive-300));
+  color: var(--button-danger-words, var(--color-destructive-600));}
+.new .button[data-kind="danger"]:focus-visible{outline-color: var(--button-danger-ring, var(--color-destructive-600));}
+.new .button:is([data-kind="icon"],.new [data-kind="plain"]):not([aria-disabled="true"]):is(:hover,.new [aria-expanded="true"]):focus-visible,.new .button:is([data-kind="icon"],.new [data-kind="plain"]):where(:not([role],.new [aria-disabled="true"])):active:focus-visible,.new .button[data-kind="icon"][aria-pressed="true"]:not([aria-disabled="true"]):focus-visible{outline-color: var(--button-on-accent, var(--color-ring));
+  outline-offset: var(--button-on-accent-ring, -2px);}
+.new .button[data-kind="main"],.new .button[data-kind="main"]:hover{position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  color: var(--button-main-words, var(--color-primary-foreground));}
+.new .button[data-kind="main"]::before,.new .button[data-kind="main"]::after{content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;                               
+  border: 1px solid transparent;
+  border-radius: inherit;}
+.new .button[data-kind="main"]::before{background: var(--button-main, var(--color-primary));}
+.new .button[data-kind="main"]::after{border-color: var(--button-main-edge, transparent);
+  opacity: var(--button-main-edge-share, 1);}
+.new .button[data-kind="main"]:is(:hover,.new [aria-expanded="true"])::before{background: var(--button-main-hover, var(--button-main, var(--color-primary)));
+  opacity: var(--button-main-hover-share, .9);}
+.new .button[data-kind="main"]:is(:hover,.new [aria-expanded="true"])::after{border-color: var(--button-main-hover-edge, transparent);
+  opacity: 1;}
+.new .button[data-kind="main"]:active::before{opacity: var(--button-main-pressed-share, var(--button-main-hover-share, .9));}
+.new .button[aria-disabled="true"],.new .button[aria-disabled="true"]:hover{border-color: var(--button-off-edge, var(--color-border-control-hover));
+  background: var(--color-card);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.new .button[aria-disabled="true"]:is([data-kind="quiet"],.new [data-kind="add"]),.new .button[aria-disabled="true"]:is([data-kind="quiet"],.new [data-kind="add"]):hover{border-color: var(--button-off-edge, transparent);}
+.new .button[aria-disabled="true"]:is([data-kind="icon"],.new [data-kind="add"],.new [data-kind="plain"]),.new .button[aria-disabled="true"]:is([data-kind="icon"],.new [data-kind="add"],.new [data-kind="plain"]):hover{background: none;
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.new .button[aria-disabled="true"][data-kind="quiet"],.new .button[aria-disabled="true"][data-kind="quiet"]:hover{background: var(--color-muted);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.new .button[aria-disabled="true"]:is([data-kind="main"],.new [data-kind="danger"]),.new .button[aria-disabled="true"]:is([data-kind="main"],.new [data-kind="danger"]):hover{border-color: var(--button-off-edge, var(--color-border-control-hover));
+  background: var(--color-card);
+  color: var(--button-off-words, var(--color-tertiary-foreground));}
+.new .button[aria-disabled="true"][data-kind="main"]::before,.new .button[aria-disabled="true"][data-kind="main"]::after{content: none;}
+.new .button[aria-disabled="true"] svg{opacity: var(--button-off-icon-share, .5);}
+.new .button-split{box-sizing: border-box;
+  display: inline-flex;
+  height: 28px;                              
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-corner, 8px);}
+.new .button-split > .button{height: 26px;
+  border-radius: 0;}
+.new .button-split > .button:first-child{border-start-start-radius: calc(var(--button-corner, 8px) - 1px);
+  border-end-start-radius: calc(var(--button-corner, 8px) - 1px);}
+.new .button-split > .button + .button{width: 27px;                               
+  padding: 0;
+  border-inline-start: 1px solid var(--color-border);
+  border-start-end-radius: calc(var(--button-corner, 8px) - 1px);
+  border-end-end-radius: calc(var(--button-corner, 8px) - 1px);}
+.new .button-split:not(:has(> .button:not([aria-disabled="true"]))),.new .button-split > .button[aria-disabled="true"] + .button[aria-disabled="true"]{border-color: var(--button-off-edge, var(--color-border));}
+.pack .now{--list-shadow: var(--window-shadow);}
+.pack[data-theme^="supabase."] .now{--list-time: .3s;                          
+  --list-curve: cubic-bezier(.16, 1, .3, 1);}
+.pack[data-theme="contrast"] .now{--list-on-accent: #000000;
+  --list-on-accent-ring: -4px;               
+  --list-fade: none;}
+.pack[data-theme="contrast"] .now .colour-patch{display: none;}
+.now .list{position: absolute;
+  inset: auto;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(100vw - 16px);             
+  margin: 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--button-corner, 8px) + 4px);
+  background: var(--color-popover);
+  color: var(--color-foreground);
+  box-shadow: 0 8px 24px var(--list-shadow, transparent);}
+.now .list.open{display: flex;}
+.now .list.shut{display: none;}
+.now .list-rows{position: relative;
+  min-height: 0;
+  max-height: 224px;                         
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-control-hover) transparent;}
+.now .list-rows > :not([hidden]){box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;                                 
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--button-corner, 8px);
+  white-space: nowrap;
+  cursor: default;}
+.now .list-rows > * > span{flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;}
+.now .colour-patch{flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;}
+.now .list-rows > * > .colour-patch{margin-inline-end: -16px;}
+.now .list-rows > [aria-selected="true"]::after{content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 5.5px;
+  height: 11px;
+  margin: -4px 4px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);}
+.now .list-rows > [data-fades]{mask-image: var(--list-fade, linear-gradient(currentColor, transparent));}
+.now .list-rows > [data-current]{background: var(--color-accent);
+  color: var(--list-on-accent, var(--color-foreground));}
+.now .list[data-keys] [data-current]{outline: 2px solid var(--list-on-accent, var(--color-ring));
+  outline-offset: var(--list-on-accent-ring, -2px);}
+.pack[data-theme^="supabase."] .new{--list-time: .3s;                          
+  --list-curve: cubic-bezier(.16, 1, .3, 1);}
+.pack[data-theme="contrast"] .new{--list-current: #1aebff;                 
+  --list-on-accent: #000000;           
+  --list-on-accent-ring: -4px;               
+  --list-chosen: none;                       
+  --list-patch: none;}
+.new .list{position: absolute;
+  inset: auto;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: max-content;
+  max-width: var(--available-width);         
+  margin: 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--button-corner, 8px) + 6px);
+  background: var(--color-popover);
+  color: var(--color-foreground);
+  box-shadow: 0 8px 24px var(--list-shadow, transparent);}
+.new .list.open{display: flex;}
+.new .list.shut{display: none;}
+.new .list-rows{position: relative;
+  min-height: 0;
+  max-height: 224px;                         
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-control-hover) transparent;}
+.new .list-rows > :not([hidden]){box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;                                 
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--button-corner, 8px);
+  white-space: nowrap;
+  cursor: default;}
+.new .list-rows > * > span{flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;}
+.new .colour-patch{display: var(--list-patch, block);
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;}
+.new .list-rows > * > .colour-patch{margin-inline-end: -16px;}
+.new .list-rows > [aria-selected="true"]::after{content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 7px;
+  height: 14px;
+  margin-block-start: -4px;
+  margin-inline-end: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);}
+.new .list-rows[data-more]{box-shadow: 0 4px 4px -4px var(--color-border-control-hover);}
+.new .list-rows > [aria-selected="true"]{--list-chosen-plate: linear-gradient(var(--color-accent), var(--color-accent)) var(--color-tertiary);
+  background: var(--list-chosen, var(--list-chosen-plate));}
+.new .list-rows > [data-current]{background: var(--list-current, var(--list-chosen-plate, var(--color-accent)));
+  color: var(--list-on-accent, var(--color-foreground));}
+.new .list[data-keys] [data-current]{outline: 2px solid var(--list-on-accent, var(--color-ring));
+  outline-offset: var(--list-on-accent-ring, -2px);}
+</style></head><body><main>
+<h1>القائمة المنسدلة: النهارده والجديد</h1>
+<p>الصور دي مرسومة من ملفات القائمة نفسها، مش رسم تقريبي. ناحية «النهارده» هي اللي في نافذة RebarX دلوقتي، وناحية «الجديد» هي اللي هتدخل Oxygen.</p>
+<h2>١. قائمة قصيرة مفتوحة من زرار</h2>
+<p>المختار هو Grouped، والماوس واقف على One by one. بص على الصف المختار، وعلامة الصح، ومكان القائمة تحت الزرار.</p>
+<section class="pack" data-theme="clay.light" style="--color-background:#faf9f5ff;--color-foreground:#141413ff;--color-foreground-contrast:#ffffffff;--color-card:#ffffffff;--color-popover:#ffffffff;--color-secondary:#ffffffff;--color-tertiary:#1f1e1d14;--color-muted:#1f1e1d0d;--color-accent:#1f1e1d0d;--color-muted-foreground:#3d3d3aff;--color-tertiary-foreground:#73726cff;--color-primary:#d97757ff;--color-primary-foreground:#141413ff;--color-field:#ffffffff;--color-control-raised:#ffffffff;--color-warning:#5a4815ff;--color-destructive:#7f2c28ff;--color-info:#3266adff;--color-success:#265b19ff;--color-warning-foreground:#ffffffff;--color-destructive-foreground:#ffffffff;--color-info-foreground:#ffffffff;--color-border-destructive:#a73d39ff;--color-border-warning:#805c1fff;--color-border-info:#4682d5ff;--color-border-brand:#d97757ff;--color-border:#1f1e1d26;--color-input:#1f1e1d80;--color-border-control-hover:#73726cff;--color-ring:#141413b2;--color-brand-link:#ae5630ff;--color-brand-default:#d97757ff;--color-brand-600:#141413ff;--color-brand-fill-foreground:#141413ff;--color-brand-fill-icon:#141413ff;--color-brand-500:#d97757ff;--color-brand-400:#d97757ff;--color-brand-300:#d97757ff;--color-brand-200:#d97757ff;--color-warning-600:#5a4815ff;--color-warning-500:#805c1fff;--color-warning-400:#f6eedfff;--color-warning-300:#f6eedfff;--color-warning-200:#f6eedfff;--color-destructive-default:#a73d39ff;--color-destructive-600:#7f2c28ff;--color-destructive-500:#a73d39ff;--color-destructive-400:#f7ececff;--color-destructive-300:#f7ececff;--color-destructive-200:#f7ececff;--window-shadow:#0000001f;--list-shadow:#0000001f"><h3>Clay فاتح</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="left:calc(100% - 128px);top:30px;min-width:96px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="right:32px;top:36px;width:224px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure></div></section><section class="pack" data-theme="mbi.light" style="--color-background:#ffffffff;--color-foreground:#1b1b1bff;--color-foreground-contrast:#ffffffff;--color-card:#ffffffff;--color-popover:#ffffffff;--color-secondary:#ffffffff;--color-tertiary:#00000018;--color-muted:#f3f3f3ff;--color-accent:#00000009;--color-muted-foreground:#616161ff;--color-tertiary-foreground:#6f6f6fff;--color-primary:#1b1b1bff;--color-primary-foreground:#ffffffff;--color-field:#f3f3f3ff;--color-control-raised:#ffffffff;--color-warning:#5a4815ff;--color-destructive:#7f2c28ff;--color-info:#1b1b1bff;--color-success:#265b19ff;--color-warning-foreground:#ffffffff;--color-destructive-foreground:#ffffffff;--color-info-foreground:#ffffffff;--color-border-destructive:#a73d39ff;--color-border-warning:#805c1fff;--color-border-info:#1b1b1bff;--color-border-brand:#1b1b1bff;--color-border:#ebebebff;--color-input:#8a8a8aff;--color-border-control-hover:#6f6f6fff;--color-ring:#1b1b1bff;--color-brand-link:#1b1b1bff;--color-brand-default:#1b1b1bff;--color-brand-600:#1b1b1bff;--color-brand-fill-foreground:#ffffffff;--color-brand-fill-icon:#ffffffff;--color-brand-500:#1b1b1bff;--color-brand-400:#1b1b1bff;--color-brand-300:#1b1b1bff;--color-brand-200:#1b1b1bff;--color-warning-600:#5a4815ff;--color-warning-500:#805c1fff;--color-warning-400:#f6eedfff;--color-warning-300:#f6eedfff;--color-warning-200:#f6eedfff;--color-destructive-default:#a73d39ff;--color-destructive-600:#7f2c28ff;--color-destructive-500:#a73d39ff;--color-destructive-400:#f7ececff;--color-destructive-300:#f7ececff;--color-destructive-200:#f7ececff;--window-shadow:#0000001f;--list-shadow:#0000001f"><h3>mbi فاتح</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="left:calc(100% - 128px);top:30px;min-width:96px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="right:32px;top:36px;width:224px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure></div></section><section class="pack" data-theme="clay.dark" style="--color-background:#262624ff;--color-foreground:#faf9f5ff;--color-foreground-contrast:#141413ff;--color-card:#30302eff;--color-popover:#30302eff;--color-secondary:#30302eff;--color-tertiary:#faf9f51c;--color-muted:#faf9f50f;--color-accent:#faf9f50f;--color-muted-foreground:#c2c0b6ff;--color-tertiary-foreground:#9c9a92ff;--color-primary:#d97757ff;--color-primary-foreground:#141413ff;--color-field:#30302eff;--color-control-raised:#30302eff;--color-warning:#d1a041ff;--color-destructive:#ee8884ff;--color-info:#80aaddff;--color-success:#7ab948ff;--color-warning-foreground:#141413ff;--color-destructive-foreground:#141413ff;--color-info-foreground:#141413ff;--color-border-destructive:#cd5c58ff;--color-border-warning:#a87829ff;--color-border-info:#4682d5ff;--color-border-brand:#d97757ff;--color-border:#dedcd126;--color-input:#dedcd166;--color-border-control-hover:#9c9a92ff;--color-ring:#faf9f5b2;--color-brand-link:#d97757ff;--color-brand-default:#d97757ff;--color-brand-600:#faf9f5ff;--color-brand-fill-foreground:#141413ff;--color-brand-fill-icon:#141413ff;--color-brand-500:#d97757ff;--color-brand-400:#d97757ff;--color-brand-300:#d97757ff;--color-brand-200:#d97757ff;--color-warning-600:#d1a041ff;--color-warning-500:#a87829ff;--color-warning-400:#483a0fff;--color-warning-300:#483a0fff;--color-warning-200:#483a0fff;--color-destructive-default:#cd5c58ff;--color-destructive-600:#ee8884ff;--color-destructive-500:#cd5c58ff;--color-destructive-400:#602a28ff;--color-destructive-300:#602a28ff;--color-destructive-200:#602a28ff;--window-shadow:#00000066;--list-shadow:#00000066"><h3>Clay غامق</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="left:calc(100% - 128px);top:30px;min-width:96px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="right:32px;top:36px;width:224px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure></div></section>
+<h2>٢. قائمة طويلة: إزاي بتقول إن فيه باقي</h2>
+<p>النهارده الصف التامن (H32) بيبهت علشان يقول إن فيه صفوف تحته. في الجديد الصف بيفضل واضح، وفيه خط خفيف تحته.</p>
+<section class="pack" data-theme="clay.light" style="--color-background:#faf9f5ff;--color-foreground:#141413ff;--color-foreground-contrast:#ffffffff;--color-card:#ffffffff;--color-popover:#ffffffff;--color-secondary:#ffffffff;--color-tertiary:#1f1e1d14;--color-muted:#1f1e1d0d;--color-accent:#1f1e1d0d;--color-muted-foreground:#3d3d3aff;--color-tertiary-foreground:#73726cff;--color-primary:#d97757ff;--color-primary-foreground:#141413ff;--color-field:#ffffffff;--color-control-raised:#ffffffff;--color-warning:#5a4815ff;--color-destructive:#7f2c28ff;--color-info:#3266adff;--color-success:#265b19ff;--color-warning-foreground:#ffffffff;--color-destructive-foreground:#ffffffff;--color-info-foreground:#ffffffff;--color-border-destructive:#a73d39ff;--color-border-warning:#805c1fff;--color-border-info:#4682d5ff;--color-border-brand:#d97757ff;--color-border:#1f1e1d26;--color-input:#1f1e1d80;--color-border-control-hover:#73726cff;--color-ring:#141413b2;--color-brand-link:#ae5630ff;--color-brand-default:#d97757ff;--color-brand-600:#141413ff;--color-brand-fill-foreground:#141413ff;--color-brand-fill-icon:#141413ff;--color-brand-500:#d97757ff;--color-brand-400:#d97757ff;--color-brand-300:#d97757ff;--color-brand-200:#d97757ff;--color-warning-600:#5a4815ff;--color-warning-500:#805c1fff;--color-warning-400:#f6eedfff;--color-warning-300:#f6eedfff;--color-warning-200:#f6eedfff;--color-destructive-default:#a73d39ff;--color-destructive-600:#7f2c28ff;--color-destructive-500:#a73d39ff;--color-destructive-400:#f7ececff;--color-destructive-300:#f7ececff;--color-destructive-200:#f7ececff;--window-shadow:#0000001f;--list-shadow:#0000001f"><h3>Clay فاتح</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:238px"><div class="list open" style="left:0;width:224px;top:0"><div class="list-rows"><div role="option" aria-selected="false"><span>H10</span></div><div role="option" aria-selected="false"><span>H12</span></div><div role="option" aria-selected="true"><span>H14</span></div><div role="option" aria-selected="false"><span>H16</span></div><div role="option" aria-selected="false" data-current><span>H20</span></div><div role="option" aria-selected="false"><span>H25</span></div><div role="option" aria-selected="false"><span>H28</span></div><div role="option" aria-selected="false" data-fades><span>H32</span></div><div role="option" aria-selected="false"><span>H40</span></div><div role="option" aria-selected="false"><span>H50</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:238px"><div class="list open" style="left:0;width:224px;top:0"><div class="list-rows" data-more><div role="option" aria-selected="false"><span>H10</span></div><div role="option" aria-selected="false"><span>H12</span></div><div role="option" aria-selected="true"><span>H14</span></div><div role="option" aria-selected="false"><span>H16</span></div><div role="option" aria-selected="false" data-current><span>H20</span></div><div role="option" aria-selected="false"><span>H25</span></div><div role="option" aria-selected="false"><span>H28</span></div><div role="option" aria-selected="false"><span>H32</span></div><div role="option" aria-selected="false"><span>H40</span></div><div role="option" aria-selected="false"><span>H50</span></div></div></div></div></figure></div></section><section class="pack" data-theme="supabase.dark" style="--color-background:#131413ff;--color-foreground:#edefeeff;--color-foreground-contrast:#131413ff;--color-card:#181a19ff;--color-popover:#1b1d1cff;--color-secondary:#1e201fff;--color-tertiary:#edefee11;--color-muted:#edefee08;--color-accent:#edefee0d;--color-muted-foreground:#bcbdbcff;--color-tertiary-foreground:#989a99ff;--color-primary:#45cd8eff;--color-primary-foreground:#131413ff;--color-field:#0000001f;--color-control-raised:#ffffff05;--color-warning:#f2af48ff;--color-destructive:#fa8880ff;--color-info:#9b8ff0ff;--color-success:#00c573ff;--color-warning-foreground:#080503ff;--color-destructive-foreground:#090504ff;--color-info-foreground:#060509ff;--color-border-destructive:#fa88804c;--color-border-warning:#f2af484c;--color-border-info:#9b8ff04c;--color-border-brand:#45cd8e4c;--color-border:#eeefee13;--color-input:#eeefee66;--color-border-control-hover:#989a99ff;--color-ring:#00c573ff;--color-brand-link:#00c573ff;--color-brand-default:#3ecf8eff;--color-brand-600:#85e0baff;--color-brand-fill-foreground:#edefeeff;--color-brand-fill-icon:#85e0baff;--color-brand-500:#006239ff;--color-brand-400:#00311dff;--color-brand-300:#002918ff;--color-brand-200:#000a07ff;--color-warning-600:#db8e00ff;--color-warning-500:#693f05ff;--color-warning-400:#4a2900ff;--color-warning-300:#341c00ff;--color-warning-200:#291900ff;--color-destructive-default:#e54d2eff;--color-destructive-600:#f16a50ff;--color-destructive-500:#7f2315ff;--color-destructive-400:#541c15ff;--color-destructive-300:#3b1813ff;--color-destructive-200:#1d1412ff;--window-shadow:#00000066;--list-shadow:#00000066"><h3>Supabase غامق</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:238px"><div class="list open" style="left:0;width:224px;top:0"><div class="list-rows"><div role="option" aria-selected="false"><span>H10</span></div><div role="option" aria-selected="false"><span>H12</span></div><div role="option" aria-selected="true"><span>H14</span></div><div role="option" aria-selected="false"><span>H16</span></div><div role="option" aria-selected="false" data-current><span>H20</span></div><div role="option" aria-selected="false"><span>H25</span></div><div role="option" aria-selected="false"><span>H28</span></div><div role="option" aria-selected="false" data-fades><span>H32</span></div><div role="option" aria-selected="false"><span>H40</span></div><div role="option" aria-selected="false"><span>H50</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:238px"><div class="list open" style="left:0;width:224px;top:0"><div class="list-rows" data-more><div role="option" aria-selected="false"><span>H10</span></div><div role="option" aria-selected="false"><span>H12</span></div><div role="option" aria-selected="true"><span>H14</span></div><div role="option" aria-selected="false"><span>H16</span></div><div role="option" aria-selected="false" data-current><span>H20</span></div><div role="option" aria-selected="false"><span>H25</span></div><div role="option" aria-selected="false"><span>H28</span></div><div role="option" aria-selected="false"><span>H32</span></div><div role="option" aria-selected="false"><span>H40</span></div><div role="option" aria-selected="false"><span>H50</span></div></div></div></div></figure></div></section>
+<h2>٣. وضع التباين العالي في Windows</h2>
+<p>هنا الاتنين زي بعض تقريبًا: الصف اللي الماوس عليه هو الوحيد الملوّن، والمختار ليه علامة الصح.</p>
+<section class="pack" data-theme="contrast" style="--color-background:#000000;--color-card:#000000;--color-popover:#000000;--color-secondary:#000000;--color-field:#000000;--color-control-raised:#000000;--color-muted:#000000;--color-brand-300:#000000;--color-brand-200:#000000;--color-warning-400:#000000;--color-warning-300:#000000;--color-warning-200:#000000;--color-destructive-400:#000000;--color-destructive-300:#000000;--color-destructive-200:#000000;--color-foreground-contrast:#000000;--color-warning-foreground:#000000;--color-destructive-foreground:#000000;--color-info-foreground:#000000;--color-foreground:#ffffff;--color-muted-foreground:#ffffff;--color-tertiary-foreground:#ffffff;--color-warning:#ffffff;--color-warning-600:#ffffff;--color-warning-500:#ffffff;--color-destructive:#ffffff;--color-destructive-default:#ffffff;--color-destructive-600:#ffffff;--color-destructive-500:#ffffff;--color-info:#ffffff;--color-success:#ffffff;--color-border:#ffffff;--color-border-brand:#ffffff;--color-border-destructive:#ffffff;--color-border-info:#ffffff;--color-border-warning:#ffffff;--color-input:#ffffff;--color-ring:#ffffff;--color-accent:#1aebff;--color-tertiary:#1aebff;--color-border-control-hover:#1aebff;--color-primary:#000000;--color-brand-500:#000000;--color-brand-400:#000000;--color-primary-foreground:#ffffff;--color-brand-fill-foreground:#ffffff;--color-brand-fill-icon:#ffffff;--color-brand-link:#ffff00;--color-brand-default:#ffff00;--color-brand-600:#ffff00"><h3>تباين عالي</h3><div class="two"><figure class="now" dir="ltr"><figcaption dir="rtl">النهارده</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="left:calc(100% - 128px);top:30px;min-width:96px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure><figure class="new" dir="ltr"><figcaption dir="rtl">الجديد</figcaption><div class="stage" style="height:150px"><b class="lab">Pile list</b><button class="button" data-kind="plain" aria-expanded="true" style="width:96px;justify-content:space-between;padding:0 8px;position:absolute;right:32px;top:0"><span>Grouped</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="list open" style="right:32px;top:36px;width:224px"><div class="list-rows"><div role="option" aria-selected="true"><span>Grouped</span></div><div role="option" aria-selected="false" data-current><span>One by one</span></div><div role="option" aria-selected="false"><span>By size</span></div></div></div></div></figure></div></section>
+<h2>إيه اللي اتغير بالظبط</h2>
+<div><table><tr><th>الحاجة</th><th>النهارده</th><th>الجديد</th></tr>
+<tr><td>الصف المختار</td><td>علامة صح بس</td><td>علامة صح وخلفية رمادي بتفضل مكانها</td></tr>
+<tr><td>علامة الصح</td><td>سُمك 1.5 وطول 11</td><td>سُمك 2 وطول 14، بنفس لون الكلام</td></tr>
+<tr><td>عرض القائمة تحت زرار</td><td>على قد الكلام</td><td>224 على الأقل</td></tr>
+<tr><td>مكانها تحت الزرار</td><td>لازقة فيه، من ناحية أوله</td><td>تحته بـ 6، وآخرها مع آخره</td></tr>
+<tr><td>ركن القائمة</td><td>12 في Clay</td><td>14 في Clay</td></tr>
+<tr><td>آخر صف باين لما فيه باقي</td><td>بيبهت</td><td>واضح، وتحته خط خفيف</td></tr></table></div>
+<p>المقاسات بالبكسل. القائمة اللي بتفتح من خانة أو من خلية في الجدول مكانها وعرضها ما اتغيروش: لازقة فيها وبعرضها.</p>
+<h2>الاختيارات</h2>
+<ol><li><b>ادمج الجديد زي ما هو مرسوم (الموصى به).</b> كل اللي في الجدول يدخل Oxygen في إصدار 0.1.11. الصف التامن يفضل مقروء.</li>
+<li><b>ادمج الجديد، بس رجّع الصف الأخير يبهت.</b> كل اللي في الجدول ما عدا السطر الأخير. ده الشكل المأخوذ من نافذة Claude، بس آخر صف بيبقى أصعب في القراءة.</li>
+<li><b>خلّي شكل النهارده.</b> القائمة تدخل Oxygen من غير أي تغيير في الشكل.</li></ol>
+<p>أي اختيار فيهم مش هيغيّر حاجة في الإضافة عندك دلوقتي: RebarX لسه على Oxygen 0.1.8.</p>
+</main></body></html>

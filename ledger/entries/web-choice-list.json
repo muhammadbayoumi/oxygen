@@ -1,0 +1,11 @@
+{
+  "kind": "minor",
+  "version": "0.1.11",
+  "date": "2027-01-02",
+  "summary": "A shared web list keeps the check in the text colour and distinguishes the keyboard focus from the chosen row.",
+  "changes": {
+    "Added": [
+      "A shared web list keeps the check in the text colour and distinguishes the keyboard focus from the chosen row."
+    ]
+  }
+}

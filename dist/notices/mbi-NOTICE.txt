@@ -18,11 +18,19 @@ accent button, how much of its fill shows under the pointer (90 %) and pressed (
    controls/dev/CommonStyles/Button_themeresources.xaml:6-7 names the two brushes, and
    Common_themeresources_any.xaml:129-130,339-340 beside it gives their shares.
 
+In web/controls/list.css the list takes its 400 ms opening time, curve and 10 px slide from Fluent's menu.
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/react-components/react-menu/library/src/components/Menu/MenuSurfaceMotion.ts:9-10,21
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/durations.ts:10
+   microsoft/fluentui@d0836b9c2607ef5ba8da3b776af48780aa419478:packages/tokens/src/global/curves.ts:8
+   Licensed under the MIT License (LICENSE at that commit). Copyright (c) Microsoft Corporation.
+
 "Microsoft", "Windows" and "Fluent" are trademarks of the Microsoft group of companies. "Claude" and
 "Anthropic" are trademarks of Anthropic. mbi is not made, endorsed or reviewed by Microsoft or by
 Anthropic, and no product shows any of these names or a logo as part of mbi.
 
-The licence of the first source, as its file LICENSE reads at that commit:
+The licence of the first source, as its file LICENSE reads at that commit, is printed below. It also
+covers the menu's values, with the copyright line given above for Fluent's menu. Fluent's LICENSE sets
+separate terms for fonts and icons. The list takes neither from Fluent.
 
 MIT License
 
