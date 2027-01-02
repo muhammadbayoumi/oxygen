@@ -32,7 +32,8 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
   const row = (index) => /** @type {HTMLElement | undefined} */ (rows.children[index]);
   const isOpen = () => stopWatching !== null;
 
-  // The button reference has a 224 px list with 6 px of air. Filtering keeps its width, side and alignment.
+  // The drawings supplied on 2026-12-30 give a button's list a width of 224 px
+  // and a gap of 6 px. Filtering keeps its width, side and alignment.
   const position = (filtering = false) => {
     const rtl = getComputedStyle(at).direction === 'rtl';
     place(popup, at, {
@@ -51,14 +52,18 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
   /** @param {number} index @param {boolean} [byKeys] @param {boolean} [reveal] */
   const to = (index, byKeys = true, reveal = byKeys) => {
     row(current)?.removeAttribute('data-current');
-    current = Math.max(-1, Math.min(rows.children.length - 1, index));
+    const target = Math.min(rows.children.length - 1, index);
+    const next = isOpen() ? row(target) : undefined;
     popup.toggleAttribute('data-keys', byKeys);
-    const next = row(current);
-    if (next) {
+    if (next && isShown(next)) {
+      current = target;
       next.setAttribute('data-current', '');
       keeper.setAttribute('aria-activedescendant', next.id);
       if (reveal) next.scrollIntoView({ block: 'nearest' });
-    } else keeper.removeAttribute('aria-activedescendant');
+    } else {
+      current = -1;
+      keeper.removeAttribute('aria-activedescendant');
+    }
     showOverflow();
   };
 
@@ -131,15 +136,17 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
       }));
     },
     /**
-     * Opens the list on a row, or on none, and says whether it did: an empty list does not open.
+     * Each opening starts with all the choices, even after a search found none. An empty list stays closed.
      * @param {number} index
      * @param {HTMLElement} [search] an element of the popup that takes the focus while the list is open
      * @param {boolean} [byKeys] a pointer opens on the value too, without a keyboard ring
      */
     open(index, search, byKeys = true) {
       if (rows.children.length === 0) return false;
+      const hidden = rows.querySelectorAll(':scope > [hidden]');
+      for (const each of hidden) each.removeAttribute('hidden');
       if (!isOpen()) {
-        // Read each time: the page may have named it anew.
+        // The page may have changed the name since the last opening.
         for (const name of ['aria-label', 'aria-labelledby']) {
           const value = popup.getAttribute(name);
           if (value === null) rows.removeAttribute(name);
@@ -154,7 +161,7 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
           keeper = search;
           search.focus();
         }
-      }
+      } else if (hidden.length) position(true);
       to(index, byKeys, true);
       return true;
     },
@@ -165,8 +172,7 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
       to(shown[Math.max(0, Math.min(shown.length - 1, from + by))] ?? -1);
     },
     /**
-     * Leaves only the rows whose text the test takes, the first of them current, and gives their count. An open list keeps its
-     * width and its side.
+     * Returns the number of rows that match. An open list keeps its width and side and makes the first match current.
      * @param {(text: string) => boolean} test
      */
     only(test) {
@@ -175,7 +181,7 @@ export function putListOn(owner, popup, { pick, at = owner, closed, standalone =
       to([...rows.children].findIndex(isShown));
       return [...rows.children].filter(isShown).length;
     },
-    /** Goes to a row, to the last one when there are fewer, or to none. @param {number} index */
+    /** An index beyond the end takes the last row. A hidden row or a closed list leaves no row current. @param {number} index */
     to: (index) => to(index),
     current: () => current,
     isOpen,

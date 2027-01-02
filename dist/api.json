@@ -207,10 +207,11 @@
   "web": [
     "web/controls/button.css",
     "web/controls/button.js",
-    "web/dropdown/list.css",
-    "web/dropdown/list.js",
-    "web/dropdown/place.js",
-    "web/looks/button.css"
+    "web/controls/list.css",
+    "web/controls/list.js",
+    "web/controls/place.js",
+    "web/looks/button.css",
+    "web/looks/list.css"
   ],
   "declaration": {
     "contrast": "optional",
